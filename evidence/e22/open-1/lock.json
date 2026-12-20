@@ -1,0 +1,4151 @@
+{
+  "version": "open-1",
+  "revision": "5d3879d1694a806fcc55ffaafb78b430ad37cdb9",
+  "node": "v24.14.0",
+  "sealedAt": "2026-12-20T14:06:38.904Z",
+  "files": {
+    "prototype/e2/engine.cjs": "868730e808b2a699d46b324ecdda2f94145aec9d7ccd68a92054aae53061e44a",
+    "prototype/e2/growth/assessment.cjs": "2a9c35846ed62e7c1d1cd7856e8f6ee29350dc3071233eb405e07a4b7f30239b",
+    "prototype/e2/growth/data-contract.md": "80743de8c21a3687f6b1d85146488fe19b60f9f958cfa23ad4f9a7987bf9fe67",
+    "prototype/e2/growth/experiment.cjs": "d77c873935a1dd90c6a6c77f6c0d0fe22ac1a9f6fd3221133fea647899eb745f",
+    "prototype/e2/growth/preregistration.md": "841f67f2d6bfeaf169c249bb82f7af197390a96c13db5fb28bb19877f78a96f0",
+    "prototype/e2/growth/protocol.md": "d2f0d9aafdc9bb890d7cd71d61688d758ce8a8cc4f830e60494b25e3e59b788f",
+    "prototype/e2/growth/registry/addition.json": "2ed496e74037bff3bb4419167f383f0400d7484432c833b315848ef1ea774d1a",
+    "prototype/e2/growth/registry/hydrology-quiet.json": "ab793fc391157fc7f5ff6027f7841419440cd65d73329b1fde870975e1b37286",
+    "prototype/e2/growth/registry/hydrology.json": "3ef8fe75fd260bec53d3bcebf9a2a87df18a8758d9cf727ba3e64e70167fbe9e",
+    "prototype/e2/growth/registry/plan.json": "ea5a5af613b5e4a01f043ef8ebdd155dbb91dc58bf7fdbe3eef8cbd25276de41",
+    "prototype/e2/growth/registry/scarcity-quiet.json": "a957cc717b80240687ef263b613324dd3acf504395e78a7a7088fdebd8af610a",
+    "prototype/e2/growth/registry/scarcity.json": "df575b0629094f5bb3b630e09d4e10b49ddc92a5fa1c310153732e8c8f7c5c9a",
+    "prototype/e2/growth/registry/trading-quiet.json": "9dbc4c56b394dab7dd2e022d0a581ba157f3b7045d3746368a034cca6346b566",
+    "prototype/e2/growth/registry/trading.json": "eaeb09a9a878946447f5e0d6b2b1b05e2867091adda23e5e8960cae372333f42",
+    "prototype/e2/kernel/database.cjs": "c7a9c6558b7e4efac44815f85aacc3a5f3f2bdb9635359e118671dfe915bffb3",
+    "prototype/e2/kernel/mechanics.cjs": "09e9c763799e55df42fdcc39b0d875a5000ca6dfdb675a3964258a04f13f6329",
+    "prototype/e2/kernel/store.cjs": "36710f99880196a7a625a6bf485d8d463c6e1632be85426bc0a13c2500ae9185",
+    "prototype/e2/policy/local.cjs": "d19cbd4be7132f3cf39b5fe52592bda8a3805997f93a46152d975996134fd480",
+    "prototype/e2/review/README.md": "30629e33c1410a8fccfe7949a942df836ccf3de375bf42eadd0cbf9ee99fd263",
+    "prototype/e2/review/check.cjs": "6e19e5de2f96fa43b8a4664d39491773aa8de142715e3d23146cfc74f75c2df5",
+    "prototype/e2/review/criteria.md": "24535a580c88b223f3693fee26c475c8501c8be3286c07956135e419756d815e",
+    "prototype/e2/review/ledger.cjs": "30f11ed1b2dcde2873c38ebfa00e09b708bdcc0b1051d6c1d2c81bff6865c666",
+    "prototype/e2/review/matrix.cjs": "c10d104820b4f6c3f21f41ce035605ce18c93f62cdb43883b16eaef579e1df9b",
+    "prototype/e2/rules/actions.cjs": "3696941dd5313b77f5f5b4e00ab46f9e6d2611d21ba6e9b06c4f72a8ac133bbd",
+    "prototype/e2/rules/catalog.cjs": "e3f3633fdb643a35503a37e31a26d631c2b41270089efc0609cccc42fc8236b1",
+    "prototype/e2/rules/community.cjs": "0e31a90a9f2d20d37d6d75cd26e4eb52a725b1c7158aebc9069d4fb5732f50a7",
+    "prototype/e2/rules/expansion.cjs": "f3ff8390bea3ffe6205d061bbf71b70707895468ff4eaa1f49c1becf0256f9c3",
+    "prototype/e2/rules/ordinary.cjs": "ec49faed03686c72feb1983741bbd37d1cdd30b528a656c6e43c4e974fd7ab04",
+    "prototype/e2/rules/processes.cjs": "7b35eaa22e2d22e6e1ed6bde6e595bce5c58d17489565188eea2723b92830d77",
+    "tools/lock22.cjs": "b266e8bec86ec07d330f6ba6774f7942c657dc34bea8e0ca7b21778cb0288bda",
+    "tools/run22.cjs": "2de57982821bb549558b5f4f1116200234c5925d79beef7b3f3e2c7eacd213ef"
+  },
+  "trials": [
+    {
+      "id": "hydrology-17-none-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-none-quiet",
+      "input": "7eed312a3c7881c85c23721111ba470ad5fb6e949a33384b8425e91c6e2e9856",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-none-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-none-restore",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-visitor-ordinary",
+      "input": "f93ca6ee5d5175ee721a136aa0a8b7e547775190d05c56fd25f2f7f6242a44c5",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-visitor-quiet",
+      "input": "5db51b45866843d2695ca0e0a6c1294da3dfe7c34732560b463798261f56ef40",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-visitor-delete",
+      "input": "ad13ab1e26db161b5f807e20bced63f7d9b6fdafa0aedd2866dfa076b6b28810",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-visitor-restore",
+      "input": "f93ca6ee5d5175ee721a136aa0a8b7e547775190d05c56fd25f2f7f6242a44c5",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-reader-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-reader-quiet",
+      "input": "7eed312a3c7881c85c23721111ba470ad5fb6e949a33384b8425e91c6e2e9856",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-reader-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-reader-restore",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-presentation-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-presentation-quiet",
+      "input": "7eed312a3c7881c85c23721111ba470ad5fb6e949a33384b8425e91c6e2e9856",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-presentation-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-presentation-restore",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-focus-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-focus-quiet",
+      "input": "7eed312a3c7881c85c23721111ba470ad5fb6e949a33384b8425e91c6e2e9856",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-focus-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-focus-restore",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-wish-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-wish-quiet",
+      "input": "7eed312a3c7881c85c23721111ba470ad5fb6e949a33384b8425e91c6e2e9856",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-wish-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-wish-restore",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-all-ordinary",
+      "input": "f93ca6ee5d5175ee721a136aa0a8b7e547775190d05c56fd25f2f7f6242a44c5",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-all-quiet",
+      "input": "5db51b45866843d2695ca0e0a6c1294da3dfe7c34732560b463798261f56ef40",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-all-delete",
+      "input": "ad13ab1e26db161b5f807e20bced63f7d9b6fdafa0aedd2866dfa076b6b28810",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-17-all-restore",
+      "input": "f93ca6ee5d5175ee721a136aa0a8b7e547775190d05c56fd25f2f7f6242a44c5",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-none-ordinary",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-none-quiet",
+      "input": "0dfa1fa776a8e281f7ad1d9c20821f2067da1441b386655083b027a04c0dcbdf",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-none-delete",
+      "input": "99ac2b9863fa8759598c2217d8db94e1da508fb4ba076ea3e4ca00e3d28ca1d9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-none-restore",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-visitor-ordinary",
+      "input": "0ae4996d0b3165708c0d341d1dbe6a1ecbd1c5eb2d22f3ce9d0ee20f6598c55f",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-visitor-quiet",
+      "input": "e60b9aacdca1fe46defa99fbd4c95a5208d4344234db2cbcd3e5b70dde0333b8",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-visitor-delete",
+      "input": "e1e5a69ebb9fc4dc9de1c1b1faa8a8abac671acce7c5bf3058e90ace370d379e",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-visitor-restore",
+      "input": "0ae4996d0b3165708c0d341d1dbe6a1ecbd1c5eb2d22f3ce9d0ee20f6598c55f",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-reader-ordinary",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-reader-quiet",
+      "input": "0dfa1fa776a8e281f7ad1d9c20821f2067da1441b386655083b027a04c0dcbdf",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-reader-delete",
+      "input": "99ac2b9863fa8759598c2217d8db94e1da508fb4ba076ea3e4ca00e3d28ca1d9",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-reader-restore",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-presentation-ordinary",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-presentation-quiet",
+      "input": "0dfa1fa776a8e281f7ad1d9c20821f2067da1441b386655083b027a04c0dcbdf",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-presentation-delete",
+      "input": "99ac2b9863fa8759598c2217d8db94e1da508fb4ba076ea3e4ca00e3d28ca1d9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-presentation-restore",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-focus-ordinary",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-focus-quiet",
+      "input": "0dfa1fa776a8e281f7ad1d9c20821f2067da1441b386655083b027a04c0dcbdf",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-focus-delete",
+      "input": "99ac2b9863fa8759598c2217d8db94e1da508fb4ba076ea3e4ca00e3d28ca1d9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-focus-restore",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-wish-ordinary",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-wish-quiet",
+      "input": "0dfa1fa776a8e281f7ad1d9c20821f2067da1441b386655083b027a04c0dcbdf",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-wish-delete",
+      "input": "99ac2b9863fa8759598c2217d8db94e1da508fb4ba076ea3e4ca00e3d28ca1d9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-wish-restore",
+      "input": "b3e3094e89d7abce3c01e4a8943b6ff0484aaefcc88e0600719a70c59aa6e6c1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-all-ordinary",
+      "input": "0ae4996d0b3165708c0d341d1dbe6a1ecbd1c5eb2d22f3ce9d0ee20f6598c55f",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-all-quiet",
+      "input": "e60b9aacdca1fe46defa99fbd4c95a5208d4344234db2cbcd3e5b70dde0333b8",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-all-delete",
+      "input": "e1e5a69ebb9fc4dc9de1c1b1faa8a8abac671acce7c5bf3058e90ace370d379e",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-43-all-restore",
+      "input": "0ae4996d0b3165708c0d341d1dbe6a1ecbd1c5eb2d22f3ce9d0ee20f6598c55f",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-none-ordinary",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-none-quiet",
+      "input": "861d11e89d79fc91ef8bf37c66bd3379cf5d6e1c5323b3dc0c0519c11e0b8ed7",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-none-delete",
+      "input": "a02e3c65ea12503f7c6f00287df420a34adf87c0a5b6d2e76b6807e668966132",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-none-restore",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-visitor-ordinary",
+      "input": "75c9d2263a3346da2b70629b105711d34d6aed30537daca96e867fb06a017fd8",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-visitor-quiet",
+      "input": "177203a6ebff4e1118265abb493cbfa887713b2b6cc52cb22ee75090c3643e09",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-visitor-delete",
+      "input": "8df26609ba9042ddf867ceb46751b54f66e509740f14e070d1f926a95cdddd26",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-visitor-restore",
+      "input": "75c9d2263a3346da2b70629b105711d34d6aed30537daca96e867fb06a017fd8",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-reader-ordinary",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-reader-quiet",
+      "input": "861d11e89d79fc91ef8bf37c66bd3379cf5d6e1c5323b3dc0c0519c11e0b8ed7",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-reader-delete",
+      "input": "a02e3c65ea12503f7c6f00287df420a34adf87c0a5b6d2e76b6807e668966132",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-reader-restore",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-presentation-ordinary",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-presentation-quiet",
+      "input": "861d11e89d79fc91ef8bf37c66bd3379cf5d6e1c5323b3dc0c0519c11e0b8ed7",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-presentation-delete",
+      "input": "a02e3c65ea12503f7c6f00287df420a34adf87c0a5b6d2e76b6807e668966132",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-presentation-restore",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-focus-ordinary",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-focus-quiet",
+      "input": "861d11e89d79fc91ef8bf37c66bd3379cf5d6e1c5323b3dc0c0519c11e0b8ed7",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-focus-delete",
+      "input": "a02e3c65ea12503f7c6f00287df420a34adf87c0a5b6d2e76b6807e668966132",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-focus-restore",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-wish-ordinary",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-wish-quiet",
+      "input": "861d11e89d79fc91ef8bf37c66bd3379cf5d6e1c5323b3dc0c0519c11e0b8ed7",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-wish-delete",
+      "input": "a02e3c65ea12503f7c6f00287df420a34adf87c0a5b6d2e76b6807e668966132",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-wish-restore",
+      "input": "9cb2390b4a785ee618d5d72e649a3d2ae72365d82b99daf9fdd9cba5798d1d03",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-all-ordinary",
+      "input": "75c9d2263a3346da2b70629b105711d34d6aed30537daca96e867fb06a017fd8",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-all-quiet",
+      "input": "177203a6ebff4e1118265abb493cbfa887713b2b6cc52cb22ee75090c3643e09",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-all-delete",
+      "input": "8df26609ba9042ddf867ceb46751b54f66e509740f14e070d1f926a95cdddd26",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "hydrology-107-all-restore",
+      "input": "75c9d2263a3346da2b70629b105711d34d6aed30537daca96e867fb06a017fd8",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-none-ordinary",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-none-quiet",
+      "input": "786c04dcbbf04f5609ff58be6fae743977666963427c9ebbf83063efd2c2dff0",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-none-delete",
+      "input": "bcd81be4d3906303e75e1ab28c1783814fa5f9257e1a96eee0f67861b3d5a84e",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-none-restore",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-visitor-ordinary",
+      "input": "8dc23e73db4800586e67d55ff1c0edd6841ae0a979e6ff0a5b4083eb372fe46c",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-visitor-quiet",
+      "input": "bfceaf30c8a2cb867755c3143dad0473568c45a90e088c98498e27faa396309c",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-visitor-delete",
+      "input": "6a690e0ed9d4320c7c7eeb64a2cd30ffb5300bf22bf6233ee91619952b6f06b4",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-visitor-restore",
+      "input": "8dc23e73db4800586e67d55ff1c0edd6841ae0a979e6ff0a5b4083eb372fe46c",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-reader-ordinary",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-reader-quiet",
+      "input": "786c04dcbbf04f5609ff58be6fae743977666963427c9ebbf83063efd2c2dff0",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-reader-delete",
+      "input": "bcd81be4d3906303e75e1ab28c1783814fa5f9257e1a96eee0f67861b3d5a84e",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-reader-restore",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-presentation-ordinary",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-presentation-quiet",
+      "input": "786c04dcbbf04f5609ff58be6fae743977666963427c9ebbf83063efd2c2dff0",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-presentation-delete",
+      "input": "bcd81be4d3906303e75e1ab28c1783814fa5f9257e1a96eee0f67861b3d5a84e",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-presentation-restore",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-focus-ordinary",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-focus-quiet",
+      "input": "786c04dcbbf04f5609ff58be6fae743977666963427c9ebbf83063efd2c2dff0",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-focus-delete",
+      "input": "bcd81be4d3906303e75e1ab28c1783814fa5f9257e1a96eee0f67861b3d5a84e",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-focus-restore",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-wish-ordinary",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-wish-quiet",
+      "input": "786c04dcbbf04f5609ff58be6fae743977666963427c9ebbf83063efd2c2dff0",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-wish-delete",
+      "input": "bcd81be4d3906303e75e1ab28c1783814fa5f9257e1a96eee0f67861b3d5a84e",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-wish-restore",
+      "input": "cc68443a128e3271e4270da5439c44e1000e4fdcd4c97d898c737d0a2e38e431",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-all-ordinary",
+      "input": "8dc23e73db4800586e67d55ff1c0edd6841ae0a979e6ff0a5b4083eb372fe46c",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-all-quiet",
+      "input": "bfceaf30c8a2cb867755c3143dad0473568c45a90e088c98498e27faa396309c",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-all-delete",
+      "input": "6a690e0ed9d4320c7c7eeb64a2cd30ffb5300bf22bf6233ee91619952b6f06b4",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-17-all-restore",
+      "input": "8dc23e73db4800586e67d55ff1c0edd6841ae0a979e6ff0a5b4083eb372fe46c",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-none-ordinary",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-none-quiet",
+      "input": "7f1213dd2bf552cfdc40adb014a887feceec48e833094185f928a145393a3487",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-none-delete",
+      "input": "ef2a6c53177bed1057fa3c07b03dd84c037cad301183dfc0b59d4634e653f937",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-none-restore",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-visitor-ordinary",
+      "input": "dc568062187f03f5aba20709391a79b536d05d40ec5398ec8388eed64011958d",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-visitor-quiet",
+      "input": "cad1bf78d5a331d7f6f471c97fefefbb672699c313d1a0fbe3c0fdea94142765",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-visitor-delete",
+      "input": "f883bfd842d562c67316e1851142fb84575dcbff2d8a3f81083589ce7af5f4c6",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-visitor-restore",
+      "input": "dc568062187f03f5aba20709391a79b536d05d40ec5398ec8388eed64011958d",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-reader-ordinary",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-reader-quiet",
+      "input": "7f1213dd2bf552cfdc40adb014a887feceec48e833094185f928a145393a3487",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-reader-delete",
+      "input": "ef2a6c53177bed1057fa3c07b03dd84c037cad301183dfc0b59d4634e653f937",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-reader-restore",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-presentation-ordinary",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-presentation-quiet",
+      "input": "7f1213dd2bf552cfdc40adb014a887feceec48e833094185f928a145393a3487",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-presentation-delete",
+      "input": "ef2a6c53177bed1057fa3c07b03dd84c037cad301183dfc0b59d4634e653f937",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-presentation-restore",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-focus-ordinary",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-focus-quiet",
+      "input": "7f1213dd2bf552cfdc40adb014a887feceec48e833094185f928a145393a3487",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-focus-delete",
+      "input": "ef2a6c53177bed1057fa3c07b03dd84c037cad301183dfc0b59d4634e653f937",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-focus-restore",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-wish-ordinary",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-wish-quiet",
+      "input": "7f1213dd2bf552cfdc40adb014a887feceec48e833094185f928a145393a3487",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-wish-delete",
+      "input": "ef2a6c53177bed1057fa3c07b03dd84c037cad301183dfc0b59d4634e653f937",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-wish-restore",
+      "input": "30cc17f17e1deb895b04dbd0e5c6153246d20a4561041dc16d2eb000ea96e523",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-all-ordinary",
+      "input": "dc568062187f03f5aba20709391a79b536d05d40ec5398ec8388eed64011958d",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-all-quiet",
+      "input": "cad1bf78d5a331d7f6f471c97fefefbb672699c313d1a0fbe3c0fdea94142765",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-all-delete",
+      "input": "f883bfd842d562c67316e1851142fb84575dcbff2d8a3f81083589ce7af5f4c6",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-43-all-restore",
+      "input": "dc568062187f03f5aba20709391a79b536d05d40ec5398ec8388eed64011958d",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-none-ordinary",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-none-quiet",
+      "input": "655a8a626ec35e1e7b86a146af4a2cae2c4beb1cbf1300f70adff5dcba868d39",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-none-delete",
+      "input": "0bd91a5ecd40af55f721d248e05ffdf2493394b9ec1978d137dd04c8264128e1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-none-restore",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-visitor-ordinary",
+      "input": "adad4613e89c859106d112bcf7c040aca1a2fce93de80b0dfd48f36eb61cf95a",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-visitor-quiet",
+      "input": "1a04242fddf28ce185dd985ecffdcb7251e4c7b02aa08672c2d539b3b9d8e8c6",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-visitor-delete",
+      "input": "f669626a3b96b7bae564a88b35b6218535e1ad1d85c44a405fe99aa7913e7a30",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-visitor-restore",
+      "input": "adad4613e89c859106d112bcf7c040aca1a2fce93de80b0dfd48f36eb61cf95a",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-reader-ordinary",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-reader-quiet",
+      "input": "655a8a626ec35e1e7b86a146af4a2cae2c4beb1cbf1300f70adff5dcba868d39",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-reader-delete",
+      "input": "0bd91a5ecd40af55f721d248e05ffdf2493394b9ec1978d137dd04c8264128e1",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-reader-restore",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-presentation-ordinary",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-presentation-quiet",
+      "input": "655a8a626ec35e1e7b86a146af4a2cae2c4beb1cbf1300f70adff5dcba868d39",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-presentation-delete",
+      "input": "0bd91a5ecd40af55f721d248e05ffdf2493394b9ec1978d137dd04c8264128e1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-presentation-restore",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-focus-ordinary",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-focus-quiet",
+      "input": "655a8a626ec35e1e7b86a146af4a2cae2c4beb1cbf1300f70adff5dcba868d39",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-focus-delete",
+      "input": "0bd91a5ecd40af55f721d248e05ffdf2493394b9ec1978d137dd04c8264128e1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-focus-restore",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-wish-ordinary",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-wish-quiet",
+      "input": "655a8a626ec35e1e7b86a146af4a2cae2c4beb1cbf1300f70adff5dcba868d39",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-wish-delete",
+      "input": "0bd91a5ecd40af55f721d248e05ffdf2493394b9ec1978d137dd04c8264128e1",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-wish-restore",
+      "input": "4bef639d3b390243e76d514c7feb206b3050a5f488ffa3f11b54ce01c8144630",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-all-ordinary",
+      "input": "adad4613e89c859106d112bcf7c040aca1a2fce93de80b0dfd48f36eb61cf95a",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-all-quiet",
+      "input": "1a04242fddf28ce185dd985ecffdcb7251e4c7b02aa08672c2d539b3b9d8e8c6",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-all-delete",
+      "input": "f669626a3b96b7bae564a88b35b6218535e1ad1d85c44a405fe99aa7913e7a30",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "trading-107-all-restore",
+      "input": "adad4613e89c859106d112bcf7c040aca1a2fce93de80b0dfd48f36eb61cf95a",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-none-ordinary",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-none-quiet",
+      "input": "a4a42861a278e3cd34aedf7ffd63e6334838848ce590d8e9a3bd3fef167e54c4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-none-delete",
+      "input": "7bce1a907fddc3d2e54d826df0487257b0c1eae077436e738b775fa65c050af4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-none-restore",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-visitor-ordinary",
+      "input": "53f75f1c8bc888c27e3e1ce62f5ea2d63fb77aa8e6fb2946e6368c296e8ed914",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-visitor-quiet",
+      "input": "5e889cb4eae3c9e4c764184b734cbcef3f41a9a61700045f3e58447bd9795c84",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-visitor-delete",
+      "input": "4aaa1e3e6b2248bacd5c025f3fdf5450b2917b38c48ef8f3d4e6204bfcb3bc1b",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-visitor-restore",
+      "input": "53f75f1c8bc888c27e3e1ce62f5ea2d63fb77aa8e6fb2946e6368c296e8ed914",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-reader-ordinary",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-reader-quiet",
+      "input": "a4a42861a278e3cd34aedf7ffd63e6334838848ce590d8e9a3bd3fef167e54c4",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-reader-delete",
+      "input": "7bce1a907fddc3d2e54d826df0487257b0c1eae077436e738b775fa65c050af4",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-reader-restore",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-presentation-ordinary",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-presentation-quiet",
+      "input": "a4a42861a278e3cd34aedf7ffd63e6334838848ce590d8e9a3bd3fef167e54c4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-presentation-delete",
+      "input": "7bce1a907fddc3d2e54d826df0487257b0c1eae077436e738b775fa65c050af4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-presentation-restore",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-focus-ordinary",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-focus-quiet",
+      "input": "a4a42861a278e3cd34aedf7ffd63e6334838848ce590d8e9a3bd3fef167e54c4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-focus-delete",
+      "input": "7bce1a907fddc3d2e54d826df0487257b0c1eae077436e738b775fa65c050af4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-focus-restore",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-wish-ordinary",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-wish-quiet",
+      "input": "a4a42861a278e3cd34aedf7ffd63e6334838848ce590d8e9a3bd3fef167e54c4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-wish-delete",
+      "input": "7bce1a907fddc3d2e54d826df0487257b0c1eae077436e738b775fa65c050af4",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-wish-restore",
+      "input": "8134878c732ddce26e9f57f16fce4d3234255964b6bbd30b3263cbbf3a224b82",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-all-ordinary",
+      "input": "53f75f1c8bc888c27e3e1ce62f5ea2d63fb77aa8e6fb2946e6368c296e8ed914",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-all-quiet",
+      "input": "5e889cb4eae3c9e4c764184b734cbcef3f41a9a61700045f3e58447bd9795c84",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-all-delete",
+      "input": "4aaa1e3e6b2248bacd5c025f3fdf5450b2917b38c48ef8f3d4e6204bfcb3bc1b",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-17-all-restore",
+      "input": "53f75f1c8bc888c27e3e1ce62f5ea2d63fb77aa8e6fb2946e6368c296e8ed914",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-none-ordinary",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-none-quiet",
+      "input": "0684ebe4bd343a0eaf7e01ae038b6f99075e2d1166c7e83ab6241af33d7dabf9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-none-delete",
+      "input": "99e1aafd836e6f22479d9be51888ed7ca45e0518b880ba75e5709e9c62869591",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-none-restore",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-visitor-ordinary",
+      "input": "a8d9ec24dfa7d7eceb6d8d66c789c3ebf6c6d03bf892b420cdd26af5101a10ee",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-visitor-quiet",
+      "input": "df39896ee3321362fb16667b8a4bbf2b3298cc7fab120b975092cff822dcdef2",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-visitor-delete",
+      "input": "46597b271056ebdd05043ea8d8fff48cda03c25b364d621b4d4a9d444411607c",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-visitor-restore",
+      "input": "a8d9ec24dfa7d7eceb6d8d66c789c3ebf6c6d03bf892b420cdd26af5101a10ee",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-reader-ordinary",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-reader-quiet",
+      "input": "0684ebe4bd343a0eaf7e01ae038b6f99075e2d1166c7e83ab6241af33d7dabf9",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-reader-delete",
+      "input": "99e1aafd836e6f22479d9be51888ed7ca45e0518b880ba75e5709e9c62869591",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-reader-restore",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-presentation-ordinary",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-presentation-quiet",
+      "input": "0684ebe4bd343a0eaf7e01ae038b6f99075e2d1166c7e83ab6241af33d7dabf9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-presentation-delete",
+      "input": "99e1aafd836e6f22479d9be51888ed7ca45e0518b880ba75e5709e9c62869591",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-presentation-restore",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-focus-ordinary",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-focus-quiet",
+      "input": "0684ebe4bd343a0eaf7e01ae038b6f99075e2d1166c7e83ab6241af33d7dabf9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-focus-delete",
+      "input": "99e1aafd836e6f22479d9be51888ed7ca45e0518b880ba75e5709e9c62869591",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-focus-restore",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-wish-ordinary",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-wish-quiet",
+      "input": "0684ebe4bd343a0eaf7e01ae038b6f99075e2d1166c7e83ab6241af33d7dabf9",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-wish-delete",
+      "input": "99e1aafd836e6f22479d9be51888ed7ca45e0518b880ba75e5709e9c62869591",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-wish-restore",
+      "input": "4f4f8163c89de47fb83bada31bd927790a3184866e8bf927cfc4397e308cc952",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-all-ordinary",
+      "input": "a8d9ec24dfa7d7eceb6d8d66c789c3ebf6c6d03bf892b420cdd26af5101a10ee",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-all-quiet",
+      "input": "df39896ee3321362fb16667b8a4bbf2b3298cc7fab120b975092cff822dcdef2",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-all-delete",
+      "input": "46597b271056ebdd05043ea8d8fff48cda03c25b364d621b4d4a9d444411607c",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-43-all-restore",
+      "input": "a8d9ec24dfa7d7eceb6d8d66c789c3ebf6c6d03bf892b420cdd26af5101a10ee",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-none-ordinary",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-none-quiet",
+      "input": "521040761c7fcff576ad3de750b0bbc16cb3c35f122d786d8bc5939eebde7c81",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-none-delete",
+      "input": "50a0e2824550955f72360d0b811a94681617353f6b37c64409a06fa2a7a9b4ca",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-none-restore",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-visitor-ordinary",
+      "input": "1f7604264ed4cd2b1e5a2b0bc99f9757e8b239d98aa61651b39f661883e58835",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-visitor-quiet",
+      "input": "f99217965313398b6de64455c2e54fbe2f3191ec592736cf1e53a420a743e8a4",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-visitor-delete",
+      "input": "42c41b4c60294b4a97a820a28ca8b79c742f406fd7242a1d613eefa827f7ed6c",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-visitor-restore",
+      "input": "1f7604264ed4cd2b1e5a2b0bc99f9757e8b239d98aa61651b39f661883e58835",
+      "overlay": {
+        "visitor": true,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-reader-ordinary",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-reader-quiet",
+      "input": "521040761c7fcff576ad3de750b0bbc16cb3c35f122d786d8bc5939eebde7c81",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-reader-delete",
+      "input": "50a0e2824550955f72360d0b811a94681617353f6b37c64409a06fa2a7a9b4ca",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-reader-restore",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": true,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-presentation-ordinary",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-presentation-quiet",
+      "input": "521040761c7fcff576ad3de750b0bbc16cb3c35f122d786d8bc5939eebde7c81",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-presentation-delete",
+      "input": "50a0e2824550955f72360d0b811a94681617353f6b37c64409a06fa2a7a9b4ca",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-presentation-restore",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": true,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-focus-ordinary",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-focus-quiet",
+      "input": "521040761c7fcff576ad3de750b0bbc16cb3c35f122d786d8bc5939eebde7c81",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-focus-delete",
+      "input": "50a0e2824550955f72360d0b811a94681617353f6b37c64409a06fa2a7a9b4ca",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-focus-restore",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-quiet"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-wish-ordinary",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-wish-quiet",
+      "input": "521040761c7fcff576ad3de750b0bbc16cb3c35f122d786d8bc5939eebde7c81",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-wish-delete",
+      "input": "50a0e2824550955f72360d0b811a94681617353f6b37c64409a06fa2a7a9b4ca",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-wish-restore",
+      "input": "47899f302f2326e27cc35db44fd3e540a441dfb9b13a6094d17a9d05edb3e582",
+      "overlay": {
+        "visitor": false,
+        "reader": false,
+        "presentation": false,
+        "focus": [
+          "r1",
+          "r2"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-all-ordinary",
+      "input": "1f7604264ed4cd2b1e5a2b0bc99f9757e8b239d98aa61651b39f661883e58835",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-all-quiet",
+      "input": "f99217965313398b6de64455c2e54fbe2f3191ec592736cf1e53a420a743e8a4",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-all-delete",
+      "input": "42c41b4c60294b4a97a820a28ca8b79c742f406fd7242a1d613eefa827f7ed6c",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    },
+    {
+      "id": "scarcity-107-all-restore",
+      "input": "1f7604264ed4cd2b1e5a2b0bc99f9757e8b239d98aa61651b39f661883e58835",
+      "overlay": {
+        "visitor": true,
+        "reader": true,
+        "presentation": true,
+        "focus": [
+          "r2",
+          "r1"
+        ],
+        "notes": [
+          "private-help",
+          "private-luck"
+        ]
+      }
+    }
+  ],
+  "policy": "prototype/e2/policy/local.cjs",
+  "prompts": [],
+  "models": [],
+  "network": false,
+  "criterion": "prototype/e2/growth/protocol.md + preregistration.md",
+  "command": "node tools/run22.cjs open-1 --run"
+}
