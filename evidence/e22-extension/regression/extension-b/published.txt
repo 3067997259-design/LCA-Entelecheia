@@ -1,0 +1,23 @@
+{
+  counts: {
+    legacy: 5,
+    e21: 32,
+    local: 3,
+    open: 363,
+    transcribed: 16,
+    goals: 2,
+    paired: 20,
+    C: 135,
+    D: 36,
+    E: 75,
+    supplement: 35,
+    prefix: 2,
+    withdrawal: 1,
+    fragments: 2,
+    authority: 9,
+    wide: 24
+  },
+  programs: 189,
+  patterns: 118,
+  components: 85
+}

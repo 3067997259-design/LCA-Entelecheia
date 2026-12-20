@@ -1,0 +1,24 @@
+{
+  "format": "effect-ledger/1",
+  "programs": 207,
+  "cuts": 2869,
+  "candidates": 1578,
+  "classified": {
+    "effects": 1578,
+    "counteracting": 63,
+    "controlled": 54
+  },
+  "byReason": {
+    "action-after-seen-change": 436,
+    "borrower-uses-grant": 130,
+    "exposure-after-placement": 629,
+    "multiple-pivotal-inflows": 244,
+    "use-after-natural-appearance": 114,
+    "use-became-eligible": 60,
+    "better-site-occupied": 82
+  },
+  "grossChecked": 629,
+  "independentChecked": 244,
+  "interventionChecked": 270,
+  "decisionChecked": 566
+}

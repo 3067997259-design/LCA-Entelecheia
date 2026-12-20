@@ -1,0 +1,284 @@
+{
+  "format": "repo-checks/2",
+  "mode": "extension",
+  "start": "2026-12-20T20:27:00.052Z",
+  "node": "v24.14.0",
+  "executable": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "steps": [
+    {
+      "key": "source-closure",
+      "command": "node tools/plan29.cjs --check",
+      "status": 0,
+      "signal": null,
+      "ms": 571,
+      "log": "5f6fb373dbb0ae840a4eedb64ce5bc7c75dd3de7bacb2406f2a7258499fdd805",
+      "bytes": 8269,
+      "diagnostics": null
+    },
+    {
+      "key": "published",
+      "command": "node tools/known29.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 4483,
+      "log": "f526802ba807422e8a93aad541334851cc3449852ddaac703d151c8be8e56c8d",
+      "bytes": 317,
+      "diagnostics": null
+    },
+    {
+      "key": "A",
+      "command": "node prototype/e2/before/public/audit-A.cjs runs/29-core/rescan-extension-c",
+      "status": 0,
+      "signal": null,
+      "ms": 665,
+      "log": "06130dcf6b717e3fd1badd9b02cbc184623b8079e48ce3b3b5dd95a656befb56",
+      "bytes": 275,
+      "diagnostics": null
+    },
+    {
+      "key": "B-lock",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/lock.cjs verify v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 817,
+      "log": "d8d133d31ce9148b629ee50361e75e8b81f38c4780676dfd3d512f8d6205b183",
+      "bytes": 474,
+      "diagnostics": null
+    },
+    {
+      "key": "B-campaign",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/campaign.cjs verify v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 3160,
+      "log": "10b2d02f6bd27aa41fb279f0bc3e066ce8a2e433f9ccf06a7215ac527a9cae1e",
+      "bytes": 237,
+      "diagnostics": null
+    },
+    {
+      "key": "B-audit",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/audit.cjs v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 773,
+      "log": "ee5edc88bf231c8199806cee99ef5dae14306850ad0ade31a31262d02ae55ee2",
+      "bytes": 551,
+      "diagnostics": null
+    },
+    {
+      "key": "C",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/study-C.cjs --verify evidence/e22-extension/C/v3",
+      "status": 0,
+      "signal": null,
+      "ms": 6232,
+      "log": "41a45dde4bcf60a484ec295c645d1630d8d889ae993a746bff6db96692253de9",
+      "bytes": 1395,
+      "diagnostics": null
+    },
+    {
+      "key": "cross-C",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/cross-check.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 5261,
+      "log": "f41425f816413cc3ad2c75d9a02fbe1abd100d72f7208d7b78b30b0cd9a3c088",
+      "bytes": 10905,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/review-3/cross.json"
+    },
+    {
+      "key": "perception",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/pair-audit.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 3290,
+      "log": "b41f9e82dbac7f5cfcde227fc6899186593de63bcb81a8e2c0d23691761bde48",
+      "bytes": 10006,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/review-3/paired.json"
+    },
+    {
+      "key": "restrictions",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/interventions.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 649,
+      "log": "3451b68bb98b2a7fd7516cc8ef4b33ec9f885cdbe8ed907c35fafb4b8edfd3e1",
+      "bytes": 5584,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/permissions/interventions-after.json"
+    },
+    {
+      "key": "permissions",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/permissions.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 3252,
+      "log": "38e0597bede278ba6a1f0d52373dc70ae30549a5c7bd76c22da57163e3eafe1c",
+      "bytes": 64613,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/permissions/after.json"
+    },
+    {
+      "key": "authority",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/tone-audit.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 6166,
+      "log": "7f8003c23cea5697ab1a2d79f049cf5fb231ff0afd3d88cfffab3aa193d51ad3",
+      "bytes": 66423,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/A/authority/after.json"
+    },
+    {
+      "key": "admission",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/admission-audit.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 3782,
+      "log": "592c6edd52c217d67ed84dd478c55a261aef423821d043003712e837787b3d12",
+      "bytes": 40519,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/admission/after.json"
+    },
+    {
+      "key": "known-variants",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/derivative-check.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 1101,
+      "log": "1a5cd85f52b836975355564b93212b40d951de3902bd02732ce74a12bc10c651",
+      "bytes": 6793,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/F/disclosures/after.json"
+    },
+    {
+      "key": "cuts",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/effects.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 16082,
+      "log": "cc15ad4ef9b20dbc2ed339e98efa15d76e652417ba04cf1f3791fd35b8414b59",
+      "bytes": 16917,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/F/effect/after.json"
+    },
+    {
+      "key": "fixed-origin",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/origins.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 570,
+      "log": "40feca15f519274c545d3a79e2d48f24a9ac9eddea15742bc51dfdec240fd9c7",
+      "bytes": 2829,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/F/effect/controls-after.json"
+    },
+    {
+      "key": "net-ledger",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/effect-ledger.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 12854,
+      "log": "aea0c26f8bb872fba5ab8ecd25ca9e4faefa6bf7311ce6797c65f384d619bf36",
+      "bytes": 556,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/F/effect/ledger.json"
+    },
+    {
+      "key": "C-versions",
+      "command": "node --permission --allow-fs-read=. tools/check-extension29.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 300,
+      "log": "c0141ef41f188476a9d4beee4dcbcd1c6a7512b3a98cd2703c076782e0bb7b1c",
+      "bytes": 11894,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/v3/revision.json"
+    },
+    {
+      "key": "receipt-history",
+      "command": "node --permission --allow-fs-read=. tools/check-intake29.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 345,
+      "log": "4ec9daaa84e1c42c3a4a46a6887eb3c6d5ad987abbbbf2316e76b9a15d3e980d",
+      "bytes": 1284,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/A/authority/dispatch-verified.json"
+    },
+    {
+      "key": "first-dispatch",
+      "command": "node prototype/e2/before/public/dispatch-audit.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 3877,
+      "log": "d9c0357f6f869dc090cec74255879778b2042d7579d809be62f14312e434e651",
+      "bytes": 7069,
+      "diagnostics": null,
+      "independent": {
+        "rows": 6,
+        "receipts": 18,
+        "whole": "c3830e1613fc81a1f34d7bb519c14ec7839d7f95c73d29638c706184f69b28a7",
+        "content": [
+          "2b49948d3c68d8d08c96dec2da0caa3c219974c1dc3d56a4c9791ef4789f9567",
+          "b8afd9946fdd7a9013297b567d977f9600d202aa9ceb5c2f7f7322f23904b97b",
+          "db64f7a25596167a52ca8651c96d7c87ccd6565bbc4c2b6bb507244bfa836b43",
+          "935b5b046a40f96a8f5ac873ae7a124b17de030e0fefd1c254d27d628426e3b8",
+          "45aca71ccce2e0ca67358079a9784dcec344549ae1ac2151b795c3ba893ac0b1",
+          "7386f3cfc5828828b9d3b0a4c8f5d44f21b7abb36ed4e557f32f1132f76ad3ba"
+        ],
+        "verifiedBeforeComparison": [
+          "source",
+          "ticket",
+          "seal",
+          "rawText",
+          "workerOutput",
+          "draft"
+        ],
+        "separateMeasurements": [
+          "at",
+          "started",
+          "elapsedMs",
+          "usage"
+        ]
+      }
+    },
+    {
+      "key": "paired-archive",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/paired-archive.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 1501,
+      "log": "4b807a45ae9759cd36a0a2eecbb444b888e32038b5d5f5a020f6cafff152bf20",
+      "bytes": 331,
+      "diagnostics": null
+    },
+    {
+      "key": "paired-load",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/paired-load.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 3112,
+      "log": "c1e1e5b5caa833a66ae29e328c7fae8b49954c07d54f7fd119ee0bffff8f3e88",
+      "bytes": 952,
+      "diagnostics": null
+    },
+    {
+      "key": "DE",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/life/review-de.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 67664,
+      "log": "99879af5c6b9b6cd41c0f3eb849c8d65a953d1cde91015e45a938fb3fe1b3ba7",
+      "bytes": 494,
+      "diagnostics": null
+    }
+  ],
+  "externalCalls": 0,
+  "completed": true,
+  "end": "2026-12-20T20:29:26.974Z"
+}

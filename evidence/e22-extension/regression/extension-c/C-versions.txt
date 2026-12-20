@@ -1,0 +1,365 @@
+{
+  "scope": "C successive archives + original permission and admission checks",
+  "changes": [
+    {
+      "before": "v1",
+      "after": "v2",
+      "from": "0dfb3c6ee929f8ccb7a54aed5634fc3f4a3c926dcedd518d835abbe07cef916d",
+      "to": "fdc196a9272fac1bdc511439c699e743d1eed5fbdc009ab73c32c00c0c9d86d5",
+      "unchanged": [
+        "sources.json",
+        "registrations.json",
+        "trace.jsonl.gz",
+        "transcriptions.jsonl.gz",
+        "capability-plan.json",
+        "gaps.json",
+        "vocabulary.json",
+        "comparisons.json"
+      ],
+      "deltas": [
+        {
+          "ordinal": 25,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 17,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 26,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 43,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 27,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 107,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 28,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 17,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        },
+        {
+          "ordinal": 29,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 43,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        },
+        {
+          "ordinal": 30,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 107,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        },
+        {
+          "ordinal": 130,
+          "name": "unbounded",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 17,
+          "field": "public",
+          "was": false,
+          "now": true
+        },
+        {
+          "ordinal": 131,
+          "name": "unbounded",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 43,
+          "field": "public",
+          "was": false,
+          "now": true
+        },
+        {
+          "ordinal": 132,
+          "name": "unbounded",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 107,
+          "field": "public",
+          "was": false,
+          "now": true
+        },
+        {
+          "ordinal": 136,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 17,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 137,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 43,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 138,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 107,
+          "field": "view",
+          "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+          "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+        },
+        {
+          "ordinal": 139,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 17,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        },
+        {
+          "ordinal": 140,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 43,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        },
+        {
+          "ordinal": 141,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 107,
+          "field": "view",
+          "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+          "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+        }
+      ]
+    },
+    {
+      "before": "v2",
+      "after": "v3",
+      "from": "fdc196a9272fac1bdc511439c699e743d1eed5fbdc009ab73c32c00c0c9d86d5",
+      "to": "4d8e414a025f56db5c94e02a24ed9b62f1dcea1288eb0f34206ff15ef8c579c6",
+      "unchanged": [
+        "sources.json",
+        "registrations.json",
+        "trace.jsonl.gz",
+        "transcriptions.jsonl.gz",
+        "capability-plan.json",
+        "gaps.json",
+        "vocabulary.json",
+        "comparisons.json"
+      ],
+      "deltas": [
+        {
+          "ordinal": 25,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 17,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 26,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 43,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 27,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "ordinary",
+          "seed": 107,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 28,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 17,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        },
+        {
+          "ordinal": 29,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 43,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        },
+        {
+          "ordinal": 30,
+          "name": "activity",
+          "kind": "kernel",
+          "arm": "deleted",
+          "seed": 107,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        },
+        {
+          "ordinal": 136,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 17,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 137,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 43,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 138,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "ordinary",
+          "seed": 107,
+          "field": "view",
+          "was": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7",
+          "now": "590890448680343e3bfcc428eddaed42a46b6b0302a631cecf8d8ed29d4a70ea"
+        },
+        {
+          "ordinal": 139,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 17,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        },
+        {
+          "ordinal": 140,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 43,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        },
+        {
+          "ordinal": 141,
+          "name": "activity",
+          "kind": "transcribed",
+          "arm": "deleted",
+          "seed": 107,
+          "field": "view",
+          "was": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05",
+          "now": "c27db3787bc2b0dbdcb8b5c1f26810d854f5b36e8cdc77753a76b7c3331a9004"
+        }
+      ]
+    }
+  ],
+  "original": {
+    "rows": 141,
+    "eligible": 135,
+    "kernel": 30,
+    "transcribed": 105,
+    "unavailable": 6,
+    "ref": 102,
+    "noRef": 3,
+    "events": 2022,
+    "windows": 1158,
+    "currentTrace": 33,
+    "known": 135
+  },
+  "paired": {
+    "count": 15,
+    "differences": [
+      {
+        "i": 9,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      },
+      {
+        "i": 10,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      },
+      {
+        "i": 11,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      },
+      {
+        "i": 12,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      },
+      {
+        "i": 13,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      },
+      {
+        "i": 14,
+        "was": "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "now": "3b462941033213aa12c8619d381884697ab98dfbf61e9888e3c4e0f01c128422"
+      }
+    ]
+  },
+  "interventions": 10,
+  "permissions": 140,
+  "admission": {
+    "original": 69,
+    "additional": 1
+  }
+}

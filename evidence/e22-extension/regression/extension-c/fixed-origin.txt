@@ -1,0 +1,127 @@
+{
+  "archive": "88525cfc1eff23b2922570dc8e7f3d5e239618b924eb3bc492d8f82e9492b61a",
+  "fixed": 27,
+  "positive": [
+    {
+      "key": "E/17/fixed-self-1",
+      "digest": "02f541fee8c6d6c14c5f067a5fdd886d0c42711a5c283005006b31efec49a448",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    },
+    {
+      "key": "E/17/fixed-self-2",
+      "digest": "ac6f449e909fd15320da6c7767fe8529bf642ff9a86f2ac9eb829e8af1f9b804",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    },
+    {
+      "key": "E/43/fixed-self-1",
+      "digest": "35c9c8138c303189a351e58391f3a241b989c557a8bbfa29b99b8ad1c1de8599",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    },
+    {
+      "key": "E/43/fixed-self-2",
+      "digest": "45ba58d2dd6b35319026e4a5cfbf172bf8dd01842cf8c6ab2d5afbe8b686dc49",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    },
+    {
+      "key": "E/107/fixed-self-1",
+      "digest": "d5d76d3c0bd9759fbb463ff9b40f5336999df8397bd063873810ef64a39a53be",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    },
+    {
+      "key": "E/107/fixed-self-2",
+      "digest": "9906821a72e411c6838fc848489703bb9001d282efe08d224f2b77447bc4d540",
+      "path": "entity/x-62d5faa5cc4b636b68e523cc",
+      "mode": "fixed",
+      "place": 26,
+      "flow": [
+        27,
+        30
+      ],
+      "birth": 32,
+      "net": true,
+      "claimed": false,
+      "mount": {
+        "seq": 26,
+        "id": "lc-1-6",
+        "actor": "r1",
+        "mode": "fixed"
+      }
+    }
+  ],
+  "ok": true
+}

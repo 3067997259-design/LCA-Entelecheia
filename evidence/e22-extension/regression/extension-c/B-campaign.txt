@@ -1,0 +1,1 @@
+{"accepted":true,"lock":"d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d","manifest":"608f5d7b5a7c38125f212a5736d83d5b5133a1b3f7f7daa973c88dec8d9aa3c2","slots":{"ok":234},"legacy":18,"comparisons":{"ok":267},"issues":0}

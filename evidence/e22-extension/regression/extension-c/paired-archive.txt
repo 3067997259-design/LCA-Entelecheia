@@ -1,0 +1,1 @@
+{"state":"after","sha":"b0cab7908c0bc5a26d71d58f655446d5801bef9e2763b82d22d34470d0b25203","traces":24,"checks":{"overlap":true,"reversed":true,"same":true,"opposed":true,"allCorners":true,"nominal":true,"deletedOnly":true,"unresolved":true,"cutFailure":true,"allFailed":true,"interrupted":true,"coldInterrupted":true},"failed":[]}
