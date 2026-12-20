@@ -7,9 +7,9 @@ const {sha,fileBytes,verify,describe,bounds}=require('./recover.cjs')
 const {indexFor,choose}=require('./release.cjs')
 const {plan,specification,workers}=require('../plan29.cjs')
 const root=p.resolve(__dirname,'../..')
-const approved='1cd2ed264ac1577bc8b657ee215bf0dd80104b64'
-const draft='e23-pre2.2'
-const candidatePin='db86e3e2a98057c471707b70f25ccc4f12582fd4cac2ab0d2e5d31baf6cbdc5f'
+const approved='75f82df7b9b45fd964dee8d8c145eb61ba96b0e9'
+const draft='e23-pre2.3'
+const candidatePin='ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017'
 const edition='e23-2',oldEdition='e23-1'
 const oldPin='de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c'
 const read=name=>fs.readFileSync(p.join(root,name))
@@ -59,6 +59,17 @@ function cold(proof,version){
   a.equal(x.tests.skipped,0)
   a.equal(x.identicalReplays,39)
   a.equal(x.observed.length,x.identicalReplays)
+  a.equal(x.operations.find(r=>r.name==='test').stdout,sha(read(proof+'cold-tests.txt')))
+  const calls=['recover','exclusive','pin','legacy','extra',...(version.manifest.name===draft?['draft']:[]),'verify','test','public']
+  a.deepEqual(x.operations.map(row=>row.name),calls)
+  for(const r of x.operations){
+    a.equal(r.exit,['recover','verify','test','public'].includes(r.name)?0:1)
+    a.equal(r.signal,null)
+  }
+  for(const r of x.observed){
+    a.equal(r.trace,x.public[r.arm].traces[r.slot-1])
+    a.equal(r.seed,[17,43,107][(r.slot-1)%3])
+  }
   a.equal(x.public.matchedTraces,18)
   a.equal(x.public.transfer,'unproved')
   a.equal(x.public.external,0)
@@ -94,17 +105,45 @@ function gate(mode,pin){
   a.deepEqual([...chosen.files.keys()],[...allow.files,manifest.allow].sort())
   a.deepEqual(json(base+'worker-files.json'),map)
   a.deepEqual(json(base+'frozen.json'),fromSpec)
-  const pre=cold(folder+'pre2-2/',candidate)
+  const approval=require('../audit29.cjs').full(approved)
+  a.deepEqual(json(folder+'acceptance.json'),approval)
+  const {inventory,checks,F,format,publicOnly,unknownTransfer,independentTranscription,...cases}=approval
+  a.equal(publicOnly,true)
+  const acceptance={receipt:sha(read(folder+'acceptance.json')),checks,F,cases,files:inventory.files}
+  const {verifyLoad}=require('./check-load29.cjs')
+  const tryLoad=verifyLoad('pre2-3',candidate)
+  a.deepEqual(tryLoad,json(folder+'pre2-3/load.json'))
+  let issueLoad=null
+  const pre=cold(folder+'pre2-3/',candidate)
   let issued=null
   if(!isCandidate){
     issued=cold(folder+'final/',chosen)
+    issueLoad=verifyLoad('final',chosen)
+    a.deepEqual(issueLoad,json(folder+'final/load.json'))
+    a.equal(issueLoad.index,tryLoad.index)
     a.equal(pre.index,issued.index)
-    a.deepEqual(json(folder+'pre2-2/receipt.json').observed,json(folder+'final/receipt.json').observed)
+    a.deepEqual(json(folder+'pre2-3/receipt.json').observed,json(folder+'final/receipt.json').observed)
     a.ok(read(folder+'manifest.json').equals(read('sealed/history/'+edition+'/manifest.json')))
   }
   if(mode==='published'){
     const r=json(folder+'release.json')
+    a.equal(r.format,'sealed-heldout/2')
     a.equal(r.state,'published')
+    a.equal(r.sourceSha256,manifest.source.sha256)
+    a.equal(r.tree,manifest.tree)
+    a.equal(r.intakeAtPublication,'absent')
+    a.equal(r.unknownTransfer,'unproved')
+    a.equal(r.independentTranscription,'unverified')
+    a.deepEqual(r.publicRegression.cases,cases)
+    a.deepEqual(r.publicRegression.stages,F)
+    a.deepEqual(r.publicRegression.source,checks)
+    a.equal(r.publicRegression.index,issued.index)
+    a.equal(r.publicRegression.load,issueLoad.index)
+    a.deepEqual(r.maximum,fromSpec.maximum)
+    a.deepEqual(r.workers,graph.workerCounts)
+    a.equal(r.externalCalls,0)
+    a.deepEqual(Object.keys(r.proofs).sort(),['acceptance.json','manifest.json',
+      ...['pre2-3','final'].flatMap(k=>['checked','load','receipt'].map(f=>k+'/'+f+'.json').concat(k+'/cold-tests.txt'))].sort())
     for(const [key,val] of Object.entries(describe(chosen)))a.deepEqual(r[key],val)
     for(const [file,hash] of Object.entries(r.proofs))a.equal(sha(read(folder+file)),hash,file)
   }else{
@@ -115,7 +154,7 @@ function gate(mode,pin){
   return {mode,baseline,package:describe(chosen),candidatePin,source:manifest.source.sha256,tree:manifest.tree,
     approval:'same Git members and byte-identical project inputs',publicOnly:true,
     frozenDependenciesFromOld:Object.keys(graph.baseline).length,workers:graph.workerCounts,
-    seeds:fromSpec.limits.seeds,maximum:fromSpec.maximum,pre,issued}
+    seeds:fromSpec.limits.seeds,maximum:fromSpec.maximum,pre,issued,acceptance,tryLoad,issueLoad}
 }
 if(require.main===module){
   a.ok([3,4].includes(process.argv.length))

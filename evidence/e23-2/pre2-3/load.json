@@ -1,0 +1,55 @@
+{
+  "stage": "pre2-3",
+  "pin": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+  "observed": "7fc218e29cde566a241700a9bf152aa1e70d07d94b4c1a2ac90d90ce07bc9d3d",
+  "index": "574c27c9e5228ab83932b351ce70aed54ba4152054dafa0d04e16c002a708fa5",
+  "measured": {
+    "transcription": {
+      "count": 15,
+      "ms": 12818.534,
+      "cpuMicros": 14956000,
+      "peakKiB": 78196
+    },
+    "first": {
+      "count": 72,
+      "ms": 30550.031,
+      "cpuMicros": 27078000,
+      "peakKiB": 63676
+    },
+    "replay": {
+      "count": 72,
+      "ms": 29009.397,
+      "cpuMicros": 26125000,
+      "peakKiB": 63600
+    }
+  },
+  "bytes": 16674544,
+  "projection": {
+    "primary": {
+      "stable": 83,
+      "conditional": 14
+    },
+    "deleted": {
+      "stable": 45,
+      "conditional": 2
+    }
+  },
+  "proofs": {
+    "pre2-2/registration.json": "0ea27f307e05ef911b6f8967b1c81f9a3a05cf4da30ba85f78248c7054a92a5c",
+    "pre2-2/plan.json": "699b77f9034eadc9d4ed4641857e34a8d69c1a67aadfec1c7cc649fe3664a453",
+    "pre2-2/observed.json": "6577752ba246784da11b2c3b4b0e6ea87c797382023fb6b2b2a1da02075863cf",
+    "pre2-2/pass.json": "cf30454d2018e14b67157505cc5648867177f84cb743253d51eb3d5c982691d4",
+    "pre2-3-first/registration.json": "ec82d0fbb5693cce6c4b821b90f3d2322be9e424fbee06ad4181562cb3c9bafd",
+    "pre2-3-first/plan.json": "62aa9c4c73566627ed1c60f0025098128bc6f4a488fffe09b79cb9578eec38a9",
+    "pre2-3-first/observed.json": "79ff0509f83ef8c115235c7358fe8867fee25c1b9a3b702fc0bc7a0700b2e7e4",
+    "pre2-3-first/failure.json": "652217fbbb2cfd9cb80612e6613a883d211571d36a33b79215a8e8b15570dc85",
+    "pre2-3/registration.json": "304f3c1464b4b0b4d7d5bab7739a3f4e2e10a70ef405883869addd66b64b6811",
+    "pre2-3/plan.json": "b2e6089d808cd98766dadb5956f7c6d56b972cf0f4b6fae3adaead0260d153e8",
+    "pre2-3/observed.json": "7fc218e29cde566a241700a9bf152aa1e70d07d94b4c1a2ac90d90ce07bc9d3d",
+    "pre2-3/pass.json": "9239e77203852196edb75252c504de90ee629232d245281952fc587be6f7492b"
+  },
+  "omitted": 6,
+  "events": 864,
+  "opportunities": 504,
+  "external": 0
+}

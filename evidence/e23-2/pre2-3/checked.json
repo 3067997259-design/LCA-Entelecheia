@@ -1,0 +1,422 @@
+{
+  "mode": "candidate",
+  "baseline": {
+    "pin": "cd08ff7a96b536b1730c5d40aa8ea713452c2d1468ce1a89f9545e78603c18c0",
+    "files": 520,
+    "bytes": 6813398,
+    "changed": [],
+    "contract": {
+      "sha256": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+      "version": "1.0.0"
+    },
+    "historical": {
+      "name": "e23-1",
+      "manifest": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+      "files": 59
+    }
+  },
+  "package": {
+    "name": "e23-pre2.3",
+    "commit": "75f82df7b9b45fd964dee8d8c145eb61ba96b0e9",
+    "files": 94,
+    "bytes": 596632,
+    "manifestSha256": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "candidatePin": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+  "source": "616666d1b249a979a76d428efb40bc3b7d4974bef0646b936025bba48ab259b8",
+  "tree": "ad9118285f855f4917fd99b24fb41b0de411b51b",
+  "approval": "same Git members and byte-identical project inputs",
+  "publicOnly": true,
+  "frozenDependenciesFromOld": 31,
+  "workers": {
+    "transcription": 22,
+    "execution": 25
+  },
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "maximum": {
+    "language": {
+      "variants": 12,
+      "programs": 24,
+      "slots": 72,
+      "attempts": 144,
+      "wallMsPerPhase": 1080000,
+      "transcriptionProcesses": 15,
+      "transcriptionWallMs": 225000,
+      "workerWallMs": 2385000,
+      "storage": {
+        "outcomes": 905969664,
+        "observations": 603979776,
+        "drafts": 94371840,
+        "comparisons": 83886080,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 1805647872,
+      "maximumEventsPerPhase": 13824,
+      "maximumOpportunitiesPerPhase": 9216,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    },
+    "kernel": {
+      "variants": 1,
+      "programs": 1,
+      "slots": 3,
+      "attempts": 6,
+      "wallMsPerPhase": 45000,
+      "transcriptionProcesses": 0,
+      "transcriptionWallMs": 0,
+      "workerWallMs": 90000,
+      "storage": {
+        "outcomes": 37748736,
+        "observations": 25165824,
+        "drafts": 0,
+        "comparisons": 0,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 180355072,
+      "maximumEventsPerPhase": 576,
+      "maximumOpportunitiesPerPhase": 384,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    }
+  },
+  "pre": {
+    "receipt": "39e9e6c52f0bb9c5537d308001f2f73bff16c4f2ae505a26ff8aeb059936ad50",
+    "index": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+    "matchedOpposites": 18,
+    "replayed": 39,
+    "tests": {
+      "tests": 3,
+      "pass": 3,
+      "skipped": 0,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "issued": null,
+  "acceptance": {
+    "receipt": "a7f7f95dedad29717bcac9d420846256c380487f1ca49bdb06f1557ccd814856",
+    "checks": {
+      "original": {
+        "folder": "original-b",
+        "receipt": "49fc96cc4c4fd884934e12f177f08c5547c796b467c1f8d80acd7d5b0813488c",
+        "steps": 1,
+        "tests": 381
+      },
+      "added": {
+        "folder": "added-c",
+        "receipt": "d42a52e687dedc1150d5f13712aeccf7209aa27882afc7b1ce6c7d8c2b2c9ed1",
+        "steps": 1,
+        "tests": 190
+      },
+      "legacy": {
+        "folder": "history-b",
+        "receipt": "0ef6d79900520218f0edb2b7a23545ada45ce5df7ecc699f9623be89f3150825",
+        "steps": 23
+      },
+      "extension": {
+        "folder": "extension-d",
+        "receipt": "75012838cfe7de54519e4ac94c692e0c0af2113904f4b49356c5f700aca523eb",
+        "steps": 25
+      }
+    },
+    "F": {
+      "round": "08",
+      "files": 129,
+      "steps": 12,
+      "sessions": 21,
+      "programs": 41,
+      "slots": 123,
+      "first": 118,
+      "replay": 113,
+      "transcription": 27,
+      "verified": 113,
+      "events": 1121,
+      "opportunities": 623,
+      "workerMicros": 85202000,
+      "trialMs": 98022.669,
+      "maxWorkerKiB": 74640,
+      "cuts": 2869,
+      "classified": {
+        "effects": 1578,
+        "counteracting": 63,
+        "controlled": 54
+      },
+      "crossRound": 14,
+      "version": {
+        "version": "v24.14.0",
+        "platform": "win32",
+        "arch": "x64",
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    },
+    "cases": {
+      "A": {
+        "sources": {
+          "hydro": {
+            "claims": 118,
+            "unhandledClaims": 0,
+            "mapped": 118,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "restated": {
+            "claims": 118,
+            "unhandledClaims": 0,
+            "mapped": 118,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "cafe": {
+            "claims": 6,
+            "unhandledClaims": 0,
+            "mapped": 6,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 14,
+            "supported": 14,
+            "semantics": "independent-review-pending"
+          },
+          "rhetoric": {
+            "claims": 6,
+            "unhandledClaims": 0,
+            "mapped": 1,
+            "excluded": 5,
+            "pending": 0,
+            "fields": 1,
+            "supported": 1,
+            "semantics": "independent-review-pending"
+          },
+          "time": {
+            "claims": 1,
+            "unhandledClaims": 0,
+            "mapped": 1,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 6,
+            "supported": 6,
+            "semantics": "independent-review-pending"
+          },
+          "silent": {
+            "claims": 117,
+            "unhandledClaims": 0,
+            "mapped": 117,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "opposed": {
+            "claims": 2,
+            "unhandledClaims": 0,
+            "mapped": 2,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 1,
+            "supported": 1,
+            "semantics": "independent-review-pending"
+          },
+          "translation": {
+            "claims": 2,
+            "unhandledClaims": 0,
+            "mapped": 2,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 3,
+            "supported": 3,
+            "semantics": "independent-review-pending"
+          }
+        },
+        "rejected": 22
+      },
+      "B": {
+        "primary": 234,
+        "replayed": 234,
+        "comparisons": 267,
+        "legacy": 18,
+        "events": 2660,
+        "windows": 1383
+      },
+      "C": {
+        "rows": 141,
+        "eligible": 135,
+        "kernel": 30,
+        "transcribed": 105,
+        "unavailable": 6,
+        "ref": 102,
+        "noRef": 3,
+        "events": 2022,
+        "windows": 1158,
+        "currentTrace": 33,
+        "known": 135,
+        "tracks": {
+          "kernel": {
+            "registered": 30,
+            "complete": 30,
+            "pending": 0,
+            "failed": 0,
+            "opportunities": 324,
+            "events": 573,
+            "matched": 0,
+            "withoutReference": 0
+          },
+          "transcribed": {
+            "registered": 111,
+            "complete": 105,
+            "pending": 6,
+            "failed": 0,
+            "opportunities": 834,
+            "events": 1449,
+            "matched": 102,
+            "withoutReference": 3
+          }
+        }
+      },
+      "D": {
+        "registered": 36,
+        "counts": {
+          "complete": 33,
+          "technical": 3,
+          "error": 0,
+          "timeout": 0,
+          "mismatch": 0
+        },
+        "events": 1368,
+        "windows": 696,
+        "review": {
+          "total": 33,
+          "failed": 0,
+          "pairs": 0,
+          "failPairs": 0,
+          "windows": 645,
+          "events": 1263,
+          "cuts": 408,
+          "technical": 3
+        }
+      },
+      "E": {
+        "registered": 75,
+        "counts": {
+          "complete": 72,
+          "technical": 3,
+          "error": 0,
+          "timeout": 0,
+          "mismatch": 0
+        },
+        "events": 3432,
+        "windows": 1872,
+        "review": {
+          "total": 120,
+          "failed": 0,
+          "pairs": 24,
+          "failPairs": 0,
+          "windows": 3120,
+          "events": 5697,
+          "cuts": 0,
+          "technical": 0
+        },
+        "free": {
+          "total": 33,
+          "byClass": {
+            "no-contact": 21,
+            "post-exit-effect": 6,
+            "autonomous-calm": 3,
+            "contact-without-later-use": 3
+          }
+        }
+      }
+    },
+    "files": 498
+  },
+  "tryLoad": {
+    "stage": "pre2-3",
+    "pin": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+    "observed": "7fc218e29cde566a241700a9bf152aa1e70d07d94b4c1a2ac90d90ce07bc9d3d",
+    "index": "574c27c9e5228ab83932b351ce70aed54ba4152054dafa0d04e16c002a708fa5",
+    "measured": {
+      "transcription": {
+        "count": 15,
+        "ms": 12818.534,
+        "cpuMicros": 14956000,
+        "peakKiB": 78196
+      },
+      "first": {
+        "count": 72,
+        "ms": 30550.031,
+        "cpuMicros": 27078000,
+        "peakKiB": 63676
+      },
+      "replay": {
+        "count": 72,
+        "ms": 29009.397,
+        "cpuMicros": 26125000,
+        "peakKiB": 63600
+      }
+    },
+    "bytes": 16674544,
+    "projection": {
+      "primary": {
+        "stable": 83,
+        "conditional": 14
+      },
+      "deleted": {
+        "stable": 45,
+        "conditional": 2
+      }
+    },
+    "proofs": {
+      "pre2-2/registration.json": "0ea27f307e05ef911b6f8967b1c81f9a3a05cf4da30ba85f78248c7054a92a5c",
+      "pre2-2/plan.json": "699b77f9034eadc9d4ed4641857e34a8d69c1a67aadfec1c7cc649fe3664a453",
+      "pre2-2/observed.json": "6577752ba246784da11b2c3b4b0e6ea87c797382023fb6b2b2a1da02075863cf",
+      "pre2-2/pass.json": "cf30454d2018e14b67157505cc5648867177f84cb743253d51eb3d5c982691d4",
+      "pre2-3-first/registration.json": "ec82d0fbb5693cce6c4b821b90f3d2322be9e424fbee06ad4181562cb3c9bafd",
+      "pre2-3-first/plan.json": "62aa9c4c73566627ed1c60f0025098128bc6f4a488fffe09b79cb9578eec38a9",
+      "pre2-3-first/observed.json": "79ff0509f83ef8c115235c7358fe8867fee25c1b9a3b702fc0bc7a0700b2e7e4",
+      "pre2-3-first/failure.json": "652217fbbb2cfd9cb80612e6613a883d211571d36a33b79215a8e8b15570dc85",
+      "pre2-3/registration.json": "304f3c1464b4b0b4d7d5bab7739a3f4e2e10a70ef405883869addd66b64b6811",
+      "pre2-3/plan.json": "b2e6089d808cd98766dadb5956f7c6d56b972cf0f4b6fae3adaead0260d153e8",
+      "pre2-3/observed.json": "7fc218e29cde566a241700a9bf152aa1e70d07d94b4c1a2ac90d90ce07bc9d3d",
+      "pre2-3/pass.json": "9239e77203852196edb75252c504de90ee629232d245281952fc587be6f7492b"
+    },
+    "omitted": 6,
+    "events": 864,
+    "opportunities": 504,
+    "external": 0
+  },
+  "issueLoad": null
+}
