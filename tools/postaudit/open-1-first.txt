@@ -1,0 +1,177 @@
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+... Skipped lines
+
+  [
+    {
+      at: 2,
+      mode: 'seen',
+      ref: '@window:2',
+...
+      subject: 's1',
++     topic: 'occupied'
+-     topic: 'station'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      ref: '@window:8',
++     subject: 's1',
+-     subject: 's2',
+      topic: 'station'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      ref: '@window:8',
++     subject: 's2',
+-     subject: 's3',
+      topic: 'station'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      ref: '@window:8',
++     subject: 's3',
++     topic: 'station'
+-     subject: 's1',
+-     topic: 'occupied'
+    }
+  ]
+
+    at factual (D:\LCA-Entelecheia\runs\e22-review\open-order-first.cjs:127:47)
+    at Object.<anonymous> (D:\LCA-Entelecheia\runs\e22-review\open-order-first.cjs:131:60)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's1',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's2',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's3',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'using',
+      subject: 's2',
+      ref: '@window:2'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'occupied',
+      subject: 's1',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's1',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's2',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's3',
+      ref: '@window:8'
+    }
+  ],
+  expected: [
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's1',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's2',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's3',
+      ref: '@window:2'
+    },
+    {
+      at: 2,
+      mode: 'seen',
+      topic: 'using',
+      subject: 's2',
+      ref: '@window:2'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's1',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's2',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'station',
+      subject: 's3',
+      ref: '@window:8'
+    },
+    {
+      at: 8,
+      mode: 'seen',
+      topic: 'occupied',
+      subject: 's1',
+      ref: '@window:8'
+    }
+  ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0

@@ -1,0 +1,38 @@
+node:fs:1349
+  const result = binding.mkdir(
+                         ^
+
+Error: Access to this API has been restricted. Use --allow-fs-write to manage permissions.
+    at Object.mkdirSync (node:fs:1349:26)
+    at run (D:\LCA-Entelecheia\runs\snapshots\clean-play-01\tools\run22.cjs:59:6)
+    at Object.<anonymous> (D:\LCA-Entelecheia\runs\snapshots\clean-play-01\tools\run22.cjs:165:8)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at [eval]:13:5 {
+  code: 'ERR_ACCESS_DENIED',
+  permission: 'FileSystemWrite',
+  resource: '\\\\?\\D:\\LCA-Entelecheia\\runs\\snapshots\\clean-play-01\\runs\\free-22'
+}
+
+Node.js v24.14.0
+
+D:\LCA-Entelecheia\tools\snapshot\cold-open.cjs:33
+    throw child.error??Error('cold run failed '+child.status)
+    ^
+
+Error: cold run failed 1
+    at recoverPublic (D:\LCA-Entelecheia\tools\snapshot\cold-open.cjs:33:24)
+    at Object.<anonymous> (D:\LCA-Entelecheia\tools\snapshot\cold-open.cjs:50:30)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.14.0

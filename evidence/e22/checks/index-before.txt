@@ -1,0 +1,52 @@
+✖ A04 · a public crossing alone does not grant a live view into private destinations (2.1269ms)
+✖ T · a sleeping need responds to the right route, never to unrelated furniture or reading (7.0797ms)
+✔ A08 · a technical failure has no made-up refusal or extra opportunity (6.1679ms)
+✔ A06 · twenty labels give no extra chance; hidden outcomes never enter selection (0.5924ms)
+✔ A12 · adopting a different effort rule is forward only; unsupported proposals stay out (10.1737ms)
+✔ No fake execution for unknown stock, unsupported unit or an unapproved expansion (3.3811ms)
+✔ A01 · stable competition and no global effect from renaming or permuting identities (1.5287ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 68.1101
+
+✖ failing tests:
+
+test at prototype\e2\growth\index.test.cjs:16:1
+✖ A04 · a public crossing alone does not grant a live view into private destinations (2.1269ms)
+  Error: shape
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at keys (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:9:3)
+      at entity (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:42:3)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:77:5)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:16:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:37:18)
+      at inspect (D:\LCA-Entelecheia\prototype\e2\growth\index.test.cjs:23:13)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\index.test.cjs:29:20)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+
+test at prototype\e2\growth\index.test.cjs:32:1
+✖ T · a sleeping need responds to the right route, never to unrelated furniture or reading (7.0797ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  3 !== null
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\index.test.cjs:40:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 3,
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

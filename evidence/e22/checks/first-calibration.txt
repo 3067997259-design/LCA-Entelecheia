@@ -1,0 +1,46 @@
+✔ manual · an actual route change limits a third party later · water (11.8038ms)
+✔ manual · rereading a primary cause supplies no mediated consequence · water (3.5398ms)
+✔ manual · an actual route change limits a third party later · lease (3.1069ms)
+✔ manual · rereading a primary cause supplies no mediated consequence · lease (1.6793ms)
+✔ manual · repeated narration, watcher metadata and display changes supply no additional interactions (2.0462ms)
+✔ manual · reject forged evidence, future reads, drifted inquiry, wrong observer and missing work (5.5316ms)
+✔ manual · a co-occupant and unconstrained sharing do not by themselves prove a consequence (0.6033ms)
+✖ manual · reject a second intervention, substituted alone book and altered fixed intention (2.9093ms)
+✔ calibration · replay of the manual four traces has exactly the same witnesses (40.8762ms)
+✔ calibration · separate simultaneous proposals, one counted contest and a later use based on changed interest (17.6905ms)
+✔ calibration · an expired lease releases capacity, including at the same time as a new opportunity (2.2242ms)
+✔ calibration · a fixed intention is revalidated, not forced across a missing precondition (3.5641ms)
+✔ calibration · a technical failure remains visible and creates no lease (1.03ms)
+✔ calibration · two independent streams are checked from a common prestate, including saturation (3.3774ms)
+✔ ledger-only · materialization must retain a declared origin and state, independent of the registered matrix (1.5284ms)
+ℹ tests 15
+ℹ suites 0
+ℹ pass 14
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 156.277
+
+✖ failing tests:
+
+test at prototype\e2\review\check.test.cjs:76:1
+✖ manual · reject a second intervention, substituted alone book and altered fixed intention (2.9093ms)
+  AssertionError [ERR_ASSERTION]: The input did not match the regular expression /fixed-control/. Input:
+
+  'Error: review/fixed-intent'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\review\check.test.cjs:81:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Error],
+    expected: /fixed-control/,
+    operator: 'throws',
+    diff: 'simple'
+  }

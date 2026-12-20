@@ -1,0 +1,86 @@
+✖ A10 · the same suggestion, a real grant, a stale scope and expired approval (1.2139ms)
+✖ A02, A04, A16 · visit after a real search, one objective expansion with no search purpose (0.7419ms)
+✖ A05 · a public business can open to an empty yard, subject to consent and supply (0.7292ms)
+✖ Physical dependence opens a place, fatigue changes the decision to return, history survives (0.2916ms)
+✔ Reject malformed or unlicensed change, including private objective and zero-length loops (0.9518ms)
+✖ A06 · the public filter is bounded and a legal personal choice can go beyond it (0.168ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 1
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 28.7083
+
+✖ failing tests:
+
+test at prototype\e2\growth\public.test.cjs:8:1
+✖ A10 · the same suggestion, a real grant, a stale scope and expired approval (1.2139ms)
+  Error: shape
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at keys (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:9:3)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:66:3)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:14:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:34:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\public.test.cjs:9:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at prototype\e2\growth\public.test.cjs:42:1
+✖ A02, A04, A16 · visit after a real search, one objective expansion with no search purpose (0.7419ms)
+  Error: shape
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at keys (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:9:3)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:66:3)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:14:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:34:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\public.test.cjs:45:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at prototype\e2\growth\public.test.cjs:74:1
+✖ A05 · a public business can open to an empty yard, subject to consent and supply (0.7292ms)
+  Error: capability
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at entity (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:35:5)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:71:5)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:14:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:34:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\public.test.cjs:76:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at prototype\e2\growth\public.test.cjs:91:1
+✖ Physical dependence opens a place, fatigue changes the decision to return, history survives (0.2916ms)
+  Error: shape
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at keys (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:9:3)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:66:3)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:14:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:34:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\public.test.cjs:93:13)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+
+test at prototype\e2\growth\public.test.cjs:136:1
+✖ A06 · the public filter is bounded and a legal personal choice can go beyond it (0.168ms)
+  Error: capability
+      at demand (D:\LCA-Entelecheia\prototype\e2\kernel\store.cjs:7:48)
+      at entity (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:35:5)
+      at load (D:\LCA-Entelecheia\prototype\e2\rules\ordinary.cjs:71:5)
+      at build (D:\LCA-Entelecheia\prototype\e2\engine.cjs:14:3)
+      at new World (D:\LCA-Entelecheia\prototype\e2\engine.cjs:34:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\public.test.cjs:139:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)

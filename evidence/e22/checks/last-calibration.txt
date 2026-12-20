@@ -1,0 +1,27 @@
+✔ manual · an actual route change limits a third party later · water (19.7448ms)
+✔ manual · rereading a primary cause supplies no mediated consequence · water (4.2924ms)
+✔ manual · an actual route change limits a third party later · lease (5.3692ms)
+✔ manual · rereading a primary cause supplies no mediated consequence · lease (4.2949ms)
+✔ manual · repeated narration, watcher metadata and display changes supply no additional interactions (4.3736ms)
+✔ manual · reject forged evidence, future reads, drifted inquiry, wrong observer and missing work (12.4782ms)
+✔ manual · a co-occupant and unconstrained sharing do not by themselves prove a consequence (1.5656ms)
+✔ manual · reject a second intervention, substituted alone book and altered fixed intention (7.543ms)
+✔ calibration · replay of the manual four traces has exactly the same witnesses (52.6416ms)
+✔ calibration · separate simultaneous proposals, one counted contest and a later use based on changed interest (27.648ms)
+✔ calibration · an expired lease releases capacity, including at the same time as a new opportunity (3.5765ms)
+✔ calibration · interest changed but remained positive, and the route differs only due to an original lease (7.905ms)
+✔ calibration · a fixed intention is revalidated, not forced across a missing precondition (7.2554ms)
+✔ calibration · a technical failure remains visible and creates no lease (10.5303ms)
+✔ calibration · each repeated opportunity advances its own task, only if due, without losing the final release (11.8797ms)
+✔ calibration · two independent streams are checked from a common prestate, including saturation (5.3701ms)
+✔ ledger-only · materialization must retain a declared origin and state, independent of the registered matrix (2.5365ms)
+✔ ledger-only · nested load, capacity, location and area are checked independently (4.9576ms)
+✔ ledger-only · an observed claim needs its channel, read proof and withdrawal (3.6416ms)
+ℹ tests 19
+ℹ suites 0
+ℹ pass 19
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 269.1517
