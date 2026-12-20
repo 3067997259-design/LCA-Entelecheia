@@ -81,7 +81,7 @@ function apply(t,actor,a){
   if(op==='collect'){
     const target=t.entity(to)
     if(!capable(e,'aggregate')||!capable(target,'catcher')||!Object.hasOwn(target.v,'units')||!permitted(t,actor,to)||!samePlace(t,actor,to)||
-      !t.links('path',id,to).length||t.entity(a.instance))return blocked('path')
+      !t.links('path',id,to).length||t.entity(a.instance)||t.read('reserved:'+a.instance))return blocked('path')
     if(e.v.units===null||target.v.units===null)return pending('unknown-stock')
     if(transfer(t,'units',id,to,1)!==1)return blocked('empty-or-full')
     // This identity indexes the destination's one unit. It has no stock of its own.

@@ -20,6 +20,8 @@ function members(key,value){
     return [range(kind,from),range(kind,null,to),range(kind)]
   }
   if(key.startsWith('e:'))return value.caps.map(c=>'cap:'+c)
+  if(key.startsWith('route:'))return ['routes:'+value.from]
+  if(key.startsWith('station:'))return ['sites:'+value.at,...value.services.map(k=>'sites:'+value.at+':'+k)]
   if(key.startsWith('o:'))return ['eyes:'+value.who]
   return []
 }
@@ -127,12 +129,12 @@ class Draft {
           if(before?.v[k]!==after?.v[k])changed.add('v:'+key.slice(2)+':'+k)
         }
       }
-      if(key.startsWith('r:'))for(const k of members(key,before??after))changed.add(k)
+      if(key.startsWith('r:')||key.startsWith('route:')||key.startsWith('station:'))for(const k of members(key,before??after))changed.add(k)
     }
     for(const k of changed)for(const p of this.tables.watches.get(k)??[]){
       if(this.pending.has(p))continue
       const task=this.read(p)
-      if(task?.due===null)this.schedule(p,this.at+1,task.watch,task)
+      if(task?.due===null)this.schedule(p,Math.max(this.at+1,task.earliest??0),task.watch,task)
     }
   }
 }

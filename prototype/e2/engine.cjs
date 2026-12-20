@@ -5,7 +5,9 @@ const {load,capable}=require('./rules/ordinary.cjs')
 const physical=require('./rules/processes.cjs')
 const {actionShape,perform,receipt,stages}=require('./rules/actions.cjs')
 
-const VERSION='offline/1'
+const X=require('./rules/expansion.cjs')
+const community=require('./rules/community.cjs')
+const VERSION='offline/2'
 const reject=code=>({status:'rejected',code})
 function allowedId(id){return token(id)&&!id.startsWith('mail-')}
 function build(book){
@@ -13,6 +15,7 @@ function build(book){
   const t=new Draft(tables,book.start,'origin')
   load(t,book)
   validateSupports(t)
+  X.load(t,book.cells===undefined?[]:book.cells,book.seed??17)
   for(const e of book.entities)physical.start(t,e)
   tables.apply({seq:1,reads:[],changes:t.changes()})
   return tables
@@ -28,7 +31,7 @@ function replay(book,events,at){
 // This internal API is held by the trusted host. Only a new limited view can
 // cross into an actor, never the ledger or the commands used to address it.
 class World {
-  #book; #tables; #events=[]; #decisions=new Map(); #scope; #now; #persist
+  #grants=new WeakMap(); #book; #tables; #events=[]; #decisions=new Map(); #scope; #now; #persist
   constructor(input,{persist=null}={}){
     this.#book=copy(input)
     this.#tables=build(this.#book)
@@ -46,6 +49,11 @@ class World {
     demand(nat(at,1e9)&&at>=this.#book.start&&at<=this.now,'time')
     demand(at<=this.settled,'unsettled')
     return new Draft(at===this.now?this.#tables:replay(this.#book,this.#events,at),at,'query')
+  }
+  distance(from,to,at=this.now){
+    const t=this.#snapshot(at)
+    demand(capable(t.entity(from),'place')&&capable(t.entity(to),'place'),'place')
+    return X.roads(t,from).get(to)??null
   }
   entity(id,at=this.now){return copy(this.#snapshot(at).entity(id))}
   links(kind,from=null,to=null,at=this.now){return copy(this.#snapshot(at).links(kind,from,to))}
@@ -179,17 +187,71 @@ class World {
     if(result.status==='blocked')return reject(result.code)
     return this.#store(t,'@host',action,result)
   }
-  advance(target,{limit=20000}={}){
+  search(actor,unit,id){
+    if(!allowedId(id)||!token(actor)||!token(unit))return reject('binding')
+    const action={op:'survey',unit}
+    const old=this.#old(id,actor,action)
+    if(old)return old
+    if(this.now!==this.settled)return reject('unsettled')
+    const t=new Draft(this.#tables,this.now,id)
+    const {result,audit}=X.resolve(t,unit,'action',actor)
+    return this.#store(t,actor,action,result,audit)
+  }
+  // Only a trusted host owns a World. Its non-serializable write approvals
+  // bind to one loaded instance. A copied suggestion cannot be applied.
+  grant(input,id,until=this.now){
+    demand(allowedId(id)&&nat(until,1e9),'binding')
+    if(input?.op==='install') {
+      keys(input,['op','unit'])
+      demand(token(input.unit),'unit')
+    }else{
+      keys(input,['op','edition'])
+      demand(input.op==='adopt-effort'&&[1,2].includes(input.edition),'unregistered')
+    }
+    const key=input.op==='install'?'x:'+input.unit:'law:effort'
+    const capability=Object.freeze({})
+    this.#grants.set(capability,{scope:this.scope,input:copy(input),id,from:this.now,until,key,pre:this.#tables.rev(key)})
+    return capability
+  }
+  applyGrant(grant){
+    const auth=this.#grants.get(grant)
+    if(!auth||!equal(auth.scope,this.scope))return reject('scope')
+    const {id,input,from,until,key,pre}=auth
+    const old=this.#old(id,'@host',input)
+    if(old)return old
+    if(this.now!==this.settled)return reject('unsettled')
+    if(from>this.now||until<this.now)return reject('expired')
+    if(this.#tables.rev(key)!==pre)return reject('stale')
+    const t=new Draft(this.#tables,this.now,id)
+    if(input.op==='install'){
+      const {result,audit}=X.resolve(t,input.unit,'authorized')
+      return this.#store(t,'@host',input,result,audit)
+    }
+    const previous=t.read(key)?.edition??1
+    if(input.edition===previous)return reject('unchanged')
+    t.write(key,{edition:input.edition,since:this.now,via:id})
+    return this.#store(t,'@host',input,{status:'ok',code:'adopted'},{previous})
+  }
+  advance(target,{limit=20000,control=null}={}){
     demand(nat(target,1e9)&&target>=this.now&&nat(limit),'time')
+    demand(control===null||control instanceof Map,'control')
     const start=this.head
     while(this.next!==null&&this.next<=target){
       const at=this.next
       demand(at>=this.now,'clock-regression')
       const due=[...this.#tables.due.get(at)].sort()
       if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}
-      const plan=physical.partitions(new Draft(this.#tables,at,'plan'),due)
+      const decisions=due.filter(k=>k.startsWith('p:window:'))
+      const plan=physical.partitions(new Draft(this.#tables,at,'plan'),due.filter(k=>!k.startsWith('p:window:')))
+      if(decisions.length)plan.push(decisions)
       for(const group of plan){
         if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}
+        if(group===decisions){
+          const t=new Draft(this.#tables,at,'@window:'+at)
+          const {result,audit}=community.window(t,group,this.#book.seed??17,control)
+          this.#store(t,'@community',{op:'window'},result,audit)
+          continue
+        }
         if(group.length>1){
           const t=new Draft(this.#tables,at,'@batch:'+at+':'+group[0])
           const {result,streams}=physical.simultaneous(t,group,Draft)
@@ -200,8 +262,9 @@ class World {
         const t=new Draft(this.#tables,at,'@'+at+':'+key)
         const task=t.read(key)
         if(task?.due!==at)continue
-        const result=physical.process(t,key,task)
-        this.#store(t,'@nature',{op:task.kind,subject:task.subject},result)
+        const {result,audit}=task.kind==='emerge'?X.resolve(t,task.subject,'nature'):
+          {result:task.kind==='release'?community.release(t,key,task):physical.process(t,key,task)}
+        this.#store(t,'@nature',{op:task.kind,subject:task.subject},result,audit)
       }
     }
     this.#now=target

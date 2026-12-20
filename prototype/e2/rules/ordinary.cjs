@@ -2,8 +2,10 @@
 // L1. Values are indexed by a typed vocabulary. null is explicitly unknown.
 // Limits of depletable stocks belong to the instance, not to its display name.
 const {demand,keys,nat,token}=require('../kernel/store.cjs')
+const catalog=require('./catalog.cjs')
 const stock=['water','solute','units']
 const schema={
+  ...catalog.fields,
   mass:'mass',area:'cells',limit:'mass',water:'water',solute:'solute',units:'count',
   warmth:'band',threshold:'count',rate:'perTick',period:'ticks',cycles:'ticks',
   folded:'boolean',crease:'boolean',opened:'boolean',attention:'boolean',
@@ -13,19 +15,21 @@ const schema={
   arrival:'ticks',work:['due','delayed','finished']
 }
 const profiles={
+  ...catalog.profiles,
   place:[],person:['attention'],anchor:[],portable:['mass','area'],surface:['area','limit'],
   rigid:[],articulated:['opened'],flow:['medium','rate','period','cycles','open','condition'],
   cooling:['warmth'],aggregate:['units','threshold'],work:['work'],catcher:[],displacer:[],
   material:[],liquid:['water'],solid:['water','phase']
 }
 const relations={
+  ...catalog.relations,
   enroute:['person','place'],at:[null,'place'],held:['portable','person'],on:['portable','surface'],fixed:['portable','anchor'],
   owner:[null,null],permit:[null,'person'],offered:['portable','person'],requested:[null,'person'],
   landing:['portable','surface'],inlet:['flow',null],outlet:['flow',null],bypass:['flow',null],
   contact:[null,null],requires:['work',null],channel:['person','person'],path:[null,null],
   inside:[null,null],sight:['person',null],controls:['person',null]
 }
-const singular=['enroute','at','held','on','owner','offered','landing','inlet','outlet','bypass','requires','inside']
+const singular=['endA','endB','enroute','at','held','on','owner','offered','landing','inlet','outlet','bypass','requires','inside']
 function entity(e){
   keys(e,['id','caps','v'],['label','limits'])
   demand(token(e.id)&&(!Object.hasOwn(e,'label')||typeof e.label==='string'&&e.label.length<=80),'identity')
@@ -43,9 +47,11 @@ function entity(e){
     if(stock.includes(k))demand(nat(e.limits?.[k])&&(v===null||nat(v,e.limits[k])),'stock')
     else if(v===null)demand(['seat','limit','area','mass','warmth'].includes(k),'unknown')
     else if(Array.isArray(t))demand(t.includes(v),'unlicensed-input')
+    else if(t==='services')catalog.validateServices(v)
     else if(t==='boolean')demand(typeof v==='boolean','boolean')
     else demand(nat(v),'unit')
   }
+  catalog.validate(e)
   if(e.caps.includes('flow'))demand(e.v.period>0&&e.v.rate>0&&e.v.cycles>0,'non-progress')
   if(e.caps.includes('aggregate'))demand(e.v.threshold>0,'threshold')
 }
@@ -63,7 +69,7 @@ function validateGraph(t){
   for(const w of t.byCap('work'))demand(t.first('requires',w.id),'work-dependency')
 }
 function load(t,b){
-  keys(b,['format','book','branch','start','entities','links'],['policy','seed'])
+  keys(b,['format','book','branch','start','entities','links'],['policy','seed','cells'])
   demand(b.format==='book/1'&&token(b.book)&&token(b.branch)&&nat(b.start,1e8),'book')
   demand((b.policy??'daily-2')==='daily-2'&&nat(b.seed??17),'policy')
   demand(Array.isArray(b.entities)&&b.entities.length<=256&&Array.isArray(b.links)&&b.links.length<=1024,'size')
@@ -96,5 +102,6 @@ function load(t,b){
   }
   for(const {from} of t.links('enroute'))demand(t.entity(from).v.arrival>0&&!t.first('at',from),'travel')
   validateGraph(t)
+  for(const e of b.entities)catalog.index(t,e)
 }
 module.exports={schema,stock,profiles,relations,singular,entity,capable,load}
