@@ -1,0 +1,18 @@
+node -e "const r=require('./prototype/e2/before/pairs/design.cjs').register();console.log(r.budgets,r.studies.map(s=>[s.family,s.fields.counts,s.change.length]))"
+D:\LCA-Entelecheia\prototype\e2\before\pairs\stable.cjs:4
+function requireValue(condition,code){if(!condition)throw Error(code)}
+                                                    ^
+
+Error: missing-A1-entity/s1/caps
+    at requireValue (D:\LCA-Entelecheia\prototype\e2\before\pairs\stable.cjs:4:59)
+    at sourceFields (D:\LCA-Entelecheia\prototype\e2\before\pairs\design.cjs:50:7)
+    at Object.register (D:\LCA-Entelecheia\prototype\e2\before\pairs\design.cjs:100:18)
+    at [eval]:1:59
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+
+Node.js v24.14.0

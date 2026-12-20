@@ -1,0 +1,90 @@
+✖ prototype\e2\before\pairs\difference.test.cjs (1.3955ms)
+✖ prototype\e2\before\pairs\runtime.test.cjs (0.2887ms)
+✖ prototype\e2\before\pairs\sensitivity.test.cjs (0.1914ms)
+✖ prototype\e2\before\pairs\variants.test.cjs (0.2024ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 139.0175
+
+✖ failing tests:
+
+test at prototype\e2\before\pairs\difference.test.cjs:1:1
+✖ prototype\e2\before\pairs\difference.test.cjs (1.3955ms)
+  Error: Cannot find module './difference.cjs'
+  Require stack:
+  - D:\LCA-Entelecheia\prototype\e2\before\pairs\difference.test.cjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+      at Module._load (node:internal/modules/cjs/loader:1242:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1556:12)
+      at require (node:internal/modules/helpers:152:16)
+      at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\difference.test.cjs:7:17)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'D:\\LCA-Entelecheia\\prototype\\e2\\before\\pairs\\difference.test.cjs' ]
+  }
+
+test at prototype\e2\before\pairs\runtime.test.cjs:1:1
+✖ prototype\e2\before\pairs\runtime.test.cjs (0.2887ms)
+  Error: Cannot find module './runtime.cjs'
+  Require stack:
+  - D:\LCA-Entelecheia\prototype\e2\before\pairs\runtime.test.cjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+      at Module._load (node:internal/modules/cjs/loader:1242:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1556:12)
+      at require (node:internal/modules/helpers:152:16)
+      at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\runtime.test.cjs:8:13)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'D:\\LCA-Entelecheia\\prototype\\e2\\before\\pairs\\runtime.test.cjs' ]
+  }
+
+test at prototype\e2\before\pairs\sensitivity.test.cjs:1:1
+✖ prototype\e2\before\pairs\sensitivity.test.cjs (0.1914ms)
+  Error: Cannot find module './sensitivity.cjs'
+  Require stack:
+  - D:\LCA-Entelecheia\prototype\e2\before\pairs\sensitivity.test.cjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+      at Module._load (node:internal/modules/cjs/loader:1242:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1556:12)
+      at require (node:internal/modules/helpers:152:16)
+      at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\sensitivity.test.cjs:4:21)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'D:\\LCA-Entelecheia\\prototype\\e2\\before\\pairs\\sensitivity.test.cjs' ]
+  }
+
+test at prototype\e2\before\pairs\variants.test.cjs:1:1
+✖ prototype\e2\before\pairs\variants.test.cjs (0.2024ms)
+  Error: Cannot find module './variants.cjs'
+  Require stack:
+  - D:\LCA-Entelecheia\prototype\e2\before\pairs\variants.test.cjs
+      at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)
+      at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)
+      at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)
+      at Module._load (node:internal/modules/cjs/loader:1242:25)
+      at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+      at Module.require (node:internal/modules/cjs/loader:1556:12)
+      at require (node:internal/modules/helpers:152:16)
+      at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\variants.test.cjs:6:30)
+      at Module._compile (node:internal/modules/cjs/loader:1812:14)
+      at Object..js (node:internal/modules/cjs/loader:1943:10) {
+    code: 'MODULE_NOT_FOUND',
+    requireStack: [ 'D:\\LCA-Entelecheia\\prototype\\e2\\before\\pairs\\variants.test.cjs' ]
+  }

@@ -1,0 +1,31 @@
+node -e "const r=require('./prototype/e2/before/pairs/design.cjs').register();console.log(r.budgets,r.studies.map(s=>[s.family,s.fields.counts,s.change.length]))"
+{
+  allArms: 234,
+  perPhase: { free: 90, sameCause: 90, acrossValues: 54 },
+  allAssignments: 45,
+  uniqueInputBooks: 20,
+  freeUnique: 60,
+  events: 44928,
+  opportunities: 29952,
+  bytesIn: 15335424,
+  bytesOut: 245366784,
+  totalWorkerMs: 1170000,
+  retries: 0,
+  coldReplays: 1
+} [
+  [
+    'duration',
+    {
+      'role-expansion': 10,
+      'A1-explicit': 112,
+      'A1-candidate': 1,
+      'service-expansion': 4
+    },
+    9
+  ],
+  [ 'rename', { 'public-structure': 127, 'review-only': 1 }, 9 ],
+  [ 'witness', { 'public-structure': 98, 'stress-test': 1 }, 16 ],
+  [ 'unused', { 'public-structure': 126, 'stress-test': 1 }, 9 ],
+  [ 'joint', { 'public-structure': 125, 'stress-test': 2 }, 9 ],
+  [ 'contest', { 'public-structure': 109, 'stress-test': 1 }, 14 ]
+]

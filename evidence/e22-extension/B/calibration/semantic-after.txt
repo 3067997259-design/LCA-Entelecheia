@@ -1,0 +1,25 @@
+✔ B comparison · input may change without decision or later use (9.8849ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (4.8722ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (11.9538ms)
+✔ B layers · changing candidate priority alone cannot add an available action (9.002ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (329.2547ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (36.1111ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (10.8578ms)
+✔ B runtime · empty replay does not silently switch to free choice (8.4917ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (8.7304ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (5.0713ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.7143ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (0.9364ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.5767ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.2753ms)
+✔ B variants · addresses refer to identity, never array offset (4.0636ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (3.2339ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (3.0641ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 17
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 788.7866

@@ -1,0 +1,33 @@
+node -e "const {run}=require('./prototype/e2/before/life/runtime.cjs'),{grid}=require('./prototype/e2/before/life/variants-e.cjs'), {compare}=require('./prototype/e2/before/pairs/index.cjs'); const [a,b]=grid().slice(0,2).map(x=>run(x.setup,17)); const d=compare(a,b,{paths:['entity/m3/v/water']});const x=d.reads[0];const raw=b.events.filter(e=>[9,27,30,32,47].includes(e.seq)).map(e=>({seq:e.seq,at:e.at,op:e.action.op,reads:e.reads.filter(([k])=>k==='e:m2'||k==='e:m3'||k==='p:emerge:u1'||k.startsWith('e:x-')),writes:e.changes.map(([k])=>k).filter(k=>k==='e:m2'||k==='p:emerge:u1'||k.startsWith('e:x-'))}));const summary={firstRecord:x.left.firstRecord.at,firstRead:x.first.at,raw,via:x.downstream.right.find(q=>q.at===14)};console.log(JSON.stringify(summary));require('node:assert/strict').deepEqual(summary.via.via.map(x=>x.seq),[9,27,30,32,47]);require('node:assert/strict').deepEqual(summary.via.via.slice(1,4).map(x=>x.read),['e:m2','e:m2','e:m2'])"
+{"firstRecord":2,"firstRead":3,"raw":[{"seq":9,"at":3,"op":"resolve","reads":[["e:m2",1],["e:m3",1],["p:emerge:u1",1]],"writes":["e:m2","p:emerge:u1"]},{"seq":27,"at":7,"op":"flow","reads":[["e:m2",9],["p:emerge:u1",16]],"writes":["e:m2","p:emerge:u1"]},{"seq":30,"at":8,"op":"flow","reads":[["e:m2",27],["p:emerge:u1",27]],"writes":["e:m2"]},{"seq":32,"at":8,"op":"emerge","reads":[["p:emerge:u1",27],["e:m2",30],["e:x-62d5faa5cc4b636b68e523cc",0]],"writes":["p:emerge:u1","e:x-62d5faa5cc4b636b68e523cc"]},{"seq":47,"at":14,"op":"window","reads":[["e:x-62d5faa5cc4b636b68e523cc",32]],"writes":[]}],"via":{"key":"r3#5","at":14,"via":[{"at":3,"seq":9,"id":"@batch:3:p:flow:n2","read":"e:m3","version":1},{"at":7,"seq":27,"id":"@7:p:flow:n2","read":"e:m2","version":9},{"at":8,"seq":30,"id":"@8:p:flow:n2","read":"e:i1","version":27},{"at":8,"seq":32,"id":"@8:p:emerge:u1","read":"e:m2","version":30},{"at":14,"seq":47,"id":"@window:14","read":"e:x-62d5faa5cc4b636b68e523cc","version":32}]}}
+node:assert:152
+  throw new AssertionError(obj);
+  ^
+
+AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
++ actual - expected
+
+  [
+    'e:m2',
++   'e:i1',
+    'e:m2',
+-   'e:m2'
+  ]
+
+    at [eval]:1:874
+    at runScriptInThisContext (node:internal/vm:219:10)
+    at node:internal/process/execution:451:12
+    at [eval]-wrapper:6:24
+    at runScriptInContext (node:internal/process/execution:449:60)
+    at evalFunction (node:internal/process/execution:283:30)
+    at evalTypeScript (node:internal/process/execution:295:3)
+    at node:internal/main/eval_string:71:3 {
+  generatedMessage: true,
+  code: 'ERR_ASSERTION',
+  actual: [ 'e:m2', 'e:i1', 'e:m2' ],
+  expected: [ 'e:m2', 'e:m2', 'e:m2' ],
+  operator: 'deepStrictEqual',
+  diff: 'simple'
+}
+
+Node.js v24.14.0

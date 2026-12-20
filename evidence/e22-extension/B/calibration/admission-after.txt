@@ -1,0 +1,32 @@
+node --test --test-isolation=none prototype/e2/before/pairs/*.test.cjs
+✔ B registration · candidate is never silently assigned during source registration (132.3276ms)
+✔ B registration · public stable identity, per-individual anchor and no implicit replication (37.8536ms)
+✔ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (681.8853ms)
+✔ B failures · no slots, an interrupted trail and an error never produce a stable finding (40.9798ms)
+✔ B comparison · input may change without decision or later use (5.3216ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (3.1272ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (10.4182ms)
+✔ B layers · changing candidate priority alone cannot add an available action (7.6169ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (280.6081ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (38.0246ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (13.6367ms)
+✔ B runtime · empty replay does not silently switch to free choice (9.6433ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (7.2763ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (2.2339ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.6538ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (0.7977ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.4805ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.2054ms)
+✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (1.2921ms)
+✔ B variants · addresses refer to identity, never array offset (2.4483ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.2335ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (2.0039ms)
+✔ B variants · report the unsampled remainder without losing large-grid boundary probes (1.6198ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1670.7216

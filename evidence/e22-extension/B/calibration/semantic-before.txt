@@ -1,0 +1,61 @@
+✔ B comparison · input may change without decision or later use (10.3846ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (3.8323ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (12.4824ms)
+✖ B layers · changing candidate priority alone cannot add an available action (5.7104ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (329.1252ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (33.5424ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (11.5275ms)
+✔ B runtime · empty replay does not silently switch to free choice (8.6386ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (8.5209ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (5.2955ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.7177ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (1.174ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.6374ms)
+✖ B sensitivity · deterministic ordering even for numeric labels (0.4066ms)
+✔ B variants · addresses refer to identity, never array offset (4.2453ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.0503ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (2.3869ms)
+ℹ tests 17
+ℹ suites 0
+ℹ pass 15
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 782.4056
+
+✖ failing tests:
+
+test at prototype\e2\before\pairs\difference.test.cjs:54:1
+✖ B layers · changing candidate priority alone cannot add an available action (5.7104ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+
+  2 !== null
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\difference.test.cjs:66:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 2,
+    expected: null,
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\pairs\sensitivity.test.cjs:67:1
+✖ B sensitivity · deterministic ordering even for numeric labels (0.4066ms)
+  Error: baseline
+      at requireValue (D:\LCA-Entelecheia\prototype\e2\before\pairs\stable.cjs:4:59)
+      at sensitivity (D:\LCA-Entelecheia\prototype\e2\before\pairs\sensitivity.cjs:118:3)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\sensitivity.test.cjs:69:6)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

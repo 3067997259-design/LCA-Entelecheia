@@ -1,0 +1,254 @@
+{
+  "version": "paired-study/1",
+  "scope": "public-only, structured track §29.4",
+  "seed": [
+    17,
+    43,
+    107
+  ],
+  "strategy": "local-utility/1",
+  "ruleVersion": "offline/2.2",
+  "execution": {
+    "platform": "win32",
+    "arch": "x64",
+    "node": "v24.14.0",
+    "network": false,
+    "models": [],
+    "prompts": [],
+    "external": 0,
+    "attempts": 1,
+    "retries": 0,
+    "verificationReplays": 1,
+    "slots": 234,
+    "pairedAssignments": 45,
+    "maxStepsPerRun": 256,
+    "maxEvents": 192,
+    "maxOpportunities": 128,
+    "maxMs": 5000,
+    "heapMiB": 192,
+    "inputBytes": 65536,
+    "outputBytes": 1048576,
+    "reportBytes": 1048576,
+    "artifactMiB": 1024
+  },
+  "arms": {
+    "base": [
+      "source",
+      null
+    ],
+    "cut": [
+      "intervention",
+      null
+    ],
+    "held": [
+      "source",
+      "base"
+    ],
+    "fixed": [
+      "intervention",
+      "base"
+    ],
+    "anchorBase": [
+      "source",
+      "baseline/base"
+    ],
+    "anchorCut": [
+      "intervention",
+      "baseline/cut"
+    ]
+  },
+  "families": [
+    {
+      "id": "duration",
+      "source": "hydrology",
+      "cut": "channel",
+      "until": 12,
+      "domain": [
+        {
+          "path": "entity/r2/v/duration",
+          "values": [
+            1,
+            2,
+            3
+          ],
+          "origin": "A1-candidate",
+          "basis": "hydro.txt q053 q054 q057"
+        }
+      ],
+      "baseline": {
+        "entity/r2/v/duration": 1
+      },
+      "checks": [
+        "r2Use",
+        "r3Options",
+        "r3Request",
+        "r3Use",
+        "r3FixedUse",
+        "r1Blocked",
+        "waterMoved"
+      ],
+      "excluded": []
+    },
+    {
+      "id": "rename",
+      "source": "hydrology",
+      "cut": "channel",
+      "until": 12,
+      "domain": [
+        {
+          "path": "display/r2/label",
+          "values": [
+            "工作者",
+            "来客"
+          ],
+          "origin": "review-only",
+          "basis": "§29.4 display alias excluded from setup"
+        }
+      ],
+      "baseline": {
+        "display/r2/label": "工作者"
+      },
+      "checks": [
+        "r2Use",
+        "r3Use",
+        "r3FixedUse"
+      ],
+      "excluded": []
+    },
+    {
+      "id": "witness",
+      "source": "H01",
+      "cut": "H05",
+      "until": 810,
+      "domain": [
+        {
+          "path": "entity/t/v/attention",
+          "values": [
+            true,
+            false
+          ],
+          "origin": "stress-test",
+          "basis": "public person attention Boolean"
+        }
+      ],
+      "baseline": {
+        "entity/t/v/attention": true
+      },
+      "checks": [
+        "tHeardDifference",
+        "tSawDispersal",
+        "materialDifference",
+        "tSawGathering"
+      ],
+      "excluded": []
+    },
+    {
+      "id": "unused",
+      "source": "hydrology",
+      "cut": "channel",
+      "until": 12,
+      "domain": [
+        {
+          "path": "entity/basin/v/water",
+          "values": [
+            0,
+            1
+          ],
+          "origin": "stress-test",
+          "basis": "0 and 1 within registered material capacity 4, no outgoing path"
+        }
+      ],
+      "baseline": {
+        "entity/basin/v/water": 0
+      },
+      "checks": [
+        "r2Use",
+        "r3Use",
+        "r3FixedUse",
+        "basinRead"
+      ],
+      "excluded": []
+    },
+    {
+      "id": "joint",
+      "source": "hydrology",
+      "cut": "channel",
+      "until": 12,
+      "domain": [
+        {
+          "path": "entity/r2/v/duration",
+          "values": [
+            1,
+            2
+          ],
+          "origin": "stress-test",
+          "basis": "§29.1 release at t4 or t5"
+        },
+        {
+          "path": "entity/s2/v/capacity",
+          "values": [
+            1,
+            2
+          ],
+          "origin": "stress-test",
+          "basis": "public existing station schema, one or two seats"
+        }
+      ],
+      "baseline": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 2
+      },
+      "checks": [
+        "r2Use",
+        "r3Options",
+        "r3Request",
+        "r3Use",
+        "r3FixedUse",
+        "r1Blocked",
+        "waterMoved"
+      ],
+      "excluded": []
+    },
+    {
+      "id": "contest",
+      "source": "scarcity",
+      "cut": "r1",
+      "until": 12,
+      "domain": [
+        {
+          "path": "entity/r2/v/duration",
+          "values": [
+            1,
+            4
+          ],
+          "origin": "stress-test",
+          "basis": "existing short and long lease lengths in public scarcity"
+        }
+      ],
+      "baseline": {
+        "entity/r2/v/duration": 1
+      },
+      "checks": [
+        "r1Won",
+        "r2Use",
+        "r3Options",
+        "r3Request",
+        "r3Use",
+        "r3FixedUse"
+      ],
+      "excluded": []
+    }
+  ],
+  "acceptance": {
+    "required": "all-registered, all-predicates, no-unexpected, no-tolerance",
+    "unknown": "undetermined",
+    "missing": "uncovered",
+    "crossSeed": "same family and same fields only",
+    "withinSeed": "same family and same seed only",
+    "joint": "flip from declared baseline with all proper subsets tried and preserving predicate at same seed",
+    "baselineRequests": "only for non-baseline assignments, both source and intervention from their own baseline",
+    "failure": "durably reserve each slot, retain errors, skip dependent slots without retry, finish others",
+    "termination": "all 234 slots reserved or explicit interruption, no early stopping by results",
+    "falseDiscovery": "scripts and pressure variants supply no credit for autonomous emergence"
+  }
+}

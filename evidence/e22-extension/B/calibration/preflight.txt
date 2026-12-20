@@ -1,0 +1,35 @@
+node --test --test-isolation=none prototype/e2/before/pairs/*.test.cjs
+✔ B registration · candidate is never silently assigned during source registration (156.9495ms)
+✔ B registration · public stable identity, per-individual anchor and no implicit replication (37.731ms)
+✔ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (784.1873ms)
+✔ B failures · no slots, an interrupted trail and an error never produce a stable finding (50.4115ms)
+✔ B controls · reject lost assumption owner and misclassified A1 duration before any execution (62.2616ms)
+✔ B comparison · input may change without decision or later use (7.376ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (3.3399ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (13.8686ms)
+✔ B layers · changing candidate priority alone cannot add an available action (8.9709ms)
+✔ B detached audit · eight layers agree on previously archived observations (24.4271ms)
+✔ B witness · the actual membership version must bind the later observation (3.8016ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (326.7911ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (50.6819ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (16.8395ms)
+✔ B runtime · empty replay does not silently switch to free choice (10.9963ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (8.2101ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (3.1214ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.6573ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (0.9643ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.6001ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.2263ms)
+✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (0.8133ms)
+✔ B variants · addresses refer to identity, never array offset (2.3466ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.2867ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (1.9798ms)
+✔ B variants · report the unsampled remainder without losing large-grid boundary probes (1.6226ms)
+ℹ tests 26
+ℹ suites 0
+ℹ pass 26
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2044.7645
