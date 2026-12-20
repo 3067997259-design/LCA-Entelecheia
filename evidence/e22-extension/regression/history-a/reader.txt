@@ -1,0 +1,15 @@
+{
+  "source": "open-1",
+  "indexSha256": "f5b5cbf1874f42625469ca0bb83b7fc213f2e0c84b016c06625f53bb3458e637",
+  "archiveObjects": 444,
+  "executions": 1809,
+  "projectedPages": 94,
+  "projectedReviews": 81,
+  "registrations": 252,
+  "opportunities": 1773,
+  "effect": 98,
+  "registered": 84,
+  "fixed": 56,
+  "bytes": 363722,
+  "sha256": "7fc61a38a54c25c5a021ed4e1fc323f5f67295fb966508ff86cc406c1e2a0ad0"
+}

@@ -1,0 +1,21 @@
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: Access to this API has been restricted. Use --allow-fs-read to manage permissions.
+    at Object.openSync (node:fs:560:18)
+    at Object.readFileSync (node:fs:444:35)
+    at build (D:\LCA-Entelecheia\prototype\e2\before\pairs\lock.cjs:63:44)
+    at Object.verify (D:\LCA-Entelecheia\prototype\e2\before\pairs\lock.cjs:78:11)
+    at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\lock.cjs:88:47)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  code: 'ERR_ACCESS_DENIED',
+  permission: 'FileSystemRead',
+  resource: '\\\\?\\C:\\Program Files\\nodejs\\node.exe'
+}
+
+Node.js v24.14.0

@@ -1,0 +1,404 @@
+{
+  "edition": "6fe80c7103adb56aaaa52fb21a436f120bba76e4580da9b79d92c4ab377cb535",
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\open-6bV7wi",
+  "scope": "published comparison, scheduling only",
+  "mode": "public",
+  "known": true,
+  "original": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "programs": [
+    "1d11ec3991305db38687287945c8d045015270c57b31390ff6e4d00ed4eb058f",
+    "6b26e39211a510307b2bdf7a4a7cb5934206e6d6602ef3c229db8e8736b1c962",
+    "90e1c0bf51ab415f238841d5df265e7485b0db4293cbec452adea27a0f1ec383",
+    "85bec9bd46142be4646cd9fa448d1e165d7971a4c636d393c9b341ba4b2982d1",
+    "620ebaa328325d84be7c5b8c33af4dd06c819ba75cd15c0cda81b93ae6e81a0b",
+    "096dd67a8dd88c21eb2d5e183ae5b0cf692618d92119307737c67fc910ff2f72",
+    "4732ad377f2791f6c6ece1095471b58c5aef5ffc20925c58579e3ccccc9696ee",
+    "592dd68de0fd12fa3f3a148fffc2d0341574bb61e08176e4572cf73bebabdc28",
+    "396c29636e046798b44cdd35cd49b56383305f0695214a2ad20acaf4fd974ec6",
+    "abbdbc9e62ff2e68e933f2bd29d2f5151fea0295521b0a829fa7f0f642d7e8d6",
+    "7b9b7abeb6ace82920898dc0f28d1faaf23bf084d9f4508d7d7907a2f9954f19",
+    "e705149a3d852d1ac7ec71bcb1cd0deb82acfa8c840b1866f00e38304657a671",
+    "453db06c5953a2a1461f02dfc16cd56148499e8de9faaf02901313417fecaec6",
+    "6f1fd71775e5b461d1a070baa78b88fbf8a768551eb06a46e7234adea59d2b3e",
+    "5e45b2105fd6ce9072c0901f87e31be1d1b1a4eae3ed75688954d2b2d201d170",
+    "a997b5dc36ad0cc2c0fcca98c4143802684424513ccf1540f1ad7e846f11f989",
+    "02f5cee23104e56cd67fcffe22fdb1be05cacb58e5ce75199f3f02ac0ab52a8b",
+    "e245f575922ed183f95fced867553b2554e47c6a304ab4a9db92e2e685e8bb33"
+  ],
+  "traces": [
+    "079e8c4e2e30a0fdad73ba36aa4ce8f9127f906ed8b923bd72ba5b91c2cec479",
+    "4ead7a18bd6e796e3db7b2e2e9cb7e7a39d86ee61e854329ea6135cf7ef2e3f5",
+    "d1f57cce27e450f52ce2dbfb715cfce21d1baf9c72fa5de71834ae3a933ab568",
+    "de5d98f69a77f75d86aef2b2c9b5dc1bf9e490b0a7afccf1d00bcd26537b124c",
+    "295857cce8e164ad5e4629d289f6dd7ce3f19b62d7763c4d3d54e906e7bde305",
+    "a199385fcc95b2f3c951ccef33234d2f54ac4d4feefee8acdab00378c7a61f69",
+    "67e94360eb36904b115849986cd63ff906f829d0359f502065ce21394381a360",
+    "425416eae783d586675b3738a315d7774fd7906795fa37d0c71f9c3e372ad0bc",
+    "d84a6487564d1f09839f6fb1b694dfa53444e9487688909225d720054ff221e3",
+    "f4c09086288dbe57af26591bc804234dcf8bb6fd3683c6bc921243a260142150",
+    "4f7cde310f6aaffb54d9efaf16e09926c6b99437e0971ff0fb5fe18fcd274884",
+    "2239771e2558ac3cbaa3764273112f47b24a6a70dde69c4754bc05fdbb412e4e",
+    "14a938a6f0249d663d1b1d64d844631a5b3d393c88037fa2d7b434ac26e68b1b",
+    "03d4c813e03761fc5f0ffb82cf4d72b071187dc65b74fc345c7252b587c135a6",
+    "b18a51381ae6b08e552a52d3148cfee150fc97ed62628f3bf51f0a0bf06d2899",
+    "38935974beb4aa7b9af39ed9e73e34846606640d2a0ee22d78965c975d3042aa",
+    "f1bf7c8a09199c546c22e0a9c3fe6a5bb8eb7672a6b2647df7658c81e1d3d38f",
+    "0907998277bcdf6cd479d658168ddbc80e01547ed3a31e8feb9e0fff66fa0bff"
+  ],
+  "seals": [
+    "d9476f937680995614d895a31ce392e54ec06db54608eee6a4273497df3ef0af",
+    "b65c4fabad3166c3da27f8a5cbd5e7b57489a6b2c21eb57220ef2fee465a6581",
+    "de3abe9c6685e4ce8fb8ed758bbd1f12a67e8611ba238392b35a4392e8e6c1f9",
+    "d3743a4624f385ca7fe35f2efa44f4468a8a599d7ca14859b18048f908095709",
+    "6f9fafa1aae3ec4a164a1d675c600a0d2971c72154795757ec0c09ac84ea028a"
+  ],
+  "counts": {
+    "variants": 3,
+    "programs": 6,
+    "slots": 18,
+    "verified": 18,
+    "checks": {
+      "simulated": 54,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "bySlot": {
+      "simulated": 18,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "byVariant": {
+      "simulated": 3,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "sources": {
+      "explicit": 124,
+      "rule": 91,
+      "candidate": 1
+    },
+    "gaps": 0,
+    "events": 87,
+    "opportunities": 72
+  },
+  "changed": 0,
+  "total": 3,
+  "perCheck": {
+    "success": {
+      "total": 3,
+      "comparable": 3,
+      "different": 0,
+      "undecided": 0
+    },
+    "second": {
+      "total": 3,
+      "comparable": 3,
+      "different": 0,
+      "undecided": 0
+    },
+    "third": {
+      "total": 3,
+      "comparable": 3,
+      "different": 0,
+      "undecided": 0
+    }
+  },
+  "witnesses": [
+    {
+      "firstKey": "v003",
+      "secondKey": "v002",
+      "seed": 17,
+      "slots": [
+        13,
+        7
+      ],
+      "changedFields": [
+        "entity/r2/v/duration"
+      ],
+      "changes": {
+        "success": false,
+        "second": false,
+        "third": false
+      },
+      "changed": false,
+      "scanChanged": true,
+      "schedulingOnly": true,
+      "internalOnly": false,
+      "firstDifference": null,
+      "comparisonDigest": "bb1b7b3e990eccafd8bef7ea5fe8802e1ad9f0d92f223154f501ebb1bf092efd"
+    },
+    {
+      "firstKey": "v003",
+      "secondKey": "v002",
+      "seed": 43,
+      "slots": [
+        14,
+        8
+      ],
+      "changedFields": [
+        "entity/r2/v/duration"
+      ],
+      "changes": {
+        "success": false,
+        "second": false,
+        "third": false
+      },
+      "changed": false,
+      "scanChanged": true,
+      "schedulingOnly": true,
+      "internalOnly": false,
+      "firstDifference": null,
+      "comparisonDigest": "bb1b7b3e990eccafd8bef7ea5fe8802e1ad9f0d92f223154f501ebb1bf092efd"
+    },
+    {
+      "firstKey": "v003",
+      "secondKey": "v002",
+      "seed": 107,
+      "slots": [
+        15,
+        9
+      ],
+      "changedFields": [
+        "entity/r2/v/duration"
+      ],
+      "changes": {
+        "success": false,
+        "second": false,
+        "third": false
+      },
+      "changed": false,
+      "scanChanged": true,
+      "schedulingOnly": true,
+      "internalOnly": false,
+      "firstDifference": null,
+      "comparisonDigest": "bb1b7b3e990eccafd8bef7ea5fe8802e1ad9f0d92f223154f501ebb1bf092efd"
+    }
+  ],
+  "deleted": {
+    "total": 3,
+    "comparable": 3,
+    "different": 0,
+    "undecided": 0,
+    "perCheck": {
+      "success": {
+        "total": 3,
+        "comparable": 3,
+        "different": 0,
+        "undecided": 0
+      },
+      "second": {
+        "total": 3,
+        "comparable": 3,
+        "different": 0,
+        "undecided": 0
+      },
+      "third": {
+        "total": 3,
+        "comparable": 3,
+        "different": 0,
+        "undecided": 0
+      }
+    },
+    "witnesses": [
+      {
+        "firstKey": "v003",
+        "secondKey": "v002",
+        "seed": 17,
+        "slots": [
+          16,
+          10
+        ],
+        "changedFields": [
+          "entity/r2/v/duration"
+        ],
+        "changes": {
+          "success": false,
+          "second": false,
+          "third": false
+        },
+        "changed": false,
+        "scanChanged": true,
+        "schedulingOnly": true,
+        "internalOnly": false,
+        "firstDifference": null,
+        "comparisonDigest": "a3dca5f9be700c65e25e8f13831b486f0456a7ee7c40b0deef8ee7d3aefcf3be"
+      },
+      {
+        "firstKey": "v003",
+        "secondKey": "v002",
+        "seed": 43,
+        "slots": [
+          17,
+          11
+        ],
+        "changedFields": [
+          "entity/r2/v/duration"
+        ],
+        "changes": {
+          "success": false,
+          "second": false,
+          "third": false
+        },
+        "changed": false,
+        "scanChanged": true,
+        "schedulingOnly": true,
+        "internalOnly": false,
+        "firstDifference": null,
+        "comparisonDigest": "a3dca5f9be700c65e25e8f13831b486f0456a7ee7c40b0deef8ee7d3aefcf3be"
+      },
+      {
+        "firstKey": "v003",
+        "secondKey": "v002",
+        "seed": 107,
+        "slots": [
+          18,
+          12
+        ],
+        "changedFields": [
+          "entity/r2/v/duration"
+        ],
+        "changes": {
+          "success": false,
+          "second": false,
+          "third": false
+        },
+        "changed": false,
+        "scanChanged": true,
+        "schedulingOnly": true,
+        "internalOnly": false,
+        "firstDifference": null,
+        "comparisonDigest": "a3dca5f9be700c65e25e8f13831b486f0456a7ee7c40b0deef8ee7d3aefcf3be"
+      }
+    ]
+  },
+  "first": [
+    null,
+    null,
+    null
+  ],
+  "diagnostics": null,
+  "isolation": "repeatability-only",
+  "transfer": "unproved",
+  "cost": {
+    "transcription": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 5970,
+      "outputBytes": 703009,
+      "returnedTraces": 0,
+      "returnedEvents": 0,
+      "returnedOpportunities": 0,
+      "measuredWorkers": 3,
+      "userMicros": 1201000,
+      "systemMicros": 592000,
+      "peakKiB": 71940,
+      "measuredElapsedMs": 1603.162,
+      "external": 0,
+      "rounds": [
+        {
+          "number": 1,
+          "head": "707addc5810a2589e99b9814163f271c731da30295abe5bc09d541ad4fd9e6c6",
+          "proposals": {
+            "A": {
+              "pin": "eac5ccfb54e3b3525d838330c26c821d2dc3eec6d47304bd614a927e319b6b1a",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1998,
+              "outputBytes": 234425,
+              "elapsedMs": 521.989,
+              "usage": {
+                "userMicros": 359000,
+                "systemMicros": 250000,
+                "peakKiB": 71940
+              }
+            },
+            "B": {
+              "pin": "fa2d46749dd1f72ff69efa529ae5b5f3b925c65e29e73685df3ff9f82e0b5867",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1998,
+              "outputBytes": 234425,
+              "elapsedMs": 546.786,
+              "usage": {
+                "userMicros": 421000,
+                "systemMicros": 171000,
+                "peakKiB": 71496
+              }
+            },
+            "joint": {
+              "pin": "4bde348b012cc21ab728f1a88fc1556cc72a257ad23664dcfe19f5401b478c0e",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1974,
+              "outputBytes": 234159,
+              "elapsedMs": 534.387,
+              "usage": {
+                "userMicros": 421000,
+                "systemMicros": 171000,
+                "peakKiB": 71404
+              }
+            }
+          }
+        }
+      ]
+    },
+    "first": {
+      "registered": 18,
+      "reserved": 18,
+      "launched": 18,
+      "complete": 18,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 43278,
+      "outputBytes": 291749,
+      "returnedTraces": 18,
+      "returnedEvents": 87,
+      "returnedOpportunities": 72,
+      "measuredWorkers": 18,
+      "userMicros": 3274000,
+      "systemMicros": 2913000,
+      "peakKiB": 64184,
+      "measuredElapsedMs": 6933.056,
+      "external": 0
+    },
+    "replay": {
+      "registered": 18,
+      "reserved": 18,
+      "launched": 18,
+      "complete": 18,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 43278,
+      "outputBytes": 291748,
+      "returnedTraces": 18,
+      "returnedEvents": 87,
+      "returnedOpportunities": 72,
+      "measuredWorkers": 18,
+      "userMicros": 3179000,
+      "systemMicros": 2851000,
+      "peakKiB": 64348,
+      "measuredElapsedMs": 6920.871,
+      "external": 0
+    }
+  },
+  "pass": true
+}

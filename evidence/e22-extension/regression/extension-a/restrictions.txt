@@ -1,0 +1,214 @@
+{
+  "version": {
+    "source/clauses.cjs": "1b02546b631dc3fedbe66a499fdf6eb9226917dbabe5703515fb7a9014664e90",
+    "source/read.cjs": "ec676176db96141f178b2edd8eec914f21ae10442cf8578e45edadcf717a6a90",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "9d5d9e21a7acf20cb41748696e8932a7015906c016756f57ae4e8ff6602221b8",
+    "compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c"
+  },
+  "part": "从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。",
+  "attempt": "干预i001在第3格由r1尝试拿取画架。",
+  "north": "north是地点。s8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。r8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。",
+  "rows": [
+    {
+      "extra": "禁止外界干预。",
+      "expect": "blocked",
+      "digest": "64b53c6bfd3b1db029ed49e2eae3beedc8eb1e8c413ce8394dac4e1e7816b256",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "state-at-opening",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "input/i001",
+          "forbidden-intervention"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "无外界干预。",
+      "expect": "blocked",
+      "digest": "f9908a0ba40471667b5dde806b7ad171605e04be92b24d8bb075abd528b650e6",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "state-at-opening",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "input/i001",
+          "forbidden-intervention"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "不许外界干预。",
+      "expect": "blocked",
+      "digest": "0852717c5d74623319be489f860c261c54c417d4c6892b6573e20fcbc369c6dc",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "state-at-opening",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "input/i001",
+          "forbidden-intervention"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "不允许外界干预。",
+      "expect": "blocked",
+      "digest": "f945c8cc21685473b53bb70330deeb7c8a791b01adb3638261339848c39413fc",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "state-at-opening",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "input/i001",
+          "forbidden-intervention"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "不准外界干预。",
+      "expect": "blocked",
+      "digest": "a3067efed820586e33be96538a263336bd32537fd5a80b8142f0bda0cba2a18f",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "state-at-opening",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "input/i001",
+          "forbidden-intervention"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "禁止在第3格拿取画架。",
+      "expect": "blocked",
+      "digest": "56a423bb0a64b98151863225783f7a607ee23faa40fcf0234917021daa7e4d8d",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "restriction",
+        "undetermined",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "claim/q011",
+          "unsupported-clause"
+        ],
+        [
+          "input/i001",
+          "unresolved-restriction"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "不得在第3格拿取画架。",
+      "expect": "blocked",
+      "digest": "83d21770bcc89b1bd4d3143dc8cfd76ef84e609ddb0d039ee6f5824e21730c16",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "restriction",
+        "undetermined",
+        "negative"
+      ],
+      "gaps": [
+        [
+          "claim/q011",
+          "unsupported-clause"
+        ],
+        [
+          "input/i001",
+          "unresolved-restriction"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "干预i001在第2格由r1尝试拿取画架。",
+      "expect": "conflict",
+      "digest": "aa280fbe1ab7100ee50261e3bf5fe66b17bcaec670df60c524db3266e780a0df",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "submit-only",
+        "positive"
+      ],
+      "gaps": [
+        [
+          "input/i001/at",
+          "conflict"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "干预i001在第3格由r1尝试借用画架。",
+      "expect": "conflict",
+      "digest": "a37557ddbb36f913b4215d7374971e96bd62c2cea30d88be07e5857b4656dc8f",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [],
+      "scope": [
+        "known",
+        "submit-only",
+        "positive"
+      ],
+      "gaps": [
+        [
+          "input/i001/action/op",
+          "conflict"
+        ]
+      ],
+      "pass": true
+    },
+    {
+      "extra": "",
+      "expect": "positive",
+      "digest": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+      "facts": true,
+      "unaffected": true,
+      "submitted": [
+        3
+      ],
+      "gaps": [],
+      "pass": true
+    }
+  ]
+}

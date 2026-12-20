@@ -1,0 +1,537 @@
+{
+  "publicOnly": true,
+  "version": "v24.14.0",
+  "inputs": {
+    "reports.json": "5ee97e02c1dbcabb0231c3b22bd1552b9570d73b0da3a4886887cc40a814f7b0",
+    "trace.jsonl.gz": "23b43288e1b596a91b98aedd06706171589f5a93791a043ba6069e160351f162",
+    "transcriptions.jsonl.gz": "2c6c1cb2d702c94d30dd89aa106664c7720ea6272c442f321017d3ee05eac294",
+    "sources.json": "1c1d3d1a8f5ce33fca80d427c40abcc98127a02514c392fa0b707e8bb5cca06d"
+  },
+  "programRevisions": {
+    "compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c",
+    "capacity/domains.cjs": "4a2a83f029eddb428497941a8f1a2cb8a682a0e348d92e346b01866e77f527f0",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "9d5d9e21a7acf20cb41748696e8932a7015906c016756f57ae4e8ff6602221b8",
+    "review.cjs": "2ba775af3dc0d404f4874607448cd6cbec25c0dd435dcd986d280a849bf8764f",
+    "review/open.cjs": "0b61a5396d20af4fda3515e8447ccb62e460817eca4b38e590079405378f520d"
+  },
+  "original": {
+    "rows": 141,
+    "eligible": 135,
+    "kernel": 30,
+    "transcribed": 105,
+    "unavailable": 6,
+    "ref": 102,
+    "noRef": 3,
+    "events": 2022,
+    "windows": 1158,
+    "currentTrace": 33,
+    "known": 135
+  },
+  "aliases": {
+    "hydro": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 3
+    },
+    "restated": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 3
+    },
+    "scarcity": {
+      "registered": 11,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 1
+    },
+    "trading": {
+      "registered": 11,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 1
+    },
+    "mixed": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 3
+    },
+    "cafe": {
+      "registered": 0,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 1
+    },
+    "positive": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 3
+    },
+    "negative": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 3
+    },
+    "unbounded": {
+      "registered": 14,
+      "cells": 0,
+      "inputs": 0,
+      "variants": 1
+    },
+    "activity": {
+      "registered": 14,
+      "cells": 1,
+      "inputs": 0,
+      "variants": 1
+    }
+  },
+  "grids": {
+    "duration": {
+      "total": 8,
+      "excluded": 2,
+      "selected": 6,
+      "uncovered": 0,
+      "legal": 6,
+      "displayAndOrder": "equal"
+    },
+    "period": {
+      "total": 9,
+      "excluded": 3,
+      "selected": 6,
+      "uncovered": 0,
+      "legal": 6,
+      "displayAndOrder": "equal"
+    },
+    "tickets": {
+      "total": 30,
+      "excluded": 24,
+      "selected": 6,
+      "uncovered": 0,
+      "legal": 6,
+      "displayAndOrder": "equal"
+    },
+    "capacity": {
+      "total": 18,
+      "excluded": 0,
+      "selected": 12,
+      "uncovered": 6,
+      "legal": 18,
+      "displayAndOrder": "equal"
+    },
+    "over": {
+      "total": 12288,
+      "uncovered": 12288,
+      "selected": 0
+    }
+  },
+  "counterfactuals": [
+    {
+      "before": "每次消耗兴趣0点",
+      "after": "每次消耗兴趣1点",
+      "changed": true,
+      "first": "consumption",
+      "openEqual": false,
+      "nets": [
+        [
+          {
+            "path": "entity/e009/v/interest",
+            "before": 3,
+            "after": 1,
+            "at": 7,
+            "seq": [
+              3,
+              10
+            ]
+          },
+          {
+            "path": "entity/e006/v/interest",
+            "before": 3,
+            "after": 0,
+            "at": 9,
+            "seq": [
+              4,
+              13
+            ]
+          }
+        ],
+        [
+          {
+            "path": "entity/e005/v/interest",
+            "before": 3,
+            "after": 2,
+            "at": 2,
+            "seq": [
+              3
+            ]
+          },
+          {
+            "path": "entity/e009/v/interest",
+            "before": 3,
+            "after": 1,
+            "at": 7,
+            "seq": [
+              3,
+              10
+            ]
+          },
+          {
+            "path": "entity/e006/v/interest",
+            "before": 3,
+            "after": 0,
+            "at": 9,
+            "seq": [
+              4,
+              13
+            ]
+          }
+        ]
+      ]
+    },
+    {
+      "before": "质量档3",
+      "after": "质量档4",
+      "changed": true,
+      "first": "perceived",
+      "openEqual": false,
+      "nets": [
+        [
+          {
+            "path": "entity/e009/v/interest",
+            "before": 3,
+            "after": 1,
+            "at": 7,
+            "seq": [
+              3,
+              10
+            ]
+          },
+          {
+            "path": "entity/e006/v/interest",
+            "before": 3,
+            "after": 0,
+            "at": 9,
+            "seq": [
+              4,
+              13
+            ]
+          }
+        ],
+        [
+          {
+            "path": "entity/e009/v/interest",
+            "before": 3,
+            "after": 1,
+            "at": 7,
+            "seq": [
+              3,
+              10
+            ]
+          },
+          {
+            "path": "entity/e006/v/interest",
+            "before": 3,
+            "after": 0,
+            "at": 9,
+            "seq": [
+              4,
+              13
+            ]
+          }
+        ]
+      ]
+    }
+  ],
+  "defer": {
+    "claimsPending": 0,
+    "components": [
+      "entity/north",
+      "entity/r8",
+      "entity/s8"
+    ],
+    "uncovered": 0,
+    "gaps": [
+      "entity/r8/v/ticket"
+    ],
+    "effects": [
+      "link/uses/e003/e008",
+      "link/uses/e004/e009"
+    ]
+  },
+  "scarcity": [
+    {
+      "label": "original",
+      "seed": 17,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "contested"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 9,
+          "outcome": "used"
+        }
+      ],
+      "claims": [
+        {
+          "at": 4,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        },
+        {
+          "at": 5,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        }
+      ]
+    },
+    {
+      "label": "original",
+      "seed": 43,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "contested"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 9,
+          "outcome": "used"
+        }
+      ],
+      "claims": [
+        {
+          "at": 4,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        },
+        {
+          "at": 5,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        }
+      ]
+    },
+    {
+      "label": "original",
+      "seed": 107,
+      "actors": [
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "contested"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 2,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "label": "capacity",
+      "seed": 17,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 2,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "label": "capacity",
+      "seed": 43,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 2,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "label": "capacity",
+      "seed": 107,
+      "actors": [
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 2,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "label": "equalQuality",
+      "seed": 17,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 7,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 9,
+          "outcome": "used"
+        }
+      ],
+      "claims": [
+        {
+          "at": 4,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        },
+        {
+          "at": 5,
+          "prior": 72,
+          "later": 33,
+          "competing": 2,
+          "used": 9
+        }
+      ]
+    },
+    {
+      "label": "equalQuality",
+      "seed": 43,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 7,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 2,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    },
+    {
+      "label": "equalQuality",
+      "seed": 107,
+      "actors": [
+        {
+          "at": 2,
+          "who": 72,
+          "slot": 7,
+          "outcome": "used"
+        },
+        {
+          "at": 2,
+          "who": 43,
+          "slot": 2,
+          "outcome": "used"
+        },
+        {
+          "at": 4,
+          "who": 33,
+          "slot": 9,
+          "outcome": "used"
+        }
+      ],
+      "claims": []
+    }
+  ]
+}

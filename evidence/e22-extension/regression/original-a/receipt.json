@@ -1,0 +1,30 @@
+{
+  "format": "repo-checks/2",
+  "mode": "original",
+  "start": "2026-12-20T19:34:44.735Z",
+  "node": "v24.14.0",
+  "executable": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "steps": [
+    {
+      "key": "original",
+      "command": "node --test --test-isolation=none prototype/engine.test.cjs prototype/e1/e1.test.cjs prototype/e1/blind.test.cjs prototype/e1/handoff.test.cjs prototype/e1/bench.test.cjs prototype/e1/e12.test.cjs prototype/e13/*.test.cjs prototype/e13/desk/desk.test.cjs prototype/e2/reference/*.test.cjs prototype/e2/library/*.test.cjs prototype/e2/host/*.test.cjs prototype/e2/growth/*.test.cjs prototype/e2/review/*.test.cjs prototype/e13/isolation/*.test.cjs tools/snapshot/snapshot.test.cjs prototype/e13/reading/*.test.cjs prototype/e2/reader/*.test.cjs prototype/e2/blind/*.test.cjs prototype/e2/blind/measure/*.test.cjs prototype/e2/blind/validation/*.test.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 85058,
+      "log": "2e98807eadb95069c4673b642f7a50d7f1bce43a2a6a55f68e14da68b1a4649c",
+      "bytes": 36933,
+      "diagnostics": "3c76ffd2f01ba313fba84a7f7df7ec218ffd341b71cfaf947b23899e033766a7",
+      "tests": {
+        "tests": 381,
+        "pass": 381,
+        "fail": 0,
+        "cancelled": 0,
+        "skipped": 0,
+        "todo": 0
+      }
+    }
+  ],
+  "externalCalls": 0,
+  "completed": true,
+  "end": "2026-12-20T19:36:10.007Z"
+}

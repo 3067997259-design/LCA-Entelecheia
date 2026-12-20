@@ -1,0 +1,125 @@
+{
+  "mode": "candidate",
+  "baseline": {
+    "pin": "cd08ff7a96b536b1730c5d40aa8ea713452c2d1468ce1a89f9545e78603c18c0",
+    "files": 520,
+    "bytes": 6813398,
+    "changed": [],
+    "contract": {
+      "sha256": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+      "version": "1.0.0"
+    },
+    "historical": {
+      "name": "e23-1",
+      "manifest": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+      "files": 59
+    }
+  },
+  "package": {
+    "name": "e23-pre2.2",
+    "commit": "1cd2ed264ac1577bc8b657ee215bf0dd80104b64",
+    "files": 94,
+    "bytes": 557368,
+    "manifestSha256": "db86e3e2a98057c471707b70f25ccc4f12582fd4cac2ab0d2e5d31baf6cbdc5f",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "candidatePin": "db86e3e2a98057c471707b70f25ccc4f12582fd4cac2ab0d2e5d31baf6cbdc5f",
+  "source": "e536c2bbb7f2b8eada1badeac7b8b5ba4365944d2ff6f8ea8117a5c522964c5c",
+  "tree": "d60a097675f0fc398cf70694cfa2fb6ed1f9f1e1",
+  "approval": "same Git members and byte-identical project inputs",
+  "publicOnly": true,
+  "frozenDependenciesFromOld": 31,
+  "workers": {
+    "transcription": 22,
+    "execution": 25
+  },
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "maximum": {
+    "language": {
+      "variants": 12,
+      "programs": 24,
+      "slots": 72,
+      "attempts": 144,
+      "wallMsPerPhase": 1080000,
+      "transcriptionProcesses": 15,
+      "transcriptionWallMs": 225000,
+      "workerWallMs": 2385000,
+      "storage": {
+        "outcomes": 905969664,
+        "observations": 603979776,
+        "drafts": 94371840,
+        "comparisons": 83886080,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 1805647872,
+      "maximumEventsPerPhase": 13824,
+      "maximumOpportunitiesPerPhase": 9216,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    },
+    "kernel": {
+      "variants": 1,
+      "programs": 1,
+      "slots": 3,
+      "attempts": 6,
+      "wallMsPerPhase": 45000,
+      "transcriptionProcesses": 0,
+      "transcriptionWallMs": 0,
+      "workerWallMs": 90000,
+      "storage": {
+        "outcomes": 37748736,
+        "observations": 25165824,
+        "drafts": 0,
+        "comparisons": 0,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 180355072,
+      "maximumEventsPerPhase": 576,
+      "maximumOpportunitiesPerPhase": 384,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    }
+  },
+  "pre": {
+    "receipt": "9579a49da4eb47dfa856e92f6cd56ecfee7de367e3b5f6c0e3b9eb66e329b6c2",
+    "index": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+    "matchedOpposites": 18,
+    "replayed": 39,
+    "tests": {
+      "tests": 3,
+      "pass": 3,
+      "skipped": 0,
+      "fail": 0,
+      "cancelled": 0,
+      "todo": 0
+    }
+  },
+  "issued": null
+}

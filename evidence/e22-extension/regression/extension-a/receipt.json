@@ -1,0 +1,128 @@
+{
+  "format": "repo-checks/2",
+  "mode": "extension",
+  "start": "2026-12-20T19:36:48.427Z",
+  "node": "v24.14.0",
+  "executable": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "steps": [
+    {
+      "key": "source-closure",
+      "command": "node tools/plan29.cjs --check",
+      "status": 0,
+      "signal": null,
+      "ms": 763,
+      "log": "5f6fb373dbb0ae840a4eedb64ce5bc7c75dd3de7bacb2406f2a7258499fdd805",
+      "bytes": 8269,
+      "diagnostics": null
+    },
+    {
+      "key": "published",
+      "command": "node tools/known29.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 4275,
+      "log": "d5625eb330c9977ad9f25d481cd84cf0cac8573e5eeab4e83899162555f9bd81",
+      "bytes": 285,
+      "diagnostics": null
+    },
+    {
+      "key": "A",
+      "command": "node prototype/e2/before/public/audit-A.cjs runs/29-core/rescan-extension-a",
+      "status": 0,
+      "signal": null,
+      "ms": 500,
+      "log": "b37348191835fda317db7e8a6449beb330befee7944817773839456570c6e464",
+      "bytes": 285,
+      "diagnostics": null
+    },
+    {
+      "key": "B-lock",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/lock.cjs verify v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 743,
+      "log": "d8d133d31ce9148b629ee50361e75e8b81f38c4780676dfd3d512f8d6205b183",
+      "bytes": 474,
+      "diagnostics": null
+    },
+    {
+      "key": "B-campaign",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/campaign.cjs verify v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 2623,
+      "log": "10b2d02f6bd27aa41fb279f0bc3e066ce8a2e433f9ccf06a7215ac527a9cae1e",
+      "bytes": 237,
+      "diagnostics": null
+    },
+    {
+      "key": "B-audit",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/pairs/audit.cjs v1",
+      "extraRead": "running node binary for its recorded checksum",
+      "status": 0,
+      "signal": null,
+      "ms": 610,
+      "log": "ee5edc88bf231c8199806cee99ef5dae14306850ad0ade31a31262d02ae55ee2",
+      "bytes": 551,
+      "diagnostics": null
+    },
+    {
+      "key": "C",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/study-C.cjs --verify evidence/e22-extension/C/v2",
+      "status": 0,
+      "signal": null,
+      "ms": 6944,
+      "log": "61f763ed2181c4c24d9cbaf33eb8a322eee07d7ae4668242fee7346ddb2a74c7",
+      "bytes": 1387,
+      "diagnostics": null
+    },
+    {
+      "key": "cross-C",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/cross-check.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 4284,
+      "log": "1c558b46839d0b6de13bcf7308a394a4f336560e4d4ca0cd90ef70ce5b21ea97",
+      "bytes": 10438,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/review/cross-C.json"
+    },
+    {
+      "key": "perception",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/pair-audit.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 2886,
+      "log": "e26353f48839ec159017a302f39fa9a9084e1ae1f0c73631e578ef61bc8c0ec9",
+      "bytes": 10006,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/review/compare-current.json"
+    },
+    {
+      "key": "restrictions",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/interventions.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 596,
+      "log": "bb870f5ff89920053eeff7736a0a239b1c38fd113e8f947f3611ab501870178a",
+      "bytes": 5584,
+      "diagnostics": null,
+      "reconstructed": "evidence/e22-extension/C/review/interventions-current.json"
+    },
+    {
+      "key": "DE",
+      "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/life/review-de.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 70205,
+      "log": "99879af5c6b9b6cd41c0f3eb849c8d65a953d1cde91015e45a938fb3fe1b3ba7",
+      "bytes": 494,
+      "diagnostics": null
+    }
+  ],
+  "externalCalls": 0,
+  "completed": true,
+  "end": "2026-12-20T19:38:23.149Z"
+}
