@@ -5,14 +5,15 @@ const fs=require('node:fs'),a=require('node:assert/strict')
 const {archive}=require('./run22.cjs')
 const {known,setup}=require('../prototype/e2/blind/known.cjs')
 const {crossing,flowers,fishing}=require('../prototype/e2/content/local.cjs')
-const {signature}=require('../prototype/e2/before/review/novelty.cjs')
+const {signature,components}=require('../prototype/e2/before/review/novelty.cjs')
 const {compile}=require('../prototype/e2/before/compile.cjs')
 const {raw}=require('../prototype/e2/before/public/reference.cjs')
-const list=new Set(),patterns=new Set(),counts={}
+const list=new Set(),patterns=new Set(),subsets=new Set(),counts={}
 function add(k,s){
   if(!s)return
   list.add(signature(s))
   patterns.add(signature(s,true))
+  for(const {pattern} of components(s))subsets.add(pattern)
   counts[k]=(counts[k]??0)+1
 }
 for(const c of known())add('legacy',c.setup)
@@ -35,9 +36,24 @@ for(const n of ['hydro','restated','trading','scarcity','activity','cafe']){
   }
 }
 for(const x of ['D','E'])add('goals',JSON.parse(fs.readFileSync('prototype/e2/before/life/public/'+x+'.json')))
-const out={format:'public-mechanisms/2',counts,programs:[...list].sort(),patterns:[...patterns].sort(),
+const area='evidence/e22-extension/'
+const registration=JSON.parse(fs.readFileSync(area+'B/v1/registration.json'))
+for(const s of Object.values(registration.setups))add('paired',s)
+const {gunzipSync}=require('node:zlib')
+for(const [family,name] of [['C','C/v1/trace.jsonl.gz'],['D','D/1/records.jsonl.gz'],['E','E/1/records.jsonl.gz']]){
+  const rows=gunzipSync(fs.readFileSync(area+name)).toString('utf8').trim().split('\n')
+  for(const row of rows)add(family,JSON.parse(row).setup)
+}
+const out={format:'public-mechanisms/2',counts,components:[...subsets].sort(),programs:[...list].sort(),patterns:[...patterns].sort(),
   limitation:'structural filter only; prior disclosure, meanings and actual novelty require independent review'}
 const file='prototype/e2/before/public-seen.json',bytes=Buffer.from(JSON.stringify(out,null,2)+'\n')
 if(process.argv[2]==='--write')fs.writeFileSync(file,bytes,{flag:'wx'})
+else if(process.argv[2]==='--review'){
+  const prior=JSON.parse(fs.readFileSync(file))
+  for(const group of ['patterns','programs','components'])for(const sha of (prior[group]??[]))a.ok(out[group].includes(sha),group)
+  fs.writeFileSync('runs/29-core/known-next.json',bytes,{flag:'wx'})
+  console.log({prior:prior.counts,after:out.counts,programs:list.size,patterns:patterns.size,components:subsets.size})
+  process.exit(0)
+}
 a.ok(fs.readFileSync(file).equals(bytes))
-console.log({counts,programs:list.size,patterns:patterns.size})
+console.log({counts,programs:list.size,patterns:patterns.size,components:subsets.size})

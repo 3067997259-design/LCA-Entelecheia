@@ -20,14 +20,17 @@ function descriptor(p){
   }
   return p
 }
-function independence(a,b,exposure){
+function independence(a,b,exposure,draftA,draftB){
   const sameWriter=a.writer===b.writer,sameSession=a.session===b.session
   const sameCompiler=true,sharedDefaults=true
-  const assisted=a.method==='assisted'&&b.method==='assisted'
+  const hasChoice=(actor,draft)=>actor.method==='assisted'&&draft?.mode==='assisted'&&
+    Object.keys(actor.choices).length>0
+  const proposed={A:hasChoice(a,draftA),B:hasChoice(b,draftB)}
+  const assisted=proposed.A&&proposed.B
   const repeatabilityOnly=sameWriter||sameSession||!assisted
   const level=exposure.length?'practice-only':repeatabilityOnly?'repeatability-only':'distinct-proposals-unverified'
   return {level,qualified:false,sameWriter,sameSession,sameCompiler,sharedDefaults,assisted,
-    sharedModel:false,modelCalls:0,seenEarly:exposure,manualVerification:'required'}
+    sharedModel:false,modelCalls:0,proposed,seenEarly:exposure,manualVerification:'required'}
 }
 function checkReceipt(obj,role,request,allow){
   const {status,stats,reply}=obj

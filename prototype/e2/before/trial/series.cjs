@@ -17,8 +17,12 @@ function schedule(t,ctx,first){
 }
 function brief(task,r){
   const s=r.stats
+  const events=r.reply?.trace?.events
   return {slot:task.slot,id:task.id,seed:task.seed,status:r.status,code:r.code,input:task.input,
     launched:s?.launched??false,output:s?.outputSha??null,trace:r.reply?.trace?digest(r.reply.trace):null,
+    inputBytes:s?.inputBytes??null,outputBytes:s?.outputBytes??null,
+    returnedEvents:Array.isArray(events)?events.length:null,
+    returnedOpportunities:Array.isArray(events)?events.reduce((n,e)=>n+(e.audit?.windows?.length??0),0):null,
     elapsedMs:s?.elapsedMs??null,usage:r.reply?.usage??null}
 }
 function snapshot(d){

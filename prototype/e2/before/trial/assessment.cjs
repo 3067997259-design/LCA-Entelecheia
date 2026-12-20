@@ -33,14 +33,15 @@ function assess(report,statement,decision){
   }
   const eligible=report.gates.readyForAuthor&&decision.untouched&&decision.verified&&
     !decision.knownMaterial&&confirmed.length>0
-  const independent=!direct&&decision.independentTranscription&&decision.faithful&&
+  const reviewed=report.qualification==='eligible-for-review'&&report.gates.integrity&&decision.untouched&&decision.verified
+  const independent=reviewed&&!direct&&decision.independentTranscription&&decision.faithful&&
     report.methods.independence.level==='distinct-proposals-unverified'&&
-    report.qualification==='eligible-for-review'&&report.selection.A.length>0&&report.selection.B.length>0
+    report.selection.A.length>0&&report.selection.B.length>0
   const kernelTransfer=eligible?'supported-for-listed-kernel-conditions':'unproved'
   const transfer=eligible&&independent?'supported-for-reviewed-conditions':'unproved'
   return {route:report.route,transfer,kernelTransfer,confirmed,
     independentTranscription:direct?'not-applicable':independent?'declared-and-reviewed':'unverified',
-    automaticUnderstanding:direct?'not-applicable':report.methods.automation==='program'&&decision.faithful?
+    automaticUnderstanding:direct?'not-applicable':reviewed&&report.methods.automation==='program'&&decision.faithful?
       'human-reviewed-for-this-letter':'unproved',literaryQuality:'unassessed',
     autonomousDiscovery:'unassessed',attestation:'local-human-statement-only'}
 }

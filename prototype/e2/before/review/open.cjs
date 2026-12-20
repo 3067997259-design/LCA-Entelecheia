@@ -4,6 +4,7 @@
 const {replay,must,equal}=require('../../review/ledger.cjs')
 const {startTasks,tasks}=require('../../blind/validation/state.cjs')
 const {candidate,transfers}=require('./witness.cjs')
+const {windowResult}=require('./exact.cjs')
 function open(trace,at=trace.now){
   must(Number.isSafeInteger(at)&&at>=trace.book.start&&at<=trace.now,'observation-cut')
   const changes=[],observations=[],decisions=[],administrative=[],failures=[]
@@ -23,9 +24,8 @@ function open(trace,at=trace.now){
       if(r.action.op==='window'){
         for(const w of r.audit.windows){
           const user=trace.choices?.find(c=>c.subject===w.subject&&c.ordinal===w.ordinal)
-          decisions.push({at:r.at,seq:r.seq,subject:w.subject,ordinal:w.ordinal,available:w.available,attempt:w.attempt,outcome:w.outcome,
-            kind:user?.kind??'station',operation:user?.action??null,resolution:user?.code??w.outcome,
-            actual:user?.outcomeSeq??r.seq,mode:user?.mode??w.mode,source:user?.selected??null})
+          decisions.push({at:r.at,seq:r.seq,subject:w.subject,ordinal:w.ordinal,available:w.available,
+            ...windowResult(trace,r,w)})
           for(const notice of user?.observations??[])observations.push({who:w.subject,seq:r.seq,...notice})
           for(const perceived of w.input.perceived??[])observations.push({who:w.subject,seq:r.seq,at:r.at,
             mode:'perceived',topic:'station',subject:perceived.slot,value:perceived})
@@ -50,6 +50,18 @@ function open(trace,at=trace.now){
       }
     }
   })
+  // Preserve the fact that this notice once arrived. Its standing at this
+  // cut is controlled by the first committed retirement in the same prefix.
+  for(const item of observations)if(item.present&&item.ref){
+    const key='retired:'+item.ref
+    if(!t.rows.has(key))continue
+    const seq=t.rev(key)
+    const row=cut.events.find(e=>e.seq===seq)
+    must(row&&row.at>=item.at&&row.action.stage==='withdrawn','retired-observation')
+    item.present=false
+    item.retiredAt=row.at
+    item.retiredSeq=seq
+  }
   const net=[],returned=[],effects=[]
   const moves=transfers(trace,at)
   for(const [path,entries] of table){

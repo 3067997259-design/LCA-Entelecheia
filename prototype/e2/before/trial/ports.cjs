@@ -13,6 +13,7 @@ function production(){
     verify:(setup,seed,trace)=>require('../review.cjs').verify(setup,seed,trace),
     compare:(a,b)=>require('../review.cjs').compare(a,b),
     observe:(trace,query,at)=>require('../review.cjs').observe(trace,query,at),
+    publicPaths:setup=>require('../review.cjs').publicPaths(setup),
     known:setup=>require('../review.cjs').known(setup)
   })
 }

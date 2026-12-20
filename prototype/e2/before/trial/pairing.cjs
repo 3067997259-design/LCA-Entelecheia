@@ -49,7 +49,7 @@ function pairReview(ports,ctx,first,slots){
     if(!a||!b)return {changed:null,reason:'unrepresented-selection'}
     if(!a?.slot.verified||!b?.slot.verified)return {changed:null,reason:'unverified'}
     if(a.scope!==b.scope)return {changed:null,reason:'different-intervention'}
-    if(a.index===b.index)return {changed:false,sameProgram:true,firstDifference:null}
+    if(a.index===b.index)return {changed:false,scanChanged:false,schedulingOnly:false,sameProgram:true,firstDifference:null}
     try{
       const x=first.get(a.index).reply.trace,y=first.get(b.index).reply.trace
       const diff=ports.compare(x,y)
@@ -58,22 +58,26 @@ function pairReview(ports,ctx,first,slots){
       const initial=diff.firstDifference??null
       const firstDifference=json(initial).length>8192?
         {rawTraceSlots:[a.slot.slot,b.slot.slot],sha256:digest(initial),inline:false}:initial
-      return {changed:diff.changed,firstDifference,comparisonDigest:digest(diff)}
+      return {changed:diff.changed,scanChanged:a.slot.scan!==b.slot.scan,
+        schedulingOnly:diff.schedulingOnly===true,firstDifference,comparisonDigest:digest(diff)}
     }catch(e){
       technical++
       return {changed:null,reason:'comparison-fault',diagnostic:digest(String(e.message))}
     }
   }
-  function single(a,b){
+  function single(a,b,diff){
     if(!a||!b||!a.passed||!b.passed)return null
+    // Digest changes include administrative events and unused future plans.
+    // An open comparison asks about the already observed consequences.
+    if(a.kind==='open'&&b.kind==='open')return diff.changed
     return !equal(a.actual,b.actual)||a.status!==b.status
   }
   function tally(type,items){
     const summary=empty(),perCheck=Object.fromEntries(ctx.checks.map(c=>[c.id,empty()]))
     const witnesses=[]
     for(const [firstKey,secondKey] of items)for(const seed of limits.seeds){
-      const a=service(firstKey,'ordinary',seed)
-      const b=service(secondKey,type==='deletion'?'deleted':'ordinary',seed)
+      const a=service(firstKey,type==='transcriptionsDeleted'?'deleted':'ordinary',seed)
+      const b=service(secondKey,type==='transcriptions'?'ordinary':'deleted',seed)
       const diff=compare(a,b)
       const left=arms.get(firstKey)?.values??{},right=arms.get(secondKey)?.values??{}
       const changedFields=[...new Set([...Object.keys(left),...Object.keys(right)])].filter(k=>!equal(left[k],right[k])).sort()
@@ -82,7 +86,7 @@ function pairReview(ports,ctx,first,slots){
       for(const c of ctx.checks){
         const u=a?.checks.find(x=>x.id===c.id),v=b?.checks.find(x=>x.id===c.id)
         if(!u&&!v&&a&&b)continue
-        const value=diff.changed===null?null:single(u,v)
+        const value=diff.changed===null?null:single(u,v,diff)
         mark(perCheck[c.id],value)
         values[c.id]=value
       }
@@ -94,6 +98,8 @@ function pairReview(ports,ctx,first,slots){
     return {...summary,perCheck,witnesses}
   }
   const transcriptions=tracePairs===null?null:tally('transcriptions',tracePairs)
+  const transcriptionsDeleted=tracePairs===null||!variants.some(v=>v.deleted)?
+    null:tally('transcriptionsDeleted',tracePairs)
   const deletion=tally('deletion',variants.filter(x=>x.deleted).map(x=>[x.key,x.key]))
   for(const v of variants)for(const seed of limits.seeds){
     const a=service(v.key,'ordinary',seed)
@@ -135,6 +141,6 @@ function pairReview(ports,ctx,first,slots){
         reason:'sensitivity-fault',diagnostic:digest(String(e.message))})
     }
   }
-  return {transcriptions,deletion,dependence,technical}
+  return {transcriptions,transcriptionsDeleted,deletion,dependence,technical}
 }
 module.exports={pairReview,pairs}

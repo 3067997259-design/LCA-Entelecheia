@@ -46,6 +46,11 @@ function interpretation(q,reading,trace){
   if(q.kind==='window'){
     const w=row?.audit?.windows?.find(x=>x.subject===q.subject&&x.ordinal===q.ordinal)
     must(w,'missing-window')
+    if(reading.seq.length===2){
+      const action=trace.events.find(e=>e.seq===reading.seq[1])
+      must(action&&action.at===row.at&&action.actor===q.subject&&action.at<=q.at,'missing-action')
+      return action.result.status
+    }
     if(w.outcome==='unresolved')return 'pending'
   }
   if(q.kind==='state'&&reading.value===null)return 'pending'
@@ -99,7 +104,7 @@ function matches(read,effect){
     q.kind==='link'?'link/'+q.relation+'/'+q.from+'/'+q.to:null
   return p!==null&&p===effect.path
 }
-function candidates(summary,trace,all,claimed,through){
+function candidates(summary,trace,all,claimed,published,through){
   const findings=[]
   const seen=new Set(),seq=new Set(trace.events.filter(e=>e.at<=through).map(e=>e.seq))
   for(const [index,e] of all.effects.entries()){
@@ -111,8 +116,11 @@ function candidates(summary,trace,all,claimed,through){
       (c.query?.at??trace.now)===through&&matches(c,e))
     if(!checks.length||seen.has(e.path))continue
     seen.add(e.path)
+    const parts=e.path.split('/')
+    const entities=parts[0]==='entity'?[parts[1]]:parts[0]==='link'?parts.slice(2,4):[]
+    const publicEntities=entities.filter(id=>published.has(id))
     findings.push({id:'s'+summary.slot+'t'+through+'e'+(index+1),slot:summary.slot,through,program:summary.id,
-      seed:summary.seed,path:e.path,known:claimed,ref:digest(e),eventSeq:e.seq,
+      seed:summary.seed,path:e.path,known:claimed||publicEntities.length>0,publicEntities,ref:digest(e),eventSeq:e.seq,
       checks:checks.map(c=>({variant:c.key,check:c.id}))})
   }
   return findings
@@ -121,7 +129,7 @@ function gradeSlot(ports,ctx,first,replay,i){
   const task=ctx.world.tasks[i],p=ctx.world.programs.find(x=>x.id===task.id)
   const one=first.results[i],other=replay.results[i]
   const slot={slot:task.slot,id:p.id,seed:task.seed,first:one,replay:other,known:false,verified:false,
-    problem:null,checks:[],candidates:[],metrics:null}
+    problem:null,checks:[],candidates:[],metrics:null,scan:null}
   const targets=ctx.index.filter(x=>x.program===p.id||!x.program&&p.bindings.some(b=>b.key===x.key&&b.arm==='ordinary'))
   let recorded=null,all=null
   if(p.setup===null){
@@ -135,6 +143,7 @@ function gradeSlot(ports,ctx,first,replay,i){
     slot.known=ports.known(p.setup)
     must(typeof slot.known==='boolean','known')
     all=fullObservation(ports,trace)
+    slot.scan=digest(all)
     recorded=trace
     slot.verified=true
   }catch(e){
@@ -147,14 +156,16 @@ function gradeSlot(ports,ctx,first,replay,i){
     slot.checks.push(judge(ports,c,item,recorded,all,task.seed,slot.problem))
   }
   if(slot.verified)try{
+    const published=ports.publicPaths?.(p.setup)??new Set()
+    must(published instanceof Set,'published-components')
     // A mid-story assertion cannot borrow a terminal event as its evidence.
     // These read-only cuts are fixed by predeclared observation times.
-    slot.candidates=candidates(slot,recorded,all,slot.known,recorded.now)
+    slot.candidates=candidates(slot,recorded,all,slot.known,published,recorded.now)
     const cuts={},times=new Set(slot.checks.filter(c=>c.arm==='ordinary'&&c.effect&&c.passed&&
       c.query?.at!==recorded.now).map(c=>c.query.at))
     for(const through of [...times].sort((a,b)=>a-b)){
       const part=fullObservation(ports,recorded,through)
-      const supported=candidates(slot,recorded,part,slot.known,through)
+      const supported=candidates(slot,recorded,part,slot.known,published,through)
       slot.candidates.push(...supported)
       cuts[through]={digest:digest(part),effects:part.effects.filter(e=>supported.some(s=>s.ref===digest(e)))}
     }

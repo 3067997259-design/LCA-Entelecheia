@@ -11,23 +11,85 @@ const draftCap=limits.draftBytes
 const comparisonCap=limits.comparisonBytes
 const worldCap=limits.worldBytes
 const entry=(key,n)=>key+'-'+num(n)+'.json'
+const reservation=(lane,n)=>entry('ticket-'+lane,n)
 const stamp=(s,extra)=>({format:limits.format,edition:s.edition,mode:s.mode,at:now(),...extra})
 const request=(src,choices)=>({text:src.original,clarifications:src.clarifications,choices})
 const check=(s,v)=>must(v.format===limits.format&&v.edition===s.edition&&v.mode===s.mode,'edition')
 const bytes=x=>typeof x==='function'?x():x
 
-// This catches recognizable early review material, not every possible
-// paraphrase. The original bytes remain available for a human to audit.
+// A lost controller has spent its one launch even when stdout never made it
+// to the archive. Only the ticket survives. A later clarification can link to
+// this receipt, but it cannot become a complete draft or a world lock.
+function transcriptRecord(session,lane,n){
+  const ticket=read(session.dir,reservation(lane,n),2*limits.descriptorBytes)
+  const initial=ticket.value
+  check(session,initial)
+  must(initial.lane===lane&&initial.round===n,'registration')
+  const joint=lane==='joint',file=entry(joint?'comparison':lane,n)
+  if(!has(session.dir,file)){
+    const fault={status:'error',code:'unknown-result'}
+    return {...ticket,uncertain:true,value:{...initial,ticket:ticket.pin,
+      ...(joint?{joint:fault,complete:false,issues:{joint:fault.code}}:{receipt:fault})}}
+  }
+  const record=read(session.dir,file,joint?comparisonCap:draftCap)
+  const data=record.value
+  check(session,data)
+  pin(ticket.pin,data.ticket,'transcription-ticket')
+  pin(initial.head,data.head,'transcription-head')
+  must(joint?equal(data.seals,initial.seals):data.lane===lane&&equal(data.proposal,initial.proposal),'ticket-body')
+  const receipt=joint?data.joint:data.receipt
+  if(receipt.stats)pin(initial.input,receipt.stats.inputSha,'transcription-input')
+  return record
+}
+
+// Review material may follow a fact, sit inside parentheses or be quoted as a
+// label. Strip the entire affected tail. Preserve reported speech that carries
+// no review label. This is an intake aid, not proof of human non-exposure.
+const reviewCue=/(?:观察问题|观察题|参考答案|问题|题目|答案|评审|期望结果|预期结果|假定结果|检查名(?:称)?|备注|评语|评分|标题|错误(?:消息|描述)|判据|审计标记|附注|提示|预期|question|answer|expected|notes?|criteria|title)(?:值|内容|栏)?[\s：:为是=＝（(“「『‘"【]|(?:请问|想知道|想观察|希望观察|希望核验|观察一下)/iu
+const questionCue=/(?:后来|接下来|之后|到时|最终|最后|结果).{0,20}?(?:哪些|什么|怎样|如何|怎么样|多少|谁|哪里)|是否|会不会|能否|愿不愿|是不是|吗$|吧[？?。！!]*$/u
+function reviewFields(value){
+  const pending=[value]
+  const metadata=/^(?:[a-z-]*(?:questions?|answers?|comments?|notes?|expected|grades?|checks?|criteria|scores?|titles?|judgments?|remarks?)|问题|题目|答案|评审|备注|期望结果|标题|检查名|判据|评语|评分|错误消息)$/iu
+  while(pending.length){
+    const v=pending.pop()
+    if(typeof v==='string'&&(reviewCue.test(v)||questionCue.test(v)))return true
+    if(!v||typeof v!=='object')continue
+    for(const [k,x] of Object.entries(v)){
+      if(metadata.test(k.replaceAll('_','')))return true
+      pending.push(x)
+    }
+  }
+  return false
+}
+function hidden(c){
+  const s=c.quote,reported=c.certainty==='reported'
+  const at=s.search(reviewCue)
+  const asking=reported?-1:s.search(questionCue)
+  let i=at<0?asking:asking<0?at:Math.min(at,asking)
+  if(i<0){
+    if(c.certainty==='excluded')return 0
+    if(c.certainty!=='question')return -1
+    i=s.length
+  }
+  // Find a separating comma outside the annotation. A leading fact immediately
+  // followed by a parenthetical note is kept intact. Never keep a cut quote.
+  const prefix=s.slice(0,i)
+  const quote=prefix.search(/[“「『‘"]/u)
+  const before=quote<0?prefix:prefix.slice(0,quote)
+  const comma=Math.max(before.lastIndexOf('，'),before.lastIndexOf(','))
+  const parenthesis=before.search(/[（(【\[]/u)
+  return parenthesis>comma?parenthesis:comma+1
+}
 // Mask with UTF-16 spaces so the coordinates of all remaining facts survive.
 function screen(value){
   const masked=value.split(''),excluded=[]
   for(const c of clauses(value)){
-    const label=/^(?:问题|请问|答案|期望结果|错误消息|评语|检查名|评分|标题|参考答案|观察题)[：:为是 ]/u
-    if(c.certainty!=='question'&&c.certainty!=='excluded'&&
-      !label.test(c.quote)&&!(c.certainty!=='reported'&&/吧[？?。！!]*$/u.test(c.quote)))continue
+    const offset=hidden(c)
+    if(offset<0)continue
+    const start=c.start+offset
     const end=c.start+c.quote.length
-    for(let n=c.start;n<end;n++)if(!/[\r\n]/u.test(masked[n]))masked[n]=' '
-    excluded.push({line:c.line,start:c.start,end,reason:'possible-review-material'})
+    for(let n=start;n<end;n++)if(!/[\r\n]/u.test(masked[n]))masked[n]=' '
+    excluded.push({line:c.line,start,end,reason:'possible-review-material'})
   }
   return {text:masked.join(''),excluded}
 }
@@ -96,7 +158,21 @@ class Letters{
     const file=entry('source',1)
     must(!has(this.dir,file),'already-received')
     const b=bytes(raw)
-    directProgram(parse(b,limits.inputBytes))
+    const warn=reason=>{
+      if(!this.disclosures().seenBy.includes('intake-controller'))
+        this.early(json({seenBy:['intake-controller'],why:reason+'，拒收后保留接触，原件摘要 '+packed(b).sha256}))
+    }
+    let setup
+    try{setup=parse(b,limits.inputBytes)}
+    catch(e){
+      warn('结构首封无法严格辨认')
+      throw e
+    }
+    if(reviewFields(setup)){
+      warn('结构首封出现问题或评语字段')
+      throw Error('world-fields')
+    }
+    directProgram(setup)
     const source=packed(b)
     const record=stamp(this,{route:'kernel',source})
     const head=append(this.dir,file,record)
@@ -123,10 +199,10 @@ class Letters{
       check(this,r.value)
       must(r.value.round===n&&r.value.previous===head,'letter-order')
       if(i){
-        const previous=read(this.dir,entry('comparison',i),comparisonCap)
+        const previous=transcriptRecord(this,'joint',i)
         pin(previous.pin,r.value.comparison,'prior-comparison')
         must(previous.value.head===head,'previous-head')
-        for(const lane of ['A','B'])pin(read(this.dir,entry(lane,i),draftCap).pin,previous.value.seals[lane],'prior-seal')
+        for(const lane of ['A','B'])pin(transcriptRecord(this,lane,i).pin,previous.value.seals[lane],'prior-seal')
       }
       const b=unpack(r.value.source),clean=screen(plain(b))
       byteCount+=b.length
@@ -145,22 +221,25 @@ class Letters{
     must(!has(this.dir,'world.json')&&['A','B'].includes(lane),'transcription-stage')
     const src=this.source(),file=entry(lane,src.round)
     pin(src.head,head,'stale-source')
-    must(!has(this.dir,file),'already-transcribed')
+    must(!has(this.dir,file)&&!has(this.dir,reservation(lane,src.round)),'already-transcribed')
     const data=bytes(raw),p=descriptor(parse(data,limits.descriptorBytes))
     const exposed=this.disclosures().seenBy
     must(!exposed.includes(p.writer)&&!exposed.includes(p.session),'exposed')
     const req=request(src,p.choices)
+    const proposal=packed(data)
+    const ticket=append(this.dir,reservation(lane,src.round),stamp(this,
+      {head,lane,round:src.round,proposal,input:digest(req)}),2*limits.descriptorBytes)
     const r=this.ports.transcribe(req)
     this.guard()
     pin(this.source().head,head,'stale-source')
     must(!has(this.dir,'world.json'),'already-locked')
-    const record=stamp(this,{head,lane,proposal:packed(data),receipt:r})
+    const record=stamp(this,{head,lane,proposal,receipt:r,ticket})
     const seal=append(this.dir,file,record,draftCap)
     this.guard()
     return {head,lane,seal,status:r.status}
   }
   draft(src,lane,seal){
-    const r=read(this.dir,entry(lane,src.round),draftCap)
+    const r=transcriptRecord(this,lane,src.round)
     pin(r.pin,seal,'draft-seal')
     const v=r.value
     check(this,v)
@@ -178,9 +257,12 @@ class Letters{
     must(!has(this.dir,'world.json'),'already-locked')
     const src=this.source(),n=src.round,file=entry('comparison',n)
     pin(src.head,head,'stale-source')
-    must(!has(this.dir,file),'already-compared')
+    must(!has(this.dir,file)&&!has(this.dir,reservation('joint',n)),'already-compared')
     const A=this.draft(src,'A',sealA),B=this.draft(src,'B',sealB)
-    const joint=this.ports.transcribe(request(src,{}))
+    const seals={A:sealA,B:sealB},req=request(src,{})
+    const ticket=append(this.dir,reservation('joint',n),stamp(this,
+      {head,lane:'joint',round:n,seals,input:digest(req)}),2*limits.descriptorBytes)
+    const joint=this.ports.transcribe(req)
     const drafts={A:A.draft,B:B.draft,joint:null}
     if(joint.status==='complete'){
       drafts.joint=validDraft(checkReceipt(joint,'transcription',request(src,{}),this.ports.allow.transcription).draft)
@@ -191,35 +273,37 @@ class Letters{
     const difference=A.draft&&B.draft?this.ports.compareTranscripts(A.draft,B.draft):null
     const revisions={}
     if(n>1){
-      const old=read(this.dir,entry('comparison',n-1),comparisonCap).value
+      const old=transcriptRecord(this,'joint',n-1).value
       for(const lane of ['A','B']){
-        const prev=read(this.dir,entry(lane,n-1),draftCap)
+        const prev=transcriptRecord(this,lane,n-1)
         pin(prev.pin,old.seals[lane],'prior-seal')
         const prior=prev.value.receipt.reply?.draft
         revisions[lane]=prior&&drafts[lane]?this.ports.compareTranscripts(prior,drafts[lane]):{status:'unavailable'}
       }
     }
     const disclosed=this.disclosures()
-    const origin=independence(A.actor,B.actor,disclosed.seenBy)
-    const data=stamp(this,{head,seals:{A:sealA,B:sealB},joint,difference,revisions,
+    const origin=independence(A.actor,B.actor,disclosed.seenBy,A.draft,B.draft)
+    const data=stamp(this,{head,seals,ticket,joint,difference,revisions,
       disclosed:disclosed.head,independence:origin,complete,issues})
     this.guard()
     const comparison=append(this.dir,file,data,comparisonCap)
     this.guard()
     return {comparison,head,independence:origin,difference,revisions,complete,issues,
-      records:['A','B','comparison'].map(k=>at(this.dir,entry(k,n)))}
+      records:['A','B','comparison'].map(k=>at(this.dir,has(this.dir,entry(k,n))?entry(k,n):reservation(k,n)))}
   }
   clarify(comparison,raw){
     this.guard()
     must(!has(this.dir,'world.json'),'already-locked')
     const src=this.source(),newRound=src.round+1
     must(newRound<=limits.rounds,'rounds')
-    const prior=read(this.dir,entry('comparison',src.round),comparisonCap)
+    const prior=transcriptRecord(this,'joint',src.round)
     pin(prior.pin,comparison,'comparison-pin')
     must(prior.value.head===src.head,'stale-comparison')
     const b=bytes(raw)
     must(src.byteCount+b.length<=262144,'source-budget')
-    const screening=this.screenLetter(plain(b))
+    const value=plain(b),screening=this.screenLetter(value)
+    const additional=screen(value).text.trim()
+    must(additional&&![src.original,...src.clarifications].some(s=>s.trim()===additional),'no-new-clarification')
     const rec=stamp(this,{route:'language',round:newRound,previous:src.head,source:packed(b),comparison,screening})
     const head=append(this.dir,entry('source',newRound),rec)
     this.guard()
@@ -229,7 +313,7 @@ class Letters{
     const intake=this.intake()
     if(intake.value.route==='kernel'){
       pin(intake.pin,comparison,'kernel-head')
-      must(!names(this.dir).some(f=>/^(A|B|comparison)-/.test(f)||f.startsWith('source-')&&f!==entry('source',1)),
+      must(!names(this.dir).some(f=>/^(A|B|comparison|ticket)-/.test(f)||f.startsWith('source-')&&f!==entry('source',1)),
         'kernel-only')
       const b=unpack(intake.value.source,limits.inputBytes)
       const data=directProgram(parse(b,limits.inputBytes))
@@ -239,7 +323,7 @@ class Letters{
         ...data}
     }
     const src=this.source()
-    const review=read(this.dir,entry('comparison',src.round),comparisonCap)
+    const review=transcriptRecord(this,'joint',src.round)
     pin(review.pin,comparison,'comparison-pin')
     const v=review.value
     check(this,v)
@@ -285,4 +369,4 @@ class Letters{
     return plan
   }
 }
-module.exports={Letters,entry,stamp,check,bytes,worldCap,comparisonCap,draftCap,screen}
+module.exports={Letters,entry,stamp,check,bytes,worldCap,comparisonCap,draftCap,screen,reservation,transcriptRecord}

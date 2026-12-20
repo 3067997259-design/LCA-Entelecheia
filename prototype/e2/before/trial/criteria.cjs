@@ -1,7 +1,9 @@
 'use strict'
 // This module is absent from both worker allowlists. Only the trusted
 // registrar and the post-run reviewer interpret a question.
-const {validate}=require('../../blind/measure/query.cjs')
+const {validate}=require('../review/exact.cjs')
+// Mirrors the admissible physical operations in the frozen life/1 vocabulary.
+const physicalActions=Object.freeze(['take','open','borrow','answer','place','giveBack'])
 const {catalogue}=require('../../blind/reference.cjs')
 const {schema}=require('../../rules/ordinary.cjs')
 const {limits}=require('./limits.cjs')
@@ -21,7 +23,8 @@ function validAssertion(q,v){
     if(Array.isArray(type))return type.includes(v)
     return type==='boolean'?typeof v==='boolean':integer(v,0,1e6)
   }
-  if(q.field==='outcome')return ['wait','used','contested'].includes(v)
+  if(q.field==='outcome')return ['wait','used','contested','ok','blocked','pending'].includes(v)
+  if(q.field==='resolution')return label(v)
   if(q.field==='attempt')return v===null||label(v)
   return Array.isArray(v)&&new Set(v).size===v.length&&v.every(label)
 }
@@ -44,8 +47,16 @@ function reach(c,setup,key){
   const vocab=catalogue(setup)
   try{
     vocab.check(q)
-    if(['exact','barrier'].includes(c.kind))for(const seed of limits.seeds)
-      vocab.expected(q,expected(c,key,seed))
+    if(['exact','barrier'].includes(c.kind))for(const seed of limits.seeds){
+      const value=expected(c,key,seed)
+      const physical=q.kind==='window'&&setup.life?.actors.some(a=>a.id===q.subject)
+      if(q.kind==='window'&&q.field==='resolution'){
+        must(physical||['wait','used','contested'].includes(value),'resolution')
+        if(c.kind==='barrier')must(physical,'physical-barrier')
+      }else if(q.kind==='window'&&q.field==='outcome'){
+        must(physical||['wait','used','contested'].includes(value),'outcome')
+      }else if(!(physical&&q.field==='attempt'&&physicalActions.includes(value)))vocab.expected(q,value)
+    }
   }catch{return 'outside-locked-world'}
   return null
 }
@@ -76,7 +87,7 @@ function register(body,question,world,mode){
     if(k==='outside')must(['extra-intervention','outside-horizon','unsupported','uncovered','over-limit'].includes(c.reason),'outside')
     if(c.query){
       validate(c.query)
-      if(k==='barrier')must(c.query.kind==='action','barrier')
+      if(k==='barrier')must(c.query.kind==='action'||c.query.kind==='window'&&c.query.field==='resolution','barrier')
       if(k==='unknown')must(['action','state','window'].includes(c.query.kind),'unknown')
     }else must(k==='open'||k==='outside'||k==='gap','query')
     if(c.query||k==='open')for(const arm of ['ordinary','deleted'])if(requested(c,arm)){

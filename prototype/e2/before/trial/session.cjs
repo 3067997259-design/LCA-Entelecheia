@@ -2,7 +2,7 @@
 const {limits}=require('./limits.cjs')
 const {must,parse,plain,packed,unpack,json,digest,pin,equal}=require('./data.cjs')
 const {now,has,dir,bytes,read,append,at,amount,names}=require('./archive.cjs')
-const {entry,bytes:input,worldCap,comparisonCap,draftCap}=require('./letters.cjs')
+const {entry,bytes:input,worldCap,reservation,transcriptRecord}=require('./letters.cjs')
 const {Series,recover}=require('./series.cjs')
 const {scorecard}=require('./score.cjs')
 const {assess}=require('./assessment.cjs')
@@ -54,10 +54,18 @@ class Trial extends Series{
       const src=this.source()
       status.head=src.head;status.round=src.round
       status.seals={}
-      for(const lane of ['A','B'])if(has(this.dir,entry(lane,src.round)))
-        status.seals[lane]=read(this.dir,entry(lane,src.round),draftCap).pin
-      const compare=entry('comparison',src.round)
-      if(has(this.dir,compare))status.comparison=read(this.dir,compare,comparisonCap).pin
+      status.transcription={}
+      for(const lane of ['A','B','joint'])if(has(this.dir,reservation(lane,src.round))){
+        const row=transcriptRecord(this,lane,src.round)
+        const receipt=lane==='joint'?row.value.joint:row.value.receipt
+        status.transcription[lane]={ticket:row.value.ticket,status:row.uncertain?'unknown-result':receipt.status,
+          code:receipt.code,noResend:true}
+        if(lane==='joint'){
+          status.comparison=row.pin
+          status.complete=row.value.complete
+          status.issues=row.value.issues
+        }else status.seals[lane]=row.pin
+      }
     }
     if(!has(this.dir,'world.json'))return status
     status.worldPin=read(this.dir,'world.json',worldCap).pin

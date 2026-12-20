@@ -1,0 +1,51 @@
+✖ B、D、E 实际归档的对照分支均永久排除 (161.5575ms)
+✖ 活动册添上独立位置仍可定位公开成分及其展开身份，不能靠调整未连通内容抹去历史 (34.5509ms)
+✖ 同册两块都公开且各自独立时，初始键和匿名次序均无权掩盖旧组合 (0.6784ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 365.2275
+
+✖ failing tests:
+
+test at prototype\e2\before\public\known.test.cjs:9:1
+✖ B、D、E 实际归档的对照分支均永久排除 (161.5575ms)
+  AssertionError [ERR_ASSERTION]: D/17/public-alternative
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\known.test.cjs:14:38)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\known.test.cjs:17:1
+✖ 活动册添上独立位置仍可定位公开成分及其展开身份，不能靠调整未连通内容抹去历史 (34.5509ms)
+  TypeError: publicPaths is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\known.test.cjs:24:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at prototype\e2\before\public\known.test.cjs:33:1
+✖ 同册两块都公开且各自独立时，初始键和匿名次序均无权掩盖旧组合 (0.6784ms)
+  TypeError: publicPaths is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\known.test.cjs:35:48)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)
