@@ -1,0 +1,3177 @@
+{
+  "hydro": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "restated": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "scarcity": [
+    {
+      "path": "entity/north",
+      "alias": "e001",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e002",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e003",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e004",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e007",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e008",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e009",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e011",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "trading": [
+    {
+      "path": "entity/m1",
+      "alias": "e001",
+      "role": "market",
+      "capabilities": [
+        "market"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/m1/alias",
+        "entity/m1/caps",
+        "entity/m1/limits/units",
+        "entity/m1/role",
+        "entity/m1/v/consent",
+        "entity/m1/v/cycles",
+        "entity/m1/v/delay",
+        "entity/m1/v/duration",
+        "entity/m1/v/high",
+        "entity/m1/v/interest",
+        "entity/m1/v/low",
+        "entity/m1/v/need",
+        "entity/m1/v/period",
+        "entity/m1/v/ticket",
+        "entity/m1/v/units"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e002",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e003",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e004",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e007",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e008",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e009",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e011",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "mixed": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/咖啡馆",
+      "alias": null,
+      "role": "business",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "missing-law",
+      "evidence": [
+        "entity/咖啡馆/role"
+      ],
+      "errors": [
+        "entity/咖啡馆/v/capacity",
+        "entity/咖啡馆/v/services",
+        "entity/咖啡馆/v/active",
+        "entity/咖啡馆/economy"
+      ],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/河边",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/河边/identity"
+      ],
+      "errors": [
+        "entity/河边/role"
+      ],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/猫",
+      "alias": null,
+      "role": "animal",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "missing-law",
+      "evidence": [
+        "entity/猫/role"
+      ],
+      "errors": [
+        "entity/窗台/support",
+        "entity/窗台/access",
+        "entity/猫/activity"
+      ],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/窗台",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/窗台/identity"
+      ],
+      "errors": [
+        "entity/窗台/role"
+      ],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/老板",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/老板/identity"
+      ],
+      "errors": [
+        "link/caresFor/老板/猫",
+        "entity/老板/role"
+      ],
+      "blockedBy": []
+    }
+  ],
+  "cafe": [
+    {
+      "path": "entity/咖啡馆",
+      "alias": null,
+      "role": "business",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "missing-law",
+      "evidence": [
+        "entity/咖啡馆/role"
+      ],
+      "errors": [
+        "entity/咖啡馆/v/capacity",
+        "entity/咖啡馆/v/services",
+        "entity/咖啡馆/v/active",
+        "entity/咖啡馆/economy"
+      ],
+      "blockedBy": [
+        "time/start",
+        "time/until"
+      ]
+    },
+    {
+      "path": "entity/河边",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/河边/identity"
+      ],
+      "errors": [
+        "entity/河边/role"
+      ],
+      "blockedBy": [
+        "time/start",
+        "time/until"
+      ]
+    },
+    {
+      "path": "entity/猫",
+      "alias": null,
+      "role": "animal",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "missing-law",
+      "evidence": [
+        "entity/猫/role"
+      ],
+      "errors": [
+        "entity/窗台/support",
+        "entity/窗台/access",
+        "entity/猫/activity"
+      ],
+      "blockedBy": [
+        "time/start",
+        "time/until"
+      ]
+    },
+    {
+      "path": "entity/窗台",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/窗台/identity"
+      ],
+      "errors": [
+        "entity/窗台/role"
+      ],
+      "blockedBy": [
+        "time/start",
+        "time/until"
+      ]
+    },
+    {
+      "path": "entity/老板",
+      "alias": null,
+      "role": "entity",
+      "capabilities": [],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/老板/identity"
+      ],
+      "errors": [
+        "link/caresFor/老板/猫",
+        "entity/老板/role"
+      ],
+      "blockedBy": [
+        "time/start",
+        "time/until"
+      ]
+    }
+  ],
+  "positive": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "negative": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ],
+  "unbounded": [
+    {
+      "path": "entity/basin",
+      "alias": "e001",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/basin/alias",
+        "entity/basin/caps",
+        "entity/basin/limits/water",
+        "entity/basin/role",
+        "entity/basin/v/water"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/channel",
+      "alias": "e002",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/channel/alias",
+        "entity/channel/caps",
+        "entity/channel/role",
+        "entity/channel/v/condition",
+        "entity/channel/v/cycles",
+        "entity/channel/v/medium",
+        "entity/channel/v/open",
+        "entity/channel/v/period",
+        "entity/channel/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/cistern",
+      "alias": "e003",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/cistern/alias",
+        "entity/cistern/caps",
+        "entity/cistern/limits/water",
+        "entity/cistern/role",
+        "entity/cistern/v/water"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/north",
+      "alias": "e004",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/north/alias",
+        "entity/north/caps",
+        "entity/north/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e005",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e006",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [
+        "entity/r2/v/duration"
+      ],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e007",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/r4",
+      "alias": "e008",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/r4/alias",
+        "entity/r4/caps",
+        "entity/r4/role",
+        "entity/r4/v/attention",
+        "entity/r4/v/cycles",
+        "entity/r4/v/delay",
+        "entity/r4/v/duration",
+        "entity/r4/v/fatigue",
+        "entity/r4/v/high",
+        "entity/r4/v/interest",
+        "entity/r4/v/low",
+        "entity/r4/v/need",
+        "entity/r4/v/period",
+        "entity/r4/v/ticket",
+        "entity/r4/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/r8",
+      "alias": "e009",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r8/alias",
+        "entity/r8/caps",
+        "entity/r8/role",
+        "entity/r8/v/attention",
+        "entity/r8/v/cycles",
+        "entity/r8/v/delay",
+        "entity/r8/v/duration",
+        "entity/r8/v/fatigue",
+        "entity/r8/v/high",
+        "entity/r8/v/interest",
+        "entity/r8/v/low",
+        "entity/r8/v/need",
+        "entity/r8/v/period",
+        "entity/r8/v/ticket",
+        "entity/r8/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e010",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/s2",
+      "alias": "e011",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/s2/alias",
+        "entity/s2/caps",
+        "entity/s2/limits/water",
+        "entity/s2/role",
+        "entity/s2/v/active",
+        "entity/s2/v/capacity",
+        "entity/s2/v/quality",
+        "entity/s2/v/services",
+        "entity/s2/v/ticket",
+        "entity/s2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/s3",
+      "alias": "e012",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/s3/alias",
+        "entity/s3/caps",
+        "entity/s3/limits/water",
+        "entity/s3/role",
+        "entity/s3/v/active",
+        "entity/s3/v/capacity",
+        "entity/s3/v/quality",
+        "entity/s3/v/services",
+        "entity/s3/v/ticket",
+        "entity/s3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    },
+    {
+      "path": "entity/s8",
+      "alias": "e013",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s8/alias",
+        "entity/s8/caps",
+        "entity/s8/limits/water",
+        "entity/s8/role",
+        "entity/s8/v/active",
+        "entity/s8/v/capacity",
+        "entity/s8/v/quality",
+        "entity/s8/v/services",
+        "entity/s8/v/ticket",
+        "entity/s8/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/yard",
+      "alias": "e014",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "pending",
+      "evidence": [
+        "entity/yard/alias",
+        "entity/yard/caps",
+        "entity/yard/role"
+      ],
+      "errors": [],
+      "blockedBy": [
+        "entity/r2/v/duration"
+      ]
+    }
+  ],
+  "activity": [
+    {
+      "path": "cell/u1",
+      "alias": "u001",
+      "role": "station",
+      "capabilities": [
+        "station",
+        "expansion"
+      ],
+      "scope": "registered-not-instantiated",
+      "status": "natural-trigger-required",
+      "evidence": [
+        "cell/u1/alias",
+        "cell/u1/caps",
+        "cell/u1/limits/water",
+        "cell/u1/role",
+        "cell/u1/v/active",
+        "cell/u1/v/capacity",
+        "cell/u1/v/quality",
+        "cell/u1/v/services",
+        "cell/u1/v/ticket",
+        "cell/u1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/f1",
+      "alias": "e001",
+      "role": "anchoredSurface",
+      "capabilities": [
+        "anchor",
+        "surface"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/f1/alias",
+        "entity/f1/caps",
+        "entity/f1/role",
+        "entity/f1/v/air",
+        "entity/f1/v/area",
+        "entity/f1/v/limit",
+        "entity/f1/v/seat"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/f2",
+      "alias": "e002",
+      "role": "anchoredSurface",
+      "capabilities": [
+        "anchor",
+        "surface"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/f2/alias",
+        "entity/f2/caps",
+        "entity/f2/role",
+        "entity/f2/v/air",
+        "entity/f2/v/area",
+        "entity/f2/v/limit",
+        "entity/f2/v/seat"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/i1",
+      "alias": "e003",
+      "role": "articulated",
+      "capabilities": [
+        "portable",
+        "articulated"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/i1/alias",
+        "entity/i1/caps",
+        "entity/i1/limits/water",
+        "entity/i1/role",
+        "entity/i1/v/area",
+        "entity/i1/v/mass",
+        "entity/i1/v/opened",
+        "entity/i1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/m1",
+      "alias": "e004",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/m1/alias",
+        "entity/m1/caps",
+        "entity/m1/limits/water",
+        "entity/m1/role",
+        "entity/m1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/m2",
+      "alias": "e005",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/m2/alias",
+        "entity/m2/caps",
+        "entity/m2/limits/water",
+        "entity/m2/role",
+        "entity/m2/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/m3",
+      "alias": "e006",
+      "role": "material",
+      "capabilities": [
+        "material"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/m3/alias",
+        "entity/m3/caps",
+        "entity/m3/limits/water",
+        "entity/m3/role",
+        "entity/m3/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/n1",
+      "alias": "e007",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/n1/alias",
+        "entity/n1/caps",
+        "entity/n1/role",
+        "entity/n1/v/condition",
+        "entity/n1/v/cycles",
+        "entity/n1/v/medium",
+        "entity/n1/v/open",
+        "entity/n1/v/period",
+        "entity/n1/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/n2",
+      "alias": "e008",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/n2/alias",
+        "entity/n2/caps",
+        "entity/n2/role",
+        "entity/n2/v/condition",
+        "entity/n2/v/cycles",
+        "entity/n2/v/medium",
+        "entity/n2/v/open",
+        "entity/n2/v/period",
+        "entity/n2/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/n3",
+      "alias": "e009",
+      "role": "flow",
+      "capabilities": [
+        "flow"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/n3/alias",
+        "entity/n3/caps",
+        "entity/n3/role",
+        "entity/n3/v/condition",
+        "entity/n3/v/cycles",
+        "entity/n3/v/medium",
+        "entity/n3/v/open",
+        "entity/n3/v/period",
+        "entity/n3/v/rate"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/p1",
+      "alias": "e010",
+      "role": "place",
+      "capabilities": [
+        "place"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/p1/alias",
+        "entity/p1/caps",
+        "entity/p1/role"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r1",
+      "alias": "e011",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine",
+        "care"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r1/alias",
+        "entity/r1/caps",
+        "entity/r1/role",
+        "entity/r1/v/attention",
+        "entity/r1/v/cycles",
+        "entity/r1/v/delay",
+        "entity/r1/v/duration",
+        "entity/r1/v/fatigue",
+        "entity/r1/v/high",
+        "entity/r1/v/interest",
+        "entity/r1/v/low",
+        "entity/r1/v/need",
+        "entity/r1/v/period",
+        "entity/r1/v/ticket",
+        "entity/r1/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r2",
+      "alias": "e012",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine",
+        "care"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r2/alias",
+        "entity/r2/caps",
+        "entity/r2/role",
+        "entity/r2/v/attention",
+        "entity/r2/v/cycles",
+        "entity/r2/v/delay",
+        "entity/r2/v/duration",
+        "entity/r2/v/fatigue",
+        "entity/r2/v/high",
+        "entity/r2/v/interest",
+        "entity/r2/v/low",
+        "entity/r2/v/need",
+        "entity/r2/v/period",
+        "entity/r2/v/ticket",
+        "entity/r2/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/r3",
+      "alias": "e013",
+      "role": "resident",
+      "capabilities": [
+        "person",
+        "routine"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/r3/alias",
+        "entity/r3/caps",
+        "entity/r3/role",
+        "entity/r3/v/attention",
+        "entity/r3/v/cycles",
+        "entity/r3/v/delay",
+        "entity/r3/v/duration",
+        "entity/r3/v/fatigue",
+        "entity/r3/v/high",
+        "entity/r3/v/interest",
+        "entity/r3/v/low",
+        "entity/r3/v/need",
+        "entity/r3/v/period",
+        "entity/r3/v/ticket",
+        "entity/r3/v/walk"
+      ],
+      "errors": [],
+      "blockedBy": []
+    },
+    {
+      "path": "entity/s1",
+      "alias": "e014",
+      "role": "station",
+      "capabilities": [
+        "station"
+      ],
+      "scope": "opening",
+      "status": "eligible",
+      "evidence": [
+        "entity/s1/alias",
+        "entity/s1/caps",
+        "entity/s1/limits/water",
+        "entity/s1/role",
+        "entity/s1/v/active",
+        "entity/s1/v/capacity",
+        "entity/s1/v/quality",
+        "entity/s1/v/services",
+        "entity/s1/v/ticket",
+        "entity/s1/v/water"
+      ],
+      "errors": [],
+      "blockedBy": []
+    }
+  ]
+}

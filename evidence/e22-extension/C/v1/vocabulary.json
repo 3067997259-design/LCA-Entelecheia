@@ -1,0 +1,866 @@
+{
+  "declarations": {
+    "place": {
+      "kind": "place",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {},
+      "required": [],
+      "available": [],
+      "requires": "bounded location",
+      "consumes": "none",
+      "produces": "locality",
+      "range": "at and reachable sites",
+      "observation": "only via current position or licensed listing",
+      "invalidation": "disconnect route",
+      "counterexample": "same spelling does not connect two places"
+    },
+    "person": {
+      "kind": "person",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "attention": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "attention"
+      ],
+      "available": [],
+      "requires": "attention and authority for an actual attempt",
+      "consumes": "one attempt",
+      "produces": "individual notices",
+      "range": "current perception",
+      "observation": "personal ledger",
+      "invalidation": "loss of attention",
+      "counterexample": "ownership does not imply knowledge"
+    },
+    "routine": {
+      "kind": "routine",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "ticket": {
+          "required": true,
+          "unit": "ticket",
+          "type": "unique"
+        },
+        "need": {
+          "required": true,
+          "unit": "use",
+          "type": [
+            "rest",
+            "display",
+            "work",
+            "angling",
+            "shelter",
+            "wash",
+            "trade",
+            "reading"
+          ]
+        },
+        "low": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "high": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "interest": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        },
+        "duration": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "delay": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "period": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "cycles": {
+          "required": true,
+          "unit": "count",
+          "type": "ticks"
+        },
+        "walk": {
+          "required": true,
+          "unit": "steps",
+          "type": "steps"
+        },
+        "fatigue": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        },
+        "onChange": {
+          "required": false,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "ticket",
+        "need",
+        "low",
+        "high",
+        "interest",
+        "duration",
+        "delay",
+        "period",
+        "cycles",
+        "walk",
+        "fatigue"
+      ],
+      "available": [
+        "onChange"
+      ],
+      "requires": "explicit resident and complete cadence",
+      "consumes": "window and fatigue if successful",
+      "produces": "proposal or wait",
+      "range": "reachable vacant sites",
+      "observation": "own visible list",
+      "invalidation": "expiry, no legal site or missed window",
+      "counterexample": "purpose does not promise an outcome"
+    },
+    "station": {
+      "kind": "station",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "active": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        },
+        "quality": {
+          "required": true,
+          "unit": "band",
+          "type": "points"
+        },
+        "ticket": {
+          "required": true,
+          "unit": "ticket",
+          "type": "unique"
+        },
+        "services": {
+          "required": true,
+          "unit": "uses",
+          "type": "services"
+        },
+        "water": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "capacity": {
+          "required": true,
+          "unit": "slots",
+          "type": "slots"
+        },
+        "advertised": {
+          "required": false,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "active",
+        "quality",
+        "ticket",
+        "services",
+        "water",
+        "capacity"
+      ],
+      "available": [
+        "advertised"
+      ],
+      "requires": "at a place, active, suitable water, use and capacity",
+      "consumes": "one slot until release",
+      "produces": "temporary uses",
+      "range": "local, or advertised when stated",
+      "observation": "vacancies and evidence at a window",
+      "invalidation": "full, closed, off-route, unmet range",
+      "counterexample": "occupancy never proves a sale"
+    },
+    "market": {
+      "kind": "market",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "ticket": {
+          "required": true,
+          "unit": "ticket",
+          "type": "unique"
+        },
+        "need": {
+          "required": true,
+          "unit": "use",
+          "type": [
+            "rest",
+            "display",
+            "work",
+            "angling",
+            "shelter",
+            "wash",
+            "trade",
+            "reading"
+          ]
+        },
+        "low": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "high": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "interest": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        },
+        "duration": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "delay": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "period": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "cycles": {
+          "required": true,
+          "unit": "count",
+          "type": "ticks"
+        },
+        "consent": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        },
+        "units": {
+          "required": true,
+          "unit": "count",
+          "type": "count"
+        }
+      },
+      "required": [
+        "ticket",
+        "need",
+        "low",
+        "high",
+        "interest",
+        "duration",
+        "delay",
+        "period",
+        "cycles",
+        "consent",
+        "units"
+      ],
+      "available": [],
+      "requires": "consent, units and legal site",
+      "consumes": "a site slot and window",
+      "produces": "temporary use only",
+      "range": "reachable stations",
+      "observation": "own listing",
+      "invalidation": "closed, no stock, expired window",
+      "counterexample": "opening gives no account balance"
+    },
+    "connector": {
+      "kind": "connector",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "active": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        },
+        "distance": {
+          "required": true,
+          "unit": "steps",
+          "type": "steps"
+        }
+      },
+      "required": [
+        "active",
+        "distance"
+      ],
+      "available": [],
+      "requires": "two distinct places and positive distance",
+      "consumes": "travel budget",
+      "produces": "bounded path",
+      "range": "declared endpoints",
+      "observation": "reachable paths only",
+      "invalidation": "inactive or too far",
+      "counterexample": "co-location alone does not build a route"
+    },
+    "material": {
+      "kind": "material",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "water": {
+          "required": false,
+          "unit": "water",
+          "type": "water"
+        },
+        "units": {
+          "required": false,
+          "unit": "count",
+          "type": "count"
+        },
+        "solute": {
+          "required": false,
+          "unit": "solute",
+          "type": "solute"
+        },
+        "mass": {
+          "required": false,
+          "unit": "mass",
+          "type": "mass"
+        },
+        "opened": {
+          "required": false,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [],
+      "available": [
+        "water",
+        "units",
+        "solute",
+        "mass",
+        "opened"
+      ],
+      "requires": "declared stock and upper bound for transfer",
+      "consumes": "limited available balance",
+      "produces": "remaining stock",
+      "range": "per instance",
+      "observation": "only actual observations",
+      "invalidation": "unknown stock, empty or full",
+      "counterexample": "no source from a noun"
+    },
+    "flow": {
+      "kind": "flow",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "medium": {
+          "required": true,
+          "unit": "stock-kind",
+          "type": [
+            "water",
+            "solute",
+            "units"
+          ]
+        },
+        "rate": {
+          "required": true,
+          "unit": "stock/interval",
+          "type": "perTick"
+        },
+        "period": {
+          "required": true,
+          "unit": "ticks",
+          "type": "ticks"
+        },
+        "cycles": {
+          "required": true,
+          "unit": "count",
+          "type": "ticks"
+        },
+        "open": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        },
+        "condition": {
+          "required": true,
+          "unit": "symbol",
+          "type": [
+            "always",
+            "exposed",
+            "contact",
+            "melt"
+          ]
+        }
+      },
+      "required": [
+        "medium",
+        "rate",
+        "period",
+        "cycles",
+        "open",
+        "condition"
+      ],
+      "available": [],
+      "requires": "existing source, target, channel and matching stock",
+      "consumes": "limited quantity per eligible interval",
+      "produces": "equal quantity at target or bypass",
+      "range": "declared path",
+      "observation": "actual local changes only",
+      "invalidation": "closed, depleted, saturated or expired",
+      "counterexample": "two disconnected inventories cannot exchange"
+    },
+    "portable": {
+      "kind": "portable",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "mass": {
+          "required": true,
+          "unit": "mass",
+          "type": "mass"
+        },
+        "area": {
+          "required": true,
+          "unit": "area",
+          "type": "cells"
+        },
+        "water": {
+          "required": false,
+          "unit": "water",
+          "type": "water"
+        }
+      },
+      "required": [
+        "mass",
+        "area"
+      ],
+      "available": [
+        "water"
+      ],
+      "requires": "permitted, visible and same place",
+      "consumes": "hand or stable support",
+      "produces": "held, placed or offered",
+      "range": "item and its support chain",
+      "observation": "present attentive observers",
+      "invalidation": "occupied or fixed",
+      "counterexample": "permission alone does not move it"
+    },
+    "rigid": {
+      "kind": "rigid",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {},
+      "required": [],
+      "available": [],
+      "requires": "portable and valid paired support",
+      "consumes": "paired footprint",
+      "produces": "admissible support",
+      "range": "surface",
+      "observation": "physical attempt",
+      "invalidation": "overload or slot in use",
+      "counterexample": "rigidity does not establish a support"
+    },
+    "surface": {
+      "kind": "surface",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "area": {
+          "required": true,
+          "unit": "area",
+          "type": "cells"
+        },
+        "limit": {
+          "required": true,
+          "unit": "mass",
+          "type": "mass"
+        },
+        "seat": {
+          "required": true,
+          "unit": "symbol",
+          "type": [
+            "flat",
+            "paired",
+            "slope"
+          ]
+        },
+        "air": {
+          "required": false,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "area",
+        "limit",
+        "seat"
+      ],
+      "available": [
+        "air"
+      ],
+      "requires": "shape, area, load and grounding",
+      "consumes": "free area and weight allowance",
+      "produces": "support occupancy",
+      "range": "ancestors in support chain",
+      "observation": "perceived at attempt",
+      "invalidation": "slope, unstable, insufficient capacity",
+      "counterexample": "a name is not an anchor"
+    },
+    "anchor": {
+      "kind": "anchor",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {},
+      "required": [],
+      "available": [],
+      "requires": "explicit anchor",
+      "consumes": "none",
+      "produces": "grounding",
+      "range": "attached item or surface",
+      "observation": "actual attachment",
+      "invalidation": "detached",
+      "counterexample": "grounding does not imply unlimited load"
+    },
+    "articulated": {
+      "kind": "articulated",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "opened": {
+          "required": true,
+          "unit": "boolean",
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "opened"
+      ],
+      "available": [],
+      "requires": "correct holder and movable joint",
+      "consumes": "attempt",
+      "produces": "opened state",
+      "range": "one item",
+      "observation": "actual observer",
+      "invalidation": "not held or offered",
+      "counterexample": "opening does not remove moisture"
+    },
+    "cooling": {
+      "kind": "cooling",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "warmth": {
+          "required": true,
+          "unit": "band",
+          "type": "band"
+        }
+      },
+      "required": [
+        "warmth"
+      ],
+      "available": [],
+      "requires": "registered warmth",
+      "consumes": "one band per tick down to zero",
+      "produces": "new warmth",
+      "range": "one instance",
+      "observation": "local measurement only",
+      "invalidation": "zero or unknown",
+      "counterexample": "no conversion from a real temperature"
+    },
+    "liquid": {
+      "kind": "liquid",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "water": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "opened": {
+          "required": false,
+          "unit": "boolean",
+          "type": "boolean"
+        },
+        "solute": {
+          "required": false,
+          "unit": "solute",
+          "type": "solute"
+        },
+        "warmth": {
+          "required": false,
+          "unit": "band",
+          "type": "band"
+        }
+      },
+      "required": [
+        "water"
+      ],
+      "available": [
+        "opened",
+        "solute",
+        "warmth"
+      ],
+      "requires": "inventory and target capacity",
+      "consumes": "divisible integer stock",
+      "produces": "conserved transfer",
+      "range": "path and accessible target",
+      "observation": "actual transfer",
+      "invalidation": "fractional share or no path",
+      "counterexample": "cannot fabricate a remainder"
+    },
+    "solid": {
+      "kind": "solid",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "water": {
+          "required": true,
+          "unit": "water",
+          "type": "water"
+        },
+        "phase": {
+          "required": true,
+          "unit": "symbol",
+          "type": [
+            "ice",
+            "liquid",
+            "solid",
+            "ended"
+          ]
+        }
+      },
+      "required": [
+        "water",
+        "phase"
+      ],
+      "available": [],
+      "requires": "phase and water",
+      "consumes": "available water on a valid melt path",
+      "produces": "liquid and possible retirement",
+      "range": "registered destination",
+      "observation": "physical change",
+      "invalidation": "wrong phase or full target",
+      "counterexample": "retirement cannot delete unrelated items"
+    },
+    "aggregate": {
+      "kind": "aggregate",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "units": {
+          "required": true,
+          "unit": "count",
+          "type": "count"
+        },
+        "threshold": {
+          "required": true,
+          "unit": "count",
+          "type": "count"
+        }
+      },
+      "required": [
+        "units",
+        "threshold"
+      ],
+      "available": [],
+      "requires": "integer population and positive threshold",
+      "consumes": "one unit per legal collection",
+      "produces": "instance with origin",
+      "range": "registered connection",
+      "observation": "observed threshold only",
+      "invalidation": "depleted or unlicensed",
+      "counterexample": "a label never creates an individual"
+    },
+    "catcher": {
+      "kind": "catcher",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "units": {
+          "required": true,
+          "unit": "count",
+          "type": "count"
+        }
+      },
+      "required": [
+        "units"
+      ],
+      "available": [],
+      "requires": "capacity and authorized path",
+      "consumes": "one empty slot per collection",
+      "produces": "contained individual",
+      "range": "target container",
+      "observation": "actual holder or witness",
+      "invalidation": "full or pending",
+      "counterexample": "existing residents cannot be invented inside it"
+    },
+    "displacer": {
+      "kind": "displacer",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {},
+      "required": [],
+      "available": [],
+      "requires": "controlled tool and valid path",
+      "consumes": "available population",
+      "produces": "conserved movement",
+      "range": "connected destination",
+      "observation": "visible effects only",
+      "invalidation": "permission or capacity",
+      "counterexample": "movement cannot double population"
+    },
+    "work": {
+      "kind": "work",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "work": {
+          "required": true,
+          "unit": "symbol",
+          "type": [
+            "due",
+            "delayed",
+            "finished"
+          ]
+        }
+      },
+      "required": [
+        "work"
+      ],
+      "available": [],
+      "requires": "named dependency",
+      "consumes": "time while obstructed",
+      "produces": "delayed or finished record",
+      "range": "direct occupancy",
+      "observation": "observed record",
+      "invalidation": "dependency released",
+      "counterexample": "being nearby does not obstruct work"
+    },
+    "care": {
+      "kind": "care",
+      "version": "care/1",
+      "layer": "adopted-rule",
+      "fields": {
+        "care": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        },
+        "reserve": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        },
+        "share": {
+          "required": true,
+          "unit": "points",
+          "type": "points"
+        }
+      },
+      "required": [
+        "care",
+        "reserve",
+        "share"
+      ],
+      "available": [],
+      "requires": "explicit weights, own evidence, routine opportunity",
+      "consumes": "same window as old policy",
+      "produces": "personal goal or ordinary choice",
+      "range": "own observations and obligations",
+      "observation": "only the owner of the view",
+      "invalidation": "withdrawal, loss of basis, expiry",
+      "counterexample": "a wish cannot confer permission"
+    },
+    "expansion": {
+      "kind": "expansion",
+      "version": "offline/2.2",
+      "layer": "adopted-rule",
+      "fields": {
+        "source": {
+          "required": true,
+          "unit": "symbol",
+          "type": "identity"
+        },
+        "trigger": {
+          "required": true,
+          "unit": "symbol",
+          "type": "symbol"
+        },
+        "revision": {
+          "required": true,
+          "unit": "version",
+          "type": "version"
+        }
+      },
+      "required": [
+        "source",
+        "trigger",
+        "revision"
+      ],
+      "available": [],
+      "requires": "declared place, evidence and threshold or survey",
+      "consumes": "one immutable draw",
+      "produces": "stable identity or checked absence",
+      "range": "one registered unit",
+      "observation": "only after materialization",
+      "invalidation": "trigger absent or already resolved",
+      "counterexample": "query cannot create an earlier object"
+    }
+  },
+  "research": {
+    "animal-activity": {
+      "layer": "domain-law",
+      "status": "not-adopted",
+      "needs": [
+        "perception",
+        "mobility",
+        "activity",
+        "opportunities"
+      ],
+      "positive": "activity needs an actual permitted route and a decision",
+      "negative": "a habitual preference cannot show current position"
+    },
+    "business-outcome": {
+      "layer": "domain-law",
+      "status": "not-adopted",
+      "needs": [
+        "ledger",
+        "price",
+        "exchange",
+        "decision"
+      ],
+      "positive": "a transfer requires both evidence and a rule",
+      "negative": "an occupied seat is not a trade"
+    },
+    "unspecified-continuum": {
+      "layer": "kernel",
+      "status": "not-adopted",
+      "needs": [
+        "units",
+        "time resolution",
+        "conservation"
+      ],
+      "positive": "exact declared lattice conversion",
+      "negative": "unsupported real units may not be rounded into discrete ones"
+    }
+  }
+}

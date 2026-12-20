@@ -1,0 +1,57 @@
+✖ 冲突不能借未知换算、互斥值或把另一个单位删掉来解围 (98.2543ms)
+✔ 多档域保留每条被约束排除的取值，限额前先登记所有能覆盖的值 (323.4953ms)
+✔ 超预算不选择一份方便的转录，所有未执行组合可计数 (16.8636ms)
+✖ 同票冲突与物理支持失效均要指出具体端点，互不相连的部分照常运行 (25.6327ms)
+✔ 单独时间地点不生成能力。原文载明的否定与缺席的默认分开保存 (5.6332ms)
+✔ 阅读疑问、备注和听说不能叠加成授权，术语来自冻结词表 (196.1759ms)
+✔ 一格也不能靠没有依据的现实单位、默许或活动频率补齐 (67.6879ms)
+ℹ tests 7
+ℹ suites 0
+ℹ pass 5
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1081.0898
+
+✖ failing tests:
+
+test at prototype\e2\before\public\boundaries.test.cjs:10:1
+✖ 冲突不能借未知换算、互斥值或把另一个单位删掉来解围 (98.2543ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    a.ok(result.gaps.some(g=>g.path===d))
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\boundaries.test.cjs:15:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\boundaries.test.cjs:58:1
+✖ 同票冲突与物理支持失效均要指出具体端点，互不相连的部分照常运行 (25.6327ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 3
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\boundaries.test.cjs:60:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 3,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
