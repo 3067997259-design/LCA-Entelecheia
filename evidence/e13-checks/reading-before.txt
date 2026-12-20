@@ -1,0 +1,44 @@
+✔ 原存档和清单按字节固定，调换实验或改变前情须中止 (13.4772ms)
+✔ 交付目录逐字节复建，无额外文件，空白项未作评分 (13.9728ms)
+✔ 抽签独立于行为。两个读本均收全四份，拒重复、漏项、共用卡号和路径 (23.7326ms)
+✖ 匿名件隔绝发言原句、身份、技术条件、策略、原始回执和评语 (4.1899ms)
+✔ 同一前情，独立提案保留草稿，两对相同答复都在。整轨逐步对应，不漏重复等待或受阻 (5.8588ms)
+✔ 独立首答和续行分别核验，改回执、改发言对象、丢动作、独答变已读均拒绝制卡 (18.1062ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 5
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 119.8978
+
+✖ failing tests:
+
+test at prototype\e13\reading\reading.test.cjs:61:1
+✖ 匿名件隔绝发言原句、身份、技术条件、策略、原始回执和评语 (4.1899ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'blue',
+  +     8
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\reading\reading.test.cjs:67:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

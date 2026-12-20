@@ -1,0 +1,116 @@
+{
+  "runtime": "v24.14.0",
+  "fields": [
+    "independent",
+    "asked",
+    "counter",
+    "status",
+    "historyLength"
+  ],
+  "out": [
+    {
+      "arm": "00",
+      "before": [
+        3,
+        2,
+        1,
+        "mixed",
+        6
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        "insufficient",
+        4
+      ],
+      "recovered": [
+        2,
+        1,
+        1,
+        "insufficient",
+        6
+      ],
+      "expiredSource": "excluded",
+      "unaffectedSources": 2
+    },
+    {
+      "arm": "10",
+      "before": [
+        3,
+        2,
+        1,
+        "mixed",
+        6
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        "insufficient",
+        4
+      ],
+      "recovered": [
+        2,
+        1,
+        1,
+        "insufficient",
+        6
+      ],
+      "expiredSource": "excluded",
+      "unaffectedSources": 2
+    },
+    {
+      "arm": "01",
+      "before": [
+        3,
+        2,
+        1,
+        "mixed",
+        6
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        "insufficient",
+        4
+      ],
+      "recovered": [
+        2,
+        1,
+        1,
+        "insufficient",
+        6
+      ],
+      "expiredSource": "excluded",
+      "unaffectedSources": 2
+    },
+    {
+      "arm": "11",
+      "before": [
+        3,
+        2,
+        1,
+        "mixed",
+        6
+      ],
+      "after": [
+        2,
+        1,
+        1,
+        "insufficient",
+        4
+      ],
+      "recovered": [
+        2,
+        1,
+        1,
+        "insufficient",
+        6
+      ],
+      "expiredSource": "excluded",
+      "unaffectedSources": 2
+    }
+  ]
+}

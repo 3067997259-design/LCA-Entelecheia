@@ -1,0 +1,38 @@
+{
+  "first": [
+    {
+      "code": "PFHL",
+      "arm": "00"
+    },
+    {
+      "code": "MKFN",
+      "arm": "01"
+    },
+    {
+      "code": "WSDK",
+      "arm": "11"
+    },
+    {
+      "code": "JBGB",
+      "arm": "10"
+    }
+  ],
+  "sequence": [
+    {
+      "code": "SBGF",
+      "arm": "10"
+    },
+    {
+      "code": "HHBM",
+      "arm": "00"
+    },
+    {
+      "code": "VCYW",
+      "arm": "01"
+    },
+    {
+      "code": "MJBD",
+      "arm": "11"
+    }
+  ]
+}

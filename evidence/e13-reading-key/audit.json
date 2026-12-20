@@ -1,0 +1,121 @@
+{
+  "edition": "E1.3-3/reader-1",
+  "source": {
+    "commit": "5bdff4bc5585bc42b4943f21ad612dba96185aae",
+    "manifest": "evidence/e13-3/manifest.json",
+    "pinned": "64e9aebfdf2023be8e4d73874bafc0f2a92de1da7b1a0af2791172c82ddfccac",
+    "checked": {
+      "evidence/e13-3/results.json": "3839aa6b2606f11cf84d5f10e3dcf8cd1266a081e37fa44e397bbf895a6470b4",
+      "prototype/e13/people/plan.json": "b7035bdf78d081c6069fdb8d17520c0458c6dbf7a30ba489a818f3554e3ae1c7",
+      "prototype/e13/people/fixture.cjs": "19c4dde76f9eadad64db300300e5959734c3e36ded61957f5373c39be8d04c1d"
+    },
+    "referenceAtCommit": {
+      "prototype/e13/people/study.cjs": "519355e68c9925d02682cbe67629ad62abecc9b6d1b8fdcc21fb90ef479710f4",
+      "prototype/e13/people/mail.cjs": "fd669abfe69a00ce95d103d547539313650426b253cea0665f8cacc83fb65a71",
+      "prototype/e13/people/experiment.cjs": "5de55a3b59a741738c59c9bfcf53bfd260728fdc4ea99a968063b5c79d7df940"
+    }
+  },
+  "scope": "Four original open trajectories and four independently logged C4 responses. No inferred delivery on draft-only records.",
+  "projection": "Finite paraphrases only. Character and correspondents unnamed. No raw speech, private motives, history flags, ratings or raw tool data.",
+  "common": "Frozen synthetic setting, ten physical choices, two acknowledged answers, incoming messages and one clock advance. A reader sees the same context for every card.",
+  "handling": "Distribute only one reader subdirectory. Preserve each response including identical replies. Use separate readers for the other deck. Do not distribute this key, audit, reports or source.",
+  "sourceSelection": {
+    "fixed": "plan.fixed; fixture.start, talk and resume at default options",
+    "single": "check.independent",
+    "sequence": "page.rounds after prefix then page.summary"
+  },
+  "code": {
+    "prepare.cjs": "17f9806b8455118b9f974835f79efe23f9731f66a1b3c2b4635f09c00ac3e5ae",
+    "project.cjs": "cf962a6932dfe4cd52d5e920601fdacfb14b85c20dbf6a69fe48d747423977e5"
+  },
+  "contextSha256": "237675320164a719bf1a54fe28d802dda738fa37eec7759c9787380da0eea65f",
+  "keySha256": "8c44d9de21222f0e070ef68d437a8c304230fb40b4d4f0a862ccc9d0a4b29661",
+  "links": [
+    {
+      "name": "first/PFHL.md",
+      "arm": "00",
+      "context": "/trials/00/page/rounds [0,12) and /trials/00/page/checkpoint",
+      "response": "/trials/00/check/independent",
+      "choices": 1,
+      "status": "draft only",
+      "responseSha256": "1a72c8eed20f3c03877feebd60bec0d222f99cb75ea1e597c233956d6e617cd6"
+    },
+    {
+      "name": "first/MKFN.md",
+      "arm": "01",
+      "context": "/trials/01/page/rounds [0,12) and /trials/01/page/checkpoint",
+      "response": "/trials/01/check/independent",
+      "choices": 1,
+      "status": "draft only",
+      "responseSha256": "4d56afbb6291ef99d03eb6a3f4562822947af6baeb0923e71c03ce560df16ba6"
+    },
+    {
+      "name": "first/WSDK.md",
+      "arm": "11",
+      "context": "/trials/11/page/rounds [0,12) and /trials/11/page/checkpoint",
+      "response": "/trials/11/check/independent",
+      "choices": 1,
+      "status": "draft only",
+      "responseSha256": "4d56afbb6291ef99d03eb6a3f4562822947af6baeb0923e71c03ce560df16ba6"
+    },
+    {
+      "name": "first/JBGB.md",
+      "arm": "10",
+      "context": "/trials/10/page/rounds [0,12) and /trials/10/page/checkpoint",
+      "response": "/trials/10/check/independent",
+      "choices": 1,
+      "status": "draft only",
+      "responseSha256": "1a72c8eed20f3c03877feebd60bec0d222f99cb75ea1e597c233956d6e617cd6"
+    },
+    {
+      "name": "sequence/SBGF.md",
+      "arm": "10",
+      "context": "/trials/10/page/rounds [0,12) and /trials/10/page/checkpoint",
+      "response": "/trials/10/page/rounds [12,23) and /trials/10/page/summary",
+      "choices": 11,
+      "status": "read evidence kept on each message",
+      "responseSha256": "01adda43fe3fdf31287620a18d21716dd23073085ba683f1622a791b857d7737"
+    },
+    {
+      "name": "sequence/HHBM.md",
+      "arm": "00",
+      "context": "/trials/00/page/rounds [0,12) and /trials/00/page/checkpoint",
+      "response": "/trials/00/page/rounds [12,24) and /trials/00/page/summary",
+      "choices": 12,
+      "status": "read evidence kept on each message",
+      "responseSha256": "af0bc6d3d682c715cb5a5536d7515505106be88cdb4ce85306ec18fa3590e488"
+    },
+    {
+      "name": "sequence/VCYW.md",
+      "arm": "01",
+      "context": "/trials/01/page/rounds [0,12) and /trials/01/page/checkpoint",
+      "response": "/trials/01/page/rounds [12,24) and /trials/01/page/summary",
+      "choices": 12,
+      "status": "read evidence kept on each message",
+      "responseSha256": "3023bbb62790c1d3a9d7509eab6b6546bec041f04f70cad322a98494ab44788a"
+    },
+    {
+      "name": "sequence/MJBD.md",
+      "arm": "11",
+      "context": "/trials/11/page/rounds [0,12) and /trials/11/page/checkpoint",
+      "response": "/trials/11/page/rounds [12,23) and /trials/11/page/summary",
+      "choices": 11,
+      "status": "read evidence kept on each message",
+      "responseSha256": "3f9de3e21c852121a06e52d31829acf646f3a2b8d98628cb56023f07463bc7c0"
+    }
+  ],
+  "readerSha256": {
+    "first/form.md": "a2711f8c59f4353f910c9f24f80beb7383fad885c7fc5eebf9a940ad217c8fd0",
+    "first/PFHL.md": "05b51a477f7c06ed083cf7172456a1acb3cb0965a10227723103ffd099c19dc7",
+    "first/MKFN.md": "70837043d06799dafbd7ab3664e37f88be3222de74132d751af37425abe2aada",
+    "first/WSDK.md": "b9fdd4b12226a7601a5e7e675f1d502cb14c7a3c252e61ea256fcca11f15acc4",
+    "first/JBGB.md": "af9913cf49e72b88c8c8b3f5b8f92d6f347427a5734854a34f96c7d6563383e1",
+    "sequence/form.md": "29c896263ff1779a3e1d99ca5e784ddd44e4ecb6bea624eddf41dce01bd7b2db",
+    "sequence/SBGF.md": "3540b1ab4ec669d32ca41ea9360a65ea7867c80e964e8a2a1a845b8bce7c3252",
+    "sequence/HHBM.md": "f9d987f63f22202d2001b6d7d6b358d3dd8227a8191e7a4abd1acf548c12d043",
+    "sequence/VCYW.md": "9ef673b0d49bf9746591e6b29809ad86c53f6fa76b7f3d8ef61cd9e77b7e222e",
+    "sequence/MJBD.md": "15b07ec60e8254ee62e2fb125a7d2dfed77cda7cd19721745371a724f53e0e74"
+  },
+  "humanRatings": null,
+  "externalCalls": 0
+}
