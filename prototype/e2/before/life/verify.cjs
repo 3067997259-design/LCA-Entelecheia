@@ -12,6 +12,18 @@ const only=(x,k)=>!!x&&Object.getPrototypeOf(x)===Object.prototype&&equal(sorted
 const token=s=>typeof s==='string'&&/^[a-z][a-z0-9_-]{0,39}$/i.test(s)&&!Object.hasOwn(Object.prototype,s)
 const key=x=>x.subject+':'+x.ordinal
 const physical=new Set(['take','open','place','answer','borrow','giveBack'])
+// Only an untouched initial window has a different insertion order in the
+// independent initializer. All subsequent versions come directly from the
+// journal. Never sort their fields or change their byte representation.
+function storageTasks(t){
+  return tasks(t).map(([k,p])=>{
+    if(p.kind!=='window'||t.rev(k)!==1)return [k,p]
+    const {kind,subject,ordinal,remaining,due,watch}=p
+    const original={kind,subject,ordinal,remaining,due,watch}
+    must(ordinal===1&&equal(original,p),'genesis-window-shape')
+    return [k,original]
+  })
+}
 function scope(setup,seed,trace,options) {
   must(only(setup,['start','until','entities','links','cells','inputs',...('life'in setup?['life']:[])]),'setup-fields')
   const {start,entities,links,cells,life}=setup
@@ -72,7 +84,7 @@ function verify(setup,seed,trace,options={}) {
       must(record&&equal(record.before,record.after),'recovery')
       const prior=trace.events.slice(0,count),loans=rights(prior)
       for(const m of minds.values())m.account(loans)
-      const pending=tasks(t),dues=pending.map(([,v])=>v.due).filter(s=>s!==null)
+      const pending=storageTasks(t),dues=pending.map(([,v])=>v.due).filter(s=>s!==null)
       const snapshot={choices:trace.choices.slice(0,i),requests:trace.requests.slice(0,i),receipts,
         spentFailure:spent,minds:actualMinds()}
       const fields={at,head:count,next:dues.length?Math.min(...dues):null,

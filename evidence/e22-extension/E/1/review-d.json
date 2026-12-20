@@ -1,0 +1,18 @@
+{
+  "historical": "27fcb5302fdbb9b752088c8c1258df6f84b1b7c1",
+  "manifest": "439dd5002e80a05a8026e59b6688c7e7507efd4dcc1d2517696ef32159089f30",
+  "checkedSources": 53,
+  "changed": [
+    {
+      "filename": "prototype/e2/before/life/verify.cjs",
+      "before": "40071f50b5e4954284ad633b4afe56c69973595a7b001dee1e177f457cb9ef5a",
+      "after": "bbd6b2403392741584d0a740d4c25994924e3639c460bee11c874510f6bb891e"
+    }
+  ],
+  "artifacts": 8,
+  "records": 36,
+  "archivedDigest": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b",
+  "currentDigest": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b",
+  "sameBytes": true,
+  "assessment": "Only first-window task field order in the independent reviewer changed. World and policy bytes are unchanged."
+}
