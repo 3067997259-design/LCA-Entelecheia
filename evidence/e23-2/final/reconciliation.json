@@ -1,0 +1,28 @@
+{
+  "format": "published-public-readback/1",
+  "edition": "e23-2",
+  "commit": "75f82df7b9b45fd964dee8d8c145eb61ba96b0e9",
+  "releaseSha256": "949cf9b6873f2c520df08e9cfeb3cb37596076d222b92c50981b5aef0990157b",
+  "manifestSha256": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+  "verifiedAfter": true,
+  "mode": "known-public-only",
+  "publicTraceIndex": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+  "publicSlotsWithTracesAndCountsIdenticalToEmptyRestore": 39,
+  "matchedOppositePairs": 18,
+  "statusBeforeAndAfterIdentical": true,
+  "status": "awaiting-first-letter",
+  "authorRootCreated": false,
+  "transfer": "unproved",
+  "independentTranscription": "unverified",
+  "external": 0,
+  "files": {
+    "release.json": "949cf9b6873f2c520df08e9cfeb3cb37596076d222b92c50981b5aef0990157b",
+    "manifest.json": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+    "final/issued.json": "fcdfdd4cfaa04d8d43421a8adfa6f05995c4b8b923961e1855a141292a9ac458",
+    "final/cli-verify.json": "c936c58f0b2a9063f6801a480b2838a5a6532f05c88d89f4a537a03232cac3b9",
+    "final/cli-status.json": "52cf1cadbcc12a6b639e8bf091ebd27efaafa770c8532276ef517ed9af6d4432",
+    "final/cli-self-test.json": "c22c7e25dee2b76d6eeacbaa3745ffcfb81f22ec74f06845799d03d472adc18b",
+    "final/receipt.json": "aa0461fe8490e391c7582df71ee7dca5e9a901f23bd6451c8e8d721826f5aaf7",
+    "final/published.json": "c62ea3e124274c051f5502d8d0e69c3201f5ab9667ab40b93f9ff724564f9315"
+  }
+}

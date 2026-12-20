@@ -1,22 +1,28 @@
 # LCA Entelecheia · 隐德来希
 
-**世界引擎需求、架构与离线原型**　2026-12-21 · E2.2A–F 开发计划，E2.3 暂缓收题
+**世界引擎需求、架构与离线原型**　2026-12-21 · E2.2A–F 离线复验完成，E2.3 第二版等待第一封
 
 这里整理 AfterRain 与 Codex 围绕 LCA 世界书形成的设想。隐德来希要让一个虚构世界从有限的初始设定出发，经历自然变化和居民自主行动，长期保留有因果依据的差异。你可以参与创作、与她同行，也可以长时间离开。再翻开书时，旧日的事仍经得起追问，未来还有多种可能。
 
+## E2.3 · 先交世界初态
+
+[第 29 篇的设计](docs/29-before-blind-trial.md)已按 A 至 F 完成公开离线核验。**[第 30 篇　隐德来希在收题之前能证明什么](docs/30-before-blind-results.md)** 说明现在可留白的条件、转录可能带来的偏差、运行能力和未验事项。首封请只写初态、时间、外界限制与确实安排的干预。问题、期待和答案留在作者手中，等世界锁定后再交观察问题。
+
+[第一封空白表](prototype/e2/before/trial/first-letter.md)　·　[受控中文与能力边界](prototype/e2/before/manual.md)　·　[分批证据](evidence/e22-extension/README.md)　·　[发行与恢复](evidence/e23-2/report.md)
+
+正式封装 `e23-2`，源码 `75f82df`，清单 SHA-256 为 `5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7`。项目根运行 `node tools/letters.cjs verify` 核版，`node tools/letters.cjs status` 查进度，`node tools/letters.cjs self-test` 只跑公开校准。发布时尚未收题，没有陌生迁移或独立人工评阅成绩。
+
+[首代封存 e23-1](evidence/e23/report.md)与[首代能力范围](prototype/e2/blind/capabilities.md)保留作历史基线，不再用旧表收题。双线继续按[合同 1.0.0](contracts/v1/README.md)和[交接记录](docs/handoff/engine-status.md)核对公开样本。
+
+## 既有计划与第 28 篇结果
+
 **已经定下**　首次 LCA × 隐德来希 × Atelier 三方联调，验收场景为[「花筏」](docs/06-hanaikada.md)。桃子可能看见，也可能来迟。世界要有能力解释这两种结果。
 
-**本轮结果**　E1.3 的四组记忆、E2.1 的统一执行器、E2.2 的公开自主选择实验已完成离线验收。没有桃子和书写者时，水流和营业各自改变了后来者使用的场地。争位组按原指定删因没有检出同类后效。详见[第 28 篇总报告](docs/28-engine-acceptance.md)与[逐局原始对照](evidence/e22/paired.md)。完整一生、长期运行、真实模型、人工评阅和三方联调仍待验。
-
-## 先完善引擎，再收陌生题
-
-**[29　从一句话到一个会自己变化的世界](docs/29-before-blind-trial.md)**　E2.2A–F 开发计划。先核对每个条件的来源，测量转录差异会怎样改变故事，再做潜质编译、内生目标和短生命周期。完成双阶段收题演练、重新封版后，请 AfterRain 先给世界初态。世界冻结后再给观察问题。
-
-[首代封存 e23-1](evidence/e23/report.md)与[能力边界](prototype/e2/blind/capabilities.md)保留作历史基线。旧版出题表和首跑入口暂缓使用，尚无陌生题成绩。双线继续按[合同 1.0.0](contracts/v1/README.md)和[实际交接记录](docs/handoff/engine-status.md)核对公开样本。
+**第 28 篇结果**　E1.3 的四组记忆、E2.1 的统一执行器、E2.2 的公开自主选择实验已完成离线验收。没有桃子和书写者时，水流和营业各自改变了后来者使用的场地。争位组按原指定删因没有检出同类后效。详见[第 28 篇总报告](docs/28-engine-acceptance.md)与[逐局原始对照](evidence/e22/paired.md)。完整一生、长期运行、真实模型、人工评阅和三方联调仍待验。
 
 ## 设计与原始计划
 
-第 01–27 篇保留写作时点的状态和设想，实施范围和修正以[本轮验收](docs/28-engine-acceptance.md)为准。
+第 01–27 篇保留写作时点的状态和设想。原计划的实施边界见[第 28 篇](docs/28-engine-acceptance.md)，第 29 篇的改动和本次封版见[第 30 篇](docs/30-before-blind-results.md)。
 
 | 想先看什么 | 文档 |
 | --- | --- |

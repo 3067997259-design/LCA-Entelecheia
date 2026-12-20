@@ -1,0 +1,19 @@
+{
+  "verified": {
+    "name": "e23-2",
+    "commit": "75f82df7b9b45fd964dee8d8c145eb61ba96b0e9",
+    "files": 94,
+    "bytes": 596632,
+    "manifestSha256": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  }
+}

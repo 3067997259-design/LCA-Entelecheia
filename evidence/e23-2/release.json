@@ -1,0 +1,366 @@
+{
+  "format": "sealed-heldout/2",
+  "state": "published",
+  "name": "e23-2",
+  "commit": "75f82df7b9b45fd964dee8d8c145eb61ba96b0e9",
+  "files": 94,
+  "bytes": 596632,
+  "manifestSha256": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+  "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+  "node": {
+    "version": "v24.14.0",
+    "arch": "x64",
+    "platform": "win32",
+    "file": {
+      "bytes": 91380224,
+      "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+    }
+  },
+  "publishedUTC": "2026-12-20T20:59:26.839Z",
+  "path": "sealed/history/e23-2",
+  "sourceSha256": "616666d1b249a979a76d428efb40bc3b7d4974bef0646b936025bba48ab259b8",
+  "tree": "ad9118285f855f4917fd99b24fb41b0de411b51b",
+  "proofs": {
+    "manifest.json": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+    "acceptance.json": "a7f7f95dedad29717bcac9d420846256c380487f1ca49bdb06f1557ccd814856",
+    "pre2-3/receipt.json": "39e9e6c52f0bb9c5537d308001f2f73bff16c4f2ae505a26ff8aeb059936ad50",
+    "pre2-3/cold-tests.txt": "b5865c264af12ad58a8ab68ea30488ffe21adcdec08b0fc486a9ed55bd951e02",
+    "pre2-3/load.json": "2cccb0c27d1f177b7a8779c0cd2a654b8a81e1d534d965593548f0e531a75b6b",
+    "pre2-3/checked.json": "f048909930b307d64b18d40a0f079636f89073c140978d69dde72449040ba3f2",
+    "final/receipt.json": "aa0461fe8490e391c7582df71ee7dca5e9a901f23bd6451c8e8d721826f5aaf7",
+    "final/cold-tests.txt": "eb6b554359adf8606ddf6dcea8dbf042b7c9fff00a4b5db2cbec5be8e57f3efd",
+    "final/load.json": "acffcf2c821d424e369cfc578a27cd2446972c55993f6b39f9aed0b08bf4825f",
+    "final/checked.json": "2d66454d928d0767743e09a16ace61cf711c63157c47aab7e435407725451a71"
+  },
+  "publicRegression": {
+    "mode": "public-only",
+    "source": {
+      "original": {
+        "folder": "original-b",
+        "receipt": "49fc96cc4c4fd884934e12f177f08c5547c796b467c1f8d80acd7d5b0813488c",
+        "steps": 1,
+        "tests": 381
+      },
+      "added": {
+        "folder": "added-c",
+        "receipt": "d42a52e687dedc1150d5f13712aeccf7209aa27882afc7b1ce6c7d8c2b2c9ed1",
+        "steps": 1,
+        "tests": 190
+      },
+      "legacy": {
+        "folder": "history-b",
+        "receipt": "0ef6d79900520218f0edb2b7a23545ada45ce5df7ecc699f9623be89f3150825",
+        "steps": 23
+      },
+      "extension": {
+        "folder": "extension-d",
+        "receipt": "75012838cfe7de54519e4ac94c692e0c0af2113904f4b49356c5f700aca523eb",
+        "steps": 25
+      }
+    },
+    "cases": {
+      "A": {
+        "sources": {
+          "hydro": {
+            "claims": 118,
+            "unhandledClaims": 0,
+            "mapped": 118,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "restated": {
+            "claims": 118,
+            "unhandledClaims": 0,
+            "mapped": 118,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "cafe": {
+            "claims": 6,
+            "unhandledClaims": 0,
+            "mapped": 6,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 14,
+            "supported": 14,
+            "semantics": "independent-review-pending"
+          },
+          "rhetoric": {
+            "claims": 6,
+            "unhandledClaims": 0,
+            "mapped": 1,
+            "excluded": 5,
+            "pending": 0,
+            "fields": 1,
+            "supported": 1,
+            "semantics": "independent-review-pending"
+          },
+          "time": {
+            "claims": 1,
+            "unhandledClaims": 0,
+            "mapped": 1,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 6,
+            "supported": 6,
+            "semantics": "independent-review-pending"
+          },
+          "silent": {
+            "claims": 117,
+            "unhandledClaims": 0,
+            "mapped": 117,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 125,
+            "supported": 125,
+            "semantics": "independent-review-pending"
+          },
+          "opposed": {
+            "claims": 2,
+            "unhandledClaims": 0,
+            "mapped": 2,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 1,
+            "supported": 1,
+            "semantics": "independent-review-pending"
+          },
+          "translation": {
+            "claims": 2,
+            "unhandledClaims": 0,
+            "mapped": 2,
+            "excluded": 0,
+            "pending": 0,
+            "fields": 3,
+            "supported": 3,
+            "semantics": "independent-review-pending"
+          }
+        },
+        "rejected": 22
+      },
+      "B": {
+        "primary": 234,
+        "replayed": 234,
+        "comparisons": 267,
+        "legacy": 18,
+        "events": 2660,
+        "windows": 1383
+      },
+      "C": {
+        "rows": 141,
+        "eligible": 135,
+        "kernel": 30,
+        "transcribed": 105,
+        "unavailable": 6,
+        "ref": 102,
+        "noRef": 3,
+        "events": 2022,
+        "windows": 1158,
+        "currentTrace": 33,
+        "known": 135,
+        "tracks": {
+          "kernel": {
+            "registered": 30,
+            "complete": 30,
+            "pending": 0,
+            "failed": 0,
+            "opportunities": 324,
+            "events": 573,
+            "matched": 0,
+            "withoutReference": 0
+          },
+          "transcribed": {
+            "registered": 111,
+            "complete": 105,
+            "pending": 6,
+            "failed": 0,
+            "opportunities": 834,
+            "events": 1449,
+            "matched": 102,
+            "withoutReference": 3
+          }
+        }
+      },
+      "D": {
+        "registered": 36,
+        "counts": {
+          "complete": 33,
+          "technical": 3,
+          "error": 0,
+          "timeout": 0,
+          "mismatch": 0
+        },
+        "events": 1368,
+        "windows": 696,
+        "review": {
+          "total": 33,
+          "failed": 0,
+          "pairs": 0,
+          "failPairs": 0,
+          "windows": 645,
+          "events": 1263,
+          "cuts": 408,
+          "technical": 3
+        }
+      },
+      "E": {
+        "registered": 75,
+        "counts": {
+          "complete": 72,
+          "technical": 3,
+          "error": 0,
+          "timeout": 0,
+          "mismatch": 0
+        },
+        "events": 3432,
+        "windows": 1872,
+        "review": {
+          "total": 120,
+          "failed": 0,
+          "pairs": 24,
+          "failPairs": 0,
+          "windows": 3120,
+          "events": 5697,
+          "cuts": 0,
+          "technical": 0
+        },
+        "free": {
+          "total": 33,
+          "byClass": {
+            "no-contact": 21,
+            "post-exit-effect": 6,
+            "autonomous-calm": 3,
+            "contact-without-later-use": 3
+          }
+        }
+      }
+    },
+    "stages": {
+      "round": "08",
+      "files": 129,
+      "steps": 12,
+      "sessions": 21,
+      "programs": 41,
+      "slots": 123,
+      "first": 118,
+      "replay": 113,
+      "transcription": 27,
+      "verified": 113,
+      "events": 1121,
+      "opportunities": 623,
+      "workerMicros": 85202000,
+      "trialMs": 98022.669,
+      "maxWorkerKiB": 74640,
+      "cuts": 2869,
+      "classified": {
+        "effects": 1578,
+        "counteracting": 63,
+        "controlled": 54
+      },
+      "crossRound": 14,
+      "version": {
+        "version": "v24.14.0",
+        "platform": "win32",
+        "arch": "x64",
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    },
+    "baseline": {
+      "name": "e23-1",
+      "manifest": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+      "files": 59
+    },
+    "contract": {
+      "sha256": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+      "version": "1.0.0"
+    },
+    "oppositeQuestions": 18,
+    "verifiedCold": 39,
+    "index": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+    "load": "574c27c9e5228ab83932b351ce70aed54ba4152054dafa0d04e16c002a708fa5",
+    "externalCalls": 0
+  },
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "workers": {
+    "transcription": 22,
+    "execution": 25
+  },
+  "maximum": {
+    "language": {
+      "variants": 12,
+      "programs": 24,
+      "slots": 72,
+      "attempts": 144,
+      "wallMsPerPhase": 1080000,
+      "transcriptionProcesses": 15,
+      "transcriptionWallMs": 225000,
+      "workerWallMs": 2385000,
+      "storage": {
+        "outcomes": 905969664,
+        "observations": 603979776,
+        "drafts": 94371840,
+        "comparisons": 83886080,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 1805647872,
+      "maximumEventsPerPhase": 13824,
+      "maximumOpportunitiesPerPhase": 9216,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    },
+    "kernel": {
+      "variants": 1,
+      "programs": 1,
+      "slots": 3,
+      "attempts": 6,
+      "wallMsPerPhase": 45000,
+      "transcriptionProcesses": 0,
+      "transcriptionWallMs": 0,
+      "workerWallMs": 90000,
+      "storage": {
+        "outcomes": 37748736,
+        "observations": 25165824,
+        "drafts": 0,
+        "comparisons": 0,
+        "world": 16777216,
+        "criteria": 8388608,
+        "report": 25165824,
+        "metadata": 67108864
+      },
+      "reservedBytes": 180355072,
+      "maximumEventsPerPhase": 576,
+      "maximumOpportunitiesPerPhase": 384,
+      "bytesPerSlot": 6291456,
+      "bytesPerReview": 8388608,
+      "dataRootLimit": 2147483648,
+      "controllerMsPerPhase": 1800000,
+      "heapMiBPerWorker": 192,
+      "external": 0
+    }
+  },
+  "intakeAtPublication": "absent",
+  "unknownTransfer": "unproved",
+  "independentTranscription": "unverified",
+  "automaticUnderstanding": "unproved",
+  "literaryQuality": "unassessed",
+  "liveIntegration": "unassessed",
+  "next": "initial state only; observation form withheld until world lock",
+  "externalCalls": 0
+}
