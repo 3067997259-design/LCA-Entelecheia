@@ -1,0 +1,244 @@
+{
+  "scope": "offline evidence only; independent interval replay and occupancy test",
+  "release": "open-2",
+  "manifest": "a385da11b51c2595d6ae1b4a351d2c3dc42efd6d381e8e6b5c2749b6d1dba388",
+  "results": "f2b6384b6cfaa5d2bb3f6ca2bcadd1ced98156efe09c1fc5b2db3a903510a8e9",
+  "limits": "single flow per book; no unfinished tasks in this release; no free reruns",
+  "sealedFiles": 31,
+  "records": 444,
+  "trajectoryObjects": 363,
+  "comparisons": 525,
+  "measurements": 1809,
+  "longestMS": 183.38760000000002,
+  "largestBytes": 28650,
+  "all": {
+    "runs": 252,
+    "quiet": 63,
+    "effect": 98,
+    "interaction": 91,
+    "registeredEffects": 84,
+    "verified": 252,
+    "withLaterChange": 140,
+    "intersections": 721,
+    "opportunities": 1773,
+    "used": 1647,
+    "witnessedAgain": 56,
+    "alsoFixed": 56,
+    "attempts": 1731,
+    "contested": 84,
+    "wait": 42,
+    "blocked": 0,
+    "observations": 5394
+  },
+  "base": {
+    "runs": 36,
+    "quiet": 9,
+    "effect": 14,
+    "interaction": 13,
+    "registeredEffects": 12,
+    "verified": 36,
+    "withLaterChange": 20,
+    "intersections": 103,
+    "opportunities": 243,
+    "used": 225,
+    "witnessedAgain": 8,
+    "alsoFixed": 8,
+    "attempts": 237,
+    "contested": 12,
+    "wait": 6,
+    "blocked": 0,
+    "observations": 750
+  },
+  "distinct": {
+    "runs": 54,
+    "quiet": 18,
+    "effect": 14,
+    "interaction": 22,
+    "registeredEffects": 12,
+    "verified": 36,
+    "withLaterChange": 20,
+    "intersections": 124,
+    "opportunities": 387,
+    "used": 363,
+    "witnessedAgain": 8,
+    "alsoFixed": 8,
+    "attempts": 375,
+    "contested": 12,
+    "wait": 12,
+    "blocked": 0,
+    "observations": 1170
+  },
+  "distinctBase": {
+    "runs": 27,
+    "quiet": 9,
+    "effect": 7,
+    "interaction": 11,
+    "registeredEffects": 6,
+    "verified": 18,
+    "withLaterChange": 10,
+    "intersections": 62,
+    "opportunities": 180,
+    "used": 168,
+    "witnessedAgain": 4,
+    "alsoFixed": 4,
+    "attempts": 174,
+    "contested": 6,
+    "wait": 6,
+    "blocked": 0,
+    "observations": 558
+  },
+  "evidence": [
+    {
+      "id": "hydrology-17-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "channel",
+      "primary": true,
+      "root": "flow:2:channel:r1:1:s1",
+      "downstream": [
+        "r2#1",
+        "r3#1"
+      ],
+      "repeat": [
+        "r2#1"
+      ]
+    },
+    {
+      "id": "hydrology-17-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "r1",
+      "primary": false,
+      "root": "entry:3:r1:r2:1:s1",
+      "downstream": [
+        "r3#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "hydrology-43-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "channel",
+      "primary": true,
+      "root": "flow:2:channel:r1:1:s1",
+      "downstream": [
+        "r2#1",
+        "r3#1"
+      ],
+      "repeat": [
+        "r2#1"
+      ]
+    },
+    {
+      "id": "hydrology-43-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "r1",
+      "primary": false,
+      "root": "entry:3:r1:r2:1:s1",
+      "downstream": [
+        "r3#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "hydrology-107-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "channel",
+      "primary": true,
+      "root": "flow:2:channel:r1:1:s1",
+      "downstream": [
+        "r2#1",
+        "r3#1"
+      ],
+      "repeat": [
+        "r2#1"
+      ]
+    },
+    {
+      "id": "hydrology-107-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "hydrology",
+      "subject": "r1",
+      "primary": false,
+      "root": "entry:3:r1:r2:1:s1",
+      "downstream": [
+        "r3#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "trading-17-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "trading",
+      "subject": "m1",
+      "primary": true,
+      "root": "entry:2:m1:r1:1:s1",
+      "downstream": [
+        "r2#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "trading-43-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "trading",
+      "subject": "m1",
+      "primary": true,
+      "root": "entry:2:m1:r1:1:s1",
+      "downstream": [
+        "r2#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "trading-107-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "trading",
+      "subject": "m1",
+      "primary": true,
+      "root": "entry:2:m1:r1:1:s1",
+      "downstream": [
+        "r2#1"
+      ],
+      "repeat": []
+    },
+    {
+      "id": "scarcity-107-none-ordinary",
+      "kind": "ordinary",
+      "change": "none",
+      "domain": "scarcity",
+      "subject": "r2",
+      "primary": false,
+      "root": "competition:2:s1",
+      "downstream": [
+        "r3#1"
+      ],
+      "repeat": [
+        "r3#1"
+      ]
+    }
+  ],
+  "predeclared": [
+    "hydrology-17-none-ordinary",
+    "hydrology-43-none-ordinary",
+    "hydrology-107-none-ordinary",
+    "trading-17-none-ordinary",
+    "trading-43-none-ordinary",
+    "trading-107-none-ordinary"
+  ],
+  "supplemental": [
+    "scarcity-107-none-ordinary"
+  ]
+}
