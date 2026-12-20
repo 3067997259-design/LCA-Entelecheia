@@ -1,0 +1,6095 @@
+{
+  "schema": "public-pair-review/1",
+  "scope": {
+    "sample": "仅 open-1 与 open-2 已登记公开材料。每版 525 个删因项，按登记与删因主体计，每项各含自由和固定复演。两版共用同一份逐项清单，不能把两次回归相加。",
+    "chronology": "第 0 段的删项是 removed 指定实体及相连关系。physical 从第 1 段起按每段结束后的水量和实际占用人、场地比较，含被删者的占用。未比较初态以外的版本号、调度、印象、偏好、日志顺序和观察历史。",
+    "pairing": "输入和决定仅比较未被删去的共同主体，按同一本人和机会序号对齐，同段并列全部保留。input 指交给策略的 input，含公开候选、本人需要与所见场地属性。entropy 与场地代号顺序单独核为相同。未把整份审计、可读历史或其他人的私有信息当作其所见。",
+    "decision": "decision 为可选项、兴趣、申请、实际使用、裁决结果的首差异，逐一核对原 firstDifference。attempt 为申请，use 为实际取得的场地，outcome 为使用、等待、竞争落空或受阻。竞争可以先改变裁决，再改变更晚时段的输入。",
+    "method": "直接读取两份压缩证据，独立重建公开输入、资格、局部选择、冲突、占用与归还。交汇候选及删项范围取自原归档，重核候选及其后效。未重新抽样、运行引擎、生成候选外的新题或调用模型。structuralInput 只把种子置空后去重。realizedDecisionPatterns 按本人机会、时间、可选项、申请、实际使用与裁决结果组成的时序去重。",
+    "effect": "downstream 仅收前因能在单因支出现且交汇在自由和固定两支均核实后，更晚的一次机会因已连接的实际占用而改变可选集合。每个后续变化要能追溯占用者、场地和占用区间。只覆盖本公开样本实际出现的传递方式。",
+    "references": "pairs 的 free 和 fixed 是 profiles 的零基下标。profile 内各首差异值为 [原局,删因支]，null 表示该层没有差异。没有删因项的平静局不在 pairs 内，仍计入全部登记。统计中的 ordinary 为无干扰普通初态，prescribed 包含还原册。"
+  },
+  "editions": [
+    {
+      "version": "open-1",
+      "lock": "994746772609ac93edacc132993f5d050659506adcd22d6273eabba4d1975ee8",
+      "deterministic": "f5b5cbf1874f42625469ca0bb83b7fc213f2e0c84b016c06625f53bb3458e637",
+      "cases": "9604aa8cbd58df30fa480ddae2aee8e53f84d54dcd40d3741b6080bb06a68a63",
+      "archive": "91449fb4146fda9bc75eda7dc512e5a5c8f2aa5c780215701c008392c1747d19",
+      "objects": 444,
+      "traces": 363,
+      "executionRecords": 1809
+    },
+    {
+      "version": "open-2",
+      "lock": "a385da11b51c2595d6ae1b4a351d2c3dc42efd6d381e8e6b5c2749b6d1dba388",
+      "deterministic": "91e874cc889d7ff7e522d9fad013a1b8d29c6f92823684118ed91c447eeb1348",
+      "cases": "f2b6384b6cfaa5d2bb3f6ca2bcadd1ced98156efe09c1fc5b2db3a903510a8e9",
+      "archive": "6c2972e0934299a28e370833ec5ab7f76749d6a790ca909628662a9144adb303",
+      "objects": 444,
+      "traces": 363,
+      "executionRecords": 1809
+    }
+  ],
+  "matched": {
+    "normalized": {
+      "runs": "dab1ffd7b6de06d9b152f9a945bac37520a089bcca685626e1667ddd41cbf9a2",
+      "rawHashes": "66656867f130897321b394dad48e5a17211aa61fe612e4c0bb8c72337556e443",
+      "lockTrials": "0c4df6a941f63da0aa08efabf09e77c4c82321299ccd0e4c1bae1f348f2048d8",
+      "summary": "adcff5fba5e64623a1a2dac4979d477ce4d3bedb21df0a428107aa04deb13c2f"
+    },
+    "identicalPairs": true,
+    "identicalProfiles": true
+  },
+  "registrations": {
+    "runs": 252,
+    "distinctInput": 54,
+    "structuralInput": 18,
+    "realizedDecisionPatterns": 20,
+    "preEffect": 84,
+    "anyEffect": 98,
+    "fixed": 56,
+    "candidateOnly": 63,
+    "verifiedNoLater": 28,
+    "quiet": 63,
+    "choices": 1773,
+    "multi": 945,
+    "ties": 28,
+    "contestsLost": 84,
+    "wait": 42
+  },
+  "base": {
+    "runs": 36,
+    "distinctInput": 27,
+    "structuralInput": 9,
+    "realizedDecisionPatterns": 10,
+    "preEffect": 12,
+    "anyEffect": 14,
+    "fixed": 8,
+    "candidateOnly": 9,
+    "verifiedNoLater": 4,
+    "quiet": 9,
+    "choices": 243,
+    "multi": 135,
+    "ties": 4,
+    "contestsLost": 12,
+    "wait": 6
+  },
+  "distinctBase": {
+    "runs": 27,
+    "distinctInput": 27,
+    "structuralInput": 9,
+    "realizedDecisionPatterns": 10,
+    "preEffect": 6,
+    "anyEffect": 7,
+    "fixed": 4,
+    "candidateOnly": 9,
+    "verifiedNoLater": 2,
+    "quiet": 9,
+    "choices": 180,
+    "multi": 102,
+    "ties": 2,
+    "contestsLost": 6,
+    "wait": 6
+  },
+  "ordinary": {
+    "runs": 9,
+    "distinctInput": 9,
+    "structuralInput": 3,
+    "realizedDecisionPatterns": 5,
+    "preEffect": 6,
+    "anyEffect": 7,
+    "fixed": 4,
+    "candidateOnly": 0,
+    "verifiedNoLater": 2,
+    "quiet": 0,
+    "choices": 63,
+    "multi": 33,
+    "ties": 2,
+    "contestsLost": 6,
+    "wait": 0
+  },
+  "ordinaryByFamily": {
+    "hydrology": {
+      "runs": 3,
+      "distinctInput": 3,
+      "structuralInput": 1,
+      "realizedDecisionPatterns": 1,
+      "preEffect": 3,
+      "anyEffect": 3,
+      "fixed": 3,
+      "candidateOnly": 0,
+      "verifiedNoLater": 0,
+      "quiet": 0,
+      "choices": 21,
+      "multi": 9,
+      "ties": 0,
+      "contestsLost": 0,
+      "wait": 0
+    },
+    "trading": {
+      "runs": 3,
+      "distinctInput": 3,
+      "structuralInput": 1,
+      "realizedDecisionPatterns": 2,
+      "preEffect": 3,
+      "anyEffect": 3,
+      "fixed": 0,
+      "candidateOnly": 0,
+      "verifiedNoLater": 0,
+      "quiet": 0,
+      "choices": 24,
+      "multi": 15,
+      "ties": 0,
+      "contestsLost": 3,
+      "wait": 0
+    },
+    "scarcity": {
+      "runs": 3,
+      "distinctInput": 3,
+      "structuralInput": 1,
+      "realizedDecisionPatterns": 2,
+      "preEffect": 0,
+      "anyEffect": 1,
+      "fixed": 1,
+      "candidateOnly": 0,
+      "verifiedNoLater": 2,
+      "quiet": 0,
+      "choices": 18,
+      "multi": 9,
+      "ties": 2,
+      "contestsLost": 3,
+      "wait": 0
+    }
+  },
+  "fixedBlocked": 56,
+  "totals": {
+    "all": {
+      "pairs": 525,
+      "free": {
+        "physical": 511,
+        "input": 294,
+        "decision": 252,
+        "attempt": 252,
+        "use": 252,
+        "outcome": 126,
+        "order": {
+          "neither": 231,
+          "inputOnly": 42,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 42,
+          "sameBoundary": 210
+        },
+        "downstream": {
+          "contrasts": 140,
+          "affectedOpportunities": 182,
+          "availability": 140,
+          "attempt": 140,
+          "use": 140,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 511,
+        "input": 294,
+        "decision": 252,
+        "attempt": 0,
+        "use": 126,
+        "outcome": 126,
+        "order": {
+          "neither": 231,
+          "inputOnly": 42,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 42,
+          "sameBoundary": 210
+        },
+        "downstream": {
+          "contrasts": 56,
+          "affectedOpportunities": 56,
+          "availability": 56,
+          "attempt": 0,
+          "use": 14,
+          "outcome": 14,
+          "availabilityOnly": 42
+        }
+      }
+    },
+    "prescribed": {
+      "pairs": 126,
+      "free": {
+        "physical": 112,
+        "input": 112,
+        "decision": 112,
+        "attempt": 112,
+        "use": 112,
+        "outcome": 84,
+        "order": {
+          "neither": 14,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 28,
+          "sameBoundary": 84
+        },
+        "downstream": {
+          "contrasts": 84,
+          "affectedOpportunities": 126,
+          "availability": 84,
+          "attempt": 84,
+          "use": 84,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 112,
+        "input": 112,
+        "decision": 112,
+        "attempt": 0,
+        "use": 84,
+        "outcome": 84,
+        "order": {
+          "neither": 14,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 28,
+          "sameBoundary": 84
+        },
+        "downstream": {
+          "contrasts": 42,
+          "affectedOpportunities": 42,
+          "availability": 42,
+          "attempt": 0,
+          "use": 0,
+          "outcome": 0,
+          "availabilityOnly": 42
+        }
+      }
+    },
+    "additional": {
+      "pairs": 399,
+      "free": {
+        "physical": 399,
+        "input": 182,
+        "decision": 140,
+        "attempt": 140,
+        "use": 140,
+        "outcome": 42,
+        "order": {
+          "neither": 217,
+          "inputOnly": 42,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 14,
+          "sameBoundary": 126
+        },
+        "downstream": {
+          "contrasts": 56,
+          "affectedOpportunities": 56,
+          "availability": 56,
+          "attempt": 56,
+          "use": 56,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 399,
+        "input": 182,
+        "decision": 140,
+        "attempt": 0,
+        "use": 42,
+        "outcome": 42,
+        "order": {
+          "neither": 217,
+          "inputOnly": 42,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 14,
+          "sameBoundary": 126
+        },
+        "downstream": {
+          "contrasts": 14,
+          "affectedOpportunities": 14,
+          "availability": 14,
+          "attempt": 0,
+          "use": 14,
+          "outcome": 14,
+          "availabilityOnly": 0
+        }
+      }
+    },
+    "base": {
+      "pairs": 75,
+      "free": {
+        "physical": 73,
+        "input": 42,
+        "decision": 36,
+        "attempt": 36,
+        "use": 36,
+        "outcome": 18,
+        "order": {
+          "neither": 33,
+          "inputOnly": 6,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 6,
+          "sameBoundary": 30
+        },
+        "downstream": {
+          "contrasts": 20,
+          "affectedOpportunities": 26,
+          "availability": 20,
+          "attempt": 20,
+          "use": 20,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 73,
+        "input": 42,
+        "decision": 36,
+        "attempt": 0,
+        "use": 18,
+        "outcome": 18,
+        "order": {
+          "neither": 33,
+          "inputOnly": 6,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 6,
+          "sameBoundary": 30
+        },
+        "downstream": {
+          "contrasts": 8,
+          "affectedOpportunities": 8,
+          "availability": 8,
+          "attempt": 0,
+          "use": 2,
+          "outcome": 2,
+          "availabilityOnly": 6
+        }
+      }
+    },
+    "ordinary": {
+      "pairs": 27,
+      "free": {
+        "physical": 26,
+        "input": 18,
+        "decision": 18,
+        "attempt": 18,
+        "use": 18,
+        "outcome": 9,
+        "order": {
+          "neither": 9,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 3,
+          "sameBoundary": 15
+        },
+        "downstream": {
+          "contrasts": 10,
+          "affectedOpportunities": 13,
+          "availability": 10,
+          "attempt": 10,
+          "use": 10,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 26,
+        "input": 18,
+        "decision": 18,
+        "attempt": 0,
+        "use": 9,
+        "outcome": 9,
+        "order": {
+          "neither": 9,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 3,
+          "sameBoundary": 15
+        },
+        "downstream": {
+          "contrasts": 4,
+          "affectedOpportunities": 4,
+          "availability": 4,
+          "attempt": 0,
+          "use": 1,
+          "outcome": 1,
+          "availabilityOnly": 3
+        }
+      }
+    },
+    "ordinaryPrescribed": {
+      "pairs": 9,
+      "free": {
+        "physical": 8,
+        "input": 8,
+        "decision": 8,
+        "attempt": 8,
+        "use": 8,
+        "outcome": 6,
+        "order": {
+          "neither": 1,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 2,
+          "sameBoundary": 6
+        },
+        "downstream": {
+          "contrasts": 6,
+          "affectedOpportunities": 9,
+          "availability": 6,
+          "attempt": 6,
+          "use": 6,
+          "outcome": 0,
+          "availabilityOnly": 0
+        }
+      },
+      "fixed": {
+        "physical": 8,
+        "input": 8,
+        "decision": 8,
+        "attempt": 0,
+        "use": 6,
+        "outcome": 6,
+        "order": {
+          "neither": 1,
+          "inputOnly": 0,
+          "decisionOnly": 0,
+          "inputEarlier": 0,
+          "decisionEarlier": 2,
+          "sameBoundary": 6
+        },
+        "downstream": {
+          "contrasts": 3,
+          "affectedOpportunities": 3,
+          "availability": 3,
+          "attempt": 0,
+          "use": 0,
+          "outcome": 0,
+          "availabilityOnly": 3
+        }
+      }
+    }
+  },
+  "pairs": [
+    {
+      "case": "hydrology-17-none-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-none-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-none-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-none-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-none-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-none-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-none-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-visitor-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-visitor-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-visitor-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-visitor-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-visitor-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-visitor-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-visitor-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-reader-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-reader-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-reader-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-reader-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-reader-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-reader-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-reader-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-presentation-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-presentation-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-presentation-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-presentation-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-presentation-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-presentation-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-presentation-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-focus-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-focus-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-focus-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-focus-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-focus-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-focus-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-focus-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-wish-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-wish-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-wish-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-wish-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-wish-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-wish-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-wish-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-all-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-all-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-all-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-17-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-17-all-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-17-all-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-17-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-17-all-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-17-all-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-none-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-none-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-none-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-none-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-none-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-none-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-none-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-visitor-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-visitor-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-visitor-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-visitor-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-visitor-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-visitor-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-visitor-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-reader-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-reader-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-reader-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-reader-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-reader-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-reader-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-reader-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-presentation-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-presentation-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-presentation-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-presentation-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-presentation-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-presentation-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-presentation-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-focus-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-focus-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-focus-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-focus-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-focus-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-focus-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-focus-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-wish-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-wish-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-wish-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-wish-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-wish-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-wish-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-wish-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-all-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-all-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-all-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-43-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-43-all-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-43-all-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-43-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-43-all-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-43-all-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-none-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-none-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-none-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-none-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-none-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-none-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-none-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-visitor-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-visitor-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-visitor-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-visitor-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-visitor-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-visitor-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-visitor-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-reader-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-reader-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-reader-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-reader-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-reader-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-reader-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-reader-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-presentation-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-presentation-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-presentation-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-presentation-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-presentation-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-presentation-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-presentation-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-focus-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-focus-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-focus-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-focus-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-focus-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-focus-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-focus-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-wish-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-wish-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-wish-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-wish-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-wish-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-wish-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-wish-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-all-ordinary",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-all-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-all-ordinary",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 7,
+      "fixed": 7
+    },
+    {
+      "case": "hydrology-107-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 8,
+      "fixed": 8
+    },
+    {
+      "case": "hydrology-107-all-delete",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "hydrology-107-all-restore",
+      "removed": "channel",
+      "prescribed": true,
+      "free": 0,
+      "fixed": 1
+    },
+    {
+      "case": "hydrology-107-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 2,
+      "fixed": 3
+    },
+    {
+      "case": "hydrology-107-all-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 4,
+      "fixed": 5
+    },
+    {
+      "case": "hydrology-107-all-restore",
+      "removed": "r4",
+      "prescribed": false,
+      "free": 6,
+      "fixed": 6
+    },
+    {
+      "case": "trading-17-none-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-none-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-none-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-none-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-none-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-visitor-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-visitor-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-visitor-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-visitor-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-visitor-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-reader-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-reader-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-reader-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-reader-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-reader-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-presentation-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-presentation-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-presentation-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-presentation-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-presentation-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-focus-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-focus-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-focus-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-focus-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-focus-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-wish-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-wish-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-wish-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-wish-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-wish-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-all-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-all-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-all-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-17-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-17-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-17-all-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-17-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-17-all-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-none-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-none-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-none-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-none-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-none-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-visitor-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-visitor-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-visitor-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-visitor-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-visitor-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-reader-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-reader-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-reader-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-reader-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-reader-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-presentation-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-presentation-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-presentation-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-presentation-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-presentation-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-focus-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-focus-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-focus-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-focus-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-focus-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-wish-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-wish-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-wish-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-wish-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-wish-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-all-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-all-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-all-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-43-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-43-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-43-all-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 16,
+      "fixed": 17
+    },
+    {
+      "case": "trading-43-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 18,
+      "fixed": 19
+    },
+    {
+      "case": "trading-43-all-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-none-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-none-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-none-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-none-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-none-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-none-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-none-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-none-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-visitor-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-visitor-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-visitor-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-visitor-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-visitor-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-visitor-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-visitor-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-reader-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-reader-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-reader-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-reader-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-reader-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-reader-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-reader-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-reader-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-presentation-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-presentation-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-presentation-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-presentation-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-presentation-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-presentation-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-presentation-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-focus-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-focus-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-focus-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-focus-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-focus-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-focus-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-focus-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-focus-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-wish-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-wish-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-wish-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-wish-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-wish-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-wish-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-wish-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-wish-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-all-ordinary",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-all-ordinary",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-all-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-all-delete",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 14,
+      "fixed": 14
+    },
+    {
+      "case": "trading-107-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 15,
+      "fixed": 15
+    },
+    {
+      "case": "trading-107-all-delete",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "trading-107-all-restore",
+      "removed": "m1",
+      "prescribed": true,
+      "free": 9,
+      "fixed": 10
+    },
+    {
+      "case": "trading-107-all-restore",
+      "removed": "r1",
+      "prescribed": false,
+      "free": 11,
+      "fixed": 12
+    },
+    {
+      "case": "trading-107-all-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 13,
+      "fixed": 13
+    },
+    {
+      "case": "scarcity-17-none-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-none-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-none-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-none-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-visitor-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-visitor-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-visitor-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-reader-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-reader-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-reader-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-reader-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-presentation-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-presentation-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-presentation-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-focus-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-focus-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-focus-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-focus-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-wish-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-wish-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-wish-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-wish-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-all-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-all-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-17-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-17-all-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-17-all-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-none-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-none-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-none-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-none-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-visitor-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-visitor-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-visitor-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-reader-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-reader-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-reader-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-reader-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-presentation-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-presentation-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-presentation-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-focus-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-focus-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-focus-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-focus-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-wish-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-wish-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-wish-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-wish-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-all-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-all-ordinary",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-43-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-43-all-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 20,
+      "fixed": 21
+    },
+    {
+      "case": "scarcity-43-all-restore",
+      "removed": "r3",
+      "prescribed": false,
+      "free": 22,
+      "fixed": 22
+    },
+    {
+      "case": "scarcity-107-none-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-none-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-none-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-none-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-none-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-visitor-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-visitor-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-visitor-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-visitor-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-visitor-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-reader-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-reader-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-reader-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-reader-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-reader-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-presentation-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-presentation-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-presentation-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-presentation-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-presentation-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-focus-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-focus-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-focus-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-focus-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-focus-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-wish-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-wish-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-wish-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-wish-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-wish-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-all-ordinary",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-all-ordinary",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    },
+    {
+      "case": "scarcity-107-all-delete",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 23,
+      "fixed": 23
+    },
+    {
+      "case": "scarcity-107-all-restore",
+      "removed": "r1",
+      "prescribed": true,
+      "free": 24,
+      "fixed": 24
+    },
+    {
+      "case": "scarcity-107-all-restore",
+      "removed": "r2",
+      "prescribed": false,
+      "free": 25,
+      "fixed": 26
+    }
+  ],
+  "profiles": [
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "water.cistern": [
+            1,
+            3
+          ],
+          "water.s1": [
+            2,
+            0
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "slot.21.eligible": [
+              true,
+              false
+            ],
+            "slot.21.water": [
+              2,
+              0
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s1",
+              null
+            ],
+            "available": [
+              [
+                "s1"
+              ],
+              []
+            ],
+            "outcome": [
+              "used",
+              "wait"
+            ],
+            "use": [
+              "s1",
+              null
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s1",
+              null
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              "s1",
+              null
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "used",
+              "wait"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": [
+        {
+          "cross": "flow:2:channel:r1:1:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r2#1",
+              "at": 3,
+              "changes": {
+                "attempt": [
+                  "s2",
+                  "s1"
+                ],
+                "available": [
+                  [
+                    "s2",
+                    "s3"
+                  ],
+                  [
+                    "s1",
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s2",
+                  "s1"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s1",
+                  "branch": "original",
+                  "from": 2,
+                  "until": 6
+                }
+              ]
+            },
+            {
+              "key": "r3#1",
+              "at": 4,
+              "changes": {
+                "attempt": [
+                  "s3",
+                  "s2"
+                ],
+                "available": [
+                  [
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s3",
+                  "s2"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r2#1",
+                  "site": "s2",
+                  "branch": "original",
+                  "from": 3,
+                  "until": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "water.cistern": [
+            1,
+            3
+          ],
+          "water.s1": [
+            2,
+            0
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "slot.21.eligible": [
+              true,
+              false
+            ],
+            "slot.21.water": [
+              2,
+              0
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "available": [
+              [
+                "s1"
+              ],
+              []
+            ],
+            "outcome": [
+              "used",
+              "blocked"
+            ],
+            "use": [
+              "s1",
+              null
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              "s1",
+              null
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "used",
+              "blocked"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": [
+        {
+          "cross": "flow:2:channel:r1:1:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r2#1",
+              "at": 3,
+              "changes": {
+                "available": [
+                  [
+                    "s2",
+                    "s3"
+                  ],
+                  [
+                    "s1",
+                    "s2",
+                    "s3"
+                  ]
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s1",
+                  "branch": "original",
+                  "from": 2,
+                  "until": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                22,
+                23
+              ],
+              [
+                21,
+                22
+              ]
+            ],
+            "slot.21.eligible": [
+              false,
+              true
+            ],
+            "slot.21.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ],
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": [
+        {
+          "cross": "entry:3:r1:r2:1:s1",
+          "at": 3,
+          "recipient": "r2#1",
+          "effects": [
+            {
+              "key": "r3#1",
+              "at": 4,
+              "changes": {
+                "attempt": [
+                  "s3",
+                  "s2"
+                ],
+                "available": [
+                  [
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s3",
+                  "s2"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r2#1",
+                  "site": "s2",
+                  "branch": "original",
+                  "from": 3,
+                  "until": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                22,
+                23
+              ],
+              [
+                21,
+                22
+              ]
+            ],
+            "slot.21.eligible": [
+              false,
+              true
+            ],
+            "slot.21.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 3,
+        "fields": {
+          "uses.r2": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                23
+              ],
+              [
+                22,
+                23
+              ]
+            ],
+            "slot.22.eligible": [
+              false,
+              true
+            ],
+            "slot.22.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ],
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 3,
+        "fields": {
+          "uses.r2": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                23
+              ],
+              [
+                22,
+                23
+              ]
+            ],
+            "slot.22.eligible": [
+              false,
+              true
+            ],
+            "slot.22.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 7,
+        "fields": {
+          "uses.r4": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 3,
+        "fields": {
+          "uses.r2": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                22,
+                23
+              ],
+              [
+                21,
+                22
+              ]
+            ],
+            "slot.21.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "inputOnly",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 4,
+        "fields": {
+          "uses.r3": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "uses.m1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "slot.4.eligible": [
+              false,
+              true
+            ],
+            "slot.4.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ],
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": [
+        {
+          "cross": "entry:2:m1:r1:1:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r2#1",
+              "at": 3,
+              "changes": {
+                "attempt": [
+                  "s3",
+                  "s2"
+                ],
+                "available": [
+                  [
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s3",
+                  "s2"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s2",
+                  "branch": "original",
+                  "from": 2,
+                  "until": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "uses.m1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "slot.4.eligible": [
+              false,
+              true
+            ],
+            "slot.4.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                9
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.7.eligible": [
+              false,
+              true
+            ],
+            "slot.7.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ],
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 8,
+        "fields": {
+          "m1#2": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                9
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.7.eligible": [
+              false,
+              true
+            ],
+            "slot.7.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": {
+        "at": 8,
+        "fields": {
+          "m1#2": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 8,
+        "fields": {
+          "m1#2": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 6,
+        "fields": {
+          "uses.r3": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "slot.4.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "inputOnly",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 3,
+        "fields": {
+          "uses.r2": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "uses.m1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "slot.4.eligible": [
+              false,
+              true
+            ],
+            "slot.4.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ],
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "attempt": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              "s2",
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 8,
+        "fields": {
+          "r1#2": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": [
+        {
+          "cross": "entry:2:m1:r1:1:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r2#1",
+              "at": 3,
+              "changes": {
+                "attempt": [
+                  "s3",
+                  "s2"
+                ],
+                "available": [
+                  [
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s3",
+                  "s2"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s2",
+                  "branch": "original",
+                  "from": 2,
+                  "until": 5
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 1,
+        "fields": {
+          "uses.m1": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                4,
+                7
+              ]
+            ],
+            "slot.4.eligible": [
+              false,
+              true
+            ],
+            "slot.4.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "available": [
+              [
+                "s2",
+                "s3"
+              ],
+              [
+                "s1",
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": {
+        "at": 8,
+        "fields": {
+          "r1#2": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 8,
+        "fields": {
+          "r1#2": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                9
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.7.eligible": [
+              false,
+              true
+            ],
+            "slot.7.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ],
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ],
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "attempt": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "use": [
+              "s3",
+              "s2"
+            ]
+          }
+        }
+      },
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s2",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "public": [
+              [
+                9
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.7.eligible": [
+              false,
+              true
+            ],
+            "slot.7.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 3,
+        "fields": {
+          "r2#1": {
+            "available": [
+              [
+                "s3"
+              ],
+              [
+                "s2",
+                "s3"
+              ]
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "sameBoundary",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s1",
+            null
+          ],
+          "uses.r2": [
+            null,
+            "s1"
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                2,
+                7
+              ]
+            ],
+            "slot.2.eligible": [
+              false,
+              true
+            ],
+            "slot.2.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ],
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "attempt": [
+              "s3",
+              "s1"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "decisionEarlier",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            "s1",
+            null
+          ],
+          "uses.r2": [
+            null,
+            "s1"
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                7,
+                9
+              ],
+              [
+                2,
+                7
+              ]
+            ],
+            "slot.2.eligible": [
+              false,
+              true
+            ],
+            "slot.2.free": [
+              0,
+              1
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ],
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r2#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "decisionEarlier",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 4,
+        "fields": {
+          "uses.r3": [
+            "s3",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r2": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": null,
+      "input": null,
+      "decision": null,
+      "attempt": null,
+      "use": null,
+      "outcome": null,
+      "order": "neither",
+      "downstream": []
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            null,
+            "s1"
+          ],
+          "uses.r2": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                2,
+                7
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.2.eligible": [
+              true,
+              false
+            ],
+            "slot.2.free": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ],
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "attempt": [
+              "s1",
+              "s3"
+            ]
+          }
+        }
+      },
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "decisionEarlier",
+      "downstream": [
+        {
+          "cross": "competition:2:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r3#1",
+              "at": 4,
+              "changes": {
+                "attempt": [
+                  "s1",
+                  "s3"
+                ],
+                "available": [
+                  [
+                    "s1",
+                    "s2",
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "use": [
+                  "s1",
+                  "s3"
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s1",
+                  "branch": "free",
+                  "from": 2,
+                  "until": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "physical": {
+        "at": 2,
+        "fields": {
+          "uses.r1": [
+            null,
+            "s1"
+          ],
+          "uses.r2": [
+            "s1",
+            null
+          ]
+        }
+      },
+      "input": {
+        "at": 4,
+        "fields": {
+          "r3#1": {
+            "public": [
+              [
+                2,
+                7
+              ],
+              [
+                7,
+                9
+              ]
+            ],
+            "slot.2.eligible": [
+              true,
+              false
+            ],
+            "slot.2.free": [
+              1,
+              0
+            ]
+          }
+        }
+      },
+      "decision": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ],
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "attempt": null,
+      "use": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "use": [
+              null,
+              "s1"
+            ]
+          }
+        }
+      },
+      "outcome": {
+        "at": 2,
+        "fields": {
+          "r1#1": {
+            "outcome": [
+              "contested",
+              "used"
+            ]
+          }
+        }
+      },
+      "order": "decisionEarlier",
+      "downstream": [
+        {
+          "cross": "competition:2:s1",
+          "at": 2,
+          "recipient": "r1#1",
+          "effects": [
+            {
+              "key": "r3#1",
+              "at": 4,
+              "changes": {
+                "available": [
+                  [
+                    "s1",
+                    "s2",
+                    "s3"
+                  ],
+                  [
+                    "s2",
+                    "s3"
+                  ]
+                ],
+                "outcome": [
+                  "used",
+                  "blocked"
+                ],
+                "use": [
+                  "s1",
+                  null
+                ]
+              },
+              "through": [
+                {
+                  "source": "r1#1",
+                  "site": "s1",
+                  "branch": "fixed",
+                  "from": 2,
+                  "until": 6
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}
