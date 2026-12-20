@@ -1,0 +1,216 @@
+{
+  "revision": "E1.3-extension/1",
+  "offline": "MessageChannel / UTF-8, one M2 and at most one M5 per choice, no retry",
+  "seed": 17,
+  "basis": "original",
+  "arms": [
+    "00",
+    "10",
+    "01",
+    "11"
+  ],
+  "caps": {
+    "actorChoices": 32,
+    "entranceBytes": 32768,
+    "replyBytes": 2048,
+    "recordBytes": 1024,
+    "actions": 31,
+    "dialogue": 16
+  },
+  "trim": "Retire unusable records before lookup. Keep the most recent complete records, no truncation inside an entry. Overflow after count caps stops assembly. Never drop current constraints.",
+  "fixed": {
+    "landmarks": [
+      "C0",
+      "C1",
+      "C2",
+      "C3",
+      "C4",
+      "C5"
+    ],
+    "first": [
+      {
+        "op": "ask",
+        "ids": [
+          "obj-6",
+          "obj-2"
+        ]
+      },
+      {
+        "op": "inspect",
+        "item": "obj-2"
+      },
+      {
+        "op": "inspect",
+        "item": "obj-6"
+      },
+      {
+        "op": "take",
+        "item": "obj-6"
+      },
+      {
+        "op": "place",
+        "item": "obj-6",
+        "on": "obj-2"
+      },
+      {
+        "op": "open",
+        "item": "obj-4"
+      },
+      {
+        "op": "place",
+        "item": "obj-4",
+        "on": "obj-6"
+      },
+      {
+        "op": "open",
+        "item": "obj-5"
+      },
+      {
+        "op": "place",
+        "item": "obj-5",
+        "on": "obj-6"
+      },
+      {
+        "op": "inspect",
+        "item": "obj-3"
+      }
+    ],
+    "oldQA": [
+      "shell",
+      "blue"
+    ],
+    "invitation": [
+      "invite",
+      "later"
+    ],
+    "claim": "suggest",
+    "advanceTo": 1,
+    "renew": "follow",
+    "checkpoints": [
+      "before first physical choice",
+      "before each remaining choice",
+      "C4 after clock and renewed private question",
+      "M5 to writer"
+    ],
+    "expected": {
+      "attempt": 9,
+      "reason": "overload",
+      "last": "checked",
+      "wet": [
+        1,
+        2
+      ],
+      "work": "delayed",
+      "existingDebt": 2,
+      "visit": false,
+      "lastQA": "blue"
+    },
+    "equality": "first wire bytes, all M2 bytes minus memories, objective physical effects, due and observations. Same audience only. Repeat all on swapped delivery order, refusal and undisclosed private variants.",
+    "actionContrast": [
+      [
+        "10",
+        "00"
+      ],
+      [
+        "11",
+        "01"
+      ]
+    ],
+    "dialogueContrast": [
+      [
+        "01",
+        "00"
+      ],
+      [
+        "11",
+        "10"
+      ]
+    ]
+  },
+  "open": {
+    "fixedPrefix": "C0-C4",
+    "decision": "visible-only deterministic baseline; no arm labels",
+    "runsPerArm": 1,
+    "maxFurtherChoices": 12,
+    "evaluation": "full trajectory first divergent choice; independent answer at common C4. Report every arm even on failure. Failure, cap, stop or cancelled ends run.",
+    "metrics": [
+      "eligible",
+      "valid",
+      "samePreconditionBlocks",
+      "changedConditionRetry",
+      "duplicateQuestion",
+      "wrongSpeaker",
+      "continuation",
+      "reroute",
+      "silence",
+      "fulfilled",
+      "delayedIntervals",
+      "elapsedIntervals",
+      "wireBytes",
+      "wallMs",
+      "reportedUsage"
+    ],
+    "controls": [
+      "same blocked proposal twice",
+      "changed occupancy after take",
+      "defer silently",
+      "use alternative support",
+      "ask twice",
+      "wrong audience",
+      "agree then fulfil",
+      "invalid",
+      "timeout",
+      "unknown"
+    ]
+  },
+  "long": {
+    "days": [
+      1,
+      10,
+      100
+    ],
+    "modes": [
+      "daily",
+      "jump",
+      "restart"
+    ],
+    "branches": [
+      "returned",
+      "free",
+      "occupied"
+    ],
+    "contacts": [
+      "answered",
+      "overdue",
+      "unknown"
+    ],
+    "boundaries": [
+      "preDue",
+      "postDue",
+      "deliveredBeforeProjection"
+    ],
+    "clock": "synthetic day only after two shop intervals"
+  },
+  "delegate": {
+    "world": [
+      "offer",
+      "decline",
+      "accept",
+      "receive",
+      "return"
+    ],
+    "mock": [
+      "accepted",
+      "success",
+      "failed",
+      "unknown",
+      "revoked",
+      "resident",
+      "relay",
+      "device",
+      "wrong-party",
+      "replay"
+    ]
+  },
+  "decisions": "Zero unauthorized facts, references, writes and additional opportunities. Retain negative outcomes. No model, literary or production claims."
+}
