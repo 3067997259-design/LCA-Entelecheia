@@ -55,7 +55,7 @@ async function workCase({actor='t',route='direct',request='original',restore,rev
   const deliver=()=>trace.push(sender.deliver({id:task.id,recipient}));
   if(send) deliver();
   if(proof) {
-    const evidence={id:task.id,recipient,channel:'bound-result',status:proof};
+    const evidence={id:task.id,recipient,channel:'bound-result',status:proof,binding:cell.receiptRef()};
     trace.push(cell.prove(evidence));
     if(repeat) trace.push(cell.prove(evidence));
   }

@@ -15,10 +15,10 @@ function projectExchange(mail,who,peer,continuation,{label,display}={}) {
   const items=[];
   for (const e of pair) {
     if (!(e.address.from===who ? e.stage==='sent' : e.stage==='read')) continue;
-    const d=sent.find(x=>x.address.id===e.address.id);
+    const d=sent.find(x=>same(x.address,e.address));
     if (d) items.push(d);
   }
-  const allowed=items.filter(m=>m.address.id!==active.id).slice(-plan.caps.dialogue);
+  const allowed=items.filter(m=>m.address.to!==who || m.address.id!==active.id).slice(-plan.caps.dialogue);
   const key = row=>{
     const n=allowed.indexOf(row);
     return n<0?null:'r'+(n+1);
@@ -30,7 +30,7 @@ function projectExchange(mail,who,peer,continuation,{label,display}={}) {
     const from=d.address.from;
     const kind=vocabulary[d.data.act][0];
     return {source:key(d),speaker:from,audience:d.address.to,kind,
-      mode:from===who?'sent':'read',replyTo:key(allowed.find(x=>x.address.id===d.data.reply)),
+      mode:from===who?'sent':'read',replyTo:key(allowed.find(x=>x.address.to===from && x.address.id===d.data.reply)),
       topic:display?.[kind] || vocabulary[d.data.act][1]};
   });
   return pack({current,recent});

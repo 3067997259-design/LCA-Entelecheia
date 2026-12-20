@@ -51,7 +51,7 @@ class Study {
     this.#arm = arm;
     this.#self = freeze({ name, appearance:'背着画袋', habit:'想先自己试，怕耽误别人的工作。', busy });
     this.#j = shop.open(config,branch);
-    this.#mail = new Mail({ branch,book });
+    this.#mail = new Mail({ branch,book },()=>this.#j.state().time);
     if (contact) this.#mail.meet('q','t','prior-meeting');
     if (writer) this.#mail.meet('q','w','prior-cross-page-contact');
   }
@@ -129,6 +129,12 @@ class Study {
     must(same(s.snapshot(),snapshot),'replay');
     return s;
   }
+  // Stable self constraints also back the day-level view after departure.
+  identity() {
+    const {name,appearance,habit}=this.#self;
+    return freeze({name,appearance,habit,reason:'画稿需要参考两册书'});
+  }
+  #obligations() { return this.mail.peers('q').flatMap(p=>this.mail.commitments('q',p)); }
   #m2(peer,wake,cap) {
     must(!this.end, 'closed');
     must(['shop','private','receipt','clock'].includes(wake), 'wake');
@@ -137,13 +143,15 @@ class Study {
     if (wake==='private') must(focus, 'address');
     // Deliberately omit the mutually exclusive original blind.task.
     const { task,goal,actor,verbs,guide,recent,declined,...environment } = this.#view();
+    const {reason,...self}=this.identity();
+    const last=this.#choices.findLast(c=>c.proposal.kind==='physical')?.round;
     const body = {
       task:'M2', instruction:instructions.M2,
-      self:{ name:this.#self.name, appearance:this.#self.appearance, habit:this.#self.habit },
-      now:{ goal, reason:'画稿需要参考两册书', place:'画材店',
+      self,
+      now:{ goal, reason, place:'画材店',
         ...(this.#self.busy ? { privatePlan:'整理个人画稿，下午不能出门' } : {}),
-        obligations:this.mail.peers('q').flatMap(p=>this.mail.commitments('q',p)) },
-      environment, experience:{ recent, declined },
+        obligations:this.#obligations() },
+      environment, experience:{ recent:this.#retired.has(last)?null:recent, declined },
       contact:{ peer, incoming:focus?.current || null, pending:focus?.pending || [] },
       wake, options:{ verbs, guide, speech:focus?.options || [], waitOrDecline:true }, tools:[]
     };
@@ -151,17 +159,22 @@ class Study {
     if (this.#arm[0]==='1' && memory.length) body.actionMemory = capped(memory,plan.caps.actions);
     const dialogue = this.mail.historyFor('q',peer);
     if (this.#arm[1]==='1' && dialogue.length) body.dialogueMemory = capped(dialogue,plan.caps.dialogue);
-    return { input:pack(body,cap), focus };
+    return { input:pack(body,cap), focus, last };
   }
   begin({ peer=null, wake='shop', cap } = {}) {
-    const {input,focus} = this.#m2(peer,wake,cap);
+    const {input,focus,last} = this.#m2(peer,wake,cap);
+    const sources=()=>[this.mail.obligationSources('q'),
+      this.mail.references('q',peer,input.dialogueMemory?.length || 0)];
+    const boundSources=sources();
     const position = () => [this.#j.head,this.mail.length,this.#retired.size];
     const basis = { peer,wake,start:position() };
     let finish;
     const round = this.count+1, generation = this.#generation;
     const valid = () => {
       must(!this.end && generation===this.#generation && this.count+1===round, 'stale');
-      if (focus) must(same(focus,this.mail.focus('q',peer)), 'stale');
+      if (peer) must(same(focus,this.mail.focus('q',peer)), 'stale');
+      must(same(boundSources,sources()) && same(input.now.obligations,this.#obligations()),'stale');
+      if (input.experience.recent && last) must(!this.#retired.has(last),'stale');
       // The source of any provided memory must still be available. Reading more from
       // another conversation cannot invalidate this pair's reply.
       if (input.dialogueMemory) must(same(capped(this.mail.historyFor('q',peer),plan.caps.dialogue),input.dialogueMemory),'stale');

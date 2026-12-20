@@ -6,6 +6,7 @@ const { Study }=require('./study.cjs');
 // mutation, or accumulation from a quotation of an earlier encounter.
 class Conduct {
   #evidence=new Map();
+  #origin=new Map();
   #persona=freeze({name:'晴汐', preference:'倾向先自己试'});
   #events=[];
   observe(day,snapshot) {
@@ -18,15 +19,18 @@ class Conduct {
     const ask=history.find(r=>r.cmd.actor==='q' && r.cmd.action.op==='ask' && r.effect.reason==='asked');
     const alternative=history.find(r=>r.cmd.actor==='q' && r.cmd.action.op==='place' && r.effect.reason==='placed');
     if (!ask && !alternative) return null;
-    const prior=[...this.#evidence.values()].find(r=>r.instance===digest(history));
-    if (prior) return prior.source;
-    const source=scope.book+'-'+scope.branch+'-encounter-'+day;
     const used=ask || alternative;
+    // Only the causal prefix through the observed act belongs to its identity.
+    // Neither a retelling nor a later choice can change its provenance.
+    const origin=digest([scope,used.cmd.id,history.slice(0,used.seq)]);
+    if(this.#origin.has(origin)) return this.#origin.get(origin);
+    const source=scope.book+'-'+scope.branch+'-encounter-'+day;
     const entry=freeze({source,day,attempt:used.seq,mode:'own-action',instance:digest(history),
       fact:ask?'asked':'self-arranged',effect:used.effect.reason});
     const existing=this.#evidence.get(source);
     if(existing) must(same(existing,entry),'source-conflict');
     else {
+      this.#origin.set(origin,source);
       this.#evidence.set(source,entry);
       this.#events.push(entry);
     }

@@ -4,9 +4,9 @@ const { fixture, turn, input, through, physical, say, targets }=require('./fixtu
 const { plan,must,same }=require('./foundation.cjs');
 const { Days,command }=require('./seasons.cjs');
 
-async function depart(branch,arm='11',{appointment=false}={}) {
+async function depart(branch,arm='11',{appointment=false,name}={}) {
   must(plan.long.branches.includes(branch),'branch');
-  const s=await fixture({arm,branch});
+  const s=await fixture({arm,branch,name});
   const prior=s.summary();
   input(s.mail,'t','q','reply-deadline','invite',{time:1});
   const p=(await turn(s,say('promise'),'t')).address;

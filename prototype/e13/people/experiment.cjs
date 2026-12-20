@@ -66,7 +66,7 @@ function printable(study) {
     ...(proposal.act?{act:proposal.act}:{}), ...(basis.peer?{peer:basis.peer}:{}),
     status:effect.status,...(effect.reason?{reason:effect.reason}:{}),
     ...(effect.status==='draft'?{delivery:study.mail.history().some(e=>e.stage==='ack' &&
-      e.address.to===basis.peer && e.address.id==='reply-'+round)?'read-confirmed':'unconfirmed'}:{}),
+      e.address.from==='q' && e.address.to===basis.peer && e.address.id==='reply-'+round)?'read-confirmed':'unconfirmed'}:{}),
     ...(effect.keeper?{keeper:effect.keeper}:{})
   }));
 }

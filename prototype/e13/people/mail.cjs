@@ -32,6 +32,10 @@ const replies = freeze({
 });
 const actors = ['q', 't', 'w'];
 const pair = (x,y) => [x,y].sort().join('-');
+const reference = (from,to,id) => JSON.stringify([from,to,id]);
+// Each of three pairs has room for 170 complete records incl. uncertainty and
+// withdrawal (8 events), plus a meeting. The whole replay remains below 4096.
+const rowsPerPair = Math.floor((4096 - 3) / (3 * 8));
 const related = (row, who, peer) => pair(row.from, row.to) === pair(who, peer);
 const steps = freeze(['draft', 'accepted', 'sent', 'delivered', 'read', 'ack']);
 const has = (row, stage) => own(row.at, stage);
@@ -43,17 +47,27 @@ class Mail {
   #rows = new Map();
   #lag = new Set();
   #scope;
-  constructor({ book = 'synthetic-shop', branch = 'trial' } = {}) {
+  #clock;
+  #addresses = new WeakSet();
+  #counts = new Map();
+  #answered = new Set();
+  constructor({ book = 'synthetic-shop', branch = 'trial' } = {},clock=null) {
+    must(clock===null || typeof clock==='function','clock');
+    this.#clock=clock;
     must(token(book) && token(branch), 'scope');
     this.#scope = freeze({ book, branch });
   }
   get scope() { return this.#scope; }
-  history() { return copy(this.#events); } // internal audit only
+  // These are trusted, instance-local addresses. The JSON audit record carries
+  // no authority on another instance. Only the host rebinds after replay.
+  history() {
+    return this.#events.map(e=>e.address?{...copy(e),address:this.address(e.address.from,e.address.to,e.address.id)}:copy(e));
+  }
   snapshot() { return { scope: this.scope, events: this.history() }; }
   static restore(snapshot) {
     exact(snapshot, ['scope', 'events']);
     const m = new Mail(snapshot.scope);
-    must(same(m.scope, snapshot.scope) && Array.isArray(snapshot.events), 'scope');
+    must(same(m.scope, snapshot.scope) && Array.isArray(snapshot.events) && snapshot.events.length<=4096, 'scope');
     for (const event of snapshot.events) m.apply(event);
     must(same(m.history(), snapshot.events), 'replay');
     return m;
@@ -61,8 +75,16 @@ class Mail {
   get length() { return this.#events.length; }
   apply(event) {
     if (event.kind === 'met') this.meet(event.a, event.b, event.evidence);
-    else if (event.kind === 'draft') this.draft(event.address, event.data);
-    else this.prove(event.address, event.stage, event.time);
+    else {
+      const a=event.address;
+      const address=this.address(a.from,a.to,a.id);
+      must(same(address,a),'address');
+      if(event.kind==='draft') this.draft(address,event.data);
+      else {
+        must(event.kind==='proof','replay');
+        this.prove(address,event.stage,event.time);
+      }
+    }
   }
   meet(a,b,evidence) {
     must(actors.includes(a) && actors.includes(b) && a !== b && token(evidence), 'contact');
@@ -78,11 +100,13 @@ class Mail {
   peers(a) { return actors.filter(b => this.connected(a,b)); }
   address(from,to,id) {
     must(this.connected(from,to) && token(id), 'address');
-    return freeze({ ...this.scope, channel:'private', from, to, id, version:1 });
+    const result=freeze({ ...this.scope, channel:'private', from, to, id, version:1 });
+    this.#addresses.add(result);
+    return result;
   }
   #check(address) {
-    must(address && same(this.address(address.from, address.to, address.id), address), 'address');
-    const row = this.#rows.get(address.id);
+    must(this.#addresses.has(address), 'address');
+    const row = this.#rows.get(reference(address.from,address.to,address.id));
     if (row) must(same(row.address, address), 'address');
     return row;
   }
@@ -94,7 +118,8 @@ class Mail {
       if (!source || seen.has(source)) continue;
       if (has(source, 'withdrawn')) return false;
       seen.add(source);
-      pending.push(this.#rows.get(source.data.reply), this.#rows.get(source.basis));
+      if(source.data.reply) pending.push(this.#rows.get(reference(source.to,source.from,source.data.reply)));
+      if(source.basis) pending.push(this.#rows.get(reference(source.from,source.to,source.basis)));
     }
     return true;
   }
@@ -102,6 +127,7 @@ class Mail {
     const old = this.#check(address);
     exact(data, ['act', 'reply', 'time']);
     must(own(vocabulary, data.act) && natural(data.time), 'speech');
+    must(!this.#clock || data.time<=this.#clock(),'future');
     if (old) {
       must(this.#usable(old), 'retired');
       must(same(old.data, data), 'id-conflict');
@@ -109,19 +135,24 @@ class Mail {
     }
     const { from, to } = address;
     if (data.reply !== null) {
-      const source = this.#rows.get(data.reply);
+      must(token(data.reply),'reply-source');
+      const source = this.#rows.get(reference(to,from,data.reply));
       must(source && this.#usable(source) && source.to === from && source.from === to &&
            has(source,'read') && source.at.read <= data.time, 'reply-source');
       const legal = this.#options(source, from, to);
       must(legal.includes(data.act), 'speech');
+      must(!this.#answered.has(reference(from,to,data.reply)),'answered');
     } else {
       must(['shell','follow','invite','suggest','other','note','propose','request','report'].includes(data.act), 'speech');
     }
     const basis = data.act === 'confirm' ? this.#visible(from,to)
       .findLast(r=>r.from===from && r.data.act==='blue' && r.at.sent<=data.time)?.address.id : null;
     must(data.act !== 'confirm' || basis, 'speech-basis');
+    const channel=pair(from,to), count=this.#counts.get(channel) || 0;
+    must(count<rowsPerPair,'limit');
     const event = freeze(copy({ kind:'draft', address, data }));
-    this.#rows.set(address.id, { address:event.address, data:event.data, from,to,basis, at:{ draft:data.time } });
+    this.#counts.set(channel,count+1);
+    this.#rows.set(reference(from,to,address.id), { address:event.address, data:event.data, from,to,basis, at:{ draft:data.time } });
     this.#events.push(event);
     return this.status(address);
   }
@@ -129,7 +160,8 @@ class Mail {
   // a second copy, become 'read', or turn into a refusal through a timeout.
   prove(address,stage,time,{lag=false} = {}) {
     const row = this.#check(address);
-    must(row && natural(time), 'address');
+    must(row && natural(time) && typeof lag==='boolean','address');
+    must(!this.#clock || time<=this.#clock(),'future');
     if (has(row,stage)) {
       must(row.at[stage] === time, 'stage-conflict');
       if (stage !== 'withdrawn') must(this.#usable(row), 'retired');
@@ -141,6 +173,12 @@ class Mail {
     must(time >= Math.max(...Object.values(row.at)), 'order');
     must(stage === 'withdrawn' || (stage === 'unknown' && current === 2) ||
       (typeof stage === 'string' && stage === next), 'order');
+    if(row.data.reply && (stage==='sent' || stage==='accepted')) {
+      const key=reference(row.from,row.to,row.data.reply);
+      must(!this.#answered.has(key),'answered');
+      // A withdrawal retires the evidence but never reallocates a used turn.
+      if(stage==='sent') this.#answered.add(key);
+    }
     row.at[stage] = time;
     if (stage === 'read') row.readIndex = this.#events.length;
     if (stage === 'sent') row.sentIndex = this.#events.length;
@@ -174,8 +212,7 @@ class Mail {
   focus(who,peer) {
     if (!peer) return null;
     const rows = this.#visible(who,peer);
-    const answered = new Set(rows.filter(r=>r.from===who).map(r=>r.data.reply));
-    const incoming = rows.filter(r=>r.to===who && !answered.has(r.address.id));
+    const incoming = rows.filter(r=>r.to===who && !this.#answered.has(reference(who,peer,r.address.id)));
     const row = incoming.at(-1);
     if (!row) return null;
     return freeze({ id:row.address.id,
@@ -189,7 +226,7 @@ class Mail {
     const rows = this.#visible(who,peer);
     const active = this.focus(who,peer)?.id;
     return rows.flatMap((row,index) => {
-      if (row.address.id === active) return [];
+      if (row.to===who && row.address.id === active) return [];
       const mode = sequence(row,who);
       const version = 1;
       return [{ source:'m'+(index+1), version, time:row.at[mode], channel:'private',
@@ -197,6 +234,19 @@ class Mail {
         topic:vocabulary[row.data.act][1], confidence:mode==='read'?'statement-only':'own-act',
         ...(mode==='sent' && has(row,'ack') ? {receipt:'read', receiptTime:row.at.ack} : {}) }];
     });
+  }
+  // Pair-local m1, m2 ... are scoped to a single packed request. The closure
+  // retains the actual source identities, including sources from other pairs.
+  references(who,peer,historyLength) {
+    if(!peer) return [];
+    const rows=this.#visible(who,peer);
+    const pending=rows.filter(r=>r.to===who && !this.#answered.has(reference(who,peer,r.address.id)));
+    const past=historyLength?rows.filter(r=>r!==pending.at(-1)).slice(-historyLength):[];
+    return [...pending,...past].map(r=>r.address);
+  }
+  obligationSources(who) {
+    return this.peers(who).flatMap(peer=>this.#visible(who,peer)
+      .filter(r=>['promise','accept'].includes(r.data.act)).map(r=>r.address));
   }
   commitments(who,peer) {
     if (!peer) return [];
@@ -211,7 +261,7 @@ class Mail {
     });
   }
   truth() { // internal, no topics or raw lines; no actor path calls this
-    return [...this.#rows.values()].filter(r=>has(r,'read') && ['promise','accept'].includes(r.data.act))
+    return [...this.#rows.values()].filter(r=>this.#usable(r) && has(r,'read') && ['promise','accept'].includes(r.data.act))
       .map(r=>({ by:r.from, to:r.to, kind:r.data.act==='promise'?'notify':'meet', at:r.at.read, id:r.address.id }));
   }
 }

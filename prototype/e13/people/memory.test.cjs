@@ -99,7 +99,13 @@ test('私人标记、听众范围与来源退出，包括派生话语、动作�
   assert.notEqual(recovered.mail.focus('t','q')?.current.act,'confirm');
   const sanitized=recovered.begin({peer:'t'}).input;
   assert.doesNotMatch(JSON.stringify(sanitized),/private-|贝壳的颜色|浅蓝色|overload/);
-  assert.equal(sanitized.contact.incoming.act,'follow');
+  assert.equal(sanitized.contact.incoming,null);
+  assert.throws(()=>recovered.begin({peer:'t',wake:'private'}),/address/);
+  assert.equal(recovered.count,study.count);
+  // Revoking a dependent reply cannot re-open its consumed input. A genuine
+  // follow-up remains admissible and cannot recover the revoked answer.
+  input(recovered.mail,'t','q','later-follow','follow',{time:1});
+  assert.equal(recovered.begin({peer:'t'}).input.contact.incoming.act,'follow');
   assert.throws(()=>recovered.begin({peer:'t'}).submit('{"kind":"say","act":"confirm"}'),/basis/);
 });
 test('有效义务独立保留，信息按完整条目截取，超预算停止而不移除当前约束',async()=>{

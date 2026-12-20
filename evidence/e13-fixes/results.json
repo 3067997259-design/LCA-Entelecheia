@@ -1,0 +1,409 @@
+{
+  "revision": "E1.3-2..5/offline-2",
+  "historical": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+  "purpose": "synthetic-offline-recheck",
+  "externalCalls": 0,
+  "usage": null,
+  "seed": 17,
+  "comparisons": [
+    {
+      "stage": 2,
+      "registered": "4bb710373b6f13f6f7925015093f8ddcd95965b12ea273a65278ee9284521606",
+      "replayed": "4bb710373b6f13f6f7925015093f8ddcd95965b12ea273a65278ee9284521606"
+    },
+    {
+      "stage": 3,
+      "registered": "009d5cfe5cc5741a63ff90911f263d146fd6e36c84d4814af8f18dcc7e8ac821",
+      "replayed": "009d5cfe5cc5741a63ff90911f263d146fd6e36c84d4814af8f18dcc7e8ac821",
+      "wallMs": {
+        "10": 24.871,
+        "11": 24.8,
+        "00": 31.332,
+        "01": 27.709
+      }
+    },
+    {
+      "stage": 4,
+      "registered": "af006ac172a8a59c6b3b640605323055e8c427d3147ec15af9cdd0fd9308973a",
+      "replayed": "af006ac172a8a59c6b3b640605323055e8c427d3147ec15af9cdd0fd9308973a"
+    },
+    {
+      "stage": 5,
+      "registered": "d7711ab97610e958a67a67843da21c5a07e2b574473f83ba14ad93478405f86b",
+      "replayed": "d7711ab97610e958a67a67843da21c5a07e2b574473f83ba14ad93478405f86b"
+    }
+  ],
+  "originalFailures": 24,
+  "remaining": 0,
+  "after": [
+    {
+      "id": "same-ask",
+      "stimulus": "ask, observe, inspect, observe",
+      "expected": {
+        "independent": 1,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 1,
+        "status": "insufficient"
+      },
+      "pass": true
+    },
+    {
+      "id": "withdrawn-promises",
+      "stimulus": "withdraw both before day clock",
+      "expected": {
+        "known": 0,
+        "active": 0,
+        "due": 10,
+        "reply": "none",
+        "appointments": "none"
+      },
+      "actual": {
+        "known": 0,
+        "active": 0,
+        "due": 10,
+        "reply": "none",
+        "appointments": "none"
+      },
+      "pass": true
+    },
+    {
+      "id": "future",
+      "stimulus": "interval 0, incoming at 5",
+      "expected": {
+        "denied": true,
+        "added": 0,
+        "visible": false
+      },
+      "actual": {
+        "denied": true,
+        "added": 0,
+        "visible": false
+      },
+      "pass": true
+    },
+    {
+      "id": "clock-ack",
+      "stimulus": "interval 0, read receipt at 7",
+      "expected": {
+        "denied": true,
+        "identical": true
+      },
+      "actual": {
+        "denied": true,
+        "identical": true
+      },
+      "pass": true
+    },
+    {
+      "id": "expired-obligation",
+      "stimulus": "w obligation withdrawn during t decision",
+      "expected": {
+        "before": 1,
+        "after": 0,
+        "denied": true,
+        "choices": 1
+      },
+      "actual": {
+        "before": 1,
+        "after": 0,
+        "denied": true,
+        "choices": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "hidden-collision",
+      "stimulus": "w→t uses q→t local reply number",
+      "expected": {
+        "wireEqual": true,
+        "base": "draft",
+        "variant": "draft",
+        "count": 1
+      },
+      "actual": {
+        "wireEqual": true,
+        "base": "draft",
+        "variant": "draft",
+        "count": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "retired-action",
+      "stimulus": "retire last physical receipt and reopen",
+      "expected": {
+        "inRecent": false,
+        "inMemory": false
+      },
+      "actual": {
+        "inRecent": false,
+        "inMemory": false
+      },
+      "pass": true
+    },
+    {
+      "id": "load-epoch",
+      "stimulus": "submit prior instance address to reloaded mail",
+      "expected": {
+        "denied": true,
+        "visible": false
+      },
+      "actual": {
+        "denied": true,
+        "visible": false
+      },
+      "pass": true
+    },
+    {
+      "id": "hidden-load",
+      "stimulus": "683 attempted w→t messages, save, reload, t→q still accepted",
+      "expected": {
+        "sameView": true,
+        "equivalent": true,
+        "isolated": true,
+        "bounded": true
+      },
+      "actual": {
+        "sameView": true,
+        "equivalent": true,
+        "isolated": true,
+        "bounded": true
+      },
+      "pass": true
+    },
+    {
+      "id": "work-proof",
+      "stimulus": "same job, different materials, replay a receipt to b",
+      "expected": {
+        "different": true,
+        "accepted": true,
+        "denied": true,
+        "receivedB": false
+      },
+      "actual": {
+        "different": true,
+        "accepted": true,
+        "denied": true,
+        "receivedB": false
+      },
+      "pass": true
+    },
+    {
+      "id": "altered-proof",
+      "stimulus": "unknown changed to confirmed in checkpoint",
+      "expected": {
+        "denied": true
+      },
+      "actual": {
+        "denied": true
+      },
+      "pass": true
+    },
+    {
+      "id": "prior-lease",
+      "stimulus": "restore and try both old and new instances",
+      "expected": {
+        "loaded": true,
+        "old": true,
+        "delivery": true,
+        "calls": 0
+      },
+      "actual": {
+        "loaded": true,
+        "old": true,
+        "delivery": true,
+        "calls": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "invalid-read",
+      "stimulus": "non-boolean read evidence on request and answer",
+      "expected": {
+        "denied": true,
+        "holder": "t",
+        "returned": false
+      },
+      "actual": {
+        "denied": true,
+        "holder": "t",
+        "returned": false
+      },
+      "pass": true
+    },
+    {
+      "id": "resurrected-position",
+      "stimulus": "second meet after return",
+      "expected": {
+        "status": "blocked",
+        "unchanged": true
+      },
+      "actual": {
+        "status": "blocked",
+        "unchanged": true
+      },
+      "pass": true
+    },
+    {
+      "id": "early-return",
+      "stimulus": "day 1 return, day 10 revisit",
+      "expected": {
+        "next": null,
+        "level": "P1",
+        "day10": 0
+      },
+      "actual": {
+        "next": null,
+        "level": "P1",
+        "day10": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "late-unread",
+      "stimulus": "day 1 unread, day 2 actual read",
+      "expected": {
+        "preserved": true,
+        "now": "confirmed-late",
+        "readByT": 2
+      },
+      "actual": {
+        "preserved": true,
+        "now": "confirmed-late",
+        "readByT": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "late-unknown",
+      "stimulus": "day 1 unknown, day 2 actual read",
+      "expected": {
+        "preserved": true,
+        "now": "confirmed-late",
+        "readByT": 2
+      },
+      "actual": {
+        "preserved": true,
+        "now": "confirmed-late",
+        "readByT": 2
+      },
+      "pass": true
+    },
+    {
+      "id": "idle-after-meeting",
+      "stimulus": "important encounter day 10, release and wait until day 100",
+      "expected": {
+        "next": null,
+        "level": "P1",
+        "actions": 0
+      },
+      "actual": {
+        "next": null,
+        "level": "P1",
+        "actions": 0
+      },
+      "pass": true
+    },
+    {
+      "id": "double-notify",
+      "stimulus": "two drafts for one invite, dispatch both",
+      "expected": {
+        "denied": true,
+        "active": 1,
+        "visible": 1
+      },
+      "actual": {
+        "denied": true,
+        "active": 1,
+        "visible": 1
+      },
+      "pass": true
+    },
+    {
+      "id": "retracted-answer",
+      "stimulus": "withdraw already sent reply and restore",
+      "expected": {
+        "hasFocus": false
+      },
+      "actual": {
+        "hasFocus": false
+      },
+      "pass": true
+    },
+    {
+      "id": "same-person",
+      "stimulus": "P2 self after reopening",
+      "expected": {
+        "correctName": true,
+        "reason": true,
+        "borrowerOnly": true
+      },
+      "actual": {
+        "correctName": true,
+        "reason": true,
+        "borrowerOnly": true
+      },
+      "pass": true
+    },
+    {
+      "id": "precision",
+      "stimulus": "non-boolean important flag",
+      "expected": {
+        "denied": true,
+        "level": "P2"
+      },
+      "actual": {
+        "denied": true,
+        "level": "P2"
+      },
+      "pass": true
+    },
+    {
+      "id": "reserved-id",
+      "stimulus": "invalid or reserved reunion id then day 10",
+      "expected": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "actual": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "pass": true
+    },
+    {
+      "id": "long-id",
+      "stimulus": "invalid or reserved reunion id then day 10",
+      "expected": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "actual": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "pass": true
+    },
+    {
+      "id": "prior-focus",
+      "stimulus": "invalid or reserved reunion id then day 10",
+      "expected": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "actual": {
+        "denied": true,
+        "unchanged": true,
+        "blockedClock": false
+      },
+      "pass": true
+    }
+  ]
+}

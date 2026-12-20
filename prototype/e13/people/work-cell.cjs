@@ -4,6 +4,11 @@
 // change the bound addressee or recover authority from a saved receipt.
 const { freeze,copy,must,same,digest,exact,token }=require('./foundation.cjs');
 const { localCall }=require('./local-call.cjs');
+const { randomUUID }=require('node:crypto');
+// Synthetic host only. A pending save is compared to an independent in-memory
+// anchor and consumed on takeover. No grant is serialized. A destroyed process
+// without an anchor cannot authenticate a checkpoint and fails closed.
+const anchors=new Map();
 
 const assignment=freeze({id:'job-a',version:1,pages:['p1','p2'],purpose:'two-page-count'});
 const access=freeze({source:'owner',route:'direct',trustee:'t',recipient:'writer',revision:1});
@@ -50,6 +55,8 @@ const simulate=payload=>({sum:payload.pages.reduce((total,page)=>total+page.stoc
 
 class WorkCell {
   #epoch=1;
+  #instance=randomUUID();
+  #lease={active:true};
   #authorized=false;
   #materials;
   #state=freeze(fresh());
@@ -60,15 +67,17 @@ class WorkCell {
     this.#materials=materials(variant);
   }
   #record(event,result=null) {
+    must(this.#lease.active,'generation');
     const row=freeze(copy({event,result}));
     const state=reduce(this.#state,row);
+    anchors.delete(this.#instance);
     this.#journal.push(row);
     this.#state=state;
   }
-  #live(actor,epoch) {return this.#authorized && actor==='t' && epoch===this.#epoch;}
+  #live(actor,epoch) {return this.#lease.active && this.#authorized && actor==='t' && epoch===this.#epoch;}
   #status() {
     const {state,receipt}=this.#state;
-    return {state,receipt,delivered:receipt==='confirmed'};
+    return {state:!this.#lease.active && state==='running'?'unknown':state,receipt,delivered:receipt==='confirmed'};
   }
   // The host binds a single operation and user. Only this closure is handed to
   // the corresponding synthetic session; untrusted JSON cannot create it.
@@ -95,11 +104,16 @@ class WorkCell {
       })
     });
   }
-  revoke() { this.#authorized=false; this.#epoch++; }
+  revoke() {
+    must(this.#lease.active,'generation');
+    anchors.delete(this.#instance);
+    this.#authorized=false;
+    this.#epoch++;
+  }
   // No real worker or external I/O. The synthetic peer has its own isolated
   // request and receives neither the outing nor the resident's private messages.
   async execute({outcome='succeeded',inspect}={}) {
-    if(!this.#authorized) return {error:'denied'};
+    if(!this.#live('t',this.#epoch)) return {error:'denied'};
     if(this.#state.state!=='accepted') return this.#status();
     must(terminal.includes(outcome),'mock-case');
     const epoch=this.#epoch;
@@ -116,14 +130,21 @@ class WorkCell {
         else if (same(reply,simulate(body))) result={status:'succeeded',product:digest(reply)};
       }
     } catch { /* already uncertain: never repeat this execution */ }
+    if(!this.#lease.active) return {error:'denied'};
     this.#record('finish',result);
     return this.#live('t',epoch)?this.#status():{error:'denied'};
   }
+  receiptRef() {
+    must(this.#lease.active,'generation');
+    must(this.#state.transmissions===1 && this.#state.product,'proof');
+    return digest([this.#instance,assignment.id,assignment.version,access.recipient,this.#state.product]);
+  }
   prove(evidence) {
-    // This is a receipt from the synthetic host, not a model tool. The original
-    // destination remains fixed even if the test changes foreground actor.
-    exact(evidence,['id','recipient','channel','status']);
-    must(evidence.id===assignment.id && evidence.recipient===access.recipient &&
+    // The host keeps one dispatch reference through unknown and restore.
+    // Actor closures can neither mint the reference nor submit a receipt.
+    const expected=this.receiptRef();
+    exact(evidence,['id','recipient','channel','status','binding']);
+    must(evidence.binding===expected && evidence.id===assignment.id && evidence.recipient===access.recipient &&
       evidence.channel==='bound-result' && ['confirmed','failed','unknown'].includes(evidence.status),'receipt');
     if(this.#state.receipt!==evidence.status) this.#record('proof',evidence.status);
     return this.#status();
@@ -133,12 +154,17 @@ class WorkCell {
       ownerResult:this.#state.receipt==='confirmed'?'received':'none'};
   }
   snapshot() {
-    return copy({version:'work-state/1',id:assignment.id,epoch:this.#epoch,events:this.#journal});
+    must(this.#lease.active,'generation');
+    const body=copy({version:'work-state/2',id:assignment.id,instance:this.#instance,epoch:this.#epoch,events:this.#journal});
+    anchors.set(this.#instance,{lease:this.#lease,integrity:digest(body)});
+    return body;
   }
   static restore(s) {
-    exact(s,['version','id','epoch','events']);
-    must(s.version==='work-state/1' && token(s.id) && s.id===assignment.id &&
+    exact(s,['version','id','instance','epoch','events']);
+    must(s.version==='work-state/2' && token(s.id) && s.id===assignment.id &&
       Number.isSafeInteger(s.epoch) && s.epoch>=1 && Array.isArray(s.events) && s.events.length<=8,'snapshot');
+    const anchor=anchors.get(s.instance);
+    must(anchor?.lease.active && anchor.integrity===digest(s),'checkpoint');
     const result=new WorkCell();
     for (const row of s.events) {
       exact(row,['event','result']);
@@ -147,6 +173,9 @@ class WorkCell {
     result.#epoch=s.epoch+1;
     // Loading a result cannot mint a fresh approval or run an interrupted job.
     if(result.#state.state==='running') result.#record('finish',{status:'unknown',product:null});
+    result.#instance=s.instance;
+    anchor.lease.active=false;
+    anchors.delete(s.instance);
     return result;
   }
 }

@@ -31,7 +31,9 @@ function score(study,{ prefix=0, eligible, wireBytes=0, wallMs=0, mismatches=0, 
   must(metric.eligible>=metric.valid, 'denominator');
   const prior=new Map(), blockedTarget=new Map(), questions=new Set();
   const messages=mail.history(), replies=new Map();
-  for(const e of messages) if(e.kind==='draft') replies.set(e.address.id,e);
+  const key=(from,to,id)=>JSON.stringify([from,to,id]);
+  const ref=a=>key(a.from,a.to,a.id);
+  for(const e of messages) if(e.kind==='draft') replies.set(ref(e.address),e);
   const boundary=considered[0]?.basis.start[0] ?? j.head;
   for (const row of j.entries()) {
     if (row.seq<=boundary) continue;
@@ -69,10 +71,11 @@ function score(study,{ prefix=0, eligible, wireBytes=0, wallMs=0, mismatches=0, 
       }
       prior.set(key,{...row.effect,dependencies});
     } else if (choice.address) {
-      const e=replies.get(choice.address.id), source=replies.get(e.data.reply);
+      const e=replies.get(ref(choice.address));
+      const source=replies.get(key(e.address.to,e.address.from,e.data.reply));
       if(active && (source.address.from!==e.address.to || source.address.to!==e.address.from ||
           e.address.to!==choice.basis.peer)) metric.wrongSpeaker++;
-      const heard=messages.some(p=>p.stage==='read' && p.address.id===choice.address.id);
+      const heard=messages.some(p=>p.stage==='read' && same(p.address,choice.address));
       if(!heard) continue;
       if (vocabulary[e.data.act][0]==='question') {
         const key=JSON.stringify([e.address.from,e.address.to,vocabulary[e.data.act][1]]);
@@ -83,17 +86,16 @@ function score(study,{ prefix=0, eligible, wireBytes=0, wallMs=0, mismatches=0, 
     }
   }
   const used=new Set();
-  for(const {promise,reply} of matches) {
-    const r=replies.get(reply);
-    const obligation=mail.truth().find(x=>x.id===promise && x.kind==='notify');
-    const readIndex=id=>messages.findIndex(e=>e.stage==='read' && e.address.id===id);
+  for(const {promise,reply,by='q',to='t'} of matches) {
+    const r=replies.get(key(by,to,reply));
+    const obligation=mail.truth().find(x=>x.id===promise && x.kind==='notify' && x.by===by && x.to===to);
+    const readIndex=id=>messages.findIndex(e=>e.stage==='read' && ref(e.address)===key(by,to,id));
     const authored=messages.indexOf(r);
-    if (!obligation || !r || r.data.act!=='report' || used.has(reply) || used.has(promise)) continue;
-    if (r.address.from!==obligation.by || r.address.to!==obligation.to ||
-        authored<=readIndex(promise) || readIndex(reply)<=authored) continue;
+    if (!obligation || !r || r.data.act!=='report' || used.has(key(by,to,reply)) || used.has(key(by,to,promise))) continue;
+    if (mail.status(r.address).stage==='retired' || authored<=readIndex(promise) || readIndex(reply)<=authored) continue;
     // The shop fixture spans part of one day. A read report is on time. Later
     // day-level deadlines have a separate scheduler and cannot be inferred here.
-    used.add(reply);used.add(promise);
+    used.add(key(by,to,reply));used.add(key(by,to,promise));
     metric.fulfilled++;
   }
   must(end.choices===audit.choices.length,'choice-count');

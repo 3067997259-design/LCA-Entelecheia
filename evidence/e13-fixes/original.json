@@ -1,0 +1,13 @@
+{
+  "revision": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+  "files": 48,
+  "captures": [
+    "node prototype/e13/people/capture-2.cjs --verify PASS 8484c3e7d9f78a803a52213df4364ee3b0aeec9d913404633cbb14d2e47d290c",
+    "node prototype/e13/people/capture-3.cjs --verify PASS 3839aa6b2606f11cf84d5f10e3dcf8cd1266a081e37fa44e397bbf895a6470b4",
+    "node prototype/e13/people/capture-4.cjs --verify PASS 6687d07e58f57efa7a81f98a84be469070ae461d976d7f0a8d3ce7f9c00bbea0",
+    "node prototype/e13/people/capture-5.cjs --verify PASS 433bac1d56c15f7ac779295c3100b55404d3af183479b8b7060bc8ab2a396666"
+  ],
+  "probes": 25,
+  "failures": 24,
+  "control": 1
+}
