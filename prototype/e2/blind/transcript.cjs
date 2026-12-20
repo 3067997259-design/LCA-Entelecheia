@@ -132,40 +132,59 @@ function prepare(raw,parts){
   const [worlds,criteria,map]=decoded
   keys(worlds,['format','cases'])
   keys(criteria,['format','cases'])
-  keys(map,['format','rows'])
+  keys(map,['format','rows'],['ignored'])
   must(worlds.format==='cases/1'&&criteria.format==='criteria/1'&&map.format==='map/1','format')
   list(worlds.cases,limits.caseCount,1)
   list(criteria.cases,worlds.cases.length,worlds.cases.length)
   unique(worlds.cases.map(c=>c.id))
   const plans=worlds.cases.map((c,i)=>planCase(c,criteria.cases[i]))
   const wanted=new Map(plans.flatMap(p=>[...p.rows]))
-  const rows=[],covered=new Set()
+  const rows=[],covered=new Set(),references=new Set(),ignored=map.ignored??[]
+  list(ignored,limits.mapLineHits)
   list(map.rows,wanted.size*8,wanted.size)
   let lineHits=0
-  for(const x of map.rows){
-    keys(x,['path','source','from','to','because'])
-    must(wanted.has(x.path)&&Object.hasOwn(lines,x.source)&&textKey(x.because),'citation')
-    // A reference solution can only support a check or the assessment of
-    // novelty. It cannot contribute even an initial law, number or actor.
-    const assessment=/^[^/]+\/(check|novel)\//.test(x.path)
-    must(x.source!=='notes'||assessment,'reference-leak')
+  function mark(x,omitted){
+    must(Object.hasOwn(lines,x.source)&&textKey(x.because),'citation')
     must(nat(x.from)&&nat(x.to)&&x.from>=1&&x.from<=x.to&&x.to<=lines[x.source].length,'line')
     lineHits+=x.to-x.from+1
     must(lineHits<=limits.mapLineHits,'too-many-references')
     const excerpt=lines[x.source].slice(x.from-1,x.to).join('\n')
     must(excerpt.trim().length>0,'empty-citation')
+    for(let i=x.from;i<=x.to;i++){
+      const key=x.source+':'+i
+      if(omitted)must(!references.has(key),'contradictory-mapping')
+      references.add(key)
+    }
+  }
+  for(const x of map.rows){
+    keys(x,['path','source','from','to','because'])
+    must(wanted.has(x.path),'citation')
+    // A reference solution can only support a check or the assessment of
+    // novelty. It cannot contribute even an initial law, number or actor.
+    const assessment=/^[^/]+\/(check|novel)\//.test(x.path)
+    must(x.source!=='notes'||assessment,'reference-leak')
+    mark(x,false)
     covered.add(x.path)
     rows.push({...x,value:wanted.get(x.path)})
   }
   must(covered.size===wanted.size,'unmapped')
-  // Publish the complete line index, including unreferenced lines. Repeating
-  // an unrelated citation cannot hide an omitted part of the original text.
+  // A non-empty question line cannot silently disappear. Excluding a heading
+  // or formatting needs a visible reason and must not overlap a factual citation.
+  for(const x of ignored){
+    keys(x,['source','from','to','because'])
+    must(x.source!=='notes','ignored-notes')
+    mark(x,true)
+  }
+  must(rows.some(r=>r.source==='original'),'no-original-citation')
+  for(const [source,entries] of Object.entries(lines))if(source!=='notes'){
+    for(const [i,line] of entries.entries())if(line.trim())must(references.has(source+':'+(i+1)),'uncovered-line')
+  }
   const mapped=worlds.cases.map((w,i)=>anonymize(w,criteria.cases[i]))
   const compiled=mapped.map(m=>planCase(m.w,m.c))
   const pin={sources:Object.fromEntries(Object.keys(raw).sort().map(k=>[k,fingerprint(raw[k])])),
     parts:Object.fromEntries(files.map(k=>[k,fingerprint(parts[k])])),
     programs:compiled.map(({id,programs})=>({id,programs}))}
   const digest=sha(Buffer.from(JSON.stringify(pin)))
-  return {worlds:mapped.map(m=>m.w),criteria:mapped.map(m=>m.c),pin,digest,preview:{digest,pin,rows,lines,mapped}}
+  return {worlds:mapped.map(m=>m.w),criteria:mapped.map(m=>m.c),pin,digest,preview:{digest,pin,rows,ignored,lines,mapped}}
 }
 module.exports={sources,files,prepare,perSeed,section}

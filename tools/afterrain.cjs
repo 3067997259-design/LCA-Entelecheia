@@ -52,25 +52,23 @@ function invoke(argv){
   assert.ok(Object.hasOwn(routes,op),'unknown operation')
   const pilot=op==='self-test'
   if(!pilot)assert.match(name,/^e23-[1-9][0-9]*$/)
-  const access=new Set()
   for(const index of routes[op]){
     if(op==='intake'&&index===1&&params.length===1)continue
     const full=path.resolve(params[index])
     const external=op==='preview'?full:path.dirname(full)
-    const component=kit.plainDir(external)
+    kit.plainDir(external)
     if(op!=='preview')kit.fileBytes(full,1024*1024)
     params[index]=full
-    access.add(component)
   }
-  // A fresh restored tree per operation. No package, Git or existing worktree
-  // directory is within the controller's write grant.
+  // The trusted recorder needs fsync and durable exclusive tickets. Its
+  // executable code is restored and checked before and after each operation.
+  // Only the separate simulation child has a read-only Node permission set.
   const dir=kit.restore(bundle,base,'e23-'+id())
   const home=pilot?kit.makeDir(kit.makeDir(kit.makeDir(base,'runs'),'e23-known'),id()):
     op==='intake'?kit.makeDir(kit.makeDir(base,'submissions'),name):
       kit.plainDir(path.join(base,'submissions',name))
   const root=path.join(dir,'prototype/e2/blind/cli.cjs')
-  const flags=['--permission','--allow-child-process','--no-addons',
-    ...[dir,folder,home,...access].map(x=>'--allow-fs-read='+x),'--allow-fs-write='+home]
+  const flags=['--no-addons']
   const child=spawnSync(path.join(folder,'node.exe'),[...flags,root,folder,edition,name,home,op,...params],{
     cwd:dir,env:{SystemRoot:process.env.SystemRoot,TZ:'UTC'},windowsHide:true,timeout:900000,
     maxBuffer:8*1024*1024,encoding:'utf8'})

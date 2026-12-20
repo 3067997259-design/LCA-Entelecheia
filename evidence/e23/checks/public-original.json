@@ -1,0 +1,25 @@
+{
+  "scope": "public calibration variants only",
+  "base": "60d39a63199584569e75100560898280005ede0d",
+  "node": "v24.14.0",
+  "files": {
+    "public-coverage-1.json": "f54c189cb8bec31580aa7557ad03ed71581b610b8ee6b02be9fac4ffd9f43f79",
+    "public-coverage.cjs": "ff04342c1d01f3c96c1342f12f8c15f475e9be12093c8fab24c0b538e7ba852e",
+    "public-delay-1.json": "c65fc45480a8185ba9a8b1ec03a6005f811bc13fbfab852c66696c3741521fa2",
+    "public-delay.cjs": "1a5e536577f3fbc5f0bab09c43bb2d05067da1e33ff71acb679f83ff6ac92a27",
+    "public-review-1.json": "7316773087e5a7bc0d277069dbaaa448df43cf443ad94c2f3fc79a40ce3f63e3",
+    "public-review.cjs": "b0f94b25e43a34ab4f4cc821a57a8e10b1dc9b1221d30aa510b8304c6d33bc59",
+    "public-semantics-1.json": "d66187fec261d1799712be44cd54f2a4bcdfde95d1a14744fbffa8a3cfdd1f69",
+    "public-semantics.cjs": "73967ced3dff082c22f51b1589649e55495bd865e2e283ea6c84762c64ec9c1e"
+  },
+  "programs": {
+    "aliases": "5aad13a22dcb69d5683080d6f9b31700ed221a257d7fb388f52db7d4fdf0a256",
+    "program": "707650de894c6999a5d3be2a81f09c508701b74c34600a2c644d64f87f1400a9",
+    "transcript": "6095f733d3e862e766ca862b293f360f44bdad92593ad0cfb50c7be223adebce",
+    "evidence": "7c39c2f1e4c0eaec1b900522e3bbe83e6e85a9c0fb1ca0814c66cb09f67e2031",
+    "grading": "a99462c1fde72235d4d337bd9146f2cef3224b2657b3ba7ac96a692edfec696b",
+    "series": "73081fe1938f6c03d47ff79f70e5d3ed651734194600e5cb419ff939afd7f008",
+    "session": "69acd1c014849933d42820cabc248fc83e3529b8a8cad7efb4dc813fcc6cfa9c",
+    "intake": "bcd64ed2ff6c3228c5c8b901c0ee62214f761d5177bcdae92e570ff6c397b4f4"
+  }
+}

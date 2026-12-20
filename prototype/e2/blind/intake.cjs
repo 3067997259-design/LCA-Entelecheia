@@ -9,7 +9,10 @@ const {files,sources,prepare}=require('./transcript.cjs')
 const {must,sha,json,strict,validDigest,fingerprint}=require('./bytes.cjs')
 const time=()=>new Date().toISOString()
 const recordCap=limits.outputBytes*2
-const file=(d,n)=>path.join(plainDir(d),n)
+const file=(d,n)=>{
+  must(typeof n==='string'&&/^[A-Za-z0-9][A-Za-z0-9.-]*$/.test(n),'record-name')
+  return path.join(plainDir(d),n)
+}
 const present=(d,n)=>fs.existsSync(file(d,n))
 const read=(d,n,max=recordCap)=>fileBytes(file(d,n),max)
 const load=(d,n,max)=>strict(read(d,n,max))
@@ -43,13 +46,16 @@ function prose(p){
   return fileBytes(file,limits.sourceBytes)
 }
 function show(plan){
-  const {rows,lines}=plan.preview
+  const {rows,lines,ignored}=plan.preview
   const out=['逐行转录核对 · 首跑前','摘要 '+plan.digest,'']
   const index=new Map()
   for(const x of rows)for(let i=x.from;i<=x.to;i++){
     const k=x.source+':'+i
     if(!index.has(k))index.set(k,[])
     index.get(k).push(x.path)
+  }
+  for(const x of ignored)for(let i=x.from;i<=x.to;i++){
+    index.set(x.source+':'+i,['【不参与转录】 '+x.because])
   }
   for(const [key,text] of Object.entries(lines)){
     out.push('〔'+key+'〕'+(key==='notes'?' 只供评阅，禁止输入执行器':''))
@@ -135,19 +141,49 @@ class Intake{
     this.guard()
     return {key,head:next}
   }
+  reviewIndex(){
+    if(!present(this.dir,'review-index'))return {head:null,entries:[]}
+    const directory=child(this.dir,'review-index')
+    const names=fs.readdirSync(directory).sort(),entries=[]
+    let head=null
+    for(const [i,name] of names.entries()){
+      must(name===String(i+1).padStart(6,'0')+'.json','review-name')
+      const value=read(directory,name,4096),record=strict(value)
+      must(record.previous===head&&validDigest(record.digest)&&validDigest(record.source)&&
+        !entries.includes(record.digest)&&present(child(this.dir,'reviews'),record.digest),'review-order')
+      entries.push(record.digest)
+      head=sha(value)
+    }
+    return {head,entries}
+  }
+  latestReview(digest){
+    const {head,entries}=this.reviewIndex()
+    must(entries.at(-1)===digest,'not-latest')
+    must(equal(fs.readdirSync(child(this.dir,'reviews')).sort(),[...entries].sort()),'unindexed-review')
+    return head
+  }
   preview(parts){
     this.guard()
     must(!present(this.dir,'lock'),'already-locked')
     const {head,raw}=this.current(),plan=prepare(raw,parts)
     const parent=makeDir(this.dir,'reviews')
+    const order=makeDir(this.dir,'review-index')
+    const history=this.reviewIndex()
+    if(history.entries.includes(plan.digest))must(history.entries.at(-1)===plan.digest,'superseded')
     const member={'preview.json':json(plan.preview),'preview.txt':show(plan),'head.json':json({head}),...parts}
     if(!present(parent,plan.digest)){
       const d=fresh(parent,plan.digest)
       for(const [name,b] of Object.entries(member))write(d,name,b)
     }
     this.inspectPlan(plan.digest)
+    if(history.entries.at(-1)!==plan.digest){
+      must(!present(this.dir,'lock'),'already-locked')
+      store(order,String(history.entries.length+1).padStart(6,'0')+'.json',
+        {previous:history.head,source:head,digest:plan.digest,at:time()})
+    }
+    const review=this.latestReview(plan.digest)
     this.guard()
-    return {digest:plan.digest,head,preview:path.join(parent,plan.digest,'preview.txt'),cases:plan.worlds.map(x=>x.id)}
+    return {digest:plan.digest,head,review,preview:path.join(parent,plan.digest,'preview.txt'),cases:plan.worlds.map(x=>x.id)}
   }
   inspectPlan(digest){
     must(validDigest(digest),'digest')
@@ -165,8 +201,9 @@ class Intake{
   lock(digest){
     this.guard()
     const {head,plan}=this.inspectPlan(digest)
+    const review=this.latestReview(digest)
     const d=fresh(this.dir,'lock')
-    const binding={edition:this.edition,mode:this.mode,at:time(),digest,head,pin:plan.pin,seeds:limits.seeds}
+    const binding={edition:this.edition,mode:this.mode,at:time(),digest,head,review,pin:plan.pin,seeds:limits.seeds}
     const lock=store(d,'binding.json',binding)
     this.guard()
     this.locked(lock)
@@ -180,7 +217,7 @@ class Intake{
     const binding=strict(b)
     must(binding.edition===this.edition&&binding.mode===this.mode&&equal(binding.seeds,limits.seeds),'lock-edition')
     const {head,plan}=this.inspectPlan(binding.digest)
-    must(head===binding.head&&equal(plan.pin,binding.pin),'lock-changed')
+    must(head===binding.head&&equal(plan.pin,binding.pin)&&binding.review===this.latestReview(binding.digest),'lock-changed')
     return plan
   }
 }

@@ -51,7 +51,7 @@ function known(){
 function exportKnown(items=known()){
   const worlds={format:'cases/1',cases:items.map(({id,setup})=>({id,setup}))}
   const criteria={format:'criteria/1',cases:items.map(({id,checks,newEffects})=>({id,checks,newEffects}))}
-  const mapping={format:'map/1',rows:[]}
+  const mapping={format:'map/1',rows:[],ignored:[{source:'original',from:1,to:1,because:'已公开校准的标题，不是条件'}]}
   const original=['PUBLIC KNOWN CALIBRATION / E2.1 E2.2'],notes=['PUBLIC CHECKS']
   function row(path,value,assessment=false){
     const lines=assessment?notes:original

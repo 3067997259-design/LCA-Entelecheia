@@ -18,8 +18,9 @@ const {prose,inspectParts}=require('./intake.cjs')
 function main(){
   const [folder,edition,name,base,op,...args]=process.argv.slice(2)
   const root=path.resolve(__dirname,'../../..')
-  must(process.permission&&process.permission.has('child')&&!process.permission.has('fs.write',root)&&
-    !process.permission.has('fs.write',folder)&&process.permission.has('fs.write',base),'isolation')
+  const parent=plainDir(path.resolve(root,'../../..'))
+  must(!process.permission&&process.execArgv.length===1&&process.execArgv[0]==='--no-addons','recorder')
+  must(path.dirname(root)===path.join(parent,'runs','snapshots')&&/^e23-[0-9]+-[0-9a-f]{10}$/.test(path.basename(root)),'source-root')
   must(process.version===limits.runtime&&process.arch===limits.arch&&process.platform===limits.platform&&
     process.execPath.toLowerCase()===path.join(folder,'node.exe').toLowerCase(),'runtime')
   const allowed={intake:[1,2],clarify:[2],preview:[1],lock:[1],first:[1],audit:[2],
@@ -27,7 +28,11 @@ function main(){
   must(Object.hasOwn(allowed,op)&&allowed[op].includes(args.length),'arguments')
   const mode=op==='self-test'?'public':'author'
   must(mode==='public'||/^e23-[1-9][0-9]*$/.test(name),'not-released')
+  if(mode==='public')must(path.dirname(base)===path.join(parent,'runs','e23-known')&&
+    /^[0-9]+-[0-9a-f]{10}$/.test(path.basename(base)),'public-root')
+  else must(base===path.join(parent,'submissions',name),'intake-root')
   const guard=()=>{
+    plainDir(base)
     const checked=verify(folder,edition,name)
     verifyTree(root,checked.manifest)
     return checked.pin
