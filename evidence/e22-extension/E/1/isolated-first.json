@@ -1,0 +1,140 @@
+[
+  {
+    "kind": "supply-a-only",
+    "seed": 17,
+    "digest": "025c81806480bc78a95b8629076a39e3bef72493a36e285ef605ade0c426ff41",
+    "events": 40,
+    "windows": 20,
+    "collector": 2,
+    "opened": false,
+    "uses": [],
+    "influx": [
+      [
+        7,
+        24,
+        1
+      ],
+      [
+        8,
+        27,
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "supply-a-only",
+    "seed": 43,
+    "digest": "19b8a9ff4a48f7b1fbe3c3bfa43ce1fbd08161dda6bab9b97d4265ab53eef9a8",
+    "events": 40,
+    "windows": 20,
+    "collector": 2,
+    "opened": false,
+    "uses": [],
+    "influx": [
+      [
+        7,
+        24,
+        1
+      ],
+      [
+        8,
+        27,
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "supply-a-only",
+    "seed": 107,
+    "digest": "0e0b65a5f9911e1295802584959de9f88873b52da2df631d4444c320f45a10b3",
+    "events": 40,
+    "windows": 20,
+    "collector": 2,
+    "opened": false,
+    "uses": [],
+    "influx": [
+      [
+        7,
+        24,
+        1
+      ],
+      [
+        8,
+        27,
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "supply-b-only",
+    "seed": 17,
+    "digest": "45aa5ada2e18eac7f73c674a585dd2bc69d41dddfab767fd2731ce859832f253",
+    "events": 14,
+    "windows": 6,
+    "collector": 1,
+    "opened": false,
+    "uses": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17
+    ],
+    "influx": [
+      [
+        3,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "supply-b-only",
+    "seed": 43,
+    "digest": "f30451079a94397e6709ae015588559304602b1209c835257038706839eb1259",
+    "events": 14,
+    "windows": 6,
+    "collector": 1,
+    "opened": false,
+    "uses": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17
+    ],
+    "influx": [
+      [
+        3,
+        3,
+        1
+      ]
+    ]
+  },
+  {
+    "kind": "supply-b-only",
+    "seed": 107,
+    "digest": "9d53d9332da15c2e218b8d78e054801b36895ffc6fce0b1c75732da06b75c95b",
+    "events": 14,
+    "windows": 6,
+    "collector": 1,
+    "opened": false,
+    "uses": [
+      2,
+      5,
+      8,
+      11,
+      14,
+      17
+    ],
+    "influx": [
+      [
+        3,
+        3,
+        1
+      ]
+    ]
+  }
+]

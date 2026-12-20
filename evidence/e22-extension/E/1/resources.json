@@ -1,0 +1,323 @@
+{
+  "runtime": "v24.14.0",
+  "arch": "x64",
+  "os": "win32",
+  "externalCalls": 0,
+  "note": "One in-memory public batch including evidence checks, not a service benchmark. Timing includes review. Extra unit regressions are separate.",
+  "wallMs": 6413.5673,
+  "cpuMicros": {
+    "user": 7843000,
+    "system": 969000
+  },
+  "initialRss": 60243968,
+  "peakKiB": 249956,
+  "clock": [
+    {
+      "key": "E/17/supply-a-only",
+      "elapsedMs": 195.2004
+    },
+    {
+      "key": "E/43/supply-a-only",
+      "elapsedMs": 99.4494
+    },
+    {
+      "key": "E/107/supply-a-only",
+      "elapsedMs": 82.6211
+    },
+    {
+      "key": "E/17/supply-b-only",
+      "elapsedMs": 23.5921
+    },
+    {
+      "key": "E/43/supply-b-only",
+      "elapsedMs": 19.3151
+    },
+    {
+      "key": "E/107/supply-b-only",
+      "elapsedMs": 21.7208
+    },
+    {
+      "key": "E/17/joint-0",
+      "elapsedMs": 100.519
+    },
+    {
+      "key": "E/17/without-a-0",
+      "elapsedMs": 105.4211
+    },
+    {
+      "key": "E/17/without-b-0",
+      "elapsedMs": 100.8135
+    },
+    {
+      "key": "E/17/fixed-self-0",
+      "elapsedMs": 92.7278
+    },
+    {
+      "key": "E/17/fixed-without-a-0",
+      "elapsedMs": 85.9046
+    },
+    {
+      "key": "E/17/fixed-without-b-0",
+      "elapsedMs": 78.8777
+    },
+    {
+      "key": "E/17/joint-1",
+      "elapsedMs": 94.5339
+    },
+    {
+      "key": "E/17/without-a-1",
+      "elapsedMs": 87.9487
+    },
+    {
+      "key": "E/17/without-b-1",
+      "elapsedMs": 83.0617
+    },
+    {
+      "key": "E/17/fixed-self-1",
+      "elapsedMs": 91.6407
+    },
+    {
+      "key": "E/17/fixed-without-a-1",
+      "elapsedMs": 80.8708
+    },
+    {
+      "key": "E/17/fixed-without-b-1",
+      "elapsedMs": 84.3618
+    },
+    {
+      "key": "E/17/joint-2",
+      "elapsedMs": 85.2127
+    },
+    {
+      "key": "E/17/without-a-2",
+      "elapsedMs": 91.6635
+    },
+    {
+      "key": "E/17/without-b-2",
+      "elapsedMs": 76.715
+    },
+    {
+      "key": "E/17/fixed-self-2",
+      "elapsedMs": 89.3919
+    },
+    {
+      "key": "E/17/fixed-without-a-2",
+      "elapsedMs": 80.6172
+    },
+    {
+      "key": "E/17/fixed-without-b-2",
+      "elapsedMs": 79.3284
+    },
+    {
+      "key": "E/17/calm",
+      "elapsedMs": 76.0942
+    },
+    {
+      "key": "E/17/unused",
+      "elapsedMs": 76.2062
+    },
+    {
+      "key": "E/17/fault",
+      "elapsedMs": 106.5372
+    },
+    {
+      "key": "E/17/restart",
+      "elapsedMs": 184.5731
+    },
+    {
+      "key": "E/17/old",
+      "elapsedMs": 74.3936
+    },
+    {
+      "key": "E/43/joint-0",
+      "elapsedMs": 82.1664
+    },
+    {
+      "key": "E/43/without-a-0",
+      "elapsedMs": 69.1566
+    },
+    {
+      "key": "E/43/without-b-0",
+      "elapsedMs": 71.6818
+    },
+    {
+      "key": "E/43/fixed-self-0",
+      "elapsedMs": 81.1352
+    },
+    {
+      "key": "E/43/fixed-without-a-0",
+      "elapsedMs": 71.0934
+    },
+    {
+      "key": "E/43/fixed-without-b-0",
+      "elapsedMs": 77.0711
+    },
+    {
+      "key": "E/43/joint-1",
+      "elapsedMs": 80.9689
+    },
+    {
+      "key": "E/43/without-a-1",
+      "elapsedMs": 69.1522
+    },
+    {
+      "key": "E/43/without-b-1",
+      "elapsedMs": 72.681
+    },
+    {
+      "key": "E/43/fixed-self-1",
+      "elapsedMs": 87.7118
+    },
+    {
+      "key": "E/43/fixed-without-a-1",
+      "elapsedMs": 73.9122
+    },
+    {
+      "key": "E/43/fixed-without-b-1",
+      "elapsedMs": 68.4706
+    },
+    {
+      "key": "E/43/joint-2",
+      "elapsedMs": 74.1996
+    },
+    {
+      "key": "E/43/without-a-2",
+      "elapsedMs": 65.7816
+    },
+    {
+      "key": "E/43/without-b-2",
+      "elapsedMs": 83.9765
+    },
+    {
+      "key": "E/43/fixed-self-2",
+      "elapsedMs": 82.969
+    },
+    {
+      "key": "E/43/fixed-without-a-2",
+      "elapsedMs": 72.0881
+    },
+    {
+      "key": "E/43/fixed-without-b-2",
+      "elapsedMs": 72.7327
+    },
+    {
+      "key": "E/43/calm",
+      "elapsedMs": 59.4006
+    },
+    {
+      "key": "E/43/unused",
+      "elapsedMs": 73.5036
+    },
+    {
+      "key": "E/43/fault",
+      "elapsedMs": 60.0055
+    },
+    {
+      "key": "E/43/restart",
+      "elapsedMs": 146.8989
+    },
+    {
+      "key": "E/43/old",
+      "elapsedMs": 48.2049
+    },
+    {
+      "key": "E/107/joint-0",
+      "elapsedMs": 69.5605
+    },
+    {
+      "key": "E/107/without-a-0",
+      "elapsedMs": 63.1696
+    },
+    {
+      "key": "E/107/without-b-0",
+      "elapsedMs": 71.1276
+    },
+    {
+      "key": "E/107/fixed-self-0",
+      "elapsedMs": 74.6638
+    },
+    {
+      "key": "E/107/fixed-without-a-0",
+      "elapsedMs": 71.5941
+    },
+    {
+      "key": "E/107/fixed-without-b-0",
+      "elapsedMs": 77.528
+    },
+    {
+      "key": "E/107/joint-1",
+      "elapsedMs": 75.4747
+    },
+    {
+      "key": "E/107/without-a-1",
+      "elapsedMs": 73.1884
+    },
+    {
+      "key": "E/107/without-b-1",
+      "elapsedMs": 82.4542
+    },
+    {
+      "key": "E/107/fixed-self-1",
+      "elapsedMs": 78.0895
+    },
+    {
+      "key": "E/107/fixed-without-a-1",
+      "elapsedMs": 76.0989
+    },
+    {
+      "key": "E/107/fixed-without-b-1",
+      "elapsedMs": 75.0111
+    },
+    {
+      "key": "E/107/joint-2",
+      "elapsedMs": 69.4856
+    },
+    {
+      "key": "E/107/without-a-2",
+      "elapsedMs": 68.4514
+    },
+    {
+      "key": "E/107/without-b-2",
+      "elapsedMs": 84.6483
+    },
+    {
+      "key": "E/107/fixed-self-2",
+      "elapsedMs": 75.1781
+    },
+    {
+      "key": "E/107/fixed-without-a-2",
+      "elapsedMs": 63.2088
+    },
+    {
+      "key": "E/107/fixed-without-b-2",
+      "elapsedMs": 73.3175
+    },
+    {
+      "key": "E/107/calm",
+      "elapsedMs": 65.1614
+    },
+    {
+      "key": "E/107/unused",
+      "elapsedMs": 70.1489
+    },
+    {
+      "key": "E/107/fault",
+      "elapsedMs": 58.9251
+    },
+    {
+      "key": "E/107/restart",
+      "elapsedMs": 147.4811
+    },
+    {
+      "key": "E/107/old",
+      "elapsedMs": 43.9071
+    }
+  ],
+  "worstCase": {
+    "slots": 75,
+    "events": 14400,
+    "windows": 9600,
+    "traceBytes": 314572800,
+    "slotWallMs": 1125000
+  }
+}

@@ -1,0 +1,56 @@
+supply-a-only 1 ev 40 water 2 site - uses  jobs 1 technical 0
+supply-b-only 1 ev 14 water 1 site - uses AAAAAA jobs 1 technical 0
+joint 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+without-a 0 ev 49 water 0 site - uses AAAAAA jobs 1 technical 0
+without-b 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-without-a 0 ev 47 water 0 site - uses AAAAAA jobs 1 technical 0
+fixed-without-b 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+joint 1 ev 49 water 3 site 8 uses AABBBB jobs 0 technical 0
+without-a 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0
+without-b 1 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 1 ev 49 water 3 site 8 uses AABBBB jobs 0 technical 0
+fixed-without-a 1 ev 44 water 1 site - uses AAXXXX jobs 1 technical 0
+fixed-without-b 1 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+joint 2 ev 49 water 4 site 8 uses AABBBB jobs 0 technical 0
+without-a 2 ev 50 water 2 site - uses AAAAAA jobs 1 technical 0
+without-b 2 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 2 ev 49 water 4 site 8 uses AABBBB jobs 0 technical 0
+fixed-without-a 2 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+fixed-without-b 2 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+calm 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0
+unused 1 ev 43 water 3 site 8 uses ------ jobs 0 technical 0
+fault 1 ev 42 water 1 site - uses AAAAAA jobs 1 technical 1
+restart 1 Error: review/boundary-tasks
+    at requireEvidence (D:\LCA-Entelecheia\prototype\e2\review\ledger.cjs:16:17)
+    at checkpoints (D:\LCA-Entelecheia\prototype\e2\before\life\verify.cjs:81:57)
+    at Object.before (D:\LCA-Entelecheia\prototype\e2\before\life\verify.cjs:154:7)
+    at replay (D:\LCA-Entelecheia\prototype\e2\review\ledger.cjs:264:19)
+    at verify (D:\LCA-Entelecheia\prototype\e2\befo
+old 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0
+---
+supply-a-only 1 ev 40 water 2 site - uses  jobs 1 technical 0
+supply-b-only 1 ev 14 water 1 site - uses AAAAAA jobs 1 technical 0
+joint 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+without-a 0 ev 49 water 0 site - uses AAAAAA jobs 1 technical 0
+without-b 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-without-a 0 ev 47 water 0 site - uses AAAAAA jobs 1 technical 0
+fixed-without-b 0 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+joint 1 ev 49 water 3 site 8 uses AABBBB jobs 0 technical 0
+without-a 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0
+without-b 1 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 1 ev 49 water 3 site 8 uses AABBBB jobs 0 technical 0
+fixed-without-a 1 ev 44 water 1 site - uses AAXXXX jobs 1 technical 0
+fixed-without-b 1 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+joint 2 ev 49 water 4 site 8 uses AABBBB jobs 0 technical 0
+without-a 2 ev 50 water 2 site - uses AAAAAA jobs 1 technical 0
+without-b 2 ev 48 water 2 site - uses AAAAAA jobs 1 technical 0
+fixed-self 2 ev 49 water 4 site 8 uses AABBBB jobs 0 technical 0
+fixed-without-a 2 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+fixed-without-b 2 ev 44 water 2 site - uses AAXXXX jobs 1 technical 0
+calm 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0
+unused 1 ev 43 water 3 site 8 uses ------ jobs 0 technical 0
+fault 1 ev 42 water 1 site - uses AAAAAA jobs 1 technical 1
+restart 1 ev 49 water 3 site 8 uses AABBBB jobs 0 technical 0
+old 1 ev 50 water 1 site - uses AAAAAA jobs 1 technical 0

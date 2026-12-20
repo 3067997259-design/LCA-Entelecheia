@@ -1,0 +1,210 @@
+node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/e.test.cjs
+exit=0
+✔ E registration retains an old chooser failure and independent source runs (746.5454ms)
+✔ E physical contact reads a real predecessor, no predated space or overwritten identity (128.0124ms)
+✔ E removing either input prevents later use even with the same held requests (534.5406ms)
+✔ E calm, unused, failed answer and old chooser retain distinct evidence (342.7534ms)
+✔ E initial revision keeps the original storage order, later versions remain exact (726.9193ms)
+✔ E rejects invented observations, shifted rights, a broken stock version and hidden act (278.8369ms)
+✔ E stocked-value effect requires the actual read at 3 and a full path to the later use (1283.387ms)
+✔ C public activity and anonymous reference both use the same E executor and reviewer (1420.0969ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 8
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5677.613
+
+
+node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/d.test.cjs prototype/e2/before/life/e.test.cjs prototype/e2/before/pairs/admission.test.cjs prototype/e2/before/pairs/difference.test.cjs prototype/e2/before/pairs/runtime.test.cjs prototype/e2/before/pairs/variants.test.cjs prototype/e2/before/pairs/sensitivity.test.cjs prototype/e2/blind/validation/facts.test.cjs prototype/e2/growth/interval.test.cjs
+exit=1
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (257.7421ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (16.4148ms)
+✔ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (333.7558ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (114.855ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (167.9429ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (286.3555ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (126.9316ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (372.3778ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (104.0008ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (547.1815ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (177.3796ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (920.9929ms)
+✔ E registration retains an old chooser failure and independent source runs (467.3538ms)
+✔ E physical contact reads a real predecessor, no predated space or overwritten identity (126.4863ms)
+✔ E removing either input prevents later use even with the same held requests (439.4927ms)
+✔ E calm, unused, failed answer and old chooser retain distinct evidence (289.7286ms)
+✔ E initial revision keeps the original storage order, later versions remain exact (662.1622ms)
+✔ E rejects invented observations, shifted rights, a broken stock version and hidden act (302.9915ms)
+✔ E stocked-value effect requires the actual read at 3 and a full path to the later use (1339.1031ms)
+✔ C public activity and anonymous reference both use the same E executor and reviewer (1339.6335ms)
+✔ B registration · candidate is never silently assigned during source registration (137.8611ms)
+✔ B registration · public stable identity, per-individual anchor and no implicit replication (46.6761ms)
+✖ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (4.8955ms)
+✔ B failures · no slots, an interrupted trail and an error never produce a stable finding (52.5023ms)
+✔ B controls · reject lost assumption owner and misclassified A1 duration before any execution (83.338ms)
+✔ B comparison · input may change without decision or later use (3.6603ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (5.5029ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (16.7162ms)
+✔ B layers · changing candidate priority alone cannot add an available action (14.296ms)
+✔ B detached audit · eight layers agree on previously archived observations (33.7752ms)
+✔ B witness · the actual membership version must bind the later observation (6.5227ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (263.326ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (40.5621ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (10.8816ms)
+✔ B runtime · empty replay does not silently switch to free choice (10.2581ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (8.6197ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (2.8158ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.6221ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (1.8496ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.8398ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.666ms)
+✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (0.9915ms)
+✔ B variants · addresses refer to identity, never array offset (2.5273ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.4696ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (2.3459ms)
+✔ B variants · report the unsampled remainder without losing large-grid boundary probes (3.3519ms)
+✔ prior public mechanism logs · base (646.136ms)
+✔ prior public mechanism logs · rename (511.8897ms)
+✔ prior public mechanism logs · renumber (494.7798ms)
+✔ prior public mechanism logs · permute (482.9366ms)
+✔ prior public mechanism logs · restart (1110.5761ms)
+✔ prior public mechanism logs · split (469.3147ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (31.3526ms)
+✔ S4 · individual extraction is a material index with one physical origin (11.7255ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (39.3169ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (13.8221ms)
+✔ S5 · one location and actual grounding, including the attached variant (4.4473ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (30.5961ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (19.7654ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (17.8482ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (11.2464ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (4.0801ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (22.3253ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (23.0819ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (8.3124ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (34.4777ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (9.1725ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (34.4042ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (45.0086ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (16.3312ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (24.5807ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (45.7469ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (69.1647ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 72
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 13912.7363
+
+✖ failing tests:
+
+test at prototype\e2\before\pairs\admission.test.cjs:55:1
+✖ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (4.8955ms)
+  Error: Access to this API has been restricted. Use --allow-child-process to manage permissions.
+      at Object.spawnSync (node:internal/child_process:1105:29)
+      at spawnSync (node:child_process:911:24)
+      at isolated (D:\LCA-Entelecheia\prototype\e2\before\pairs\runner.cjs:28:15)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\pairs\admission.test.cjs:58:11)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    code: 'ERR_ACCESS_DENIED',
+    permission: 'ChildProcess',
+    resource: 'C:\\Program Files\\nodejs\\node.exe'
+  }
+
+
+node --permission --allow-fs-read=. --allow-child-process --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/d.test.cjs prototype/e2/before/life/e.test.cjs prototype/e2/before/pairs/admission.test.cjs prototype/e2/before/pairs/difference.test.cjs prototype/e2/before/pairs/runtime.test.cjs prototype/e2/before/pairs/variants.test.cjs prototype/e2/before/pairs/sensitivity.test.cjs prototype/e2/blind/validation/facts.test.cjs prototype/e2/growth/interval.test.cjs
+exit=0
+(node:2084) SecurityWarning: The flag --allow-child-process must be used with extreme caution. It could invalidate the permission model.
+(Use `node --trace-warnings ...` to show where the warning was created)
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (293.0782ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (14.7002ms)
+✔ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (434.3947ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (166.9131ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (233.7467ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (320.2312ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (170.4406ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (588.6062ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (203.889ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (1018.2933ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (295.6903ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (1837.7168ms)
+✔ E registration retains an old chooser failure and independent source runs (624.9658ms)
+✔ E physical contact reads a real predecessor, no predated space or overwritten identity (173.9157ms)
+✔ E removing either input prevents later use even with the same held requests (444.5173ms)
+✔ E calm, unused, failed answer and old chooser retain distinct evidence (260.7476ms)
+✔ E initial revision keeps the original storage order, later versions remain exact (566.479ms)
+✔ E rejects invented observations, shifted rights, a broken stock version and hidden act (235.2471ms)
+✔ E stocked-value effect requires the actual read at 3 and a full path to the later use (1046.2879ms)
+✔ C public activity and anonymous reference both use the same E executor and reviewer (1021.2171ms)
+✔ B registration · candidate is never silently assigned during source registration (102.9783ms)
+✔ B registration · public stable identity, per-individual anchor and no implicit replication (35.2788ms)
+✔ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (649.887ms)
+✔ B failures · no slots, an interrupted trail and an error never produce a stable finding (49.3939ms)
+✔ B controls · reject lost assumption owner and misclassified A1 duration before any execution (62.3685ms)
+✔ B comparison · input may change without decision or later use (2.2978ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (3.1132ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (8.0008ms)
+✔ B layers · changing candidate priority alone cannot add an available action (6.8791ms)
+✔ B detached audit · eight layers agree on previously archived observations (22.0336ms)
+✔ B witness · the actual membership version must bind the later observation (2.9089ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (200.8198ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (30.1511ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (8.535ms)
+✔ B runtime · empty replay does not silently switch to free choice (6.6782ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (5.6268ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (1.9873ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.5539ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (0.8226ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.4772ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.3221ms)
+✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (0.682ms)
+✔ B variants · addresses refer to identity, never array offset (2.0992ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (1.8554ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (1.8551ms)
+✔ B variants · report the unsampled remainder without losing large-grid boundary probes (1.9308ms)
+✔ prior public mechanism logs · base (523.8818ms)
+✔ prior public mechanism logs · rename (552.2466ms)
+✔ prior public mechanism logs · renumber (508.8503ms)
+✔ prior public mechanism logs · permute (500.0876ms)
+✔ prior public mechanism logs · restart (1211.8563ms)
+✔ prior public mechanism logs · split (684.3074ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (37.3491ms)
+✔ S4 · individual extraction is a material index with one physical origin (13.0009ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (53.0299ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (20.0445ms)
+✔ S5 · one location and actual grounding, including the attached variant (8.4451ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (48.0937ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (30.8514ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (31.5487ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (15.5751ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (7.3186ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (30.7549ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (38.6333ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (9.3681ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (56.3353ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (15.0059ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (42.5759ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (72.2094ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (31.8737ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (32.7933ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (62.0088ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (72.8833ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16531.3078

@@ -1,0 +1,101 @@
+{
+  "case": "E/17/restart",
+  "before": {
+    "commit": "27fcb53",
+    "firstFailure": "review/boundary-tasks",
+    "recomputed": [
+      {
+        "at": 1,
+        "equalWhenStructured": true,
+        "stored": "0f14a93b5af5e1ae89892b6364b7e38729948525055ed7deae74e66144ecdc78",
+        "expected": "a7345e61f570def88f2b4f5d4bf635df2e25b7665c92fc17188e67cbc6bce88f",
+        "mismatches": [
+          {
+            "k": "p:window:r3",
+            "actual": {
+              "kind": "window",
+              "subject": "r3",
+              "ordinal": 1,
+              "remaining": 6,
+              "due": 2,
+              "watch": []
+            },
+            "regenerated": {
+              "kind": "window",
+              "subject": "r3",
+              "remaining": 6,
+              "ordinal": 1,
+              "due": 2,
+              "watch": []
+            }
+          }
+        ]
+      },
+      {
+        "at": 4,
+        "equalWhenStructured": true,
+        "stored": "a734e1ecdb65841436a06212085108d8fd89a85297392365a5cc69cb89a359b0",
+        "expected": "a734e1ecdb65841436a06212085108d8fd89a85297392365a5cc69cb89a359b0",
+        "mismatches": []
+      },
+      {
+        "at": 12,
+        "equalWhenStructured": true,
+        "stored": "300574c76bbf5146d3e3d120cd62a20388fc0e1ec8d28231315fc4aac623010d",
+        "expected": "300574c76bbf5146d3e3d120cd62a20388fc0e1ec8d28231315fc4aac623010d",
+        "mismatches": []
+      },
+      {
+        "at": 15,
+        "equalWhenStructured": true,
+        "stored": "73f327adf8b87e5bf6612e0b073a6d3e01e6953f04d65c6130c1704092345399",
+        "expected": "73f327adf8b87e5bf6612e0b073a6d3e01e6953f04d65c6130c1704092345399",
+        "mismatches": []
+      }
+    ]
+  },
+  "after": {
+    "script": "prototype/e2/before/life/e.test.cjs",
+    "report": {
+      "scope": "life-review/1",
+      "facts": {
+        "scope": "facts/2.2",
+        "through": 18,
+        "events": 49,
+        "observations": 66,
+        "pending": 0,
+        "people": 3,
+        "opportunities": 26,
+        "uses": 17,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      },
+      "physicalAttempts": 7,
+      "technical": 0,
+      "goals": 4,
+      "care": 1,
+      "maxDepth": 2,
+      "open": 0,
+      "checkpoints": 4
+    },
+    "stored": [
+      {
+        "at": 1,
+        "digest": "0f14a93b5af5e1ae89892b6364b7e38729948525055ed7deae74e66144ecdc78"
+      },
+      {
+        "at": 4,
+        "digest": "a734e1ecdb65841436a06212085108d8fd89a85297392365a5cc69cb89a359b0"
+      },
+      {
+        "at": 12,
+        "digest": "300574c76bbf5146d3e3d120cd62a20388fc0e1ec8d28231315fc4aac623010d"
+      },
+      {
+        "at": 15,
+        "digest": "73f327adf8b87e5bf6612e0b073a6d3e01e6953f04d65c6130c1704092345399"
+      }
+    ]
+  }
+}

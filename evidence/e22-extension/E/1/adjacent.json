@@ -1,0 +1,45 @@
+{
+  "publicOnly": true,
+  "scope": "Public C integration and D compatibility at E verification time. Frozen core E is reproduced independently by capture.cjs.",
+  "helpers": {
+    "prototype/e2/before/life/audit-policy.cjs": "1b2be247626456e43b86315f69955dd667f128b6821f9c05845102c7fc617596",
+    "prototype/e2/before/life/audit-views.cjs": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+    "prototype/e2/before/life/capture.cjs": "b1310726e2c05b9c23653a5acb5cfa35179cf11e60f5f2516d710213ca14a7e8",
+    "prototype/e2/before/life/review-d.cjs": "ef6bd1e11c9ce9b5b0042450a9e70b87d000ce92d55b7e6385ac608955c32893",
+    "prototype/e2/before/life/verify.cjs": "bbd6b2403392741584d0a740d4c25994924e3639c460bee11c874510f6bb891e"
+  },
+  "bridge": {
+    "prototype/e2/before/capacity/catalog.cjs": "b884ea0e587e736027ee4e10048ae4f17b34775b6c97380d9cd276f2c2908721",
+    "prototype/e2/before/capacity/compare.cjs": "164cae8dd1fc6bf49c1c108bdce98ffbd30f9f2d9eb8171093bfeea8b8bc970a",
+    "prototype/e2/before/capacity/domains.cjs": "4a2a83f029eddb428497941a8f1a2cb8a682a0e348d92e346b01866e77f527f0",
+    "prototype/e2/before/capacity/graph.cjs": "5c7e596dd354261ca90deb0ad43ea8670590eaad3c034dc8632be85baca62a8c",
+    "prototype/e2/before/capacity/materialize.cjs": "aaa6aefed8b50a28502429ea1a5b2df25749310c07d4a8eb12de526a9b310765",
+    "prototype/e2/before/capacity/preflight.cjs": "abc8d5cfecef72a5e49ed44c5d1ebad4cd3453903cffe4b8a0d72c51918be4fc",
+    "prototype/e2/before/capacity/prepare.cjs": "12012acf0d58fc766cda678b2080277b44c11adec9b8c0f04d801b288715c84d",
+    "prototype/e2/before/compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c",
+    "prototype/e2/before/life/compiled-e.cjs": "a26147989f9d2511d7fe8e6ad6b3196ed330f9d86e40afa11c194861f16728ef",
+    "prototype/e2/before/life/lifecycle-e.cjs": "a4efd9d704bdc29bfe73a085f98560faf8edb1b36a4f1943823f98a6f94f83d1",
+    "prototype/e2/before/life/public/E.json": "1f4a7cc0e3946af7014d63f945849c90474808197681ef6a0892f1a18103446b",
+    "prototype/e2/before/life/variants-e.cjs": "f2b08e727ba82aea4060d809dbbf1a4940dba1cd5e5eaac79f3c8f311037b366",
+    "prototype/e2/before/pairs/difference.cjs": "65471242305e27b006f1e107871138c516f36efb2c1eaa1b463463b784656c7c",
+    "prototype/e2/before/pairs/index.cjs": "40b2e97c56c6ceb94b3d7d0e8194c0e788dc12421a247d1bed14140e9adb65a8",
+    "prototype/e2/before/pairs/ledger.cjs": "abc6099832ea8bbbd6ee8c34c3b966ea676d86245a8bbdc854f011b8387e126b",
+    "prototype/e2/before/pairs/reads.cjs": "56045670ce1514c191f8699b3f6a0db995c58863e5a9c7cecce3344bf5560451",
+    "prototype/e2/before/pairs/sensitivity.cjs": "44921d79a1aa9cf81f25ca9cd13ca62f71cd1d7689714b8c7663250b6276c133",
+    "prototype/e2/before/pairs/stable.cjs": "18567ce4e2cc887242796ec0edb3a06f023cd4dc12920a125252b3f299d4b623",
+    "prototype/e2/before/pairs/variants.cjs": "f6b0ad475c00425019a71c0dd6b0af3bb414ffe20e7042a648c3cbc5cb3bfcfc",
+    "prototype/e2/before/public/activity.txt": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+    "prototype/e2/before/public/reference.cjs": "8a51c2375360530b14650d6c5009b41d9f7b2f88dd9e163677701d77e6735e92",
+    "prototype/e2/before/source/clauses.cjs": "ec626a910a389e426788cadb9396ad1a517147dd4aed04785b47e2dc2fd943ef",
+    "prototype/e2/before/source/index.cjs": "5408b7814465d7559d5a21193c08296d8d0007218159a16ab2c395fb5568d0bc",
+    "prototype/e2/before/source/read.cjs": "0719c54c5483670739d11967cd8da32914858a8b6aeb786b0da64cedf311516e",
+    "prototype/e2/before/source/terms.cjs": "a0ed1a705484f8e220adc556fdbb3dc4a9d44de1719682b6aa339b23affde481",
+    "prototype/e2/growth/registry/hydrology.json": "3ef8fe75fd260bec53d3bcebf9a2a87df18a8758d9cf727ba3e64e70167fbe9e",
+    "prototype/e2/growth/registry/scarcity.json": "df575b0629094f5bb3b630e09d4e10b49ddc92a5fa1c310153732e8c8f7c5c9a",
+    "prototype/e2/growth/registry/trading.json": "eaeb09a9a878946447f5e0d6b2b1b05e2867091adda23e5e8960cae372333f42"
+  },
+  "pinned": {
+    "evidence/e22-extension/B/calibration/shared-v1.json": "69332f004ae60d19e480e173658544eb80f4b983845bbfb1ea489ff72c32e531",
+    "evidence/e22-extension/D/1/manifest.json": "439dd5002e80a05a8026e59b6688c7e7507efd4dcc1d2517696ef32159089f30"
+  }
+}

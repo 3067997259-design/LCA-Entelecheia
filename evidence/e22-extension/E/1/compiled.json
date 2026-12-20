@@ -1,0 +1,1059 @@
+{
+  "version": "public-bridge/1",
+  "input": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+  "mode": "program",
+  "scope": "controlled Chinese and structured, separate from E denominator",
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "pairs": 6,
+  "executions": 12,
+  "rows": [
+    {
+      "name": "joint",
+      "seed": 17,
+      "structured": {
+        "setup": "251b060fd10a6b41789dae8e455bfd788c8c6e179fee6521ad8156dca78a1022",
+        "trace": "ef23fc82a431982ecccfc16eee15abe248e5fff61263ae5c0d53d3bae14c6015",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "compiled": {
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 49,
+          "observations": 66,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "post-exit-effect",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "contribution": [
+          [
+            7,
+            1,
+            1,
+            2
+          ],
+          [
+            8,
+            2,
+            1,
+            3
+          ]
+        ],
+        "firstContact": 7,
+        "birth": 8,
+        "amount": 3,
+        "exit": 12,
+        "open": 0,
+        "remaining": 0,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "new",
+            "used",
+            false
+          ],
+          [
+            11,
+            "new",
+            "used",
+            false
+          ],
+          [
+            14,
+            "new",
+            "used",
+            true
+          ],
+          [
+            17,
+            "new",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [
+          14,
+          17
+        ],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "joint",
+      "seed": 43,
+      "structured": {
+        "setup": "251b060fd10a6b41789dae8e455bfd788c8c6e179fee6521ad8156dca78a1022",
+        "trace": "d9c2e57b99933587e844cb0aa0fbfdb2ff79ab5bd28afc00f7784a1003f2f271",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "compiled": {
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "trace": "29577e4a710a55316b5351f4d63a7071865413ef4264ea8a794db9374ff219b1",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 49,
+          "observations": 66,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "post-exit-effect",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "contribution": [
+          [
+            7,
+            1,
+            1,
+            2
+          ],
+          [
+            8,
+            2,
+            1,
+            3
+          ]
+        ],
+        "firstContact": 7,
+        "birth": 8,
+        "amount": 3,
+        "exit": 12,
+        "open": 0,
+        "remaining": 0,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "new",
+            "used",
+            false
+          ],
+          [
+            11,
+            "new",
+            "used",
+            false
+          ],
+          [
+            14,
+            "new",
+            "used",
+            true
+          ],
+          [
+            17,
+            "new",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [
+          14,
+          17
+        ],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "joint",
+      "seed": 107,
+      "structured": {
+        "setup": "251b060fd10a6b41789dae8e455bfd788c8c6e179fee6521ad8156dca78a1022",
+        "trace": "e3f614c0ef1eb100c82a634136488daee6e92382a2ebdf1b41d1783978ef7fe9",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "compiled": {
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "trace": "6c3460739ba2ecd4fc68f9ce85d8b4d80b1d2918484f2a64d38eef404c6f95fa",
+        "result": "aa557a8d266868655af246671b8a3f21191885de6e45cd67a72681c6b6a9259d"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 49,
+          "observations": 66,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "post-exit-effect",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [
+          [
+            3,
+            0,
+            1,
+            1
+          ]
+        ],
+        "contribution": [
+          [
+            7,
+            1,
+            1,
+            2
+          ],
+          [
+            8,
+            2,
+            1,
+            3
+          ]
+        ],
+        "firstContact": 7,
+        "birth": 8,
+        "amount": 3,
+        "exit": 12,
+        "open": 0,
+        "remaining": 0,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": 8
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "new",
+            "used",
+            false
+          ],
+          [
+            11,
+            "new",
+            "used",
+            false
+          ],
+          [
+            14,
+            "new",
+            "used",
+            true
+          ],
+          [
+            17,
+            "new",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [
+          14,
+          17
+        ],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "without-b",
+      "seed": 17,
+      "structured": {
+        "setup": "cfe461aee0f4f9b12f2684b4e28376e391c44da344cd269e347ccc4bb85bc85a",
+        "trace": "8a65a88b091f1885fe05a9ca24d2f48d2cc4f45ae6726de57e446279a9d944b2",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "compiled": {
+        "setup": "45d5dcf60ea26ca17e70b8a341413a4f3438630892339e2cbd9738bc39ce2460",
+        "trace": "3c52c77e975ec1fd75ec2a2d77950c5416c4191ef6fcb0d12a021243cb0d6256",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 48,
+          "observations": 56,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 1,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "no-contact",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [],
+        "contribution": [
+          [
+            7,
+            0,
+            1,
+            1
+          ],
+          [
+            8,
+            1,
+            1,
+            2
+          ]
+        ],
+        "firstContact": null,
+        "birth": null,
+        "amount": 2,
+        "exit": 12,
+        "open": 0,
+        "remaining": 1,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "original",
+            "used",
+            false
+          ],
+          [
+            11,
+            "original",
+            "used",
+            false
+          ],
+          [
+            14,
+            "original",
+            "used",
+            true
+          ],
+          [
+            17,
+            "original",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "without-b",
+      "seed": 43,
+      "structured": {
+        "setup": "cfe461aee0f4f9b12f2684b4e28376e391c44da344cd269e347ccc4bb85bc85a",
+        "trace": "d4d9cb5c6b30b12710db04cd5cfe6d18a7a8f6bd0445b76b3fee9b9b0347f3a2",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "compiled": {
+        "setup": "45d5dcf60ea26ca17e70b8a341413a4f3438630892339e2cbd9738bc39ce2460",
+        "trace": "c870f20926fa28c0d0647e50bc80fe40af0b1f99cf78bc502830592a828a87b0",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 48,
+          "observations": 56,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 1,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "no-contact",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [],
+        "contribution": [
+          [
+            7,
+            0,
+            1,
+            1
+          ],
+          [
+            8,
+            1,
+            1,
+            2
+          ]
+        ],
+        "firstContact": null,
+        "birth": null,
+        "amount": 2,
+        "exit": 12,
+        "open": 0,
+        "remaining": 1,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "original",
+            "used",
+            false
+          ],
+          [
+            11,
+            "original",
+            "used",
+            false
+          ],
+          [
+            14,
+            "original",
+            "used",
+            true
+          ],
+          [
+            17,
+            "original",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    },
+    {
+      "name": "without-b",
+      "seed": 107,
+      "structured": {
+        "setup": "cfe461aee0f4f9b12f2684b4e28376e391c44da344cd269e347ccc4bb85bc85a",
+        "trace": "b4642bd77c2912f4650b521b20b38ef08043f0fd452ed05ddfc89c5589dae6fb",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "compiled": {
+        "setup": "45d5dcf60ea26ca17e70b8a341413a4f3438630892339e2cbd9738bc39ce2460",
+        "trace": "60b9fd28906e884a5348f26c857ebee89b494cff15a556765eff1ae6be16c821",
+        "result": "5675f47653bf3c3a1a4975ee8d8a82d044c64c46079f472d01fe0212fd639f18"
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 18,
+          "events": 48,
+          "observations": 56,
+          "pending": 0,
+          "people": 3,
+          "opportunities": 26,
+          "uses": 17,
+          "tasks": 1,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 7,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 0
+      },
+      "observed": {
+        "class": "no-contact",
+        "pressure": [
+          [
+            2,
+            0,
+            2,
+            2
+          ]
+        ],
+        "independent": [],
+        "contribution": [
+          [
+            7,
+            0,
+            1,
+            1
+          ],
+          [
+            8,
+            1,
+            1,
+            2
+          ]
+        ],
+        "firstContact": null,
+        "birth": null,
+        "amount": 2,
+        "exit": 12,
+        "open": 0,
+        "remaining": 1,
+        "recorded": [
+          {
+            "article": 1,
+            "moisture": 1,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          },
+          {
+            "article": 2,
+            "moisture": null,
+            "station": null
+          }
+        ],
+        "usage": [
+          [
+            2,
+            "original",
+            "used",
+            false
+          ],
+          [
+            5,
+            "original",
+            "used",
+            false
+          ],
+          [
+            8,
+            "original",
+            "used",
+            false
+          ],
+          [
+            11,
+            "original",
+            "used",
+            false
+          ],
+          [
+            14,
+            "original",
+            "used",
+            true
+          ],
+          [
+            17,
+            "original",
+            "used",
+            true
+          ]
+        ],
+        "legacy": [],
+        "physical": [
+          [
+            2,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            3,
+            1,
+            "open",
+            "changed"
+          ],
+          [
+            4,
+            1,
+            "borrow",
+            "requested"
+          ],
+          [
+            5,
+            2,
+            "answer",
+            "lent"
+          ],
+          [
+            6,
+            1,
+            "place",
+            "stable"
+          ],
+          [
+            8,
+            1,
+            "take",
+            "taken"
+          ],
+          [
+            9,
+            1,
+            "giveBack",
+            "returned"
+          ]
+        ]
+      }
+    }
+  ]
+}
