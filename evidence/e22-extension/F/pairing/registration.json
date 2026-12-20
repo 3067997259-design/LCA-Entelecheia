@@ -1,0 +1,92 @@
+{
+  "format": "review-pair-prereg/1",
+  "source": "5f3553ec23603a28ae019c0f82e18a9ec0a1f1b8",
+  "scope": "仅 B 已登记的公开归档与 F 公开故障码。重排评审输入，不另跑世界，不调用收件、评分控制器或作者入口。",
+  "sources": {
+    "prototype/e2/before/trial/pairing.cjs": "7e7f6d34298e8395d7d2dab289dc44a873b634d8da1e733b126d7cd6f05795a4",
+    "prototype/e2/before/pairs/sensitivity.cjs": "44921d79a1aa9cf81f25ca9cd13ca62f71cd1d7689714b8c7663250b6276c133",
+    "evidence/e22-extension/B/v1/archive.json.gz": "135909d3dbd95bbbaa0b08e43d5978650f2cdaa9a0c2e05efa2f3ed1519b27a2",
+    "evidence/e22-extension/B/v1/registration.json": "665628cd743b69fb9562e8f73f6ef2c46f78ae34c5b9965cc60e47d850cbc61e",
+    "evidence/e22-extension/B/v1/rows.json": "259e979deaf77ce88dc36ea551b31f3006811744567eadcf0edc8d4059d81563",
+    "evidence/e22-extension/B/v1/sensitivity.json": "b7ea9b5dd664fe3f2a13a648d377797d6e42097f183bf45c152b5b3742dee99a",
+    "evidence/e22-extension/F/06/live-faults.json": "244f70e0cd3381fda350f439c97453b15d7f422a069207747520fc975317264b"
+  },
+  "family": "joint",
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "arms": [
+    "base",
+    "cut"
+  ],
+  "slots": 24,
+  "coordinate": "工作持续格数 / S2 席位",
+  "order": [
+    "1/2",
+    "1/1",
+    "2/1",
+    "2/2"
+  ],
+  "anchor": "沿用 B 已登记的 1/2 为本次公开回放首项。通用评审始终以同干预下首个预登记世界为锚，另查其他起点能够证实的四角或多角。",
+  "readings": [
+    "B 的第 4 格 R3 是否实际占用 S3",
+    "B 的第 4 格 R3 本次申请的场地"
+  ],
+  "trialChecks": {
+    "relation": {
+      "ordinaryTrue": 3,
+      "deletedTrue": 0,
+      "within": [
+        9,
+        18
+      ],
+      "between": [
+        0,
+        12
+      ],
+      "fromAnchor": [
+        "entity/r2/v/duration",
+        "entity/s2/v/capacity"
+      ],
+      "singleEdits": false
+    },
+    "overlap": {
+      "A": [
+        "2/1",
+        "2/2"
+      ],
+      "B": [
+        "1/1",
+        "2/1"
+      ],
+      "pairsPerSeed": 4,
+      "ordinaryDifferent": 6,
+      "ordinaryTotal": 12,
+      "deletedDifferent": 0,
+      "deletedTotal": 12
+    },
+    "equal": {
+      "pairsPerSeed": 4,
+      "different": 0
+    },
+    "flip": {
+      "A": [
+        "1/2"
+      ],
+      "B": [
+        "2/1"
+      ],
+      "pairsPerSeed": 1,
+      "ordinaryDifferent": 3,
+      "deletedDifferent": 0
+    },
+    "reverse": "交换两稿不得影响是否可判、分歧计数、锚点或归因。",
+    "failed": "在已存结果上遮蔽已知记录。删因臂整臂套用 F/06 的 event-budget，保留 12 次失败与删因结论未决。普通臂和冷复演分别沿用公开中断的 3 个状态码，须辨出 1 成功、2 中断。两臂全部预算失败也必须仍可查到各题。",
+    "missing": "沿用未覆盖选择的校准法，在评审副本隐去唯一翻转组合 2/1。余下 9 格答案一致但不能证实全域稳定，另 3 格未覆盖。不得假造运行槽位。",
+    "bounds": "最多 12 候选。甲×乙扣掉两边均为共同解释且彼此不等的组合，各共同解释保留自身一对。最大每层每种子 52 对，原组与删因组加每项本身的删因对照不超过 348 对。保留既有 48 项测量和两臂的上限。禁止复制轨迹到评分摘要。",
+    "separation": "不同外界干预、时段或不可执行项不混比。不同假设下用到同一回执须标记，登记配对数不当成独立运行次数。"
+  },
+  "stop": "先保存旧版实测与失败，再改 F 配对函数，复核同一组资料并运行相邻公开测试。B 旧实现及证据不得改写。"
+}
