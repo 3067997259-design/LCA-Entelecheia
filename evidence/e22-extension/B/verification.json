@@ -1,0 +1,188 @@
+{
+  "version": "B/v1",
+  "registeredCommit": "7b7f049",
+  "sharedCommit": "e477ca6",
+  "schema": "paired-study/1",
+  "commands": [
+    {
+      "command": "node prototype/e2/before/pairs/lock.cjs seal v1; if($LASTEXITCODE -ne 0){exit $LASTEXITCODE}; node prototype/e2/before/pairs/lock.cjs verify v1",
+      "exit": 0,
+      "observed": [
+        {
+          "command": "seal",
+          "version": "v1",
+          "lock": "d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d",
+          "sources": 66,
+          "registration": "665628cd743b69fb9562e8f73f6ef2c46f78ae34c5b9965cc60e47d850cbc61e",
+          "budgets": {
+            "allArms": 234,
+            "perPhase": {
+              "free": 90,
+              "sameCause": 90,
+              "acrossValues": 54
+            },
+            "allAssignments": 45,
+            "uniqueInputBooks": 20,
+            "freeUnique": 60,
+            "events": 44928,
+            "opportunities": 29952,
+            "bytesIn": 15335424,
+            "bytesOut": 245366784,
+            "totalWorkerMs": 1170000,
+            "retries": 0,
+            "coldReplays": 1
+          }
+        },
+        {
+          "command": "verify",
+          "version": "v1",
+          "lock": "d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d",
+          "sources": 66,
+          "registration": "665628cd743b69fb9562e8f73f6ef2c46f78ae34c5b9965cc60e47d850cbc61e",
+          "budgets": {
+            "allArms": 234,
+            "perPhase": {
+              "free": 90,
+              "sameCause": 90,
+              "acrossValues": 54
+            },
+            "allAssignments": 45,
+            "uniqueInputBooks": 20,
+            "freeUnique": 60,
+            "events": 44928,
+            "opportunities": 29952,
+            "bytesIn": 15335424,
+            "bytesOut": 245366784,
+            "totalWorkerMs": 1170000,
+            "retries": 0,
+            "coldReplays": 1
+          }
+        }
+      ]
+    },
+    {
+      "command": "node prototype/e2/before/pairs/campaign.cjs run v1",
+      "exit": 0,
+      "observed": {
+        "accepted": true,
+        "lock": "d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d",
+        "manifest": "608f5d7b5a7c38125f212a5736d83d5b5133a1b3f7f7daa973c88dec8d9aa3c2",
+        "slots": {
+          "ok": 234
+        },
+        "cold": {
+          "checked": 234,
+          "different": 0,
+          "expected": "26f29ffcd972811938c4a3ec9f69f2d11d5aeeda0e38a69d60b0e1f54d15b98c",
+          "actual": "26f29ffcd972811938c4a3ec9f69f2d11d5aeeda0e38a69d60b0e1f54d15b98c"
+        },
+        "issues": 0,
+        "examples": [],
+        "bytes": 1430365,
+        "timing": {
+          "primary": {
+            "children": 234,
+            "inputBytes": 578874,
+            "outputBytes": 5336678,
+            "elapsedMs": 82373.835,
+            "maxChildMs": 510.828,
+            "maxChildRSSKiB": 62716,
+            "userCPUTimeUs": 29984000,
+            "systemCPUTimeUs": 29581000
+          },
+          "cold": {
+            "children": 234,
+            "inputBytes": 578874,
+            "outputBytes": 5336678,
+            "elapsedMs": 83472.375,
+            "maxChildMs": 552.489,
+            "maxChildRSSKiB": 63136,
+            "userCPUTimeUs": 31368000,
+            "systemCPUTimeUs": 30125000
+          },
+          "end": "2026-12-20T19:03:20.444Z",
+          "start": "2026-12-20T19:00:28.627Z"
+        }
+      }
+    },
+    {
+      "command": "node prototype/e2/before/pairs/campaign.cjs verify v1",
+      "exit": 0,
+      "observed": {
+        "accepted": true,
+        "lock": "d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d",
+        "manifest": "608f5d7b5a7c38125f212a5736d83d5b5133a1b3f7f7daa973c88dec8d9aa3c2",
+        "slots": {
+          "ok": 234
+        },
+        "legacy": 18,
+        "comparisons": {
+          "ok": 267
+        },
+        "issues": 0
+      }
+    },
+    {
+      "command": "node prototype/e2/before/pairs/audit.cjs v1",
+      "exit": 0,
+      "observed": {
+        "version": "v1",
+        "manifest": "608f5d7b5a7c38125f212a5736d83d5b5133a1b3f7f7daa973c88dec8d9aa3c2",
+        "independent": true,
+        "falsificationsRejected": 4,
+        "events": 2660,
+        "opportunities": 1383,
+        "physicalUses": 1268,
+        "uniqueFreeInputs": 60,
+        "uniqueTraces": 133,
+        "uniqueEventLists": 106,
+        "contrasts": 267,
+        "layers": 8,
+        "groups": {
+          "duration": {
+            "n": 9,
+            "r3Use": 6
+          },
+          "rename": {
+            "n": 6,
+            "r3Use": 6
+          },
+          "joint": {
+            "n": 12,
+            "r3Use": 3
+          },
+          "witness": {
+            "n": 6,
+            "r3Use": 0
+          },
+          "unused": {
+            "n": 6,
+            "r3Use": 6
+          },
+          "contest": {
+            "n": 6,
+            "r3Use": 2
+          }
+        },
+        "predicates": {
+          "checks": 31,
+          "flips": 10,
+          "draws": 5,
+          "pairedWithin": 240,
+          "pairedBetween": 249
+        }
+      }
+    },
+    {
+      "command": "node --test --test-isolation=none prototype/e2/before/pairs/*.test.cjs",
+      "exit": 0,
+      "observed": "✔ B registration · candidate is never silently assigned during source registration (176.0722ms)\n✔ B registration · public stable identity, per-individual anchor and no implicit replication (54.3163ms)\n✔ B admission · restricted old S1 child, reject hidden scoring and detect tampered observation or application (899.7455ms)\n✔ B failures · no slots, an interrupted trail and an error never produce a stable finding (63.1551ms)\n✔ B controls · reject lost assumption owner and misclassified A1 duration before any execution (75.393ms)\n✔ B comparison · input may change without decision or later use (7.5299ms)\n✔ B comparison · a common pre-state can have different allocations before a later input changes (4.5461ms)\n✔ B comparison · unchanged trace, unread stock and run identity are different issues (14.0449ms)\n✔ B layers · changing candidate priority alone cannot add an available action (9.9259ms)\n✔ B detached audit · eight layers agree on previously archived observations (21.5133ms)\n✔ B witness · the actual membership version must bind the later observation (3.8797ms)\n✔ B runtime · original five known input programs certify, including interrupted segments (361.9965ms)\n✔ B runtime · joint and survey use the same settlement boundary as other interventions (56.9757ms)\n✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (20.7138ms)\n✔ B runtime · empty replay does not silently switch to free choice (10.7551ms)\n✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (10.2971ms)\n✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (3.197ms)\n✔ B sensitivity · a missing corner prevents a claim of joint necessity (1.5395ms)\n✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (1.4406ms)\n✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.7776ms)\n✔ B sensitivity · deterministic ordering even for numeric labels (1.7435ms)\n✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (0.7814ms)\n✔ B variants · addresses refer to identity, never array offset (3.1819ms)\n✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.1886ms)\n✔ B variants · threshold probes include endpoints and both neighbors before remainder (2.4194ms)\n✔ B variants · report the unsampled remainder without losing large-grid boundary probes (1.9087ms)\nℹ tests 26\nℹ suites 0\nℹ pass 26\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2370.6071\n"
+    }
+  ],
+  "limitations": [
+    "public calibration only",
+    "witness has no r3; the audit group counter at zero is not a negative r3 sample",
+    "structured inputs only",
+    "additional counterfactual repeats and cold replay do not increase free observations"
+  ]
+}
