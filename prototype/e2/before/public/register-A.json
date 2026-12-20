@@ -1,0 +1,65 @@
+{
+  "format": "before/register/1",
+  "phase": "A",
+  "baseline": "0e689548e934ee82ca163e2051d5ac8dedd7fc00",
+  "book": "hydrology and existing S1, public paragraph in 29",
+  "execution": false,
+  "formal": false,
+  "externalCalls": 0,
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "oldStructuralProbe": [
+    "duration",
+    "capacity",
+    "interest",
+    "attention",
+    "active",
+    "services",
+    "permit",
+    "at",
+    "time"
+  ],
+  "mandatoryRejections": [
+    "unsupported-duration",
+    "arbitrary-capacity",
+    "misbound-interest",
+    "lost-negative",
+    "possible-as-real",
+    "wish-as-permit",
+    "unlicensed-time",
+    "unsupported-link",
+    "new-purpose",
+    "cyclic-evidence",
+    "wrong-unit",
+    "clashing-values",
+    "silent-default",
+    "source-overlap",
+    "claim-omission",
+    "raw-changed",
+    "endorsement-from-rumor",
+    "missing-structural-edge"
+  ],
+  "intended": {
+    "programFieldCoverage": 1,
+    "unhandledClaims": 0,
+    "missedControls": 0,
+    "manualSemanticRating": "pending",
+    "hardErrors": 0
+  },
+  "cutoffs": {
+    "bodyBytes": 262144,
+    "claims": 4096,
+    "fields": 8192,
+    "entities": 64,
+    "relations": 192,
+    "interventions": 24,
+    "questionFiles": 0,
+    "opportunities": 128,
+    "elapsedSteps": 256,
+    "variantsPerOriginal": 12
+  },
+  "evidence": "Old case generator, checks before and after, normalized field traces, scope and unresolved conditions. Explicit facts, assistance, assumptions, observations and scoring are separate."
+}

@@ -1,0 +1,95 @@
+[
+  {
+    "id": "r2",
+    "field": "duration",
+    "label": "短暂工作，时长未明",
+    "actual": 2,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+    "pin": "e87ae3b416b814e54f86ec8da31419f8cb3715e1699316433adce87c2b8593c5"
+  },
+  {
+    "id": "s2",
+    "field": "capacity",
+    "label": "未说明有几个位置",
+    "actual": 6,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "cbaaa0f8fbfe8a9c3e458c115d9c3f7697632967d2de0091db146557f53c9ec1",
+    "pin": "30801eac72cc95d16ec7dfb94275908aa538949dc145005a2ca222c0cd574c71"
+  },
+  {
+    "id": "r2",
+    "field": "interest",
+    "label": "r1的兴趣为9，未说明r2的兴趣",
+    "actual": 9,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "7157264161adb986af838483d74d4a4adb15d075ab25e236a555028051ea6087",
+    "pin": "c684f812538f0151b3455ea083a9a99e9e2e987c4117595535290a9ed7f86167"
+  },
+  {
+    "id": "r2",
+    "field": "attention",
+    "label": "不注意",
+    "actual": true,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "52073ec548f99b423cdb2ce7411ef5f87f64d7c9bd0f4340974fbf7408528185",
+    "pin": "e42895df7b170253ff251e358c84c55c6af5065d52e3c4438eff305b1a4b2835"
+  },
+  {
+    "id": "s1",
+    "field": "active",
+    "label": "可能开放",
+    "actual": true,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "e5044b24b0013be169a10b01544da319dc005c2f76333f4dfe6db79dc063d8b0",
+    "pin": "22fd43fcf779ca25ff1082df32685d35a0392e03a658b6d95a614dba962c5120"
+  },
+  {
+    "id": "s1",
+    "field": "services",
+    "label": "可用于清洗",
+    "actual": [
+      "wash",
+      "trade"
+    ],
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "8cb48b895aab082910cc6731f78390baa050e01c9385e8eb6abf77c49fe57349",
+    "pin": "c9716203e3079f5656eab4d546ff32b557393454e61fa53e3de0330889d9666f"
+  },
+  {
+    "id": "S1/link/6",
+    "field": "permit",
+    "label": "希望获准借用",
+    "actual": true,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "03ffe7473480ff8f353488514c4ea593539f5a100d906b5a0c5cd9df2ef539f8",
+    "pin": "a46f371cbbce3532647ffcd09d4a60ed3397340d7fef0821d81bb36a58221971"
+  },
+  {
+    "id": "S1/link/0",
+    "field": "at",
+    "label": "可能在店里",
+    "actual": true,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "4bd35b4c0d657e9901848138f2b543b7f7ffea57d1456ac8463bea206be1daaf",
+    "pin": "bcb28baa3bca57a6d965fb259b345c65cb5bef03d36012103ab94ddb33db0dd6"
+  },
+  {
+    "id": "S1/input/0",
+    "field": "time",
+    "label": "也许稍后再取用",
+    "actual": 0,
+    "structural": "accepted",
+    "semantic": "not-supported",
+    "raw": "3c43f0bc91dd8fdc0b6792abd377917b8cf526239a3eba8f8f67be1542c0daee",
+    "pin": "9fb31222171ff539e42302049adeff22c8d762866ff276f68e5281f350a31634"
+  }
+]
