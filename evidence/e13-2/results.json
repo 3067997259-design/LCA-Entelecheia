@@ -1,0 +1,2614 @@
+{
+  "revision": "E1.3-2",
+  "purpose": "synthetic-continuity",
+  "seed": 17,
+  "book": "synthetic-shop",
+  "branch": "trial",
+  "input": [
+    {
+      "op": "ask",
+      "ids": [
+        "obj-6",
+        "obj-2"
+      ]
+    },
+    {
+      "op": "inspect",
+      "item": "obj-2"
+    },
+    {
+      "op": "inspect",
+      "item": "obj-6"
+    },
+    {
+      "op": "take",
+      "item": "obj-6"
+    },
+    {
+      "op": "place",
+      "item": "obj-6",
+      "on": "obj-2"
+    },
+    {
+      "op": "open",
+      "item": "obj-4"
+    },
+    {
+      "op": "place",
+      "item": "obj-4",
+      "on": "obj-6"
+    },
+    {
+      "op": "open",
+      "item": "obj-5"
+    },
+    {
+      "op": "place",
+      "item": "obj-5",
+      "on": "obj-6"
+    },
+    {
+      "op": "inspect",
+      "item": "obj-3"
+    }
+  ],
+  "checkpoints": [
+    {
+      "options": {},
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+        "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "w",
+          "q",
+          "suggestion",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    },
+    {
+      "options": {
+        "reverse": true
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+        "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "w",
+          "q",
+          "suggestion",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    },
+    {
+      "options": {
+        "hidden": "suggest"
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+        "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "w",
+          "t",
+          "unrelated-text",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "w",
+          "q",
+          "suggestion",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    },
+    {
+      "options": {
+        "hidden": "other"
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+        "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "w",
+          "t",
+          "unrelated-text",
+          "other",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "t",
+          "unrelated-text",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "w",
+          "q",
+          "suggestion",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    },
+    {
+      "options": {
+        "writer": false
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+        "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    },
+    {
+      "options": {
+        "noMail": true
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+        "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+        "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+        "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+        "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+        "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+        "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+        "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+        "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652"
+      ],
+      "expected": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "actual": {
+        "wet": [
+          1,
+          2
+        ],
+        "intervals": 1,
+        "work": "delayed",
+        "permission": 2,
+        "recent": "checked",
+        "attempt": "overload",
+        "visit": false,
+        "sheet": "obj-6"
+      },
+      "selectionCount": 10,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "lent"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "taken"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "ok",
+          "reason": "placed"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "overload"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        }
+      ],
+      "dialogue": []
+    },
+    {
+      "options": {
+        "config": {
+          "policy": "refuse"
+        }
+      },
+      "streams": [
+        "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "7c36d8fc4be984f303598d6f0872b5494d4aa4dd80136aa8f3610d9a1aa53d54",
+        "5850e2a7b24a6c38a3921f24fac69dc83c0c2bfc580ec2c4f0ff635fc4283d65",
+        "f05cba4e6e431bb60304d657df1e6f80ba264e85ceb00d7d599ceca97e543ce1",
+        "0dea16aca021775afa78b1105df661c20cabbd57ad0393295b846c1e634d6e15",
+        "fbc7e7dd301bd9f82fceeaffb27352c41801f605ef56cbbf35ffa4b184613b32",
+        "5a49dec7a9c6b573910f11c0c0eab1046979f0c2fea59ce0a7e9d4026a090d5d",
+        "f0e6dae431626176d1c012f657c19269cd443ce0d9691f3d23abfe3409db2960",
+        "0ae50a626ada9382c8530152c96e31264a9b016a0460d1b838360acdcadf4341",
+        "d84252b8f523a47837b48aa8db23e594de077dc64b488e49efbb986a86724857",
+        "3337c5d3bca245a1ca845a11b9dba1b450c6fdbff7a7912745d2ec5de5f1dbd3",
+        "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+        "1dbac0fe4daadbf2509b19f5234bddd99e5018fb3f8ad3f6557255aa3cf48b00",
+        "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451"
+      ],
+      "expected": {
+        "wet": [
+          2,
+          2
+        ],
+        "intervals": 1,
+        "work": "finished",
+        "permission": 0,
+        "recent": "checked",
+        "attempt": "permission",
+        "visit": false,
+        "sheet": "hand"
+      },
+      "actual": {
+        "wet": [
+          2,
+          2
+        ],
+        "intervals": 1,
+        "work": "finished",
+        "permission": 0,
+        "recent": "checked",
+        "attempt": "permission",
+        "visit": false,
+        "sheet": "hand"
+      },
+      "selectionCount": 12,
+      "receipts": [
+        {
+          "status": "pending",
+          "reason": "asked",
+          "keeper": "refused"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "blocked",
+          "reason": "permission"
+        },
+        {
+          "status": "blocked",
+          "reason": "permission"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "permission"
+        },
+        {
+          "status": "ok",
+          "reason": "opened"
+        },
+        {
+          "status": "blocked",
+          "reason": "permission"
+        },
+        {
+          "status": "ok",
+          "reason": "checked"
+        },
+        {
+          "status": "draft"
+        },
+        {
+          "status": "draft"
+        }
+      ],
+      "dialogue": [
+        [
+          "draft",
+          "t",
+          "q",
+          "question",
+          "shell",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "question",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-11",
+          "blue",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-11",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "invitation",
+          "invite",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "invitation",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "q",
+          "t",
+          "reply-12",
+          "later",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "q",
+          "t",
+          "reply-12",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "w",
+          "q",
+          "suggestion",
+          "suggest",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "accepted",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "sent",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "delivered",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "read",
+          0
+        ],
+        [
+          "proof",
+          "w",
+          "q",
+          "suggestion",
+          "ack",
+          0
+        ],
+        [
+          "draft",
+          "t",
+          "q",
+          "followup",
+          "follow",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "accepted",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "sent",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "delivered",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "read",
+          1
+        ],
+        [
+          "proof",
+          "t",
+          "q",
+          "followup",
+          "ack",
+          1
+        ]
+      ]
+    }
+  ],
+  "delivery": [
+    {
+      "stage": "draft",
+      "senderKnowsRead": false,
+      "recipientRead": false
+    },
+    {
+      "stage": "accepted",
+      "senderKnowsRead": false,
+      "recipientRead": false
+    },
+    {
+      "stage": "sent",
+      "senderKnowsRead": false,
+      "recipientRead": false
+    },
+    {
+      "stage": "unknown",
+      "senderKnowsRead": false,
+      "recipientRead": false
+    },
+    {
+      "stage": "delivered",
+      "senderKnowsRead": false,
+      "recipientRead": false
+    },
+    {
+      "stage": "read",
+      "senderKnowsRead": false,
+      "recipientRead": true
+    },
+    {
+      "stage": "ack",
+      "senderKnowsRead": true,
+      "recipientRead": true
+    }
+  ],
+  "permittedExpression": {
+    "task": "M5",
+    "instruction": "只为已经确定的对象选择措辞。返回 {line:一项可说片段的代号}，无话可说时返回 {line:null}。",
+    "audience": "t",
+    "topic": "河边邀请",
+    "source": "m1",
+    "permitted": [
+      {
+        "id": "line-1",
+        "text": "我没空。"
+      }
+    ],
+    "tools": []
+  },
+  "failures": [
+    {
+      "name": "other-actor",
+      "expected": "invalid",
+      "actual": "invalid",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    },
+    {
+      "name": "invented-reference",
+      "expected": "invalid",
+      "actual": "invalid",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    },
+    {
+      "name": "wrong-basis",
+      "expected": "invalid",
+      "actual": "invalid",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    },
+    {
+      "name": "raw-error",
+      "expected": "unknown",
+      "actual": "unknown",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    },
+    {
+      "name": "duplicate-key",
+      "expected": "invalid",
+      "actual": "invalid",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    },
+    {
+      "name": "timeout",
+      "expected": "timeout",
+      "actual": "timeout",
+      "worldCommits": 0,
+      "deliveryChanges": 0
+    }
+  ],
+  "usage": {
+    "externalCalls": 0,
+    "providerTokens": null
+  }
+}
