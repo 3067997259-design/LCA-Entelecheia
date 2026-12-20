@@ -68,6 +68,9 @@ function basicPlan(ledger){
     // No unsupported remainder is parsed by guessing a verb or a role.
     // If it names an active subject, quarantine that component as well.
     for(const row of ctx.rows.values())if(q.quote.includes(row.id))ctx.report(row,'claim/'+q.id,'unsupported-clause',['ambiguous-scope'])
+    if(q.possibleScope&&ctx.rows.has(q.possibleScope))
+      ctx.report(ctx.rows.get(q.possibleScope),'claim/'+q.id,'unresolved-context',['dependent-component'],
+        {claims:[q.id],possibleScope:q.possibleScope})
     if(q.quote.startsWith('干预'))ctx.report(null,'claim/'+q.id,'unresolved-intervention',['timeline'])
   }
   ctx.rule('rule/order','stable-code-unit-before-delete','order',[],

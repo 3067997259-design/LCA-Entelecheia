@@ -56,7 +56,8 @@ function extract(text,clarifications=[]){
     let context=null
     for(const q of clauses(raw)){
       const {line,start,quote,certainty,speaker='author'}=q
-      const result=read(q,q.reset?null:context)
+      const preceding=q.reset?null:context
+      const result=read(q,preceding)
       context=result.context
       const id=tagged('q',claims.length+1)
       const entries=result.entries
@@ -68,6 +69,7 @@ function extract(text,clarifications=[]){
         certainty,speaker,authority,time:authority==='submit-only'?'specified-attempt':authority==='state-at-opening'?'opening':'unfixed',
         scope:'book',disposition,paths:entries.map(([path])=>path)}
       if(!entries.length){
+        if(preceding&&disposition==='pending')claim.possibleScope=preceding.prefix||'entity/'+preceding.id
         claim.reason=disposition==='pending'?'unsupported-clause':certainty
         if(disposition==='pending')gaps.push(gap('claim/'+id,claim.reason,['meaning-of-fragment'],'author-clarifies-before-world-lock',[id]))
       }

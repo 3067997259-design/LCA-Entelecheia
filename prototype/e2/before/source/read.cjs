@@ -4,6 +4,7 @@ const path=(who,k)=>k.startsWith('life/')?'life/'+who+'/'+k.slice(5):'entity/'+w
 const state=(who,k)=>path(who,['care','share','reserve'].includes(k)?'life/'+k:'v/'+k)
 function rest(s,id,prefix=''){
   const field=k=>prefix?prefix+'/v/'+k:state(id,k)
+  const prop=k=>prefix?prefix+'/'+k:path(id,k)
   const flag=lookup(flags,s)
   if(flag)return [[field(flag[0]),flag[1]]]
   for(const [re,k] of numeric){
@@ -21,14 +22,18 @@ function rest(s,id,prefix=''){
   }
   if((m=/^(?:想|平时想|平常想|当前想)(.+)$/.exec(s))&&lookup(services,m[1]))return [[field('need'),lookup(services,m[1])]]
   if((m=/^接受水量(\d+)(?:到|至)(\d+)份$/.exec(s)))return [[field('low'),+m[1]],[field('high'),+m[2]]]
-  if((m=/^(.{1,12}?)(?:未明|不详|未知|未指定|未说明|待定)$/.exec(s))&&lookup(property,m[1]))return [[path(id,property[m[1]][0]),null]]
+  if((m=/^(.{1,12}?)(?:未明|不详|未知|未指定|未说明|待定)$/.exec(s))&&lookup(property,m[1]))return [[prop(property[m[1]][0]),null]]
   if(/^(?:短暂工作|工作片刻|片刻|持续片刻|持续很短)$/.test(s))return [[field('duration'),null]]
   if((m=/^(.{1,12}?)(?:为|是)(\d+)([^0-9]*)$/.exec(s))&&lookup(property,m[1])){
     const [k,unit]=property[m[1]]
-    if(m[3]===unit)return [[path(id,k),Number(m[2])]]
-    if(unit==='格'&&m[3]==='分钟')return [[path(id,k)+'/minutes',Number(m[2])]]
+    if(m[3]===unit)return [[prop(k),Number(m[2])]]
+    if(unit==='格'&&m[3]==='分钟')return [[prop(k)+'/minutes',Number(m[2])]]
   }
-  if((m=patterns(s,'在@'))&&name(m[1]))return [['link/at/'+id+'/'+m[1],true]]
+  // A cell's specification is not an entity declaration. A relation
+  // here cannot be silently applied to a namesake existing at opening.
+  if(prefix)return null
+  if((m=patterns(s,'(不在|在)@'))&&name(m[2]))return [['link/at/'+id+'/'+m[2],m[1]==='在']]
+  if((m=patterns(s,'不属于@'))&&name(m[1]))return [['link/owner/'+id+'/'+m[1],false]]
   if((m=patterns(s,'(?:属于|归)@'))&&name(m[1]))return [['link/owner/'+id+'/'+m[1],true]]
   if(/^(?:无主|无所有者|明确公用)$/.test(s))return [['entity/'+id+'/ownership','public']]
   return null
