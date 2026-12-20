@@ -44,6 +44,20 @@ for(const [family,name] of [['C','C/v1/trace.jsonl.gz'],['D','D/1/records.jsonl.
   const rows=gunzipSync(fs.readFileSync(area+name)).toString('utf8').trim().split('\n')
   for(const row of rows)add(family,JSON.parse(row).setup)
 }
+// The diagnostics were added after the first archives. Include their initial
+// programs even when a run stopped early, was fixed, or had no new outcome.
+const {makeD,makeE,plan}=require('../prototype/e2/before/life/review-cases.cjs')
+for(const name of plan.D.variants)add('supplement',makeD(name).setup)
+for(const point of plan.E.points)for(const arm of ['joint','without-a','without-b'])
+  add('supplement',makeE(point,arm).setup)
+const previous=known(),initial=previous.find(x=>x.id==='S1').setup
+for(const n of [0,1])add('prefix',{...initial,until:0,inputs:initial.inputs.slice(0,n)})
+const story=previous.find(x=>x.id==='H01').setup
+add('withdrawal',{...story,inputs:[...story.inputs,
+  {at:809,id:'withdraw',kind:'receipt',message:'d1',to:'t',stage:'withdrawn'}]})
+const fragments=[raw('trading').replace('，票号81','').replace('到第12格','到第3格'),
+  '从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。干预i001在第3格由r1尝试拿取画架。']
+for(const text of fragments)for(const v of compile(text).variants)add('fragments',v.setup)
 const out={format:'public-mechanisms/2',counts,components:[...subsets].sort(),programs:[...list].sort(),patterns:[...patterns].sort(),
   limitation:'structural filter only; prior disclosure, meanings and actual novelty require independent review'}
 const file='prototype/e2/before/public-seen.json',bytes=Buffer.from(JSON.stringify(out,null,2)+'\n')
@@ -51,7 +65,10 @@ if(process.argv[2]==='--write')fs.writeFileSync(file,bytes,{flag:'wx'})
 else if(process.argv[2]==='--review'){
   const prior=JSON.parse(fs.readFileSync(file))
   for(const group of ['patterns','programs','components'])for(const sha of (prior[group]??[]))a.ok(out[group].includes(sha),group)
-  fs.writeFileSync('runs/29-core/known-next.json',bytes,{flag:'wx'})
+  const target='runs/29-core/known-'+require('node:crypto').createHash('sha256').update(bytes).digest('hex').slice(0,12)+'.json'
+  if(!fs.existsSync(target))fs.writeFileSync(target,bytes,{flag:'wx'})
+  a.ok(bytes.equals(fs.readFileSync(target)))
+  console.log(target)
   console.log({prior:prior.counts,after:out.counts,programs:list.size,patterns:patterns.size,components:subsets.size})
   process.exit(0)
 }

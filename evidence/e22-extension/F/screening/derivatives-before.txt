@@ -1,0 +1,81 @@
+✖ 后补的多物件、既有许可与部分可执行公开样本均在排除域内 (79.376ms)
+✖ 旧版已知的截断、既有投递的撤回与公开全拒绝前缀也不能作为新组合 (14.3653ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 0
+ℹ fail 2
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 319.3865
+
+✖ failing tests:
+
+test at prototype\e2\before\public\derivatives.test.cjs:13:1
+✖ 后补的多物件、既有许可与部分可执行公开样本均在排除域内 (79.376ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'two-in-use',
+  +     false
+  +   ],
+  +   [
+  +     'two-partially-cleared',
+  +     false
+  +   ],
+  +   [
+  +     'two-empty',
+  +     false
+  +   ],
+  +   [
+  +     'standing',
+  +     false
+  +   ],
+  +   [
+  +     'requested',
+  +     false
+  +   ],
+  +   [
+  +     'standing-and-requested',
+  +     false
+  +   ],
+  +   [
+  +     'hidden-contents',
+  +     false
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\derivatives.test.cjs:15:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\derivatives.test.cjs:21:1
+✖ 旧版已知的截断、既有投递的撤回与公开全拒绝前缀也不能作为新组合 (14.3653ms)
+  AssertionError [ERR_ASSERTION]: prefix-0
+      at indexed (D:\LCA-Entelecheia\prototype\e2\before\public\derivatives.test.cjs:9:5)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\derivatives.test.cjs:23:24)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
