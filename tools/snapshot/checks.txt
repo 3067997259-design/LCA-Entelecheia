@@ -1,0 +1,13 @@
+✔ Exact selection reads no unlisted content, includes the committed list, rejects nonmembers (7.7103ms)
+✔ Allowlist has a strict grammar. Duplicates, unknown fields, broad selections and ambiguity fail (1.6545ms)
+✔ Only fixed commits, safe relative project paths and explicit eligible runtime labels (4.4978ms)
+✔ Portable recovery from a fresh folder is byte exact. Reuse never overwrites (288.6187ms)
+✔ An external manifest pin, exact envelope and member pins are independently enforced (109.2684ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 5
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 461.0621

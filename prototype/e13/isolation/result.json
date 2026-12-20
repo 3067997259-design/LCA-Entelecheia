@@ -1,0 +1,102 @@
+{
+  "version": "E1.2+E1.3-isolation/1",
+  "serverCopies": 4,
+  "simultaneousDistinctLoopback": true,
+  "transport": "node:http, 127.0.0.1, listen(0), no proxy or redirect",
+  "controls": "served JavaScript in isolated node:vm contexts, minimal DOM and in-memory Blob download",
+  "legacyMode": "local",
+  "externalCalls": 0,
+  "independentlyMatched": [
+    "E1.2 baseline()",
+    "E1.3 evidence/e13-3/results.json"
+  ],
+  "timingExcludedFromCrossRunComparison": [
+    "ms",
+    "wallMs"
+  ],
+  "workers": [
+    [
+      "00",
+      "10",
+      "01",
+      "11",
+      "00",
+      "11"
+    ],
+    [
+      "00",
+      "10",
+      "01",
+      "11",
+      "01"
+    ]
+  ],
+  "observations": [
+    {
+      "case": "switch-and-export",
+      "oldChoices": [
+        1,
+        1
+      ],
+      "newGroups": [
+        "00",
+        "10",
+        "01",
+        "11"
+      ],
+      "extraRequests": 0,
+      "unchanged": true,
+      "old": "7804d6e059112d1e39c8bb3924ed8f59dcab21e52051fd6d833b7b1b05888919",
+      "current": "0b5b933d67167a58e543bd0adc4e82ca791e669b8da3624fcaf6c92d90bced3b"
+    },
+    {
+      "case": "cancel-and-clear-current",
+      "attempt": {
+        "arm": "00",
+        "state": "cancelled"
+      },
+      "furtherArms": 0,
+      "previousPagesKeptUntilClear": 4,
+      "legacyUnchanged": true
+    },
+    {
+      "case": "cancel-and-clear-legacy",
+      "outcome": "cancelled",
+      "committedRows": 1,
+      "partnerUnchanged": true,
+      "currentUnchanged": true,
+      "oldPageCleared": true,
+      "oldPausedPartnerForgotten": true,
+      "oldCancelledEntryRetainedByService": true,
+      "retainedEntryExplicitlyForgotten": true
+    },
+    {
+      "case": "restart-current",
+      "oldBefore": [
+        1,
+        0
+      ],
+      "oldAfter": [
+        2,
+        0
+      ],
+      "oldFirstRowPreserved": true,
+      "freshCurrent": "0b5b933d67167a58e543bd0adc4e82ca791e669b8da3624fcaf6c92d90bced3b"
+    },
+    {
+      "case": "restart-legacy",
+      "oldIdExpired": true,
+      "oldChoices": [
+        18,
+        18
+      ],
+      "oldTerminal": [
+        "stopped",
+        "stopped"
+      ],
+      "freshOld": "b5782ed2dca166f4d96f315a68103ee43fb470b767e02b691592bb852358e5df",
+      "currentPreserved": true,
+      "currentCanRerun": true
+    }
+  ]
+}

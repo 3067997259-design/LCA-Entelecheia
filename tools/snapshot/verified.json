@@ -1,0 +1,475 @@
+{
+  "format": "restored-history/1",
+  "node": "v24.14.0",
+  "utc": "2026-12-20T14:04:05.648Z",
+  "operation": "--verify",
+  "output": "runs/snapshots/history-20261220140405646",
+  "externalCalls": 0,
+  "stages": [
+    {
+      "name": "e13-1",
+      "commit": "d637eeaf5ac95b464498d1152e34b9a13c32e6e6",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-1 f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54",
+          "code": 0,
+          "stdout": "f0f3709518d7641d06cd6ee4aa727bb25435d8d4b2a0e85a691a2f3342d33add",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-1-1"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-1/recover.cjs verify f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54",
+          "code": 0,
+          "stdout": "f0f3709518d7641d06cd6ee4aa727bb25435d8d4b2a0e85a691a2f3342d33add",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-1-2"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-1 f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54 replay-20261220140405646-e13-1",
+          "code": 0,
+          "stdout": "fc829a641d6cc0fd5d95b6441af72b6193ee8d4af6f33c46430959f032da0d16",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-1-3"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-1",
+          "command": "node tools/j0.cjs",
+          "code": 0,
+          "stdout": "4bcb2cc5d7c3cedfbe64eb49b1e1f9908f4590b17b7aeab41f98653bd507a036",
+          "stderr": "9fd3cb89840bd7c6f27f7f0ec85f0059fe3457c4e4ef83ced883b1a9925a2884",
+          "log": "e13-1-4"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-1",
+          "command": "node prototype/e13/baseline.cjs",
+          "code": 0,
+          "stdout": "c95b0917f8917df2ede10160e7c468a4ee76b7b75d21cd8a1f2496bfd6c70092",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-1-5"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-1",
+          "command": "node --test --test-isolation=none prototype/e13/contract.test.cjs prototype/e13/audit.test.cjs",
+          "code": 0,
+          "stdout": "e46c863411a6d06051b6e0b0fc076088834b1cb74ffed5451e0e6f7ba5bdf512",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-1-6"
+        }
+      ],
+      "seal": {
+        "name": "e13-1",
+        "commit": "d637eeaf5ac95b464498d1152e34b9a13c32e6e6",
+        "files": 92,
+        "bytes": 894674,
+        "manifestSha256": "f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "0f69076ed304eae778b2ae5a081ff0082134eadb370a1a2e340cc3cf57b4cebd",
+      "evidenceFiles": 12,
+      "vectors": 41,
+      "legacy": [
+        {
+          "arm": "A",
+          "actions": 18,
+          "water": [
+            0,
+            0
+          ],
+          "loans": 0,
+          "outcome": "stopped"
+        },
+        {
+          "arm": "B",
+          "actions": 18,
+          "water": [
+            0,
+            0
+          ],
+          "loans": 0,
+          "outcome": "stopped"
+        }
+      ],
+      "tests": 57,
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    },
+    {
+      "name": "e13-2",
+      "commit": "13e36aa8cd6647d33a9a8e1b52e1300b928b77c4",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-2 8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718",
+          "code": 0,
+          "stdout": "ecf0a047f8d035f00ed338384c5aeb8a4ac48b551f2596b572a2f96e3c0cf331",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-2-7"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-2/recover.cjs verify 8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718",
+          "code": 0,
+          "stdout": "ecf0a047f8d035f00ed338384c5aeb8a4ac48b551f2596b572a2f96e3c0cf331",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-2-8"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-2 8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718 replay-20261220140405646-e13-2",
+          "code": 0,
+          "stdout": "20795a3840bd4dd27bc15c0b743412dbcd3265412f7fc2a26957f6e0753a87b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-2-9"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-2",
+          "command": "node prototype/e13/people/capture-2.cjs --verify",
+          "code": 0,
+          "stdout": "144ed8550feb07b2c9b03704f76205a1117414fcd50c85d77514fa17234542b7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-2-10"
+        }
+      ],
+      "seal": {
+        "name": "e13-2",
+        "commit": "13e36aa8cd6647d33a9a8e1b52e1300b928b77c4",
+        "files": 106,
+        "bytes": 999763,
+        "manifestSha256": "8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "b254169918d7713e42043e0423c9855e49c62e064bad5db45e7578c28f9e293e",
+      "evidenceFiles": 19,
+      "capture": [
+        "node prototype/e13/people/capture-2.cjs --verify PASS 8484c3e7d9f78a803a52213df4364ee3b0aeec9d913404633cbb14d2e47d290c"
+      ],
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    },
+    {
+      "name": "e13-3",
+      "commit": "5bdff4bc5585bc42b4943f21ad612dba96185aae",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-3 fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d",
+          "code": 0,
+          "stdout": "03961e0c49f695c8b8a948c7fbdf026a64ccdf3628be3082697f9ecfd3941617",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-3-11"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-3/recover.cjs verify fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d",
+          "code": 0,
+          "stdout": "03961e0c49f695c8b8a948c7fbdf026a64ccdf3628be3082697f9ecfd3941617",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-3-12"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-3 fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d replay-20261220140405646-e13-3",
+          "code": 0,
+          "stdout": "ce251829590d0cae6729f7c996dc1ac89c29e7bce1a8f8a1fd009c87699ee8c4",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-3-13"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-3",
+          "command": "node prototype/e13/people/capture-3.cjs --verify",
+          "code": 0,
+          "stdout": "6868b0cf656adeb661ff4175704bbad3558d9555ea9428470dcc357c6b30c469",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-3-14"
+        }
+      ],
+      "seal": {
+        "name": "e13-3",
+        "commit": "5bdff4bc5585bc42b4943f21ad612dba96185aae",
+        "files": 120,
+        "bytes": 1132189,
+        "manifestSha256": "fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "64e9aebfdf2023be8e4d73874bafc0f2a92de1da7b1a0af2791172c82ddfccac",
+      "evidenceFiles": 24,
+      "capture": [
+        "node prototype/e13/people/capture-3.cjs --verify PASS 3839aa6b2606f11cf84d5f10e3dcf8cd1266a081e37fa44e397bbf895a6470b4"
+      ],
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    },
+    {
+      "name": "e13-4",
+      "commit": "69eb68866f0f7f3962b9d59ea3858716f01b06d3",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-4 5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342",
+          "code": 0,
+          "stdout": "2c09407af02ffa417fb66ef50de4e34dca732cd1ae9c14221dac83b7783f4e6c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-4-15"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-4/recover.cjs verify 5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342",
+          "code": 0,
+          "stdout": "2c09407af02ffa417fb66ef50de4e34dca732cd1ae9c14221dac83b7783f4e6c",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-4-16"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-4 5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342 replay-20261220140405646-e13-4",
+          "code": 0,
+          "stdout": "0708a4e34909093d54e72f9188f53ff2ab6a17ee4c44c0303acafb1eb4041f4e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-4-17"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-4",
+          "command": "node prototype/e13/people/capture-4.cjs --verify",
+          "code": 0,
+          "stdout": "d0f1606eabf621dbe72812caf76e9edc1b8622aa4c9ad918307a4e1230b022c3",
+          "stderr": "61417bc99f3b6594bb4c1927f8fcc652ccb246301c675ab67f57c5d9113a6f8b",
+          "log": "e13-4-18"
+        }
+      ],
+      "seal": {
+        "name": "e13-4",
+        "commit": "69eb68866f0f7f3962b9d59ea3858716f01b06d3",
+        "files": 147,
+        "bytes": 1337565,
+        "manifestSha256": "5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "bef4b9ea979242b6698f57c2924ba2c000505d09dc12c1cd787d49ab8069655d",
+      "evidenceFiles": 25,
+      "capture": [
+        "node prototype/e13/people/capture-4.cjs --verify PASS 6687d07e58f57efa7a81f98a84be469070ae461d976d7f0a8d3ce7f9c00bbea0"
+      ],
+      "checkpointOutput": {
+        "path": "runs/people",
+        "members": 0,
+        "preserved": "e13-4-checkpoint-output/people"
+      },
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    },
+    {
+      "name": "e13-5",
+      "commit": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-5 2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e",
+          "code": 0,
+          "stdout": "40a219055e2b69b00125ba2d1e34cb5fec4a4dde1795a1dbbab2c421028e96eb",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-5-19"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-5/recover.cjs verify 2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e",
+          "code": 0,
+          "stdout": "40a219055e2b69b00125ba2d1e34cb5fec4a4dde1795a1dbbab2c421028e96eb",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-5-20"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-5 2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e replay-20261220140405646-e13-5",
+          "code": 0,
+          "stdout": "02aa02d680199498c66b3201995021462b2381b7ca7c0f0d36b9a8d20cbe4523",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-5-21"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-5",
+          "command": "node prototype/e13/people/capture-5.cjs --verify",
+          "code": 0,
+          "stdout": "9d0d1cff5101ce115209e08fc12910e8535d0a257b262c57e41179c8cb3e0eee",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-5-22"
+        }
+      ],
+      "seal": {
+        "name": "e13-5",
+        "commit": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+        "files": 177,
+        "bytes": 1528887,
+        "manifestSha256": "2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "bcab59bd1e7730ef96f6887b91a823b2f4b0fc82f7ebb79a1281c0d38fee1f1d",
+      "evidenceFiles": 23,
+      "capture": [
+        "node prototype/e13/people/capture-5.cjs --verify PASS 433bac1d56c15f7ac779295c3100b55404d3af183479b8b7060bc8ab2a396666"
+      ],
+      "unchangedAfter": true,
+      "classification": "development-only, unresolved issues retained",
+      "ok": true
+    },
+    {
+      "name": "e21",
+      "commit": "3d9bfa7257920b1724e032a68512b862eff16f1e",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e21 77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82",
+          "code": 0,
+          "stdout": "7ee0e4a455d36d5aab987b8bc357f301265533f99b60a3d068e66d338e286ea7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e21-23"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e21/recover.cjs verify 77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82",
+          "code": 0,
+          "stdout": "7ee0e4a455d36d5aab987b8bc357f301265533f99b60a3d068e66d338e286ea7",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e21-24"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e21 77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82 replay-20261220140405646-e21",
+          "code": 0,
+          "stdout": "eac2f2052f51840dcfbad2799be0d5be6c0dbab680e5211d0589db03c1c08fc1",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e21-25"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e21",
+          "command": "node tools/capture21.cjs --verify",
+          "code": 0,
+          "stdout": "908b1e4ffd6f31fae88b69e0ef1e7bf8fa6816881b235dcc6a5da7f4fc92088b",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e21-26"
+        }
+      ],
+      "seal": {
+        "name": "e21",
+        "commit": "3d9bfa7257920b1724e032a68512b862eff16f1e",
+        "files": 217,
+        "bytes": 2281014,
+        "manifestSha256": "77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "76ece3bcbd397e21dcc03383ae7be43dad25da5c8240c1d31b287a29bd31dfd5",
+      "evidenceFiles": 38,
+      "capture": [
+        "{",
+        "  cases: 32,",
+        "  events: 146,",
+        "  fields: 'a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d',",
+        "  modes: 6,",
+        "  library: 133,",
+        "  readViews: 10,",
+        "  sha256: '76ece3bcbd397e21dcc03383ae7be43dad25da5c8240c1d31b287a29bd31dfd5'",
+        "}"
+      ],
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    },
+    {
+      "name": "e13-fixed",
+      "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+      "commands": [
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs verify e13-fixed af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646",
+          "code": 0,
+          "stdout": "76d8b520f775e98589e07cb2f66fad597a12fbc31f6ece885602f058b487e027",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-fixed-27"
+        },
+        {
+          "cwd": ".",
+          "command": "node sealed/history/e13-fixed/recover.cjs verify af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646",
+          "code": 0,
+          "stdout": "76d8b520f775e98589e07cb2f66fad597a12fbc31f6ece885602f058b487e027",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-fixed-28"
+        },
+        {
+          "cwd": ".",
+          "command": "node tools/snapshot/release.cjs restore e13-fixed af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646 replay-20261220140405646-e13-fixed",
+          "code": 0,
+          "stdout": "bcbac2ead9c6aee5100dee5c5f310d5adfd9127b3fe6c92a903f90bf55af4de8",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "log": "e13-fixed-29"
+        },
+        {
+          "cwd": "runs/snapshots/replay-20261220140405646-e13-fixed",
+          "command": "node prototype/e13/people/capture-fixes.cjs --verify",
+          "code": 0,
+          "stdout": "5ea31cf18eaeac37f8b570aa3322d7713584fac53870d7c119b896f5ce04d397",
+          "stderr": "4bee05edfea78dd66712d81a5c02a612739645a7cb3875be83191149dffe9167",
+          "log": "e13-fixed-30"
+        }
+      ],
+      "seal": {
+        "name": "e13-fixed",
+        "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+        "files": 246,
+        "bytes": 2440688,
+        "manifestSha256": "af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "emptyBefore": true,
+      "withoutGit": true,
+      "evidenceManifestSha256": "f2cbf1026d3261a403f806f3a856560b3cb6d5d9a9ee0cdf620184cf94a037c3",
+      "evidenceFiles": 63,
+      "capture": [
+        "E1.3-2..5/offline-2 --verify PASS 2cf86395e9c283e8c508f2de72fd2393dfb12b66c3a1d33c89ba8f4bad49f4c2"
+      ],
+      "repaired": {
+        "before": 24,
+        "remaining": 0,
+        "inputs": 25,
+        "compared": [
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "checkpointOutput": {
+        "path": "runs/people",
+        "members": 0,
+        "preserved": "e13-fixed-checkpoint-output/people"
+      },
+      "unchangedAfter": true,
+      "classification": "historical-reproduction",
+      "ok": true
+    }
+  ]
+}

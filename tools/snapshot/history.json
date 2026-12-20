@@ -1,0 +1,156 @@
+{
+  "format": "historical-pins/1",
+  "output": "runs/snapshots/history-20261220135641327",
+  "utc": "2026-12-20T13:56:41.329Z",
+  "stages": [
+    {
+      "name": "e13-1",
+      "commit": "d637eeaf5ac95b464498d1152e34b9a13c32e6e6",
+      "seal": {
+        "name": "e13-1",
+        "commit": "d637eeaf5ac95b464498d1152e34b9a13c32e6e6",
+        "files": 92,
+        "bytes": 894674,
+        "manifestSha256": "f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-1 d637eeaf5ac95b464498d1152e34b9a13c32e6e6",
+        "code": 0,
+        "stdout": "f0f3709518d7641d06cd6ee4aa727bb25435d8d4b2a0e85a691a2f3342d33add",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-1-1"
+      }
+    },
+    {
+      "name": "e13-2",
+      "commit": "13e36aa8cd6647d33a9a8e1b52e1300b928b77c4",
+      "seal": {
+        "name": "e13-2",
+        "commit": "13e36aa8cd6647d33a9a8e1b52e1300b928b77c4",
+        "files": 106,
+        "bytes": 999763,
+        "manifestSha256": "8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-2 13e36aa8cd6647d33a9a8e1b52e1300b928b77c4",
+        "code": 0,
+        "stdout": "ecf0a047f8d035f00ed338384c5aeb8a4ac48b551f2596b572a2f96e3c0cf331",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-2-8"
+      }
+    },
+    {
+      "name": "e13-3",
+      "commit": "5bdff4bc5585bc42b4943f21ad612dba96185aae",
+      "seal": {
+        "name": "e13-3",
+        "commit": "5bdff4bc5585bc42b4943f21ad612dba96185aae",
+        "files": 120,
+        "bytes": 1132189,
+        "manifestSha256": "fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-3 5bdff4bc5585bc42b4943f21ad612dba96185aae",
+        "code": 0,
+        "stdout": "03961e0c49f695c8b8a948c7fbdf026a64ccdf3628be3082697f9ecfd3941617",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-3-13"
+      }
+    },
+    {
+      "name": "e13-4",
+      "commit": "69eb68866f0f7f3962b9d59ea3858716f01b06d3",
+      "seal": {
+        "name": "e13-4",
+        "commit": "69eb68866f0f7f3962b9d59ea3858716f01b06d3",
+        "files": 147,
+        "bytes": 1337565,
+        "manifestSha256": "5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-4 69eb68866f0f7f3962b9d59ea3858716f01b06d3",
+        "code": 0,
+        "stdout": "2c09407af02ffa417fb66ef50de4e34dca732cd1ae9c14221dac83b7783f4e6c",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-4-18"
+      }
+    },
+    {
+      "name": "e13-5",
+      "commit": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+      "seal": {
+        "name": "e13-5",
+        "commit": "cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+        "files": 177,
+        "bytes": 1528887,
+        "manifestSha256": "2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-5 cc1b96be945ad83fb380efcc8245641f00a0ebbc",
+        "code": 0,
+        "stdout": "40a219055e2b69b00125ba2d1e34cb5fec4a4dde1795a1dbbab2c421028e96eb",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-5-23"
+      }
+    },
+    {
+      "name": "e21",
+      "commit": "3d9bfa7257920b1724e032a68512b862eff16f1e",
+      "seal": {
+        "name": "e21",
+        "commit": "3d9bfa7257920b1724e032a68512b862eff16f1e",
+        "files": 217,
+        "bytes": 2281014,
+        "manifestSha256": "77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e21 3d9bfa7257920b1724e032a68512b862eff16f1e",
+        "code": 0,
+        "stdout": "7ee0e4a455d36d5aab987b8bc357f301265533f99b60a3d068e66d338e286ea7",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e21-28"
+      }
+    },
+    {
+      "name": "e13-fixed",
+      "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+      "seal": {
+        "name": "e13-fixed",
+        "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+        "files": 246,
+        "bytes": 2440688,
+        "manifestSha256": "af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646",
+        "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+        "node": null
+      },
+      "issued": {
+        "cwd": ".",
+        "command": "node tools/snapshot/release.cjs seal e13-fixed eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+        "code": 0,
+        "stdout": "76d8b520f775e98589e07cb2f66fad597a12fbc31f6ece885602f058b487e027",
+        "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "log": "e13-fixed-1"
+      },
+      "output": "runs/snapshots/history-20261220140212616",
+      "utc": "2026-12-20T14:02:12.618Z"
+    }
+  ]
+}
