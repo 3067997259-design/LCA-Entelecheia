@@ -1,0 +1,31 @@
+✖ S1×S2×S5 · 晾干取本区间支撑，失效后不再降温或触发依赖展开 (14.4956ms)
+✔ S2×S5 · 同刻物质先把各自的账算清，再共同退出。同义改名、换序、分段、重开一致 (59.1475ms)
+ℹ tests 2
+ℹ suites 0
+ℹ pass 1
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 105.203
+
+✖ failing tests:
+
+test at prototype\e2\growth\media.test.cjs:7:1
+✖ S1×S2×S5 · 晾干取本区间支撑，失效后不再降温或触发依赖展开 (14.4956ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 2
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\media.test.cjs:35:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 2,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

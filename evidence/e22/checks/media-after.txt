@@ -1,0 +1,56 @@
+✔ R1 S5 non-simultaneous second melt stops at the first phase exit (5.9238ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":true,"seq":[2],"effect":true}],"tasks":[]}
+✔ R2 S5 a sleeping stream cannot survive its inlet (1.9627ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ice","seq":[],"effect":false},{"value":"ended","seq":[3],"effect":true},{"value":null,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through outlet (4.0069ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through bypass (2.6602ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R4 moving giver loses the outstanding offer without retroactive erasure (10.5583ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R4 moving recipient loses the outstanding offer without retroactive erasure (3.9114ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R5 crossing together keeps an offer until its recipient actually takes it (5.6259ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[],"effect":false},{"value":true,"seq":[],"effect":false}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+ℹ {"revision":"offline/2.2","actual":[{"value":false,"seq":[4],"effect":true},{"value":true,"seq":[4],"effect":true}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+✔ R6 a due withdrawal precedes an emergence check even over a cold restart (4.6811ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":0,"seq":[2,3],"effect":false},{"value":"wait","seq":[5],"effect":false},{"value":[],"seq":[5],"effect":false}],"tasks":["p:emerge:waterfront"]}
+✔ sealed query vocabulary and time, separate unknown values from absent or misspelled fields (8.3204ms)
+✔ S1–S5, C1, W and H public replays, exact original decisions and chronological proofs (23.6213ms)
+✔ H01/H05 and unread arrival, later withdrawal also hides the historical cut (23.0182ms)
+✔ library E02 and E03 — reach, offer, receipt and crease are different facts; retries add nothing (11.2572ms)
+✔ A10 real installed route, distinct detached endpoint, remote posting and on-site use (15.0536ms)
+✔ A04, A06. Materialized identity, released use, no false equivalence between unknown and wait (9.1426ms)
+✔ public registered control packs with all declared seeds, complete windows and no shared array state (102.1096ms)
+✔ R7 net rather than per-stream exit, invariant under source order (3.7583ms)
+✔ R8 the public moving-party controls reject forged retention and unrelated withdrawal (15.5801ms)
+✔ Read module graph contains only the reader, its private helpers and pure ledger (0.2889ms)
+✔ A14 interrupted steeping rejects the incomplete slice and exactly recovers across stops (8.9004ms)
+✔ A08 original timeout is technical, with neither a decision of refusal nor another opportunity (2.4514ms)
+✔ A02/A04 public search reuses its fixed instance and a checked-empty cell has no birth (4.4069ms)
+✔ A12 post-adoption history and the public counterfactual retain the old prefix (9.4676ms)
+✔ P1 coherent false witness in both library ledger and final view (3.3683ms)
+ℹ review/witness-source at seq 2
+✔ P2 coherent false aggregate observation in H01 after dispersal (10.3966ms)
+ℹ review/observation-topic at seq 13
+✔ P3 impossible type for a scored library change (5.2755ms)
+ℹ review/scalar-type at seq 6
+✔ P4 A10 derived endpoint conflicts with the committed variant (3.0321ms)
+ℹ review/new-endpoints at seq 2
+✔ P5 a positive delivery receipt cannot stand in for a lost handoff (4.5476ms)
+ℹ review/read-version at seq 6
+✔ P6 time advanced without its scheduled event (8.025ms)
+ℹ review/final-tasks
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (7.1885ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (13.2011ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (19.5015ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (27.4097ms)
+✔ S2×S5 · 同刻物质先把各自的账算清，再共同退出。同义改名、换序、分段、重开一致 (43.9385ms)
+ℹ tests 33
+ℹ suites 0
+ℹ pass 33
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 725.3464

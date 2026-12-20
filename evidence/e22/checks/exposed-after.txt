@@ -1,0 +1,100 @@
+✔ R1 S5 non-simultaneous second melt stops at the first phase exit (5.7604ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":true,"seq":[2],"effect":true}],"tasks":[]}
+✔ R2 S5 a sleeping stream cannot survive its inlet (2.0283ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ice","seq":[],"effect":false},{"value":"ended","seq":[3],"effect":true},{"value":null,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through outlet (2.0021ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through bypass (2.4207ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R4 moving giver loses the outstanding offer without retroactive erasure (7.1503ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R4 moving recipient loses the outstanding offer without retroactive erasure (3.2247ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R5 crossing together keeps an offer until its recipient actually takes it (5.2887ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[],"effect":false},{"value":true,"seq":[],"effect":false}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+(node:44684) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+ℹ {"revision":"offline/2.2","actual":[{"value":false,"seq":[4],"effect":true},{"value":true,"seq":[4],"effect":true}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+✔ R6 a due withdrawal precedes an emergence check even over a cold restart (3.7366ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":0,"seq":[2,3],"effect":false},{"value":"wait","seq":[5],"effect":false},{"value":[],"seq":[5],"effect":false}],"tasks":["p:emerge:waterfront"]}
+✔ sealed query vocabulary and time, separate unknown values from absent or misspelled fields (8.2886ms)
+✔ S1–S5, C1, W and H public replays, exact original decisions and chronological proofs (28.6431ms)
+✔ H01/H05 and unread arrival, later withdrawal also hides the historical cut (25.3711ms)
+✔ library E02 and E03 — reach, offer, receipt and crease are different facts; retries add nothing (13.4646ms)
+✔ A10 real installed route, distinct detached endpoint, remote posting and on-site use (14.3916ms)
+✔ A04, A06. Materialized identity, released use, no false equivalence between unknown and wait (9.0871ms)
+✔ public registered control packs with all declared seeds, complete windows and no shared array state (101.4963ms)
+✔ R7 net rather than per-stream exit, invariant under source order (2.8358ms)
+✔ R8 the public moving-party controls reject forged retention and unrelated withdrawal (12.4641ms)
+✔ Read module graph contains only the reader, its private helpers and pure ledger (0.2843ms)
+✔ A14 interrupted steeping rejects the incomplete slice and exactly recovers across stops (7.4655ms)
+✔ A08 original timeout is technical, with neither a decision of refusal nor another opportunity (3.6374ms)
+✔ A02/A04 public search reuses its fixed instance and a checked-empty cell has no birth (4.9382ms)
+✔ A12 post-adoption history and the public counterfactual retain the old prefix (9.2891ms)
+✔ P1 coherent false witness in both library ledger and final view (3.949ms)
+ℹ review/witness-source at seq 2
+✔ P2 coherent false aggregate observation in H01 after dispersal (7.1719ms)
+ℹ review/observation-topic at seq 13
+✔ P3 impossible type for a scored library change (3.1352ms)
+ℹ review/scalar-type at seq 6
+✔ P4 A10 derived endpoint conflicts with the committed variant (2.539ms)
+ℹ review/new-endpoints at seq 2
+✔ P5 a positive delivery receipt cannot stand in for a lost handoff (2.7083ms)
+ℹ review/read-version at seq 6
+✔ P6 time advanced without its scheduled event (7.2047ms)
+ℹ review/final-tasks
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (7.8138ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (9.7858ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (18.4017ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (21.846ms)
+✔ S1×S2×S5 · 晾干取本区间支撑，失效后不再降温或触发依赖展开 (14.5989ms)
+✔ S2×S5 · 同刻物质先把各自的账算清，再共同退出。同义改名、换序、分段、重开一致 (39.3486ms)
+✔ S1 · top surface permit cannot increase the load on an unlicensed lower support (5.6119ms)
+✔ S1 · a preloaded handoff cannot outlive a missing original holder (0.5634ms)
+✔ S1 · two missing positions are not evidence for a preloaded handoff (2.6209ms)
+✔ S1 · a closed inner or outer container hides both a support and its dependents (62.7676ms)
+✔ S1 · a place attempt does not disclose a concealed destination (2.6487ms)
+✔ S1 · observers need access to the contents even when both containers are open (6.4534ms)
+✔ S1 · a nested load still consumes the capacity of the lowest support (10.786ms)
+✔ S1 · an object cannot rest on its own contents, either at load or by an action (3.1953ms)
+✔ S1/S2 · permission to manipulate a nearby object does not grant reach across locations (7.0298ms)
+✔ S2 · an empty cooled vessel becomes active when it receives warm liquid (2.5938ms)
+✔ S3 · competing inlet or outlet claims suspend together while an unrelated process continues (5.3911ms)
+✔ S4 · a hull may disturb the river but may not populate a private container (1.2702ms)
+✔ S4 · no dispersion is credited when the receiving group has no capacity (2.3161ms)
+✔ S4 · access to the location does not reveal the individually tracked contents of a private bag (3.7887ms)
+✔ S5 · the recipient of a broken tie must be rechecked, even when it was not resting on the support (1.1956ms)
+✔ S4 · a duplicate unknown confirmation is still pending; reloading never revives an unavailable report (5.1556ms)
+✔ A08 · simultaneous contact in one decision cannot be decided by arrival order (11.0026ms)
+✔ A08 · no ghost, repeated, stale or unlicensed contact can cost the other person the resource (5.6009ms)
+✔ A12 · idempotent submission must bind the entire decision window (3.3367ms)
+✔ A14 · an unfinished time slice can checkpoint but never act like settled ground (5.2189ms)
+✔ A12/14 · adjacent flows read the same prestate, including a dry middle and a full outlet (6.041ms)
+✔ A13 · process interruption before (230.2186ms)
+✔ A13 · process interruption staged (199.8477ms)
+✔ A13 · process interruption committed (212.5345ms)
+✔ Only the latest generation can persist; scheduled boundaries survive restart (79.2981ms)
+✔ No phantom offer, transfer or invented operation (1.1559ms)
+✔ Independent premisses, stale local premises, reload, branch and retry (1.9435ms)
+✔ Compatibility cannot grant a new effect or fabricate a unit (0.6541ms)
+✔ Unknown support cannot be grounded by a floating cycle (0.1802ms)
+✔ paper comparison · base (125.9ms)
+✔ paper comparison · rename (136.7229ms)
+✔ paper comparison · renumber (122.8705ms)
+✔ paper comparison · permute (111.154ms)
+✔ paper comparison · restart (298.2012ms)
+✔ paper comparison · split (109.1295ms)
+✔ five information-loss witnesses, no hidden duplicate variable (37.0036ms)
+✔ causal deletion and restoration · the same actors cannot use nonexistent paths (8.2963ms)
+✔ raw first and last state, rejection, withdrawn evidence and loading from an older cut (7.5961ms)
+✔ unsettled prerequisite remains local, no null-to-zero conversion (0.6758ms)
+✔ A12 · empty fork and arbitrary historical queries do not reroll natural outcomes (1.8376ms)
+✔ S1 alternative combination, independent working gap and delayed recovery (2.9491ms)
+ℹ tests 75
+ℹ suites 0
+ℹ pass 75
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2592.3847

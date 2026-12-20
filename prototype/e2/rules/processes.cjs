@@ -19,6 +19,10 @@ function exposed(t,id){
 function finishIce(t,id){
   t.alter(id,{phase:'ended'})
   retireSupport(t,id)
+  for(const kind of ['cooling','work'])t.write('p:'+kind+':'+id,null)
+  for(const key of t.tables.watches.get('v:'+id+':water')??[]){
+    if(key.startsWith('p:emerge:')&&t.read(key)?.depends===id)t.write(key,null)
+  }
   // Include dormant processes and other deadlines. Keep their original
   // links for historical reconstruction, without scheduling a second exit.
   for(const mode of ['inlet','outlet','bypass']){
@@ -85,15 +89,34 @@ function partitions(t,keys){
     while(parent.get(k)!==k)k=parent.get(k)
     return k
   }
+  function join(key,cell){
+    if(prev.has(cell))parent.set(root(key),root(prev.get(cell)))
+    else prev.set(cell,key)
+  }
+  function disappearing(id){
+    const e=t.entity(id)
+    return capable(e,'solid')&&e.v.phase==='ice'
+  }
   for(const k of keys){
     const task=t.read(k)
     if(task.kind!=='flow')continue
     for(const link of ['inlet','outlet','bypass']){
       const id=t.first(link,task.subject)
       if(!id)continue
-      const cell=id+':'+t.entity(task.subject).v.medium
-      if(prev.has(cell))parent.set(root(k),root(prev.get(cell)))
-      else prev.set(cell,k)
+      // Phase exit invalidates *all* routes of this particular endpoint.
+      // Settle their independent media atomically, counting conflicts below
+      // only within a common stock. Otherwise renaming a route can affect
+      // whether another task is still present in this very same tick.
+      const v=t.entity(task.subject).v
+      join(k,id+':'+(disappearing(id)?'*':v.medium))
+      // Evaporation during the preceding interval depends on its supporting
+      // surface. It must not use the landing that only exists after a melt.
+      if(v.condition==='exposed'&&link!=='bypass'){
+        for(const parent of chain(t,id)){
+          if(disappearing(parent))join(k,parent+':*')
+          for(const tie of t.links('fixed',parent))if(disappearing(tie.to))join(k,tie.to+':*')
+        }
+      }
     }
   }
   const groups=new Map()
