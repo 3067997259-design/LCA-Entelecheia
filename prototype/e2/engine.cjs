@@ -7,7 +7,7 @@ const {actionShape,perform,receipt,stages}=require('./rules/actions.cjs')
 
 const X=require('./rules/expansion.cjs')
 const community=require('./rules/community.cjs')
-const VERSION='offline/2'
+const VERSION='offline/2.1'
 const reject=code=>({status:'rejected',code})
 function allowedId(id){return token(id)&&!id.startsWith('mail-')}
 function build(book){
@@ -31,7 +31,7 @@ function replay(book,events,at){
 // This internal API is held by the trusted host. Only a new limited view can
 // cross into an actor, never the ledger or the commands used to address it.
 class World {
-  #grants=new WeakMap(); #book; #tables; #events=[]; #decisions=new Map(); #scope; #now; #persist
+  #handles=new WeakSet(); #grants=new WeakMap(); #book; #tables; #events=[]; #decisions=new Map(); #scope; #now; #persist
   constructor(input,{persist=null}={}){
     this.#book=copy(input)
     this.#tables=build(this.#book)
@@ -40,7 +40,12 @@ class World {
     this.#persist=persist
   }
   get now(){return this.#now}
-  get scope(){return copy(this.#scope)}
+  get scope(){
+    const handle=Object.freeze(copy(this.#scope))
+    this.#handles.add(handle)
+    return handle
+  }
+  #current(handle){return this.#handles.has(handle)&&equal(handle,this.#scope)}
   get next(){return this.#tables.next()}
   get settled(){return this.next===this.now?this.now-1:this.now}
   get head(){return this.#events.length}
@@ -101,7 +106,7 @@ class World {
     actionShape(action)
     const t=new Draft(this.#tables,this.now,id)
     perform(t,actor,action)
-    return copy({scope:this.scope,actor,action,id,from:this.now,until,pre:[...t.reads]})
+    return {scope:this.scope,...copy({actor,action,id,from:this.now,until,pre:[...t.reads]})}
   }
   dispatch(command){
     try{
@@ -109,7 +114,7 @@ class World {
       actionShape(command.action)
     }catch{return reject('shape')}
     const {scope,actor,action,id,pre,from,until}=command
-    if(!equal(scope,this.#scope))return reject('scope')
+    if(!this.#current(scope))return reject('scope')
     if(!allowedId(id)||!token(actor)||!nat(from,1e9)||!nat(until,1e9))return reject('binding')
     const old=this.#old(id,actor,action)
     if(old){
@@ -139,7 +144,7 @@ class World {
     try{
       for(const r of requests){
         keys(r,['scope','id','actor','action','from','until','pre'])
-        if(!equal(r.scope,this.scope))return reject('scope')
+        if(!this.#current(r.scope))return reject('scope')
         actionShape(r.action)
         if(r.action.op!=='take'||r.action.item!==requests[0].action.item||
           !allowedId(r.id)||r.id===id||!token(r.actor)||!nat(r.from,1e9)||!nat(r.until,1e9))return reject('shape')
@@ -174,7 +179,7 @@ class World {
     return this.#store(t,'@joint',action,result,{receipts})
   }
   confirm(boundScope,proof,id){
-    if(!equal(boundScope,this.#scope))return reject('scope')
+    if(!this.#current(boundScope))return reject('scope')
     try{keys(proof,['message','to','stage'])}catch{return reject('shape')}
     if(!allowedId(id)||!token(proof.to)||!token(proof.message)||!token(proof.stage)||
       !Object.values(stages).flat().includes(proof.stage))return reject('shape')

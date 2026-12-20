@@ -57,7 +57,11 @@ function propose(t,key,seed,control){
     }
   }
   const available=candidates.filter(x=>x.data.eligible).map(x=>x.id)
-  const outcome=failure?'technical':attempt===null?'wait':available.includes(attempt)?'proposed':'blocked'
+  const unknown=v.interest>0&&!(specific&&attempt===null)&&(
+    !personal&&v.consent&&v.units===null||candidates.some(({data:c})=>
+      c.services.includes(v.need)&&c.open&&c.free>0&&c.water===null&&v.interest+c.quality-c.distance-1>0))
+  const outcome=failure?'technical':unknown&&available.length===0?'unresolved':
+    attempt===null?'wait':available.includes(attempt)?'proposed':'blocked'
   const record={subject,ordinal,public:recommended.map(k=>lookup(k).id),postings,input,available,attempt,
     outcome,mode,failure,reads:[...t.reads]}
   return {key,p,v,personal,candidates,record,watching,start}
@@ -83,7 +87,7 @@ function window(t,keys,seed,control){
   for(const {p,key,v,personal,record:r,watching,candidates,start} of plans){
     const id=p.subject
     const nextUsage=r.attempt,used=r.outcome==='used'
-    if(personal)for(const x of candidates)t.notice(id,'seen','station',x.id)
+    if(personal)for(const x of candidates)t.notice(id,x.place===start?'seen':'posted','station',x.id)
     if(used){
       demand(!t.first('uses',id),'already-in-use')
       const where=candidates.find(x=>x.id===nextUsage).place
@@ -98,7 +102,10 @@ function window(t,keys,seed,control){
         t.notice(id,'seen','using',nextUsage)
         t.alter(id,{interest:Math.max(0,v.interest-edition*v.fatigue)})
       }
-    }else if(r.outcome==='contested'&&personal)t.notice(id,'seen','occupied',nextUsage)
+    }else if(r.outcome==='contested'&&personal){
+      const remote=candidates.find(x=>x.id===nextUsage).place!==start
+      t.notice(id,remote?'posted':'seen','occupied',nextUsage)
+    }
     if(p.remaining>1){
       const asleep=v.onChange&&r.available.length===0&&watching.size>0
       const earliest=t.at+v.period
@@ -107,7 +114,8 @@ function window(t,keys,seed,control){
     }else t.write(key,null)
     decisions.push(r)
   }
-  const result=decisions.some(r=>r.failure)?pending('technical'):ok('adjudicated')
+  const result=decisions.some(r=>r.failure)?pending('technical'):
+    decisions.some(r=>r.outcome==='unresolved')?pending('unknown-stock'):ok('adjudicated')
   return {result,audit:{edition,windows:decisions,conflicts}}
 }
 function release(t,key,p){

@@ -63,6 +63,7 @@ function validateGraph(t){
     const {medium,condition}=f.v
     demand(a&&b&&a!==b&&[a,b].every(x=>Object.hasOwn(x.v,medium)),'path')
     if(fallback)demand(fallback!==a.id&&fallback!==b.id&&Object.hasOwn(t.entity(fallback).v,medium),'bypass')
+    if(medium==='units')demand(![a,b,t.entity(fallback)].some(x=>capable(x,'catcher')),'tracked-units')
     if(condition==='melt')demand(medium==='water'&&capable(a,'solid')&&a.v.phase==='ice'&&capable(b,'liquid'),'phase')
     if(condition==='exposed')demand(medium==='water'&&[a,b].some(x=>x.caps.includes('articulated')),'exposure')
   }
@@ -71,7 +72,8 @@ function validateGraph(t){
 function load(t,b){
   keys(b,['format','book','branch','start','entities','links'],['policy','seed','cells'])
   demand(b.format==='book/1'&&token(b.book)&&token(b.branch)&&nat(b.start,1e8),'book')
-  demand((b.policy??'daily-2')==='daily-2'&&nat(b.seed??17),'policy')
+  demand((!Object.hasOwn(b,'policy')||b.policy==='daily-2')&&
+    (!Object.hasOwn(b,'seed')||nat(b.seed)),'policy')
   demand(Array.isArray(b.entities)&&b.entities.length<=256&&Array.isArray(b.links)&&b.links.length<=1024,'size')
   for(const e of b.entities){
     entity(e)

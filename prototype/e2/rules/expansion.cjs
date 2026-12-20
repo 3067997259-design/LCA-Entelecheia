@@ -33,7 +33,15 @@ function load(t,cells,seed){
         demand(!t.read('ticket:'+n)&&(!reserved.has(n)||reserved.get(n)===c.unit),'ticket')
         reserved.set(n,c.unit)
       }
-      const k=hash([kind,to??null,Object.entries(option.v).sort(),option.limits??null])
+      // A ticket distinguishes instantiated sites. It cannot multiply a
+      // semantic alternative within the same expansion unit.
+      const values={...option.v}
+      if(kind==='station'){
+        delete values.ticket
+        values.services=[...values.services].sort()
+        values.advertised=values.advertised??false
+      }
+      const k=hash([kind,to??null,Object.entries(values).sort(),Object.entries(option.limits??{}).sort()])
       demand(!seen.has(k),'duplicate-option')
       seen.add(k)
     }

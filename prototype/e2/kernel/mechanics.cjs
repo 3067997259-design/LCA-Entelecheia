@@ -89,7 +89,18 @@ function checkPlace(t,item,base){
   return 'stable'
 }
 function validateSupports(t){
-  for(const [k,e] of t.pending)if(k.startsWith('e:'))ancestry(t,e.id)
+  for(const [k,e] of t.pending)if(k.startsWith('e:')){
+    ancestry(t,e.id)
+    demand(['at','on','inside','held'].filter(kind=>t.first(kind,e.id)).length<=1,'multiple-location')
+    const places=new Set()
+    for(const mode of ['held','at','inside','on','fixed','landing']){
+      for(const r of t.links(mode,e.id)){
+        const where=location(t,r.to)
+        if(where)places.add(where)
+      }
+    }
+    demand(places.size<=1,'inconsistent-location')
+  }
   for(const e of t.byCap('portable')){
     const n=['held','on','inside','at'].filter(k=>t.first(k,e.id)).length
     demand(n<=1&&!t.links('held',e.id).some(()=>t.first('fixed',e.id)),'multiple-location')

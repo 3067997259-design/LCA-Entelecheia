@@ -1,0 +1,141 @@
+✖ A06 · one cell cannot turn spelling, default flags or ticket aliases into extra chances (5.1109ms)
+✖ A13 · a load-specific receipt never proves another instance of the same nominal snapshot (9.4846ms)
+✖ A04 · posting from another site is not an eyewitness account (4.413ms)
+✖ S5 · no travel by incompatible initial anchors, support or unconnected landing (2.3482ms)
+✖ S4 · transfer cannot separate the last counted unit from its individually tracked origin (1.5186ms)
+✖ A04 · ambiguous opportunity is preserved as indeterminate and never counted as a personal refusal (2.0143ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 0
+ℹ fail 6
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 55.7714
+
+✖ failing tests:
+
+test at prototype\e2\growth\correction.test.cjs:4:1
+✖ A06 · one cell cannot turn spelling, default flags or ticket aliases into extra chances (5.1109ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:11:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /duplicate-option/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\correction.test.cjs:15:1
+✖ A13 · a load-specific receipt never proves another instance of the same nominal snapshot (9.4846ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'sent' !== 'scope'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:26:64)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'sent',
+    expected: 'scope',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\correction.test.cjs:38:1
+✖ A04 · posting from another site is not an eyewitness account (4.413ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   'seen'
+  -   'posted'
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:45:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\correction.test.cjs:47:1
+✖ S5 · no travel by incompatible initial anchors, support or unconnected landing (2.3482ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:52:21)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\correction.test.cjs:59:1
+✖ S4 · transfer cannot separate the last counted unit from its individually tracked origin (1.5186ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:62:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\correction.test.cjs:64:1
+✖ A04 · ambiguous opportunity is preserved as indeterminate and never counted as a personal refusal (2.0143ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+  +   'ok',
+  +   'ok'
+  -   'pending',
+  -   'pending'
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\correction.test.cjs:70:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

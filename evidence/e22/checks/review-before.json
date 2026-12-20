@@ -1,0 +1,253 @@
+{
+  "variant-services-reordered": {
+    "variants": 3,
+    "selected": 1
+  },
+  "variant-advertised-default": {
+    "variants": 3,
+    "selected": 1
+  },
+  "variant-ticket-only": {
+    "variants": 3,
+    "selected": 1
+  },
+  "explicit-null-policy": {
+    "saved": null,
+    "scope": {
+      "book": "paper",
+      "branch": "main",
+      "epoch": 1,
+      "rules": "offline/2",
+      "policy": "daily-2"
+    }
+  },
+  "explicit-null-seed": {
+    "saved": null,
+    "scope": {
+      "book": "paper",
+      "branch": "main",
+      "epoch": 1,
+      "rules": "offline/2",
+      "policy": "daily-2"
+    }
+  },
+  "remote-advertised": {
+    "where": "bank",
+    "station": "islet",
+    "observations": [
+      {
+        "at": 2,
+        "mode": "seen",
+        "topic": "station",
+        "subject": "seat",
+        "ref": "@window:2"
+      }
+    ],
+    "repost": {
+      "status": "rejected",
+      "code": "shape"
+    }
+  },
+  "remote-anchors": {
+    "before": [
+      {
+        "status": "ok",
+        "code": "checked"
+      },
+      {
+        "status": "blocked",
+        "code": "unavailable"
+      }
+    ],
+    "after": [
+      {
+        "status": "blocked",
+        "code": "unavailable"
+      },
+      {
+        "status": "ok",
+        "code": "checked"
+      }
+    ],
+    "audit": "ledger-only"
+  },
+  "remote-landing": {
+    "landed": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@1:p:flow:thaw"
+      }
+    ],
+    "access": {
+      "status": "ok",
+      "code": "taken"
+    },
+    "audit": "ledger-only"
+  },
+  "attention": {
+    "attention": false,
+    "ordinary": {
+      "status": "blocked",
+      "code": "not-observed"
+    },
+    "inspect": {
+      "status": "ok",
+      "code": "checked"
+    },
+    "seen": [
+      {
+        "at": 800,
+        "mode": "seen",
+        "topic": "inspected",
+        "subject": "bend",
+        "ref": "look"
+      }
+    ],
+    "report": {
+      "status": "ok",
+      "code": "accepted"
+    }
+  },
+  "stale-receipt": {
+    "sameScope": true,
+    "claims": [
+      {
+        "status": "ok",
+        "code": "sent"
+      },
+      {
+        "status": "ok",
+        "code": "delivered"
+      },
+      {
+        "status": "ok",
+        "code": "read"
+      }
+    ],
+    "read": [
+      {
+        "at": 792,
+        "mode": "heard",
+        "topic": "dispersed",
+        "subject": "tree",
+        "ref": "mail-reply"
+      }
+    ]
+  },
+  "recipient-no-position": {
+    "received": [
+      {
+        "at": 792,
+        "mode": "heard",
+        "topic": "gathered",
+        "subject": "bend",
+        "ref": "mail-reply"
+      }
+    ],
+    "auditBefore": {
+      "events": 7,
+      "observations": 2,
+      "pending": 0,
+      "entities": 11,
+      "links": 16
+    },
+    "auditAbsentView": {
+      "events": 7,
+      "observations": 2,
+      "pending": 0,
+      "entities": 11,
+      "links": 16
+    }
+  },
+  "missing-birth": {
+    "scope": "ledger-only",
+    "counts": {
+      "events": 1,
+      "observations": 0,
+      "pending": 0,
+      "entities": 6,
+      "links": 5
+    },
+    "knownStocks": {
+      "water": 0,
+      "units": 3,
+      "solute": 0
+    },
+    "unknown": [],
+    "through": 1,
+    "limits": [
+      "initial task internals",
+      "domain-specific causality",
+      "unobserved or external effects"
+    ]
+  },
+  "spoofed-receipt": {
+    "scope": "ledger-only",
+    "counts": {
+      "events": 3,
+      "observations": 2,
+      "pending": 0,
+      "entities": 11,
+      "links": 16
+    },
+    "knownStocks": {
+      "water": 0,
+      "units": 4,
+      "solute": 0
+    },
+    "unknown": [],
+    "through": 792,
+    "limits": [
+      "initial task internals",
+      "domain-specific causality",
+      "unobserved or external effects"
+    ]
+  },
+  "spoofed-observer": {
+    "scope": "ledger-only",
+    "counts": {
+      "events": 3,
+      "observations": 2,
+      "pending": 0,
+      "entities": 11,
+      "links": 16
+    },
+    "knownStocks": {
+      "water": 0,
+      "units": 4,
+      "solute": 0
+    },
+    "unknown": [],
+    "through": 792,
+    "limits": [
+      "initial task internals",
+      "domain-specific causality",
+      "unobserved or external effects"
+    ]
+  },
+  "spoofed-law": {
+    "scope": "ledger-only",
+    "counts": {
+      "events": 1,
+      "observations": 0,
+      "pending": 0,
+      "entities": 6,
+      "links": 5
+    },
+    "knownStocks": {
+      "water": 2,
+      "units": 0,
+      "solute": 0
+    },
+    "unknown": [],
+    "through": 0,
+    "limits": [
+      "initial task internals",
+      "domain-specific causality",
+      "unobserved or external effects"
+    ]
+  }
+}
