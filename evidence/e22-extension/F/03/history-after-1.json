@@ -1,0 +1,1106 @@
+{
+  "format": "F-public-history/1",
+  "history": {
+    "source": "public H01 and legacy withdrawal at tick 809",
+    "prefix": "c43b00a9957e5ec360e1e712a3f5322b48d5bcb8a111d3c65f795fb33c2d2a92",
+    "original": "14021ad53b5de3454c683c8dd88239bef722c5ec2b853570c9607ff3066d49f3",
+    "changed": "5652058a87d36b2aecd6a180a3f6b1ce001b3ab1dfa63c0c5a16d3f4b738dd28",
+    "query": {
+      "kind": "saw",
+      "who": "t",
+      "mode": "heard",
+      "topic": "gathered",
+      "subject": "bend",
+      "at": 796
+    },
+    "direct": {
+      "value": true,
+      "seq": [
+        9
+      ],
+      "effect": false
+    },
+    "revised": {
+      "value": true,
+      "seq": [
+        9
+      ],
+      "effect": false
+    },
+    "legacy": {
+      "value": false,
+      "seq": [
+        9,
+        14
+      ],
+      "effect": false
+    },
+    "prefixOpen": "4e6ab23b5444a3914409ff5e95b5a13c6ee8b5f91e769907d3f00f1a4ef25060",
+    "hearing": [
+      {
+        "seq": 9,
+        "who": "t",
+        "at": 796,
+        "mode": "heard",
+        "topic": "gathered",
+        "subject": "bend",
+        "ref": "mail-d1",
+        "present": true
+      }
+    ],
+    "finalHearing": [
+      {
+        "seq": 9,
+        "who": "t",
+        "at": 796,
+        "mode": "heard",
+        "topic": "gathered",
+        "subject": "bend",
+        "ref": "mail-d1",
+        "present": false,
+        "retiredAt": 809,
+        "retiredSeq": 14
+      }
+    ],
+    "revisedEvidenceTimes": [
+      796
+    ],
+    "final": {
+      "value": false,
+      "seq": [
+        9,
+        14
+      ],
+      "effect": false
+    }
+  },
+  "view": [
+    {
+      "name": "D",
+      "trace": "564169766a859dfb53efd12dae504112dbec2b3a185deddc1618afe453ff2b8c",
+      "physical": 7,
+      "correct": 7,
+      "rows": [
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 2,
+            "field": "outcome",
+            "at": 2
+          },
+          "expected": {
+            "status": "ok",
+            "code": "taken"
+          },
+          "operation": {
+            "op": "take",
+            "item": "i1"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              7
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "take",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 2,
+            "seq": 7,
+            "subject": "r1",
+            "ordinal": 2,
+            "available": [
+              "s1"
+            ],
+            "attempt": "take",
+            "outcome": "ok",
+            "resolution": "taken",
+            "actual": 8,
+            "operation": {
+              "op": "take",
+              "item": "i1"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "move-possession",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "taken",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 3,
+            "field": "outcome",
+            "at": 3
+          },
+          "expected": {
+            "status": "ok",
+            "code": "changed"
+          },
+          "operation": {
+            "op": "open",
+            "item": "i1",
+            "value": true
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              11
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              11,
+              12
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "open",
+            "seq": [
+              11,
+              12
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 3,
+            "seq": 11,
+            "subject": "r1",
+            "ordinal": 3,
+            "available": [
+              "s1"
+            ],
+            "attempt": "open",
+            "outcome": "ok",
+            "resolution": "changed",
+            "actual": 12,
+            "operation": {
+              "op": "open",
+              "item": "i1",
+              "value": true
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "expose-material",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "changed",
+            "seq": [
+              11,
+              12
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 4,
+            "field": "outcome",
+            "at": 4
+          },
+          "expected": {
+            "status": "ok",
+            "code": "requested"
+          },
+          "operation": {
+            "op": "borrow",
+            "item": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              15
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              15,
+              16
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "borrow",
+            "seq": [
+              15,
+              16
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 4,
+            "seq": 15,
+            "subject": "r1",
+            "ordinal": 4,
+            "available": [
+              "s1"
+            ],
+            "attempt": "borrow",
+            "outcome": "ok",
+            "resolution": "requested",
+            "actual": 16,
+            "operation": {
+              "op": "borrow",
+              "item": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "seek-access",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "requested",
+            "seq": [
+              15,
+              16
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r2",
+            "ordinal": 5,
+            "field": "outcome",
+            "at": 5
+          },
+          "expected": {
+            "status": "ok",
+            "code": "lent"
+          },
+          "operation": {
+            "op": "answer",
+            "item": "f2",
+            "to": "r1",
+            "allow": true
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              19
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              19,
+              20
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "answer",
+            "seq": [
+              19,
+              20
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 5,
+            "seq": 19,
+            "subject": "r2",
+            "ordinal": 5,
+            "available": [
+              "s1"
+            ],
+            "attempt": "answer",
+            "outcome": "ok",
+            "resolution": "lent",
+            "actual": 20,
+            "operation": {
+              "op": "answer",
+              "item": "f2",
+              "to": "r1",
+              "allow": true
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "can-share",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "lent",
+            "seq": [
+              19,
+              20
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 6,
+            "field": "outcome",
+            "at": 6
+          },
+          "expected": {
+            "status": "ok",
+            "code": "stable"
+          },
+          "operation": {
+            "op": "place",
+            "item": "i1",
+            "on": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              22
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              22,
+              23
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "place",
+            "seq": [
+              22,
+              23
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 6,
+            "seq": 22,
+            "subject": "r1",
+            "ordinal": 6,
+            "available": [
+              "s1"
+            ],
+            "attempt": "place",
+            "outcome": "ok",
+            "resolution": "stable",
+            "actual": 23,
+            "operation": {
+              "op": "place",
+              "item": "i1",
+              "on": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "use-support",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "stable",
+            "seq": [
+              22,
+              23
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 8,
+            "field": "outcome",
+            "at": 8
+          },
+          "expected": {
+            "status": "ok",
+            "code": "taken"
+          },
+          "operation": {
+            "op": "take",
+            "item": "i1"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              29
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              29,
+              30
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "take",
+            "seq": [
+              29,
+              30
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 8,
+            "seq": 29,
+            "subject": "r1",
+            "ordinal": 8,
+            "available": [
+              "s1"
+            ],
+            "attempt": "take",
+            "outcome": "ok",
+            "resolution": "taken",
+            "actual": 30,
+            "operation": {
+              "op": "take",
+              "item": "i1"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "clear-loan",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "taken",
+            "seq": [
+              29,
+              30
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 9,
+            "field": "outcome",
+            "at": 9
+          },
+          "expected": {
+            "status": "ok",
+            "code": "returned"
+          },
+          "operation": {
+            "op": "giveBack",
+            "item": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              33
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "giveBack",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 9,
+            "seq": 33,
+            "subject": "r1",
+            "ordinal": 9,
+            "available": [
+              "s1"
+            ],
+            "attempt": "giveBack",
+            "outcome": "ok",
+            "resolution": "returned",
+            "actual": 34,
+            "operation": {
+              "op": "giveBack",
+              "item": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "return-access",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "returned",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "pass": true
+        }
+      ]
+    },
+    {
+      "name": "E",
+      "trace": "bd8fa8fc5f9122b5ae874b0290f120e999a5633380764d3f3e1291f8e8009eb6",
+      "physical": 7,
+      "correct": 7,
+      "rows": [
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 2,
+            "field": "outcome",
+            "at": 2
+          },
+          "expected": {
+            "status": "ok",
+            "code": "taken"
+          },
+          "operation": {
+            "op": "take",
+            "item": "i1"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              7
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "take",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 2,
+            "seq": 7,
+            "subject": "r1",
+            "ordinal": 2,
+            "available": [
+              "s1"
+            ],
+            "attempt": "take",
+            "outcome": "ok",
+            "resolution": "taken",
+            "actual": 8,
+            "operation": {
+              "op": "take",
+              "item": "i1"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "move-possession",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "taken",
+            "seq": [
+              7,
+              8
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 3,
+            "field": "outcome",
+            "at": 3
+          },
+          "expected": {
+            "status": "ok",
+            "code": "changed"
+          },
+          "operation": {
+            "op": "open",
+            "item": "i1",
+            "value": true
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              12
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              12,
+              13
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "open",
+            "seq": [
+              12,
+              13
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 3,
+            "seq": 12,
+            "subject": "r1",
+            "ordinal": 3,
+            "available": [
+              "s1"
+            ],
+            "attempt": "open",
+            "outcome": "ok",
+            "resolution": "changed",
+            "actual": 13,
+            "operation": {
+              "op": "open",
+              "item": "i1",
+              "value": true
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "expose-material",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "changed",
+            "seq": [
+              12,
+              13
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 4,
+            "field": "outcome",
+            "at": 4
+          },
+          "expected": {
+            "status": "ok",
+            "code": "requested"
+          },
+          "operation": {
+            "op": "borrow",
+            "item": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              17
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              17,
+              18
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "borrow",
+            "seq": [
+              17,
+              18
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 4,
+            "seq": 17,
+            "subject": "r1",
+            "ordinal": 4,
+            "available": [
+              "s1"
+            ],
+            "attempt": "borrow",
+            "outcome": "ok",
+            "resolution": "requested",
+            "actual": 18,
+            "operation": {
+              "op": "borrow",
+              "item": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "seek-access",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "requested",
+            "seq": [
+              17,
+              18
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r2",
+            "ordinal": 5,
+            "field": "outcome",
+            "at": 5
+          },
+          "expected": {
+            "status": "ok",
+            "code": "lent"
+          },
+          "operation": {
+            "op": "answer",
+            "item": "f2",
+            "to": "r1",
+            "allow": true
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              21
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              21,
+              22
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "answer",
+            "seq": [
+              21,
+              22
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 5,
+            "seq": 21,
+            "subject": "r2",
+            "ordinal": 5,
+            "available": [
+              "s1"
+            ],
+            "attempt": "answer",
+            "outcome": "ok",
+            "resolution": "lent",
+            "actual": 22,
+            "operation": {
+              "op": "answer",
+              "item": "f2",
+              "to": "r1",
+              "allow": true
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "can-share",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "lent",
+            "seq": [
+              21,
+              22
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 6,
+            "field": "outcome",
+            "at": 6
+          },
+          "expected": {
+            "status": "ok",
+            "code": "stable"
+          },
+          "operation": {
+            "op": "place",
+            "item": "i1",
+            "on": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              25
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              25,
+              26
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "place",
+            "seq": [
+              25,
+              26
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 6,
+            "seq": 25,
+            "subject": "r1",
+            "ordinal": 6,
+            "available": [
+              "s1"
+            ],
+            "attempt": "place",
+            "outcome": "ok",
+            "resolution": "stable",
+            "actual": 26,
+            "operation": {
+              "op": "place",
+              "item": "i1",
+              "on": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "use-support",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "stable",
+            "seq": [
+              25,
+              26
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 8,
+            "field": "outcome",
+            "at": 8
+          },
+          "expected": {
+            "status": "ok",
+            "code": "taken"
+          },
+          "operation": {
+            "op": "take",
+            "item": "i1"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              33
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "take",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 8,
+            "seq": 33,
+            "subject": "r1",
+            "ordinal": 8,
+            "available": [
+              "s1"
+            ],
+            "attempt": "take",
+            "outcome": "ok",
+            "resolution": "taken",
+            "actual": 34,
+            "operation": {
+              "op": "take",
+              "item": "i1"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "clear-loan",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "taken",
+            "seq": [
+              33,
+              34
+            ],
+            "effect": false
+          },
+          "pass": true
+        },
+        {
+          "query": {
+            "kind": "window",
+            "subject": "r1",
+            "ordinal": 9,
+            "field": "outcome",
+            "at": 9
+          },
+          "expected": {
+            "status": "ok",
+            "code": "returned"
+          },
+          "operation": {
+            "op": "giveBack",
+            "item": "f2"
+          },
+          "legacy": {
+            "value": "wait",
+            "seq": [
+              38
+            ],
+            "effect": false
+          },
+          "answer": {
+            "value": "ok",
+            "seq": [
+              38,
+              39
+            ],
+            "effect": false
+          },
+          "attempt": {
+            "value": "giveBack",
+            "seq": [
+              38,
+              39
+            ],
+            "effect": false
+          },
+          "decision": {
+            "at": 9,
+            "seq": 38,
+            "subject": "r1",
+            "ordinal": 9,
+            "available": [
+              "s1"
+            ],
+            "attempt": "giveBack",
+            "outcome": "ok",
+            "resolution": "returned",
+            "actual": 39,
+            "operation": {
+              "op": "giveBack",
+              "item": "f2"
+            },
+            "kind": "physical",
+            "mode": "free",
+            "source": "return-access",
+            "stationAttempt": null,
+            "stationOutcome": "wait"
+          },
+          "resolution": {
+            "value": "returned",
+            "seq": [
+              38,
+              39
+            ],
+            "effect": false
+          },
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "pass": true
+}

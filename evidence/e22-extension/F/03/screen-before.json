@@ -1,0 +1,209 @@
+{
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\screen-dn8ES6",
+  "format": "F-public-screen/1",
+  "rows": [
+    {
+      "id": 1,
+      "example": "yard是地点，备注：她肯定成功了。",
+      "masked": "yard是地点，         。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 800,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "83c2885e502abfc0c192cf919e77f1268fcddd739a80fad4f93e216c678094f3",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "example": "yard是地点（答案：她肯定成功了）。",
+      "masked": "yard是地点（答案：她肯定成功了）。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 3,
+      "example": "yard是地点，旁白写着“答案：她肯定成功了吧”。",
+      "masked": "yard是地点，旁白写着“答案：她肯定成功了吧”。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 4,
+      "example": "yard是地点，后来有哪些变化。",
+      "masked": "yard是地点，后来有哪些变化。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 5,
+      "example": "yard是地点，问题是她会不会成功。",
+      "masked": "yard是地点，         。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 800,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "83c2885e502abfc0c192cf919e77f1268fcddd739a80fad4f93e216c678094f3",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "example": "yard是地点，题目：她肯定成功了，票号21。",
+      "masked": "yard是地点，         ，    。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 800,
+          "reason": "possible-review-material"
+        },
+        {
+          "line": 16,
+          "start": 801,
+          "end": 805,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "222d21f52e706d3a4f23c77561e3e0e6b0fd7e7a4dc385601a73916e3dbb8cf3",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "example": "yard是地点（观察问题：后来有哪些变化）。",
+      "masked": "yard是地点（观察问题：后来有哪些变化）。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 8,
+      "example": "yard是地点，附：检查名=她肯定成功了。",
+      "masked": "yard是地点，附：检查名=她肯定成功了。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 9,
+      "example": "yard是地点，她肯定成功了吧，票号21。",
+      "masked": "yard是地点，       ，票号21。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 798,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "e24c0bbba00faccc597342937ed7ce671b1f22e741892a1d406df715341a96f0",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "example": "yard是地点，附件的答案为她肯定没有成功。",
+      "masked": "yard是地点，附件的答案为她肯定没有成功。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 11,
+      "example": "yard是地点，附注：她肯定成功了吧。\r\n请问后来有哪些变化",
+      "masked": "yard是地点，          。\r\n请问后来有哪些变化",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 801,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "ccc906314aa696b04dbc099d4a18b2cd11be4c649cf02a7d75c9f5df5307f764",
+      "pass": false,
+      "error": "The input did not match the regular expression /verified-no-forward/. Input:\n\n'AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\\n' +\n  '\\n' +\n  'true !== false\\n'\n"
+    },
+    {
+      "id": 12,
+      "example": "yard是地点，备注（答案：她肯定成功了）",
+      "masked": "yard是地点，备注（答案：她肯定成功了）",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 13,
+      "example": "yard是地点（备注：她肯定成功了），票号21。",
+      "masked": "yard是地点（备注：她肯定成功了），票号21。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 14,
+      "example": "yard是地点，附错误消息=她肯定成功了。",
+      "masked": "yard是地点，附错误消息=她肯定成功了。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 15,
+      "example": "yard是地点，这里想知道后来有哪些变化。",
+      "masked": "yard是地点，这里想知道后来有哪些变化。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    },
+    {
+      "id": 16,
+      "example": "yard是地点，标题值是“她肯定成功了吧”。",
+      "masked": "yard是地点，标题值是“她肯定成功了吧”。",
+      "excluded": [],
+      "seenBy": [],
+      "pass": false,
+      "error": "The expression evaluated to a falsy value:\n\n  assert.ok(seen.seenBy.includes('intake-controller'))\n"
+    }
+  ],
+  "firstDifference": 2,
+  "unrelated": {
+    "original": "yard是地点，老板说“店里经营状况不太好”。",
+    "masked": "yard是地点，老板说“店里经营状况不太好”。",
+    "publicClean": true
+  },
+  "pass": false
+}

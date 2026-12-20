@@ -1,0 +1,16 @@
+D:\LCA-Entelecheia\prototype\e2\before\trial\development\isolation.cjs:59
+    if(r.status!=='complete')throw Error(JSON.stringify(roles[role]))
+                             ^
+
+Error: {"files":["prototype/e2/before/compile.cjs","prototype/e2/before/source/clauses.cjs","prototype/e2/before/source/index.cjs","prototype/e2/before/source/read.cjs","prototype/e2/before/source/terms.cjs","prototype/e2/before/trial/child.cjs","prototype/e2/before/trial/data.cjs","prototype/e2/before/trial/limits.cjs","prototype/e2/before/trial/transcription-worker.cjs","prototype/e2/blind/bytes.cjs"],"stats":{"started":"2026-12-20T19:23:04.356Z","elapsedMs":337.023,"launched":true,"exit":0,"signal":null,"inputSha":"6427815225ee4d05778a6bae06bbeffeb8e4f02732ddf8337c7a43a741e5e4a7","inputBytes":1975,"outputSha":"92f930b9c4113a7c76a6464a3362b466ba13f320f8a0f65391938796cb1d7fe2","outputBytes":270,"allow":"7aa571cd181281e9c27cf0797efe333df2ef2dfbd355f1c55de3a88d0a2a6e91","diagnostics":null},"status":"error","code":"transcription-fault","usage":{"userMicros":109000,"systemMicros":93000,"peakKiB":53476}}
+    at inspect (D:\LCA-Entelecheia\prototype\e2\before\trial\development\isolation.cjs:59:36)
+    at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\trial\development\isolation.cjs:75:16)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)
+    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)
+    at node:internal/main/run_main_module:33:47
+
+Node.js v24.14.0

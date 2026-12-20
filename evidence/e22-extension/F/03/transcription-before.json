@@ -1,0 +1,92 @@
+{
+  "edition": "86ae59ca8183b7c4e1042adfa9fd859b4ff15a56cabcc91a4721d1a2b6f43342",
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\draft-52jEBf",
+  "public": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "scope": "public prior hydrology without questions",
+  "pass": false,
+  "A": {
+    "observed": [
+      {
+        "lane": "A",
+        "status": "complete",
+        "input": "09904d07c53dd6c24ff340c93518f13290590f7c46629be4e79838d7d0b5b2c3",
+        "output": "83aec91ea857333469f847e9dbcd120f382109082f24f21401f0251b0cf81276",
+        "launched": true,
+        "elapsedMs": 515.84
+      },
+      {
+        "status": "complete",
+        "launched": true,
+        "input": "09904d07c53dd6c24ff340c93518f13290590f7c46629be4e79838d7d0b5b2c3"
+      }
+    ],
+    "afterExit": {
+      "edition": "86ae59ca8183b7c4e1042adfa9fd859b4ff15a56cabcc91a4721d1a2b6f43342",
+      "mode": "public",
+      "exposure": null,
+      "qualification": "practice-only",
+      "bytes": 2985,
+      "route": "language",
+      "head": "316991d3d4052d8e2f3c18f8128773a215dc8c0e012e1d7e8275eb8de5cca385",
+      "round": 1,
+      "seals": {}
+    },
+    "filesAfterExit": [
+      "source-001.json"
+    ],
+    "resent": true,
+    "launches": 2,
+    "pass": false,
+    "difference": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at exercise (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:57:10)\n    at main (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:90:9)\n    at Object.<anonymous> (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:97:6)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47"
+  },
+  "joint": {
+    "observed": [
+      {
+        "status": "complete",
+        "launched": true,
+        "input": "09904d07c53dd6c24ff340c93518f13290590f7c46629be4e79838d7d0b5b2c3"
+      },
+      {
+        "status": "complete",
+        "launched": true,
+        "input": "6f40cbc4288cfd228616aa64fe771289298576ba07181dac017f5713f4e9e7db"
+      },
+      {
+        "lane": "joint",
+        "status": "complete",
+        "input": "30a38a0cbc208d69879c8291bc5e4d30ae847a1471eaf95119df608fe1174bd6",
+        "output": "a89b4456958726ec76a3992387716c7345b36a8c642577882c3284364eb3d3dc",
+        "launched": true,
+        "elapsedMs": 518.998
+      },
+      {
+        "status": "complete",
+        "launched": true,
+        "input": "30a38a0cbc208d69879c8291bc5e4d30ae847a1471eaf95119df608fe1174bd6"
+      }
+    ],
+    "afterExit": {
+      "edition": "86ae59ca8183b7c4e1042adfa9fd859b4ff15a56cabcc91a4721d1a2b6f43342",
+      "mode": "public",
+      "exposure": null,
+      "qualification": "practice-only",
+      "bytes": 473901,
+      "route": "language",
+      "head": "e06560148f41907b2f62c898be56691846c4d6e3b7eb41b124f23179c383006c",
+      "round": 1,
+      "seals": {
+        "A": "e304babc634bdedebd7368ad5d5941c922477613506948ffc7bed0df71ba13b7",
+        "B": "6450280e2e74fae8f370a359290ae207aedc6d0ea40330a2b7ca3db01177d969"
+      }
+    },
+    "filesAfterExit": [
+      "A-001.json",
+      "B-001.json",
+      "source-001.json"
+    ],
+    "resent": true,
+    "launches": 4,
+    "pass": false,
+    "difference": "AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:\n\ntrue !== false\n\n    at exercise (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:57:10)\n    at main (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:90:9)\n    at Object.<anonymous> (D:\\LCA-Entelecheia\\prototype\\e2\\before\\trial\\development\\live-transcription.cjs:97:6)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)\n    at Object..js (node:internal/modules/cjs/loader:1943:10)\n    at Module.load (node:internal/modules/cjs/loader:1533:32)\n    at Module._load (node:internal/modules/cjs/loader:1335:12)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.executeUserEntryPoint [as runMain] (node:internal/modules/run_main:154:5)\n    at node:internal/main/run_main_module:33:47"
+  }
+}

@@ -3,6 +3,13 @@
 // for the author. The decision records an attestation, not an authenticated identity.
 const {limits}=require('./limits.cjs')
 const {must,shape,plain,lines,sha,json,pin,list,integer,distinct}=require('./data.cjs')
+// Exhaustive sampling addresses a declared parameter domain. A paused
+// component can still have missing evidence even if that domain is complete.
+function conditional(report){
+  const {counts,coverage}=report
+  return counts.gaps>0||counts.variants>1||coverage.exhaustive===false||
+    coverage.uncovered>0||coverage.pending>0
+}
 function assess(report,statement,decision){
   must(report.mode==='author','author-only')
   const text=lines(plain(statement))
@@ -28,8 +35,7 @@ function assess(report,statement,decision){
     if(!c.novel||!c.causal||!c.substantiated||!c.withinScope)continue
     must(!record.known&&!decision.knownMaterial,'already-public')
     confirmed.push({id:c.id,slot:record.slot,seed:record.seed,path:record.path,
-      branches:record.checks.map(x=>x.variant),conditional:c.conditional||report.counts.variants>1||
-        report.coverage.exhaustive===false||report.coverage.uncovered>0||report.coverage.pending>0})
+      branches:record.checks.map(x=>x.variant),conditional:c.conditional||conditional(report)})
   }
   const eligible=report.gates.readyForAuthor&&decision.untouched&&decision.verified&&
     !decision.knownMaterial&&confirmed.length>0
@@ -45,4 +51,4 @@ function assess(report,statement,decision){
       'human-reviewed-for-this-letter':'unproved',literaryQuality:'unassessed',
     autonomousDiscovery:'unassessed',attestation:'local-human-statement-only'}
 }
-module.exports={assess}
+module.exports={assess,conditional}

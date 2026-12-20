@@ -1,0 +1,140 @@
+{
+  "scope": "pre/post controls on explicitly published inputs, not an independent semantic appraisal",
+  "group": "05",
+  "checker": "f32956e01b739a3acc6a4ad5d674e4e217812bf0389e8d9986c6a0d663f18e1c",
+  "files": {
+    "03/screen-before.json": {
+      "sha256": "56803fa046a35ced1d99b2f93158ec68f284dbd46270711f085d93752ab2d32b",
+      "bytes": 7354
+    },
+    "05/live-screen.json": {
+      "sha256": "bf7d2d8321594b645c538a9321eda5b97c1fd1445b9f4d71c50f42c526ef2bdb",
+      "bytes": 8362
+    },
+    "03/open-before.json": {
+      "sha256": "71138abb63d61d3139b0f4a53a9a3a6ee33e78a3b330d32fb3db1a7c844ede20",
+      "bytes": 6772
+    },
+    "05/live-open.json": {
+      "sha256": "8f8fd4f7c1f21207d0d5f96c6cc6f9ad03027a17bea1900a8b0495ac30769ccf",
+      "bytes": 11508
+    },
+    "03/value-before.json": {
+      "sha256": "bdfe0fe97d3e9293f68b038f118dfc22adbad7cd0c3f8a47aec684cc728cf9b1",
+      "bytes": 20110
+    },
+    "05/live-value.json": {
+      "sha256": "b27219d0a9a7d1116b72a09398c13a611b2fad36152c127f3c97dad5cea6301d",
+      "bytes": 13144
+    },
+    "03/history-before.json": {
+      "sha256": "ab67ff8e5335d672db881c5d6017b4d00fc3812e2f83237ba54500a013bc41e9",
+      "bytes": 23398
+    },
+    "05/live-history.json": {
+      "sha256": "e2e188464d53a7f99dce8d4dda81b36580c40ae66beba1fd554ed3a6b8d24f55",
+      "bytes": 25208
+    },
+    "03/transcription-before.json": {
+      "sha256": "1c13539d338d87b799faaa9a083c9ddf8c495021bc3af4b15b37d797d064a0da",
+      "bytes": 4674
+    },
+    "05/live-transcription.json": {
+      "sha256": "e1e0f51c8748bba6252aeaa8f3775402133262da760bad1c2928d63c1d28be42",
+      "bytes": 17068
+    },
+    "05/regression.txt": {
+      "sha256": "ee3690aef0a2653d9260987ff39277e581075aecbb9e1014e3654dafc37635d4",
+      "bytes": 4850
+    },
+    "03/partial-observed.json": {
+      "sha256": "7326845e1c30ef060d42df601222510bc25a23dd2366a10da493991dc9db711f",
+      "bytes": 1888
+    },
+    "05/rehearse.json": {
+      "sha256": "1792d428bf64a9262ad54883c9de1be4869894a13f64276fda061b0f9351dd6c",
+      "bytes": 44472
+    },
+    "05/live-sources.json": {
+      "sha256": "d567430af08003624bee82afd5d1f1e21ffe30a28401fb9fb8f6c07456cb5008",
+      "bytes": 42036
+    },
+    "05/live-faults.json": {
+      "sha256": "5105ba968de2a1b68e79f0616d20ec4eb4a57af37f30bfe40df9254d2af65683",
+      "bytes": 27294
+    },
+    "05/results.json": {
+      "sha256": "b719a5c8f588c01271c2582b19de6427b9acc48390392f4203d17aaec8ba9acf",
+      "bytes": 5185
+    },
+    "05/isolation.json": {
+      "sha256": "25ec04646e27b885ef4a601fdb05adacc1ad48065235941e5630f795fa1cdc53",
+      "bytes": 2922
+    },
+    "05/live-kernel.json": {
+      "sha256": "749847c846a08a777ae0587d5867b524f69f36ff9a5ca8e7682afac18ad017bd",
+      "bytes": 4168
+    },
+    "05/live-controls.json": {
+      "sha256": "7ee0fe53903455a853e122470dca36f365fea7924f282cd1d36ae4ccb239dd75",
+      "bytes": 45658
+    }
+  },
+  "comparison": {
+    "prefixMask": {
+      "n": 16,
+      "retained": [
+        4,
+        16
+      ]
+    },
+    "schedule": {
+      "unchangedTraces": 18,
+      "old": 3,
+      "now": 0
+    },
+    "initialValue": {
+      "unchangedTraces": 12,
+      "originalAndDeleted": {
+        "old": 6,
+        "now": 0
+      }
+    },
+    "hearing": {
+      "priorReferences": [
+        796,
+        809
+      ],
+      "currentReferences": [
+        796
+      ]
+    },
+    "physicalCorrect": {
+      "old": [
+        0,
+        0
+      ],
+      "now": [
+        7,
+        7
+      ]
+    },
+    "sameLaneResend": {
+      "before": 2,
+      "now": 0
+    },
+    "missingField": [
+      1,
+      1,
+      0
+    ],
+    "knownCalibration": {
+      "sameCompleteTraces": 18,
+      "matchedDirect": 3,
+      "checks": 108,
+      "knownCandidateEvents": 15
+    }
+  },
+  "status": "pass",
+  "external": 0
+}

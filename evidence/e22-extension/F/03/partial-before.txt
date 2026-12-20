@@ -1,0 +1,47 @@
+{"base":"D:\\LCA-Entelecheia\\runs\\29-trial\\partial-OdiuXP","source":"c617229fa7d6cb3e3d550909dc584032a692bf65f2773590ce749e3cf03d76e3","scorePin":"4bc38de4cbc1f8e2d73488468d2f54aa10282e244f11d5b24f39e16da9b3c0cf","slots":3,"verified":3,"fieldsMissing":1,"variants":1,"exhaustive":true,"uncovered":0,"pending":0}
+{"base":"D:\\LCA-Entelecheia\\runs\\29-trial\\partial-fEj2vo","source":"1c53b26aa38c0fb04af2ce096ad0f22ebc1ed6022f199cc43b1c007df793e9b5","scorePin":"ce4409966799b6a88c27d44fec931b2ea2760d00b760585243cf36c1a370101b","slots":3,"verified":3,"fieldsMissing":1,"variants":1,"exhaustive":true,"uncovered":0,"pending":0}
+{"base":"D:\\LCA-Entelecheia\\runs\\29-trial\\partial-WWFGoC","source":"bd483450a58da635a7bbb0586d823aca9a2e7649aa1ac418835d76c051507b89","scorePin":"478ce3b3d457ddad0dfb54e407da4521168f44004860824ef64e0c79e0f665c6","slots":3,"verified":3,"fieldsMissing":0,"variants":1,"exhaustive":true,"uncovered":0,"pending":0}
+✖ F25 交易册 r8 缺票，保留当前八个可运行实体。抽样穷尽不抹去暂停区 (5701.0422ms)
+✖ F25 交易册 s8 缺票，保留当前八个可运行实体。抽样穷尽不抹去暂停区 (5250.2594ms)
+✖ F26 交易册经过完整对照，单个已知结构不会凭空获得字段缺口 (5475.8919ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 0
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16859.0299
+
+✖ failing tests:
+
+test at prototype\e2\before\trial\partial.test.cjs:38:3
+✖ F25 交易册 r8 缺票，保留当前八个可运行实体。抽样穷尽不抹去暂停区 (5701.0422ms)
+  TypeError: conditional is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\trial\partial.test.cjs:49:18)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at prototype\e2\before\trial\partial.test.cjs:38:3
+✖ F25 交易册 s8 缺票，保留当前八个可运行实体。抽样穷尽不抹去暂停区 (5250.2594ms)
+  TypeError: conditional is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\trial\partial.test.cjs:49:18)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at prototype\e2\before\trial\partial.test.cjs:52:1
+✖ F26 交易册经过完整对照，单个已知结构不会凭空获得字段缺口 (5475.8919ms)
+  TypeError: conditional is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\trial\partial.test.cjs:56:16)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

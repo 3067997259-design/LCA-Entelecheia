@@ -1,0 +1,36 @@
+✔ F20 第796格历史见闻不引用809格撤下。保留旧读数、原始收件与撤下的两处证据 (359.7642ms)
+✔ F21 D 每次实物选择对齐真实行动，同时保留场地未申请事实 (789.3823ms)
+✔ F21 E 每次实物选择对齐真实行动，同时保留场地未申请事实 (875.6541ms)
+✔ F22 第29篇活动册用真实内核、机会与实物裁决作同一证据，不把场地等待当成已执行 (4932.1625ms)
+✖ F23 结构直输含明确泄题键或无法辨认的 JSON，拒收后仍保留接触，正常重交只能练习 (16.9658ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 7449.7734
+
+✖ failing tests:
+
+test at prototype\e2\before\trial\history.test.cjs:106:1
+✖ F23 结构直输含明确泄题键或无法辨认的 JSON，拒收后仍保留接触，正常重交只能练习 (16.9658ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+  
+    assert.ok(t.disclosures().seenBy.includes('intake-controller'))
+  
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\trial\history.test.cjs:113:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

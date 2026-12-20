@@ -1,0 +1,137 @@
+{
+  "scope": "development only, public activity normalized once to an anonymous program",
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\kernel-0of2KV",
+  "raw": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+  "first": {
+    "head": "65498edeaaebd2e54add027f381b669f7300b6b6fdf81a6063959995911ad7a6",
+    "original": "1a43351e8df89810f865309e5813078bb14bf0f2f4d3fa1a5efcd38d02d6c42b",
+    "bytes": 2816,
+    "mode": "public",
+    "route": "kernel"
+  },
+  "world": "5a74d87a4e24d53a26a2e8317b4400a00d8709bd8cd7337332f93b3a4bebae20",
+  "execution": "b39b3ec10a96ee41797de895fa3d82eb0ca10e4ffff825f1334e43bbde37244b",
+  "gate": "824594e2a49f7f7bd8d3bdf2fdbbc91ac93055df69d448ccfb91a0938c6dbf9b",
+  "run": "b3874cacf5f053bc3d69e5b2b203db87c3159e0c671bf3880a7bc7f439a69d4f",
+  "replay": "5e4caf9c72b3fb1926bb93ba863c911643b5cde04095e2ed67e9031f216e6699",
+  "score": "df66bde50b0fbf3c05c457e3494c6e70cf4356d8fe65df55e967ab1393065199",
+  "files": [
+    "criteria-001.json",
+    "gate.json",
+    "observations",
+    "question.json",
+    "replay",
+    "run",
+    "score.json",
+    "source-001.json",
+    "world.json"
+  ],
+  "bytes": 1032275,
+  "known": [
+    true,
+    true,
+    true
+  ],
+  "events": [
+    49,
+    49,
+    49
+  ],
+  "problems": [
+    null,
+    null,
+    null
+  ],
+  "traces": [
+    "1688bfa75777e110d0cfaf11e0c940aa7b52393639e7858b7b76621bf1c37b47",
+    "8e2f30ffbca055d2ff94c92efe98d61147477bc0995377e71d3d1f6240eaac61",
+    "52f47138b99d04baaf1c4e25aef35ded850f35c09a18ea2b8dad49c72e281657"
+  ],
+  "route": "kernel",
+  "counts": {
+    "variants": 1,
+    "programs": 1,
+    "slots": 3,
+    "verified": 3,
+    "checks": {
+      "simulated": 3,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "bySlot": {
+      "simulated": 3,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "byVariant": {
+      "simulated": 1,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "sources": null,
+    "gaps": null,
+    "events": 147,
+    "opportunities": 78
+  },
+  "gates": {
+    "integrity": true,
+    "mandatory": 3,
+    "failed": 0,
+    "noErrors": true,
+    "measurableCandidates": 6,
+    "notIndexed": 0,
+    "independentTranscription": null,
+    "kernelEvidence": false,
+    "readyForAuthor": false
+  },
+  "methods": {
+    "automation": "not-applicable",
+    "independence": null,
+    "scope": "kernel-only",
+    "sameDefaults": null,
+    "semanticAccuracy": "not-applicable",
+    "automaticUnderstanding": "not-applicable"
+  },
+  "resources": {
+    "first": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "measuredWorkers": 3,
+      "userMicros": 749000,
+      "systemMicros": 562000,
+      "peakKiB": 66096,
+      "measuredElapsedMs": 1330.624,
+      "external": 0
+    },
+    "replay": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "measuredWorkers": 3,
+      "userMicros": 1061000,
+      "systemMicros": 530000,
+      "peakKiB": 66200,
+      "measuredElapsedMs": 1696.428,
+      "external": 0
+    }
+  },
+  "transfer": "unproved",
+  "kernelTransfer": "unproved",
+  "external": 0
+}

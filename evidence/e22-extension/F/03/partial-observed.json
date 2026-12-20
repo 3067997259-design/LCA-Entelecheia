@@ -1,0 +1,49 @@
+{
+  "scope": "public automatic restriction only, no assessment or author decision",
+  "rawPrior": "      branches:record.checks.map(x=>x.variant),conditional:c.conditional||report.counts.variants>1||\n        report.coverage.exhaustive===false||report.coverage.uncovered>0||report.coverage.pending>0})",
+  "sourceDigest": "0ed91e7c53159a5dd13caac982a3d276f121de1e2ee60505305d68c6df3db6ae",
+  "rows": [
+    {
+      "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\partial-OdiuXP",
+      "source": "c617229fa7d6cb3e3d550909dc584032a692bf65f2773590ce749e3cf03d76e3",
+      "scorePin": "4bc38de4cbc1f8e2d73488468d2f54aa10282e244f11d5b24f39e16da9b3c0cf",
+      "slots": 3,
+      "verified": 3,
+      "fieldsMissing": 1,
+      "variants": 1,
+      "exhaustive": true,
+      "uncovered": 0,
+      "pending": 0,
+      "oldMachineCondition": false,
+      "expectedMustRestrict": true
+    },
+    {
+      "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\partial-fEj2vo",
+      "source": "1c53b26aa38c0fb04af2ce096ad0f22ebc1ed6022f199cc43b1c007df793e9b5",
+      "scorePin": "ce4409966799b6a88c27d44fec931b2ea2760d00b760585243cf36c1a370101b",
+      "slots": 3,
+      "verified": 3,
+      "fieldsMissing": 1,
+      "variants": 1,
+      "exhaustive": true,
+      "uncovered": 0,
+      "pending": 0,
+      "oldMachineCondition": false,
+      "expectedMustRestrict": true
+    },
+    {
+      "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\partial-WWFGoC",
+      "source": "bd483450a58da635a7bbb0586d823aca9a2e7649aa1ac418835d76c051507b89",
+      "scorePin": "478ce3b3d457ddad0dfb54e407da4521168f44004860824ef64e0c79e0f665c6",
+      "slots": 3,
+      "verified": 3,
+      "fieldsMissing": 0,
+      "variants": 1,
+      "exhaustive": true,
+      "uncovered": 0,
+      "pending": 0,
+      "oldMachineCondition": false,
+      "expectedMustRestrict": false
+    }
+  ]
+}

@@ -1,0 +1,1508 @@
+{
+  "scope": "F structural independence and public calibration only",
+  "external": 0,
+  "allow": {
+    "format": "isolation/2",
+    "transcription": [
+      "prototype/e2/before/capacity/catalog.cjs",
+      "prototype/e2/before/capacity/compare.cjs",
+      "prototype/e2/before/capacity/domains.cjs",
+      "prototype/e2/before/capacity/graph.cjs",
+      "prototype/e2/before/capacity/materialize.cjs",
+      "prototype/e2/before/capacity/preflight.cjs",
+      "prototype/e2/before/capacity/prepare.cjs",
+      "prototype/e2/before/compile.cjs",
+      "prototype/e2/before/source/clauses.cjs",
+      "prototype/e2/before/source/index.cjs",
+      "prototype/e2/before/source/read.cjs",
+      "prototype/e2/before/source/terms.cjs",
+      "prototype/e2/before/trial/child.cjs",
+      "prototype/e2/before/trial/data.cjs",
+      "prototype/e2/before/trial/limits.cjs",
+      "prototype/e2/before/trial/transcription-worker.cjs",
+      "prototype/e2/blind/bytes.cjs",
+      "prototype/e2/kernel/mechanics.cjs",
+      "prototype/e2/kernel/store.cjs",
+      "prototype/e2/rules/catalog.cjs",
+      "prototype/e2/rules/expansion.cjs",
+      "prototype/e2/rules/ordinary.cjs"
+    ],
+    "execution": [
+      "prototype/e2/before/execute.cjs",
+      "prototype/e2/before/life/care.cjs",
+      "prototype/e2/before/life/goals.cjs",
+      "prototype/e2/before/life/runtime.cjs",
+      "prototype/e2/before/life/senses.cjs",
+      "prototype/e2/before/life/shape.cjs",
+      "prototype/e2/before/pairs/runtime.cjs",
+      "prototype/e2/before/trial/child.cjs",
+      "prototype/e2/before/trial/data.cjs",
+      "prototype/e2/before/trial/execution-worker.cjs",
+      "prototype/e2/before/trial/input.cjs",
+      "prototype/e2/before/trial/limits.cjs",
+      "prototype/e2/blind/bytes.cjs",
+      "prototype/e2/blind/limits.json",
+      "prototype/e2/blind/program.cjs",
+      "prototype/e2/engine.cjs",
+      "prototype/e2/kernel/mechanics.cjs",
+      "prototype/e2/kernel/store.cjs",
+      "prototype/e2/policy/local.cjs",
+      "prototype/e2/rules/actions.cjs",
+      "prototype/e2/rules/catalog.cjs",
+      "prototype/e2/rules/community.cjs",
+      "prototype/e2/rules/expansion.cjs",
+      "prototype/e2/rules/ordinary.cjs",
+      "prototype/e2/rules/processes.cjs"
+    ]
+  },
+  "inputs": {
+    "hydro": {
+      "text": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "filtered": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "choices": {},
+      "excluded": [],
+      "request": "6427815225ee4d05778a6bae06bbeffeb8e4f02732ddf8337c7a43a741e5e4a7"
+    },
+    "restated": {
+      "text": "b06d756adf22b16a04261fe9b0f131e9958bd8fc6e0b28212e515fb2965bdff6",
+      "filtered": "b06d756adf22b16a04261fe9b0f131e9958bd8fc6e0b28212e515fb2965bdff6",
+      "choices": {},
+      "excluded": [],
+      "request": "40be93ddccda12ffb8367699b8b808d4b77de32e2855c3273e1eb22ba9e07bfe"
+    },
+    "renamed": {
+      "text": "024c843baa33def7a1aedecf5ba844291afe53df54cb133d04613865b78fe14e",
+      "filtered": "024c843baa33def7a1aedecf5ba844291afe53df54cb133d04613865b78fe14e",
+      "choices": {},
+      "excluded": [],
+      "request": "436693f00180dcf9b1fbfc2d939609b4f1fee5e0b96f92c6403cd9fb121c2de0"
+    },
+    "cafe": {
+      "text": "4fe7ff8ab27b64b2472f768965a29f8f9a5051322e5672d6f0fdcdfec8e3a3d0",
+      "filtered": "4fe7ff8ab27b64b2472f768965a29f8f9a5051322e5672d6f0fdcdfec8e3a3d0",
+      "choices": {},
+      "excluded": [],
+      "request": "e90be0d3c69096dc4481495674cfb30ba538b35415a5af8bf85309faba583c34"
+    },
+    "proposalA": {
+      "text": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "filtered": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "choices": {
+        "entity/r2/v/duration": 1
+      },
+      "excluded": [],
+      "request": "eea53c9b4bcc0aee49193d6c64a3383ed19492ef2ae4064fee01160aa91a5d29"
+    },
+    "proposalB": {
+      "text": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "filtered": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "choices": {
+        "entity/r2/v/duration": 3
+      },
+      "excluded": [],
+      "request": "c9a4b0f2ed43923383a2722fd0e64e2c10bd89b9620eb3110f120a7cb1b9095b"
+    },
+    "metadata": {
+      "text": "353e2644bcedaced375d212d14a40b91b4fe933bffdcce6de575ac864c08f1e0",
+      "filtered": "840bb50f9f80566944e0931c5e24ed16856819d53a1483c8814df5dcf9ad5875",
+      "choices": {},
+      "excluded": [
+        {
+          "line": 16,
+          "start": 783,
+          "end": 793,
+          "reason": "possible-review-material"
+        },
+        {
+          "line": 17,
+          "start": 795,
+          "end": 806,
+          "reason": "possible-review-material"
+        },
+        {
+          "line": 18,
+          "start": 808,
+          "end": 820,
+          "reason": "possible-review-material"
+        }
+      ],
+      "request": "b8e6c1c24e026c12fcd4d968e0b7c840accd1ad6a4f1aabd06d68edacdf35acf"
+    }
+  },
+  "transcripts": {
+    "hydro": {
+      "mode": "program",
+      "fields": 216,
+      "claims": 118,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v001",
+        "v002",
+        "v003"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:48.359Z",
+        "elapsedMs": 522.872,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "6427815225ee4d05778a6bae06bbeffeb8e4f02732ddf8337c7a43a741e5e4a7",
+        "inputBytes": 1975,
+        "outputSha": "54daca1cda3bf8db40a30a42b6f41bbb15f1d4b97cbeb58f254d8dc3d45e6488",
+        "outputBytes": 234170,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 390000,
+        "systemMicros": 234000,
+        "peakKiB": 65280
+      }
+    },
+    "restated": {
+      "mode": "program",
+      "fields": 216,
+      "claims": 118,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v001",
+        "v002",
+        "v003"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:48.955Z",
+        "elapsedMs": 485.718,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "40be93ddccda12ffb8367699b8b808d4b77de32e2855c3273e1eb22ba9e07bfe",
+        "inputBytes": 2050,
+        "outputSha": "aeb27580381eaff781f600cc106a9c4641a5f724e14d6ae0f19abe7bc0441885",
+        "outputBytes": 234225,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 343000,
+        "systemMicros": 218000,
+        "peakKiB": 66104
+      }
+    },
+    "renamed": {
+      "mode": "program",
+      "fields": 217,
+      "claims": 119,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v001",
+        "v002",
+        "v003"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:49.494Z",
+        "elapsedMs": 499.168,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "436693f00180dcf9b1fbfc2d939609b4f1fee5e0b96f92c6403cd9fb121c2de0",
+        "inputBytes": 1994,
+        "outputSha": "c1c242f5e6fa5606c88ead611063e49d24afbb0770536791d32d9dfbf27570f8",
+        "outputBytes": 234702,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 328000,
+        "systemMicros": 187000,
+        "peakKiB": 66048
+      }
+    },
+    "cafe": {
+      "mode": "program",
+      "fields": 30,
+      "claims": 6,
+      "coverage": {
+        "terminals": 0,
+        "supported": 0,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [
+        [
+          "time/start",
+          "not-specified"
+        ],
+        [
+          "time/until",
+          "not-specified"
+        ],
+        [
+          "link/caresFor/老板/猫",
+          "descriptive-only"
+        ],
+        [
+          "entity/窗台/support",
+          "needs-evidence"
+        ],
+        [
+          "entity/窗台/access",
+          "needs-evidence"
+        ],
+        [
+          "entity/咖啡馆/v/capacity",
+          "unquantified"
+        ],
+        [
+          "entity/咖啡馆/v/services",
+          "unquantified"
+        ],
+        [
+          "entity/咖啡馆/v/active",
+          "unquantified"
+        ],
+        [
+          "entity/咖啡馆/economy",
+          "missing-law"
+        ],
+        [
+          "entity/河边/role",
+          "not-specified"
+        ],
+        [
+          "entity/猫/activity",
+          "missing-law"
+        ],
+        [
+          "entity/窗台/role",
+          "not-specified"
+        ],
+        [
+          "entity/老板/role",
+          "not-specified"
+        ],
+        [
+          "projection/v001/ordinary",
+          "no-executable-component"
+        ]
+      ],
+      "selected": [
+        "v001"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {},
+          "ordinary": "38e0b9de817f645c4bec37c0d4a3e58baecccb040f5718dc069a72c7385a0bed"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:50.047Z",
+        "elapsedMs": 313.085,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "e90be0d3c69096dc4481495674cfb30ba538b35415a5af8bf85309faba583c34",
+        "inputBytes": 152,
+        "outputSha": "cf9592d430b0c05ae8f9045924605302b6ad52541ece56ffc42e5ae015727332",
+        "outputBytes": 16189,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 93000,
+        "peakKiB": 52424
+      }
+    },
+    "proposalA": {
+      "mode": "assisted",
+      "fields": 216,
+      "claims": 118,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v001"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:50.390Z",
+        "elapsedMs": 492.496,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "eea53c9b4bcc0aee49193d6c64a3383ed19492ef2ae4064fee01160aa91a5d29",
+        "inputBytes": 1999,
+        "outputSha": "d404482a101f85f08c6469751adcd26e24f900e99c7962036aebb6ed3016d5c0",
+        "outputBytes": 234436,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 390000,
+        "systemMicros": 125000,
+        "peakKiB": 65916
+      }
+    },
+    "proposalB": {
+      "mode": "assisted",
+      "fields": 216,
+      "claims": 118,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v002"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:50.935Z",
+        "elapsedMs": 506.482,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "c9a4b0f2ed43923383a2722fd0e64e2c10bd89b9620eb3110f120a7cb1b9095b",
+        "inputBytes": 1999,
+        "outputSha": "5aa6e14f04bc634dc791943a7bf6dbbbd267a04a33357469931f62cecb211819",
+        "outputBytes": 234436,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 328000,
+        "systemMicros": 203000,
+        "peakKiB": 66052
+      }
+    },
+    "metadata": {
+      "mode": "program",
+      "fields": 216,
+      "claims": 118,
+      "coverage": {
+        "terminals": 1050,
+        "supported": 1050,
+        "exhaustive": true,
+        "uncovered": 0,
+        "omitted": 0
+      },
+      "gaps": [],
+      "selected": [
+        "v001",
+        "v002",
+        "v003"
+      ],
+      "forms": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/r2/v/duration": 1
+          },
+          "ordinary": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+          "deleted": "e6970d617b64c2158a99a92d75877fe8666485f381547688c535418cb6a44844"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/r2/v/duration": 3
+          },
+          "ordinary": "3c0424aedca50956c4689b3bdc5089569b5183f446c7811450748c1866ed2316",
+          "deleted": "2bddc71bf94e3f467790b0ae71096b319690180138d3ecf048722b63847a6d45"
+        },
+        {
+          "key": "v003",
+          "values": {
+            "entity/r2/v/duration": 2
+          },
+          "ordinary": "7a81f795cb24a262bb04e93cbdb082924b9b7294707f895f5a2619b160cf39c1",
+          "deleted": "9e7a685d0c0cce0b2d1894b009e84b0346c4c03379fca6d8efe019f11bafe196"
+        }
+      ],
+      "stats": {
+        "started": "2026-12-20T18:46:51.496Z",
+        "elapsedMs": 500.098,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "b8e6c1c24e026c12fcd4d968e0b7c840accd1ad6a4f1aabd06d68edacdf35acf",
+        "inputBytes": 2023,
+        "outputSha": "83fea057d70cc8192799dbf63a8ea040f45d05f5e75c24031318466d392d51a2",
+        "outputBytes": 234170,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 328000,
+        "systemMicros": 265000,
+        "peakKiB": 65900
+      }
+    }
+  },
+  "controls": [
+    {
+      "id": "F14-A",
+      "expected": "renaming, reordering, synonym changes, excluded metadata and two choices do not change any of six inputs",
+      "actual": {
+        "comparable": 216,
+        "different": 1,
+        "delta": [
+          [
+            "entity/r2/v/duration",
+            "candidate-choice"
+          ]
+        ],
+        "aliases": [
+          [
+            "basin",
+            "e001"
+          ],
+          [
+            "channel",
+            "e002"
+          ],
+          [
+            "cistern",
+            "e003"
+          ],
+          [
+            "north",
+            "e004"
+          ],
+          [
+            "r1",
+            "e005"
+          ],
+          [
+            "r2",
+            "e006"
+          ],
+          [
+            "r3",
+            "e007"
+          ],
+          [
+            "r4",
+            "e008"
+          ],
+          [
+            "r8",
+            "e009"
+          ],
+          [
+            "s1",
+            "e010"
+          ],
+          [
+            "s2",
+            "e011"
+          ],
+          [
+            "s3",
+            "e012"
+          ],
+          [
+            "s8",
+            "e013"
+          ],
+          [
+            "yard",
+            "e014"
+          ]
+        ],
+        "aggregate": "1cf54ae56bfbc4b07b95a565d6db750c56a7db6736d98a8c5a8119f4e98ef535"
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-B",
+      "expected": "R2 may propose an alternative but cannot replace a pre-registered source",
+      "actual": {
+        "rejected": "unsupported entity/r2/v/duration",
+        "submittedToExecution": false
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-C",
+      "expected": "R3 interest cannot be cited as R2 interest",
+      "actual": {
+        "rejected": "unsupported entity/r2/v/interest",
+        "submittedToExecution": false
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-D",
+      "expected": "the negative qualification of business cannot be removed",
+      "actual": {
+        "rejected": "unsupported entity/咖啡馆/condition",
+        "submittedToExecution": false
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-E",
+      "expected": "the owner has no stated new motive",
+      "actual": {
+        "rejected": "unsupported entity/老板/v/interest",
+        "submittedToExecution": false
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-F",
+      "expected": "a qualitative description supplies no exact loss",
+      "actual": {
+        "rejected": "unsupported entity/咖啡馆/condition",
+        "submittedToExecution": false
+      },
+      "pass": true
+    },
+    {
+      "id": "F14-G",
+      "expected": "same waterway with three declared durations and paired deletions, all three original seeds",
+      "actual": {
+        "runs": 18,
+        "identified": 18
+      },
+      "pass": true
+    }
+  ],
+  "executions": [
+    {
+      "key": "v001",
+      "arm": "ordinary",
+      "seed": 17,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+      "personalViews": "63fecc90f1b84fd691c6572876f778ded49d0c590af5c97935fdff5347ce8a31",
+      "stats": {
+        "started": "2026-12-20T18:46:52.265Z",
+        "elapsedMs": 334.149,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+        "inputBytes": 2507,
+        "outputSha": "7c53d9c52ffcc56563d62fae90d265619d2c4876c902fa51b072e64697c46bca",
+        "outputBytes": 27808,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 156000,
+        "systemMicros": 140000,
+        "peakKiB": 55420
+      }
+    },
+    {
+      "key": "v001",
+      "arm": "ordinary",
+      "seed": 43,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+      "personalViews": "63fecc90f1b84fd691c6572876f778ded49d0c590af5c97935fdff5347ce8a31",
+      "stats": {
+        "started": "2026-12-20T18:46:52.633Z",
+        "elapsedMs": 368.257,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+        "inputBytes": 2507,
+        "outputSha": "4a8813d008e6fd600ed47b2292bf7949d05d5af5bd823885c931b540f32514e6",
+        "outputBytes": 27808,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 203000,
+        "systemMicros": 156000,
+        "peakKiB": 58360
+      }
+    },
+    {
+      "key": "v001",
+      "arm": "ordinary",
+      "seed": 107,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b",
+      "personalViews": "63fecc90f1b84fd691c6572876f778ded49d0c590af5c97935fdff5347ce8a31",
+      "stats": {
+        "started": "2026-12-20T18:46:53.042Z",
+        "elapsedMs": 348.855,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1",
+        "inputBytes": 2508,
+        "outputSha": "207ae7c8d34c6613c027f0a623f50b4e25368abfdf2c93fe82749896b9ec13f9",
+        "outputBytes": 27809,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 140000,
+        "systemMicros": 156000,
+        "peakKiB": 55364
+      }
+    },
+    {
+      "key": "v001",
+      "arm": "deleted",
+      "seed": 17,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "b2fc13c36f2af507b608fbc906c3cf103c7da17705b525815950819ebd2a9a24",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:53.424Z",
+        "elapsedMs": 337.68,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "22d4e2cf71058e2397994ab0893c1ff1f9f1bcd764ca1080e531bfaf2fef2cc0",
+        "inputBytes": 2303,
+        "outputSha": "00c587f1582f4023a7f0cec95ac226fceedc6d2036e248900841ef4dcc6fbe9f",
+        "outputBytes": 25565,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 156000,
+        "systemMicros": 109000,
+        "peakKiB": 55136
+      }
+    },
+    {
+      "key": "v001",
+      "arm": "deleted",
+      "seed": 43,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "7d548e0499f1eb3bea7358f42e1bc6c96e702d6068a75e911bfccb71f1eb463d",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:53.798Z",
+        "elapsedMs": 337.941,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "353019297e48a728eb5943780c97c188f7d3fc8171016497fac3827aa789f582",
+        "inputBytes": 2303,
+        "outputSha": "7262704eb058d4f5bbd5e80d84768535172434ad8b99e0a1308aca1952661be5",
+        "outputBytes": 25565,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 109000,
+        "peakKiB": 55140
+      }
+    },
+    {
+      "key": "v001",
+      "arm": "deleted",
+      "seed": 107,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "69f87b11d9b7e73d1c76ccb12e4fb198ed6bf36876e43e754b3523100a5e3e20",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:54.168Z",
+        "elapsedMs": 325.492,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "0262545a3692cd581d169cf4bf25b2e94a6b2222a3e80dfc6bf60937d273191f",
+        "inputBytes": 2304,
+        "outputSha": "d20b44a65207f477c6294017037097adc3a20d734c6932dbf8d31c50bfdd6d56",
+        "outputBytes": 25565,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 156000,
+        "systemMicros": 93000,
+        "peakKiB": 55312
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "ordinary",
+      "seed": 17,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "dda4ee5332222009f33ce378a530a53255fe8a37b7e9382e46c50b714f03514f",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:54.523Z",
+        "elapsedMs": 364.292,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "41e4548f5d49b948c3693d1b879afd480dc3cc11100f2a4a67050fa79099d455",
+        "inputBytes": 2507,
+        "outputSha": "6431205d4bbc08d1d5d62705b770edbfab3cc4ebe7274093d3b3aee213b72d41",
+        "outputBytes": 27837,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 156000,
+        "systemMicros": 93000,
+        "peakKiB": 55140
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "ordinary",
+      "seed": 43,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "298b99f9d5f3958d456ab9685365779360febb8f63ad1ebf8c12653e49d0a1c1",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:54.918Z",
+        "elapsedMs": 338.02,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "a518a69b605c34253a20d8308aa2472205d0cbb9350cb4403dd3250b34cdac91",
+        "inputBytes": 2507,
+        "outputSha": "87ecb2949974936d96769813aa538684144359c497711f0cf26660c07a60012f",
+        "outputBytes": 27837,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 140000,
+        "systemMicros": 93000,
+        "peakKiB": 58104
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "ordinary",
+      "seed": 107,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "a39ac4fffb5b3395ef21fbafebdaaba5183f30cda8067964cbcd9a7fbbde16a4",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:55.289Z",
+        "elapsedMs": 341.045,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "4e99624935e1f2454f15791f2cfd29c1c67a2dd10b42193363cf988ee79cd48b",
+        "inputBytes": 2508,
+        "outputSha": "93462878df8a81c6cf7b16fd31cec50148e18235612c8a4690eb5a4546e45678",
+        "outputBytes": 27839,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 125000,
+        "peakKiB": 58020
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "deleted",
+      "seed": 17,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "e963e7c4214903342099441d6d4efce7182bbf9f2fbee429b13e44f1cebbd9ef",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:55.659Z",
+        "elapsedMs": 331.162,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "ba32a039f0ba311a193a8da81c2235c67f25446b514bff25968b25f3a7afd337",
+        "inputBytes": 2303,
+        "outputSha": "0df48d55d7d86b83fd4883114eeae0363d7c3f95d0e709ce515bf940e261d0b5",
+        "outputBytes": 25610,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 78000,
+        "peakKiB": 54980
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "deleted",
+      "seed": 43,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "39adfeed55b00aa30a1e2e073ff3cb18e4e657c398f4fb83aeb635e92a756f08",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:56.022Z",
+        "elapsedMs": 329.058,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "d0a45fb29c4aabb436ef9e7b72a0a2d938291a3dfd7618f1ee2a3caaf455bf8c",
+        "inputBytes": 2303,
+        "outputSha": "67d81ed0a644de2b923aeea79c29876ceefe1802e959470eee08592399a555a8",
+        "outputBytes": 25610,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 93000,
+        "systemMicros": 140000,
+        "peakKiB": 55208
+      }
+    },
+    {
+      "key": "v002",
+      "arm": "deleted",
+      "seed": 107,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "038a27fecde438ff55b98ce901962db16bf2780a2dc896491665e0537cac3d3b",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:56.380Z",
+        "elapsedMs": 329.342,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "378868800a6c259c20d49b816f87421c45233c026061a7a991cf5b65ff53d55b",
+        "inputBytes": 2304,
+        "outputSha": "d7602e7b831e2219c50e03b4dc10f1a572977932aadb79ec76b15358f72a3e4d",
+        "outputBytes": 25611,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 93000,
+        "systemMicros": 140000,
+        "peakKiB": 55156
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "ordinary",
+      "seed": 17,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "1e710f6b7d7f04490e6ea0eb3dced3efd9c36bea835059d9b7b44380fefd4504",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:56.740Z",
+        "elapsedMs": 346.86,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "d4930c204d9db2797db752b3762e139c2bcb4c5719f52e73ade0dd2ba28f7f60",
+        "inputBytes": 2507,
+        "outputSha": "aff1fb4c4db75d4d90b471a0424db4cce987831b109cac8001432abe34ea37e7",
+        "outputBytes": 27837,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 187000,
+        "systemMicros": 93000,
+        "peakKiB": 55404
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "ordinary",
+      "seed": 43,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "724ed31234a862fc6403b8538bc8d5a08c72f269281b689bbf219db60b867a99",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:57.117Z",
+        "elapsedMs": 337.447,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "de441abecd7e56572c7801edb076911d88e7632b39f7c16b01a11d062499702d",
+        "inputBytes": 2507,
+        "outputSha": "fbb34d4d0efe8111278fe1cfc3a64cadcaa95fdc8e81c374d80f751695cde69e",
+        "outputBytes": 27838,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 187000,
+        "systemMicros": 109000,
+        "peakKiB": 58220
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "ordinary",
+      "seed": 107,
+      "expected": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "actual": [
+        [
+          "e011"
+        ],
+        [
+          "e012"
+        ]
+      ],
+      "eventCount": 13,
+      "opportunities": 7,
+      "trace": "9d7c17d4d79b3a49d5fcfe8d745ff3df0e43eb677a74f4b852c4c759391261ee",
+      "personalViews": "628a8fb21546e48d876ff17d27dc79aefc652413c0d981682128e90bb8c9039b",
+      "stats": {
+        "started": "2026-12-20T18:46:57.484Z",
+        "elapsedMs": 335.171,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "1097a04cd7c9399ee8f25f1731b1b2ac7d0c3750ce4f767781b5716d8ef7391e",
+        "inputBytes": 2508,
+        "outputSha": "233472921746c007a377d5ff493cd8c7be1e8123537b9549a3c7517c4df7564a",
+        "outputBytes": 27839,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 156000,
+        "peakKiB": 55148
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "deleted",
+      "seed": 17,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "45d9130d3909cc9047a98c669f1fcbe3ec92f6ed1ad08545836a1e6b293be00d",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:57.848Z",
+        "elapsedMs": 328.573,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "48c5abeb2f2deb65822d1069359acdae391ba31a03feb45aff829ace8b08171b",
+        "inputBytes": 2303,
+        "outputSha": "e9189c916b6123e4875a22a00839c8c43f57648195cadb0b681512273534d11e",
+        "outputBytes": 25611,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 125000,
+        "systemMicros": 109000,
+        "peakKiB": 55480
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "deleted",
+      "seed": 43,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "5d0b45687e0e87a3dff283b2249689a63ace1568254c01f61cf01ed593856e55",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:58.207Z",
+        "elapsedMs": 339.721,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "65afabd5eaf16ed178e9348b2408ca6e9fd1835fec0f04a01a0b80fbb76a7500",
+        "inputBytes": 2303,
+        "outputSha": "ec7255acb3851ba3a66160e66775f89307cef595764d7a65cb059a7f2f0b1e3b",
+        "outputBytes": 25611,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 156000,
+        "peakKiB": 55228
+      }
+    },
+    {
+      "key": "v003",
+      "arm": "deleted",
+      "seed": 107,
+      "expected": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "actual": [
+        [
+          "e010"
+        ],
+        [
+          "e011"
+        ]
+      ],
+      "eventCount": 11,
+      "opportunities": 7,
+      "trace": "22c4c595af2c1f9d13188a32192b25af6303d7aca680ef56de29f3a0dc4f6d11",
+      "personalViews": "9b4674d31843cb09f87e1b7a164c00ed37a757d09dba2c8c0d7658d3657371ca",
+      "stats": {
+        "started": "2026-12-20T18:46:58.575Z",
+        "elapsedMs": 329.119,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "177117bdacaecc0c79910b525a73509c59e8a1726b41a2255869c2c9109f66e4",
+        "inputBytes": 2304,
+        "outputSha": "55a51cdcb399f9926baa8fcb181ec177cda41764996fbdb8706b8f69590987cc",
+        "outputBytes": 25611,
+        "allow": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f",
+        "diagnostics": null
+      },
+      "usage": {
+        "userMicros": 109000,
+        "systemMicros": 78000,
+        "peakKiB": 55172
+      }
+    }
+  ],
+  "firstDifference": null,
+  "passed": true
+}

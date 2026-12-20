@@ -1,0 +1,1545 @@
+{
+  "format": "F-development-controls/1",
+  "scope": "public-S1-and-cafe-only",
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\controls-OuuhKd",
+  "controls": [
+    {
+      "id": "S1-capacity",
+      "expected": "blocked",
+      "pins": {
+        "world": "009a3f685a3980de8fe5dc21e41185968b10d35cc53ed15bc7e34c7771a03445",
+        "execution": "810050b0e2bbd7c269a0fa38c0f086af2fab4b3e558ef315f63ee2e3e24fb740",
+        "criteria": "0d7e642eebc6d0b045c8b21a36f977b3a9dbc344f6c5d29dcd3da85ff8970111",
+        "run": "50fa88cfca0e8dbfbb8aa9d1ae9ff98fed9827f8007c680e838a458a833b1850",
+        "replay": "e84174d246cacccb1cc271da5cda096bf7d40d3f63e87de78bb50c836f07ea2e",
+        "score": "e0ad9174a42b252af0a9072e49b855f9e96288ac564122b98453f4a052dd3508"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 0,
+            "blocked": 3,
+            "pending": 0,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 3,
+            "pending": 0,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 1,
+            "pending": 0,
+            "error": 0
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 18,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 0,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": null,
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47860,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 498000,
+            "systemMicros": 436000,
+            "peakKiB": 57012,
+            "measuredElapsedMs": 1152.698,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47859,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 561000,
+            "systemMicros": 327000,
+            "peakKiB": 56924,
+            "measuredElapsedMs": 1155.886,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "overload",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": null,
+            "kind": "barrier",
+            "query": {
+              "kind": "action",
+              "id": "i004",
+              "at": 0
+            },
+            "expected": "overload",
+            "actual": "overload",
+            "seq": [
+              5
+            ],
+            "effect": false,
+            "status": "blocked",
+            "category": "blocked",
+            "passed": true
+          }
+        ],
+        "candidates": 0,
+        "observations": 7,
+        "storage": 138254,
+        "traces": [
+          "33c8fafe94b5485e7a679ef3f316b88130b0c9ea157019ed60f6d334704123bd",
+          "7028b56cab9c30ab2115257af28313142cd732a05e01e20536f7eb3d8f1997a8",
+          "39c26909f4b801c2c28d646f2e4d19b09aa87bb53ebbdf9a762235a48879410e"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-unregistered-barrier",
+      "expected": "error",
+      "pins": {
+        "world": "4cfb7d3dc28f1ff076cdef04ca54b5e72ef37774eddb567aa12f9e42f280e657",
+        "execution": "810050b0e2bbd7c269a0fa38c0f086af2fab4b3e558ef315f63ee2e3e24fb740",
+        "criteria": "157ca9640a7cba1b059b5ab62996ebc2535f7a0ee8e9435b18babd47965e7cc2",
+        "run": "1b257364235f7a8cf7e000deea635e407612356d4fac8a5bfcdc1e487e6c0c0f",
+        "replay": "048e0d45e380e69f17ece03b04530280ba39256afa05a46345dab30404aa3ec7",
+        "score": "685daa3930c7cb819095e3afcc001140a414dba7fcf4fabcbb068bd3b65bb44f"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 3
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 3
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 1
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 18,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 3,
+          "noErrors": false,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": {
+          "slot": 1,
+          "seed": 17,
+          "id": "blocked",
+          "key": "v001",
+          "arm": "ordinary",
+          "program": "P001",
+          "mandatory": true,
+          "reason": "wrong-status",
+          "kind": "observe",
+          "query": {
+            "kind": "action",
+            "id": "i004",
+            "at": 0
+          },
+          "actual": "overload",
+          "seq": [
+            5
+          ],
+          "effect": false,
+          "status": "blocked",
+          "category": "error",
+          "passed": false
+        },
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47859,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 530000,
+            "systemMicros": 436000,
+            "peakKiB": 56724,
+            "measuredElapsedMs": 1121.077,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47860,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 468000,
+            "systemMicros": 468000,
+            "peakKiB": 57140,
+            "measuredElapsedMs": 1113.964,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "blocked",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": "wrong-status",
+            "kind": "observe",
+            "query": {
+              "kind": "action",
+              "id": "i004",
+              "at": 0
+            },
+            "actual": "overload",
+            "seq": [
+              5
+            ],
+            "effect": false,
+            "status": "blocked",
+            "category": "error",
+            "passed": false
+          }
+        ],
+        "candidates": 0,
+        "observations": 7,
+        "storage": 139106,
+        "traces": [
+          "33c8fafe94b5485e7a679ef3f316b88130b0c9ea157019ed60f6d334704123bd",
+          "7028b56cab9c30ab2115257af28313142cd732a05e01e20536f7eb3d8f1997a8",
+          "39c26909f4b801c2c28d646f2e4d19b09aa87bb53ebbdf9a762235a48879410e"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-quiet",
+      "expected": "simulated",
+      "pins": {
+        "world": "e8390c9ddb9c60e4b03eab342e6ba9ce644f4df45ebcda0e1f321142463d5574",
+        "execution": "c48caa210e3b6471ab73f77c9828798c77c80a2ba1b686a66964ce9acba5aaa7",
+        "criteria": "3583d1594e911e57fd0cc3902c9f67e85666d6ca06cda6f59ada32150a9df3a9",
+        "run": "8bb08588d107456d7aa31532c7aaaac0a690e4bdf7b140171d42b475fccd8fd9",
+        "replay": "f0a21d4d18932a67c411d47ca9726a45cff235e165e904037f8a7de9d59ad3a2",
+        "score": "2501d2ec2959f73e487d57829bbec55a6090dfb4d747a3ee365c0c3fa8555499"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 1,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 0,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 0,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": null,
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7684,
+            "outputBytes": 10032,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 390000,
+            "systemMicros": 389000,
+            "peakKiB": 56664,
+            "measuredElapsedMs": 1063.861,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7684,
+            "outputBytes": 10031,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 467000,
+            "systemMicros": 420000,
+            "peakKiB": 57072,
+            "measuredElapsedMs": 1067.877,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "scan",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": null,
+            "kind": "open",
+            "actual": "b3bbe03355744a072fcd214d7508f7574361750ce09eb11ffba847941d903262",
+            "net": 0,
+            "effects": 0,
+            "category": "simulated",
+            "passed": true
+          }
+        ],
+        "candidates": 0,
+        "observations": 0,
+        "storage": 51631,
+        "traces": [
+          "e1cd18f9fa5b780cade63a1fcf13cf86e7f999b6a7f2904d1062259b5d75326b",
+          "a47be9ec74e13ca757e0882286ad114f8da7f36337cb9b788d3ae0d301b4bd24",
+          "16a891524fbefc82bfa992cd73e1e3951b851470607dcd5fd9a3e1b065605da4"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-intervention",
+      "expected": "simulated",
+      "pins": {
+        "world": "01df30a711447d9ec10d54f1c8d2a5be3ae66da35b1fbebb857da8a26d8fbbde",
+        "execution": "0b573459820730736b99fe70b809529607f4c9bedf1cc339aaaa33574db222c1",
+        "criteria": "36ca21b8641c7a20ae05d5353d78831efc5dfe00bd49e2d6c22286cb9a1ea2d3",
+        "run": "2ef614a0b44817df833ebdc69c9f3f0a4fe958c37f04d2fcdef1b79b9d6bd8b5",
+        "replay": "a31e0c6d060f2c69f61f28f49ef32a4ba2964b8b84a7ffbc46175444ea18d4f2",
+        "score": "c4722f751fb16eece4a51d6776dd667efe3438dedea6a5600f7def1b6c0cc2c9"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 1,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 3,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 0,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": null,
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7951,
+            "outputBytes": 15871,
+            "returnedTraces": 3,
+            "returnedEvents": 3,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 467000,
+            "systemMicros": 359000,
+            "peakKiB": 57188,
+            "measuredElapsedMs": 1084.039,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7951,
+            "outputBytes": 15871,
+            "returnedTraces": 3,
+            "returnedEvents": 3,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 530000,
+            "systemMicros": 358000,
+            "peakKiB": 57160,
+            "measuredElapsedMs": 1074.77,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "scan",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": null,
+            "kind": "open",
+            "actual": "b2f9ecbeac36b8a66aae539c48378700dd771de495970a29c6e298c3fee5c7fb",
+            "net": 2,
+            "effects": 0,
+            "category": "simulated",
+            "passed": true
+          }
+        ],
+        "candidates": 0,
+        "observations": 2,
+        "storage": 65579,
+        "traces": [
+          "0cb01c7dda59082b248ad7de83497befee13e8b4da0b5ff21bccdbfb72af7352",
+          "493c37bc66197456ba0aae6e7eb5d9b80d3a2de4f7ad4689c0071afb1c1082c2",
+          "6ad752be88787882499f5604d93f2d500ae5b6db73d450afb6ff5730cdb56fea"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-unknown",
+      "expected": "pending",
+      "pins": {
+        "world": "43a6ab548a02cb9ec50a75497d200728cb527426ef1225a7f972cbe3446906fb",
+        "execution": "f016f80a25f88d22d5304b3faf7a53252d9d9039e565e727ea8915266763f92e",
+        "criteria": "29c3ff25d244a59a57914a78fea838dd5ad512e17053fa382acb97277cda280b",
+        "run": "e5c3891d7b2f94aec012dc31e36d6f08432e15ec1cd03a49c1b1ffae26895019",
+        "replay": "4696de9e8ff77e99a82a397ebb8d6ed9af2cb8c9bab9aaac6a0c5aef1cfabd1f",
+        "score": "3e9bcdc8160da1b9842ebbe389ce286b3d5eba35c8eca236065d85367755f8cf"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 3,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 3,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 1,
+            "error": 0
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 0,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 0,
+          "failed": 0,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": null,
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7693,
+            "outputBytes": 10041,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 436000,
+            "systemMicros": 389000,
+            "peakKiB": 57052,
+            "measuredElapsedMs": 1080.082,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7693,
+            "outputBytes": 10041,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 390000,
+            "systemMicros": 374000,
+            "peakKiB": 56740,
+            "measuredElapsedMs": 1055.37,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "mass",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": false,
+            "reason": "declared-unknown",
+            "kind": "unknown",
+            "query": {
+              "kind": "state",
+              "entity": "e006",
+              "field": "mass",
+              "at": 0
+            },
+            "actual": null,
+            "seq": [],
+            "effect": false,
+            "status": "pending",
+            "category": "pending",
+            "passed": false
+          }
+        ],
+        "candidates": 0,
+        "observations": 0,
+        "storage": 51852,
+        "traces": [
+          "e7ec04cb3075313690b7f1fcde114ee23069ca156e8adaf8d3beadf17f3f1f24",
+          "444ad7403eceb5179818379b643293c354945e3bfe4bf541229329780708575e",
+          "08f4a32fcbadd183875cb2b527e1cb4cfc56e3e22d91285cf5bcbc5f8d18f9c3"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-extend",
+      "expected": "error",
+      "pins": {
+        "world": "9e8a3e15e483f6aed49cc16e682e4952341be981531416736ac8e878a7720881",
+        "execution": "c48caa210e3b6471ab73f77c9828798c77c80a2ba1b686a66964ce9acba5aaa7",
+        "criteria": "4f915c8148263d443c79696ef4bf2d2459c749be02594930c3e69504ece3ae11",
+        "run": "1daab30b93a07c4633061206c55f38c180504296e554eb894dd258982e1630c0",
+        "replay": "64172e335208fa040ab054fe4320f833eac6a6548aa8f4ef65a1f69a26f11bf8",
+        "score": "962e04448b6b87f953c22a4315e9a09f0e58843f34c55e803f6d8256ac151e27"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 6
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 3
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 1
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 0,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 3,
+          "noErrors": false,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": {
+          "slot": 1,
+          "seed": 17,
+          "id": "time",
+          "key": "v001",
+          "arm": "ordinary",
+          "program": "P001",
+          "mandatory": true,
+          "reason": "outside-horizon",
+          "kind": "observe",
+          "category": "error",
+          "passed": false
+        },
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7684,
+            "outputBytes": 10031,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 608000,
+            "systemMicros": 217000,
+            "peakKiB": 56716,
+            "measuredElapsedMs": 1053.677,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 7684,
+            "outputBytes": 10031,
+            "returnedTraces": 3,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 435000,
+            "systemMicros": 420000,
+            "peakKiB": 56928,
+            "measuredElapsedMs": 1082.694,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "time",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": "outside-horizon",
+            "kind": "observe",
+            "category": "error",
+            "passed": false
+          },
+          {
+            "id": "manual",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": false,
+            "reason": "extra-intervention",
+            "kind": "outside",
+            "category": "error",
+            "passed": false
+          }
+        ],
+        "candidates": 0,
+        "observations": 0,
+        "storage": 52929,
+        "traces": [
+          "e1cd18f9fa5b780cade63a1fcf13cf86e7f999b6a7f2904d1062259b5d75326b",
+          "a47be9ec74e13ca757e0882286ad114f8da7f36337cb9b788d3ae0d301b4bd24",
+          "16a891524fbefc82bfa992cd73e1e3951b851470607dcd5fd9a3e1b065605da4"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-precise",
+      "expected": "simulated",
+      "pins": {
+        "world": "a40623e5a9b304e723ca93f3839d937764ec89136975f00a3fac4e5d6a02e637",
+        "execution": "810050b0e2bbd7c269a0fa38c0f086af2fab4b3e558ef315f63ee2e3e24fb740",
+        "criteria": "42a87115288104e2b90a368b0204b9fc2f8e385f86609b43f8b7b3fe0c1fd801",
+        "run": "791baef2d8470d016ecad0951fa482b08665732272f0a17f6970b6538496324a",
+        "replay": "d06677d09d1c70e41a9d2e44c9e05f77d82a38b5405f28f26da985310ec45649",
+        "score": "31be1c2f2bf949be92a2a187e87ad9ad7aad54fce13a466c40c2b21b322bcb09"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 3,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 1,
+            "blocked": 0,
+            "pending": 0,
+            "error": 0
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 18,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 0,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": null,
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47860,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 468000,
+            "systemMicros": 405000,
+            "peakKiB": 56940,
+            "measuredElapsedMs": 1107.445,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47859,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 468000,
+            "systemMicros": 358000,
+            "peakKiB": 56984,
+            "measuredElapsedMs": 1092.585,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "seat",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": null,
+            "kind": "exact",
+            "query": {
+              "kind": "link",
+              "relation": "on",
+              "from": "e007",
+              "to": "e006",
+              "at": 0
+            },
+            "expected": true,
+            "actual": true,
+            "seq": [
+              4
+            ],
+            "effect": true,
+            "status": "ok",
+            "category": "simulated",
+            "passed": true
+          }
+        ],
+        "candidates": 0,
+        "observations": 7,
+        "storage": 139185,
+        "traces": [
+          "33c8fafe94b5485e7a679ef3f316b88130b0c9ea157019ed60f6d334704123bd",
+          "7028b56cab9c30ab2115257af28313142cd732a05e01e20536f7eb3d8f1997a8",
+          "39c26909f4b801c2c28d646f2e4d19b09aa87bb53ebbdf9a762235a48879410e"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "S1-refuted",
+      "expected": "error",
+      "pins": {
+        "world": "353d0081d795174ae5dfe0ae85573160cb1cce9fd003532c3bc80b56253e96b4",
+        "execution": "810050b0e2bbd7c269a0fa38c0f086af2fab4b3e558ef315f63ee2e3e24fb740",
+        "criteria": "dcc93a7cedd31d741bb54e7247858b935f6c21ceee1cbaea78b8a2392505895b",
+        "run": "7d83924764dc96acb7a60c14412f37927a0e341755888e76d065d5f3300c0aed",
+        "replay": "7f8c4ee23b4820318dfec5f17b105e165b461c16c8570c409b519006ce3ee297",
+        "score": "49107f6762e7b9ba52a5dea5e55099c2abfa3b49aba4cfaeececc94e9a534973"
+      },
+      "measured": {
+        "route": "kernel",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 3,
+          "checks": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 3
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 3
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 0,
+            "error": 1
+          },
+          "sources": null,
+          "gaps": null,
+          "events": 18,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 3,
+          "noErrors": false,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": null,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": {
+          "slot": 1,
+          "seed": 17,
+          "id": "seat",
+          "key": "v001",
+          "arm": "ordinary",
+          "program": "P001",
+          "mandatory": true,
+          "reason": "different-value",
+          "kind": "exact",
+          "query": {
+            "kind": "link",
+            "relation": "on",
+            "from": "e007",
+            "to": "e006",
+            "at": 0
+          },
+          "expected": false,
+          "actual": true,
+          "seq": [
+            4
+          ],
+          "effect": true,
+          "status": "ok",
+          "category": "error",
+          "passed": false
+        },
+        "resources": {
+          "transcription": {
+            "registered": 0,
+            "reserved": 0,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0,
+            "rounds": []
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47859,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 436000,
+            "systemMicros": 420000,
+            "peakKiB": 56844,
+            "measuredElapsedMs": 1123.862,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 8878,
+            "outputBytes": 47857,
+            "returnedTraces": 3,
+            "returnedEvents": 18,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 592000,
+            "systemMicros": 249000,
+            "peakKiB": 56784,
+            "measuredElapsedMs": 1096.55,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "seat",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": "different-value",
+            "kind": "exact",
+            "query": {
+              "kind": "link",
+              "relation": "on",
+              "from": "e007",
+              "to": "e006",
+              "at": 0
+            },
+            "expected": false,
+            "actual": true,
+            "seq": [
+              4
+            ],
+            "effect": true,
+            "status": "ok",
+            "category": "error",
+            "passed": false
+          }
+        ],
+        "candidates": 0,
+        "observations": 7,
+        "storage": 140003,
+        "traces": [
+          "33c8fafe94b5485e7a679ef3f316b88130b0c9ea157019ed60f6d334704123bd",
+          "7028b56cab9c30ab2115257af28313142cd732a05e01e20536f7eb3d8f1997a8",
+          "39c26909f4b801c2c28d646f2e4d19b09aa87bb53ebbdf9a762235a48879410e"
+        ]
+      },
+      "pass": true
+    },
+    {
+      "id": "Cafe-unresolved",
+      "expected": "pending",
+      "pins": {
+        "world": "a0e68a74a1936192ae95d11a2e7f2b8849cf95acf74ebeaa4e4becd291917fe4",
+        "execution": "9b02740305f46b054c0800b3c1395637b96e7281f19167807a66b87f3325baad",
+        "criteria": "6ba1009a365a55270be73c08082ec553bf84600cbf9caa1190fbb0116b855f6c",
+        "run": "f6e370db9799dc47dd5e026ced0122e55b6a7580fce1cc7fa6b95f036e51ba50",
+        "replay": "96b75e31fd33b84c9ff5e3005bc187eb2eba14403f10feca7ac0fc4c499dcba5",
+        "score": "4989b1015afc2fa270b1ffc40c2bdcdcaf1ce2c2329bb607825946ecda73ee45"
+      },
+      "measured": {
+        "route": "language",
+        "counts": {
+          "variants": 1,
+          "programs": 1,
+          "slots": 3,
+          "verified": 0,
+          "checks": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 3,
+            "error": 0
+          },
+          "bySlot": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 3,
+            "error": 0
+          },
+          "byVariant": {
+            "simulated": 0,
+            "blocked": 0,
+            "pending": 1,
+            "error": 0
+          },
+          "sources": {
+            "explicit": 14,
+            "unknown": 8,
+            "rule": 8
+          },
+          "gaps": 14,
+          "events": 0,
+          "opportunities": 0
+        },
+        "gates": {
+          "integrity": true,
+          "mandatory": 3,
+          "failed": 3,
+          "noErrors": true,
+          "measurableCandidates": 0,
+          "notIndexed": 0,
+          "independentTranscription": false,
+          "kernelEvidence": false,
+          "readyForAuthor": false
+        },
+        "firstDifference": {
+          "slot": 1,
+          "seed": 17,
+          "id": "scan",
+          "key": "v001",
+          "arm": "ordinary",
+          "program": "P001",
+          "mandatory": true,
+          "reason": "no-program",
+          "kind": "open",
+          "category": "pending",
+          "passed": false
+        },
+        "resources": {
+          "transcription": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 3,
+            "complete": 3,
+            "errors": 0,
+            "gaps": 0,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 456,
+            "outputBytes": 48567,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 3,
+            "userMicros": 264000,
+            "systemMicros": 357000,
+            "peakKiB": 53516,
+            "measuredElapsedMs": 912.138,
+            "external": 0,
+            "rounds": [
+              {
+                "number": 1,
+                "head": "ea271500cf4042e575e4156d3602cb575eae0588ea3c513cd0d305d3538c86f1",
+                "proposals": {
+                  "A": {
+                    "pin": "fa54205d8d8c39e1e5d7db089fdce2793f9dd71e426f983776b63aaf045f6224",
+                    "status": "complete",
+                    "code": "compiled",
+                    "launched": true,
+                    "inputBytes": 152,
+                    "outputBytes": 16189,
+                    "elapsedMs": 306.616,
+                    "usage": {
+                      "userMicros": 109000,
+                      "systemMicros": 93000,
+                      "peakKiB": 53400
+                    }
+                  },
+                  "B": {
+                    "pin": "ca79dc46ba81fb5728b181fc368d2596e59b70e18f633297134c28eff39fce01",
+                    "status": "complete",
+                    "code": "compiled",
+                    "launched": true,
+                    "inputBytes": 152,
+                    "outputBytes": 16189,
+                    "elapsedMs": 302.006,
+                    "usage": {
+                      "userMicros": 109000,
+                      "systemMicros": 93000,
+                      "peakKiB": 53476
+                    }
+                  },
+                  "joint": {
+                    "pin": "ce5c3143a49f1f459abc1f2fcbedda0a53a90142a35fbc3e5895669f524c6624",
+                    "status": "complete",
+                    "code": "compiled",
+                    "launched": true,
+                    "inputBytes": 152,
+                    "outputBytes": 16189,
+                    "elapsedMs": 303.516,
+                    "usage": {
+                      "userMicros": 46000,
+                      "systemMicros": 171000,
+                      "peakKiB": 53516
+                    }
+                  }
+                }
+              }
+            ]
+          },
+          "first": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 3,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0
+          },
+          "replay": {
+            "registered": 3,
+            "reserved": 3,
+            "launched": 0,
+            "complete": 0,
+            "errors": 0,
+            "gaps": 3,
+            "unknown": 0,
+            "unstarted": 0,
+            "ineligible": 0,
+            "inputBytes": 0,
+            "outputBytes": 0,
+            "returnedTraces": 0,
+            "returnedEvents": 0,
+            "returnedOpportunities": 0,
+            "measuredWorkers": 0,
+            "userMicros": 0,
+            "systemMicros": 0,
+            "peakKiB": null,
+            "measuredElapsedMs": 0,
+            "external": 0
+          }
+        },
+        "transfer": "unproved",
+        "kernelTransfer": "unproved",
+        "examples": [
+          {
+            "id": "scan",
+            "key": "v001",
+            "arm": "ordinary",
+            "program": "P001",
+            "mandatory": true,
+            "reason": "no-program",
+            "kind": "open",
+            "category": "pending",
+            "passed": false
+          }
+        ],
+        "candidates": 0,
+        "observations": null,
+        "storage": 94407,
+        "traces": [
+          null,
+          null,
+          null
+        ]
+      },
+      "pass": true
+    }
+  ],
+  "firstDifference": null,
+  "pass": true
+}

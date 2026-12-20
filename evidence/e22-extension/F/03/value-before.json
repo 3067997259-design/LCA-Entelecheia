@@ -1,0 +1,637 @@
+{
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\value-EpEdfM",
+  "scope": "public-hydro-interest-only",
+  "source": "从第0格到第12格。禁止外界干预。对照中去掉channel。\nyard是地点。north是地点。\ns1在yard，可供清洗、工作、休息，开放，可容纳1人，质量档6，现有0份水，最多容纳4份水，票号21。\ns2在yard，可供工作、阅读，开放，可容纳1人，质量档3，现有0份水，最多容纳4份水，票号22。\ns3在yard，可供阅读、工作、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号23。\nr1是居民，在yard，想清洗，注意四周，兴趣未明，最多走0步，接受水量1到4份，每次消耗兴趣0点，首次在2格后，每5格一次，持续4格，共1次，票号31。\nr2是居民，在yard，想工作，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣2点，首次在3格后，每6格一次，持续1格，共2次，票号32。\n试验假设r1的兴趣取3、4点。\nr3是居民，在yard，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣0点，首次在4格后，每3格一次，持续2格，共1次，票号33。\nr4是居民，在yard，想休息，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣0点，首次在7格后，每3格一次，持续1格，共1次，票号34。\ncistern是材料，在yard，现有3份水，最多容纳3份水。basin是材料，在yard，现有0份水，最多容纳4份水。\ns8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。\nr8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。\nchannel从cistern向s1输送水，通路开启，无附加条件，每1格一次，每次至多2份，共1次。\n",
+  "paper": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "programs": [
+    "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+    "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+    "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1",
+    "22d4e2cf71058e2397994ab0893c1ff1f9f1bcd764ca1080e531bfaf2fef2cc0",
+    "353019297e48a728eb5943780c97c188f7d3fc8171016497fac3827aa789f582",
+    "0262545a3692cd581d169cf4bf25b2e94a6b2222a3e80dfc6bf60937d273191f",
+    "0f1fef0edfafa30c97834e873c8a59029f4ec4e07d17dfe16cadeaa0a548c14f",
+    "bbaf72e480c8987737c36b6cd6e34dbd48667d2c044a499a43636f1ae4a91013",
+    "5c16d9c73688d6ff11313069ca3268bc76e30aeccfd79decf3feb808863ceae1",
+    "3057859ca17a152fb78c560ead4276269cacaceab6db1e8702e914f2fbd58240",
+    "990b57b6627e2632ad8a9d03a68a4435e1b056a4771e977910261c9478768271",
+    "7e14088cc81a3c9616215a56da62e95c1a6bc1b568d554d4715b2c4f6e6891f8"
+  ],
+  "traces": [
+    "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+    "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+    "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b",
+    "b2fc13c36f2af507b608fbc906c3cf103c7da17705b525815950819ebd2a9a24",
+    "7d548e0499f1eb3bea7358f42e1bc6c96e702d6068a75e911bfccb71f1eb463d",
+    "69f87b11d9b7e73d1c76ccb12e4fb198ed6bf36876e43e754b3523100a5e3e20",
+    "57a4e8e67fc37a97136ccf09d8f42bca57c5f73fa8bd478c3d7b28a26f69043f",
+    "e3dbe1cdb4c65b9454ce3ad80b647269acf2572bfbb6c098d4453643acdd146b",
+    "884cb6368ca719b9dfdf979c2fd0cc0e031c429da0ee9a46b813030d1b9f96ae",
+    "21b54f12ab8faf7f93332124fe732c6beeb81bbc65b907fa5c21b207fddd231e",
+    "7f47d79c3f7a7e7171ae2d4129b47b695fc7a66e8a853388aec710c5737735df",
+    "95dfc05ce21289d25c1aa1993733dca34231c2308b83914ea74af93551cbb724"
+  ],
+  "seals": [
+    "1b04353b83bbe7eb10b1ae5c6c2a4d55473b94a9348d279414cef760ccf9f5b6",
+    "25cc759c6006ec8a950ccc5bbadca549e93952024e26d61822bb95c3d0b0e437",
+    "7ec8eacd4589974b72196feaf9ac1e4b62fc80b56f46c87b4eabe540af0655ec",
+    "0ddadce56167dbccfc5e65604126e2e767ab3e76231a3988f1ae5f4eb54e9540",
+    "e37bde3500dcce0a18a9ff2630a2a804a03505436818f851b72fd5f7d1470992",
+    "6d60281315c5a9b6e432bfde71b2a3937abf8e7e6d70dbb70422029f3230031b"
+  ],
+  "direct": {
+    "sameScan": true,
+    "trace": [
+      "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+      "57a4e8e67fc37a97136ccf09d8f42bca57c5f73fa8bd478c3d7b28a26f69043f"
+    ],
+    "changed": true,
+    "counts": {
+      "opportunity": 0,
+      "observations": 0,
+      "feasible": 0,
+      "priorities": 0,
+      "attempt": 0,
+      "outcome": 0,
+      "decision": 1,
+      "uses": 0,
+      "transfer": 0,
+      "obligations": 0,
+      "physical": 0,
+      "external": 0
+    },
+    "first": {
+      "kind": "decision",
+      "at": 2,
+      "rows": [
+        {
+          "key": "e005#1",
+          "at": 2,
+          "left": {
+            "feasible": {
+              "available": [
+                "e010"
+              ],
+              "candidates": []
+            },
+            "attempt": "e010",
+            "outcome": {
+              "code": "used",
+              "outcome": "used"
+            },
+            "interest": 3
+          },
+          "right": {
+            "feasible": {
+              "available": [
+                "e010"
+              ],
+              "candidates": []
+            },
+            "attempt": "e010",
+            "outcome": {
+              "code": "used",
+              "outcome": "used"
+            },
+            "interest": 4
+          }
+        }
+      ]
+    },
+    "initialValues": [
+      3,
+      4
+    ]
+  },
+  "comparison": {
+    "comparable": 216,
+    "different": 1
+  },
+  "calibration": {
+    "ordinary": {
+      "total": 3,
+      "comparable": 3,
+      "different": 3,
+      "undecided": 0,
+      "perCheck": {
+        "all": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        }
+      },
+      "witnesses": [
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 17,
+          "slots": [
+            1,
+            7
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "b9b5fd564419dd821cd3139f7adffba4ade3bd65b559d908454e89c4bc956add"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 43,
+          "slots": [
+            2,
+            8
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "ecb79c1e950d0893eb5251c4ab1a56330b16690f836b879540b257be8b359215"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 107,
+          "slots": [
+            3,
+            9
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [
+                      "e010"
+                    ],
+                    "candidates": []
+                  },
+                  "attempt": "e010",
+                  "outcome": {
+                    "code": "used",
+                    "outcome": "used"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "853d5c72e35b4b6f1a8e699660b3ff5994a40768ff7d92c08653f62b364d63f3"
+        }
+      ]
+    },
+    "deleted": {
+      "total": 3,
+      "comparable": 3,
+      "different": 3,
+      "undecided": 0,
+      "perCheck": {
+        "all": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        }
+      },
+      "witnesses": [
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 17,
+          "slots": [
+            4,
+            10
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "68cdcc4ca1a1d87ca9ce25025fa5630d686b2191e6ea11a026d7fdba1dc1473f"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 43,
+          "slots": [
+            5,
+            11
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "cfb96c923e275b0473a34c4452cf680aecd120c3d6e6d0f5bd390db7673fc041"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 107,
+          "slots": [
+            6,
+            12
+          ],
+          "changedFields": [
+            "entity/r1/v/interest"
+          ],
+          "changes": {
+            "all": true
+          },
+          "changed": true,
+          "scanChanged": false,
+          "schedulingOnly": false,
+          "firstDifference": {
+            "kind": "decision",
+            "at": 2,
+            "rows": [
+              {
+                "key": "e005#1",
+                "at": 2,
+                "left": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 3
+                },
+                "right": {
+                  "feasible": {
+                    "available": [],
+                    "candidates": []
+                  },
+                  "attempt": null,
+                  "outcome": {
+                    "code": "wait",
+                    "outcome": "wait"
+                  },
+                  "interest": 4
+                }
+              }
+            ]
+          },
+          "comparisonDigest": "d127cd81b8e2ec7b2f4099b6139f04436dca85af25571c29cc956e29ce3f297f"
+        }
+      ]
+    }
+  },
+  "counts": {
+    "variants": 2,
+    "programs": 4,
+    "slots": 12,
+    "verified": 12,
+    "checks": {
+      "simulated": 12,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "bySlot": {
+      "simulated": 12,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "byVariant": {
+      "simulated": 2,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "sources": {
+      "explicit": 124,
+      "rule": 91,
+      "candidate": 1
+    },
+    "gaps": 0,
+    "events": 144,
+    "opportunities": 84
+  },
+  "gates": {
+    "integrity": true,
+    "mandatory": 12,
+    "failed": 0,
+    "noErrors": true,
+    "measurableCandidates": 0,
+    "notIndexed": 0,
+    "independentTranscription": false,
+    "kernelEvidence": false,
+    "readyForAuthor": false
+  },
+  "external": 0,
+  "resources": {
+    "transcription": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 5916,
+      "outputBytes": 579422,
+      "returnedTraces": 0,
+      "returnedEvents": 0,
+      "returnedOpportunities": 0,
+      "measuredWorkers": 3,
+      "userMicros": 873000,
+      "systemMicros": 671000,
+      "peakKiB": 66120,
+      "measuredElapsedMs": 1465.284,
+      "external": 0,
+      "rounds": [
+        {
+          "number": 1,
+          "head": "1b04353b83bbe7eb10b1ae5c6c2a4d55473b94a9348d279414cef760ccf9f5b6",
+          "proposals": {
+            "A": {
+              "pin": "d19e26a7fbc8b98f6c55a08a204ba681292f3b90ef7b44d6e3510a720573c9e2",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1980,
+              "outputBytes": 193231,
+              "elapsedMs": 505.79,
+              "usage": {
+                "userMicros": 343000,
+                "systemMicros": 187000,
+                "peakKiB": 65416
+              }
+            },
+            "B": {
+              "pin": "77d88d4909ff224580f510cdc46f9ad836fded77d6e3f0edf4147797cae9eb57",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1980,
+              "outputBytes": 193231,
+              "elapsedMs": 481.855,
+              "usage": {
+                "userMicros": 234000,
+                "systemMicros": 234000,
+                "peakKiB": 66120
+              }
+            },
+            "joint": {
+              "pin": "3076b26777db73e1ee0a1ce279960ee6a93f95739259c2a720ffa6a0d1bb9625",
+              "status": "complete",
+              "code": "compiled",
+              "launched": true,
+              "inputBytes": 1956,
+              "outputBytes": 192960,
+              "elapsedMs": 477.639,
+              "usage": {
+                "userMicros": 296000,
+                "systemMicros": 250000,
+                "peakKiB": 63896
+              }
+            }
+          }
+        }
+      ]
+    },
+    "first": {
+      "registered": 12,
+      "reserved": 12,
+      "launched": 12,
+      "complete": 12,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 28864,
+      "outputBytes": 320239,
+      "returnedTraces": 12,
+      "returnedEvents": 144,
+      "returnedOpportunities": 84,
+      "measuredWorkers": 12,
+      "userMicros": 1979000,
+      "systemMicros": 1730000,
+      "peakKiB": 58968,
+      "measuredElapsedMs": 4244.645,
+      "external": 0
+    },
+    "replay": {
+      "registered": 12,
+      "reserved": 12,
+      "launched": 12,
+      "complete": 12,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 28864,
+      "outputBytes": 320240,
+      "returnedTraces": 12,
+      "returnedEvents": 144,
+      "returnedOpportunities": 84,
+      "measuredWorkers": 12,
+      "userMicros": 1791000,
+      "systemMicros": 1716000,
+      "peakKiB": 58936,
+      "measuredElapsedMs": 4224.24,
+      "external": 0
+    }
+  },
+  "pass": false
+}

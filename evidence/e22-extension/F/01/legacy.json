@@ -1,0 +1,457 @@
+{
+  "format": "legacy-hydrology-control/1",
+  "scope": "published-only",
+  "observation": "same ambiguous source admits different program inputs, conditional R3 change",
+  "rows": [
+    {
+      "water": true,
+      "duration": 1,
+      "seed": 17,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 1,
+      "seed": 43,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 1,
+      "seed": 107,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 2,
+      "seed": 17,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 2,
+      "seed": 43,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 2,
+      "seed": 107,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 3,
+      "seed": 17,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 3,
+      "seed": 43,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": true,
+      "duration": 3,
+      "seed": 107,
+      "original": "3d991766e5bfef27a35e043c21e78b36e2a7204ea37f345cee00ccf37feb896e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "expected": [
+        [
+          "s2"
+        ],
+        [
+          "s3"
+        ]
+      ],
+      "events": 13,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 1,
+      "seed": 17,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 1,
+      "seed": 43,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 1,
+      "seed": 107,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 2,
+      "seed": 17,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 2,
+      "seed": 43,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 2,
+      "seed": 107,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 3,
+      "seed": 17,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 3,
+      "seed": 43,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    },
+    {
+      "water": false,
+      "duration": 3,
+      "seed": 107,
+      "original": "73f62b87d979c9da34c2d501b29fe077057f3f99e74626d0a03d13b7fa10730e",
+      "legacyAccepted": true,
+      "observed": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "expected": [
+        [
+          "s1"
+        ],
+        [
+          "s2"
+        ]
+      ],
+      "events": 11,
+      "deadline": 12
+    }
+  ]
+}
