@@ -3,7 +3,7 @@
   "runtime": "v24.14.0",
   "platform": "win32",
   "arch": "x64",
-  "ruleVersion": "offline/2.1",
+  "ruleVersion": "offline/2.2",
   "policy": "daily-2",
   "choice": "local-utility/1",
   "seeds": [

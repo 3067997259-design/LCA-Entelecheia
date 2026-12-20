@@ -16,7 +16,16 @@ function exposed(t,id){
   if(!capable(item,'articulated')||!item.v.opened||!grounded(t,id))return false
   return !!t.entity(chain(t,id).at(-1)).v.air
 }
-function process(t,key,p){
+function finishIce(t,id){
+  t.alter(id,{phase:'ended'})
+  retireSupport(t,id)
+  // Include dormant processes and other deadlines. Keep their original
+  // links for historical reconstruction, without scheduling a second exit.
+  for(const mode of ['inlet','outlet','bypass']){
+    for(const {from} of t.links(mode,null,id))t.write('p:flow:'+from,null)
+  }
+}
+function process(t,key,p,deferPhase=false){
   const {kind,subject:id}=p,e=t.entity(id)
   const later=(delay,watch=[],other={})=>t.schedule(key,delay===null?null:t.at+delay,watch,{...p,...other})
   const end=()=>t.write(key,null)
@@ -61,11 +70,8 @@ function process(t,key,p){
       .map(k=>'v:'+k+':'+medium))
     return pending('unknown-stock')
   }
-  const exhausted=condition==='melt'&&t.entity(src).v.water===0
-  if(exhausted){
-    t.alter(src,{phase:'ended'})
-    retireSupport(t,src)
-  }
+  const exhausted=!deferPhase&&condition==='melt'&&t.entity(src).v.water===0
+  if(exhausted)finishIce(t,src)
   if(p.remaining===1||exhausted)end()
   else later(period,[],{remaining:p.remaining-1})
   return ok(exhausted?'phase-ended':'flow',{amount:n,alternate:routed,medium})
@@ -102,7 +108,7 @@ function simultaneous(t,keys,Draft){
   const loads=new Map(),contested=new Set(),plans=[]
   for(const key of keys){
     const p=t.read(key),trial=new Draft(t.tables,t.at,t.id)
-    const result=process(trial,key,p)
+    const result=process(trial,key,p,true)
     const medium=trial.entity(p.subject).v.medium
     const changes=[]
     for(const [k,b,a] of trial.changes()){
@@ -133,14 +139,12 @@ function simultaneous(t,keys,Draft){
     }
     for(const [id,medium,n] of changes)t.alter(id,{[medium]:t.entity(id).v[medium]+n})
     t.write(key,trial.read(key))
-    if(t.entity(p.subject).v.condition==='melt')melts.add(t.first('inlet',p.subject))
+    if(result.status==='ok'&&t.entity(p.subject).v.condition==='melt')melts.add(t.first('inlet',p.subject))
     streams.push({key,subject:p.subject,changes,result})
   }
   for(const id of melts){
     if(t.entity(id).v.water!==0)continue
-    t.alter(id,{phase:'ended'})
-    retireSupport(t,id)
-    for(const {p,key} of plans)if(t.first('inlet',p.subject)===id)t.write(key,null)
+    finishIce(t,id)
   }
   const result=contested.size?pending('simultaneous-stock'):
     streams.some(x=>x.result.status==='pending')?pending('unknown-stock'):ok('simultaneous')

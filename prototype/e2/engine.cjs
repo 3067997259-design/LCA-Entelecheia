@@ -7,7 +7,7 @@ const {actionShape,perform,receipt,stages}=require('./rules/actions.cjs')
 
 const X=require('./rules/expansion.cjs')
 const community=require('./rules/community.cjs')
-const VERSION='offline/2.1'
+const VERSION='offline/2.2'
 const reject=code=>({status:'rejected',code})
 function allowedId(id){return token(id)&&!id.startsWith('mail-')}
 function build(book){
@@ -247,7 +247,11 @@ class World {
       const due=[...this.#tables.due.get(at)].sort()
       if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}
       const decisions=due.filter(k=>k.startsWith('p:window:'))
-      const plan=physical.partitions(new Draft(this.#tables,at,'plan'),due.filter(k=>!k.startsWith('p:window:')))
+      // Continuous effects and releases settle before dependent expansion.
+      // Only then may any resident consume this boundary's opportunity.
+      const discovery=due.filter(k=>k.startsWith('p:emerge:'))
+      const plan=physical.partitions(new Draft(this.#tables,at,'plan'),due.filter(k=>!/^p:(window|emerge):/.test(k)))
+      for(const k of discovery)plan.push([k])
       if(decisions.length)plan.push(decisions)
       for(const group of plan){
         if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}

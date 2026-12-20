@@ -83,7 +83,7 @@ function window(t,keys,seed,control){
     for(const [i,{r}] of members.entries())r.outcome=i<count?'used':'contested'
     if(members.length>count)conflicts.push({target,count,claims:members.map(({r,rank})=>[r.subject,rank])})
   }
-  const decisions=[]
+  const decisions=[],movers=new Set()
   for(const {p,key,v,personal,record:r,watching,candidates,start} of plans){
     const id=p.subject
     const nextUsage=r.attempt,used=r.outcome==='used'
@@ -95,6 +95,7 @@ function window(t,keys,seed,control){
         demand(personal,'stationary')
         t.unlink('at',id)
         t.link('at',id,where)
+        movers.add(id)
       }
       t.link('uses',id,nextUsage)
       t.schedule('p:release:'+id,t.at+v.duration,[],{kind:'release',subject:id,target:nextUsage,via:t.id})
@@ -113,6 +114,16 @@ function window(t,keys,seed,control){
         ordinal:p.ordinal+1,remaining:p.remaining-1,earliest})
     }else t.write(key,null)
     decisions.push(r)
+  }
+  // An outstretched hand is a local offer, not a perpetual remote right.
+  // Wait until both ends have moved before testing whether it still holds.
+  const affected=new Set()
+  for(const id of movers){
+    for(const kind of ['held','offered'])for(const {from} of t.links(kind,null,id))affected.add(from)
+  }
+  for(const item of [...affected].sort()){
+    const to=t.first('offered',item)
+    if(to&&t.first('at',to)!==t.first('at',t.first('held',item)))t.unlink('offered',item,to)
   }
   const result=decisions.some(r=>r.failure)?pending('technical'):
     decisions.some(r=>r.outcome==='unresolved')?pending('unknown-stock'):ok('adjudicated')

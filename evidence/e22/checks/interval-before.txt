@@ -1,0 +1,98 @@
+✖ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (17.2447ms)
+✖ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (4.2545ms)
+✖ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (8.8144ms)
+✖ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (13.5844ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 0
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 71.5564
+
+✖ failing tests:
+
+test at prototype\e2\growth\interval.test.cjs:30:1
+✖ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (17.2447ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\interval.test.cjs:38:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\interval.test.cjs:52:1
+✖ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (4.2545ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\interval.test.cjs:61:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\interval.test.cjs:68:1
+✖ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (8.8144ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\interval.test.cjs:80:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\growth\interval.test.cjs:88:1
+✖ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (13.5844ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'found'
+  - 'threshold'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\interval.test.cjs:96:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'found',
+    expected: 'threshold',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

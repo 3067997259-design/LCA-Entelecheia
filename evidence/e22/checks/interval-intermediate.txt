@@ -1,0 +1,42 @@
+✔ 逐项锁词表和时间，拒绝隐藏叙事、模型、动态规则、坏单位及重键 (8.8896ms)
+✔ 仅给可执行语义，拒绝把已登记但不匹配的字段写入实例 (1.086ms)
+✔ 原机制公开初态与种子通过同一入口，编译不改变源，不读文件名和额外参数 (88.2025ms)
+✔ 封闭子进程仅装载执行依赖，没有提问、评分、内容包或历史证据 (133.4189ms)
+✔ 公开机制故障保留首段，超事件上限不会补跑或当作平静 (178.6215ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (10.2675ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (12.0298ms)
+✖ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (9.1376ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (26.8828ms)
+ℹ tests 9
+ℹ suites 0
+ℹ pass 8
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 503.6362
+
+✖ failing tests:
+
+test at prototype\e2\growth\interval.test.cjs:68:1
+✖ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (9.1376ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'unavailable'
+  - 'not-offered'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\growth\interval.test.cjs:84:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'unavailable',
+    expected: 'not-offered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
