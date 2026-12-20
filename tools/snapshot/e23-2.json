@@ -31,6 +31,7 @@
     "prototype/e2/before/public/pack.test.cjs",
     "prototype/e2/before/review.cjs",
     "prototype/e2/before/review/check.cjs",
+    "prototype/e2/before/review/exact.cjs",
     "prototype/e2/before/review/novelty.cjs",
     "prototype/e2/before/review/open.cjs",
     "prototype/e2/before/review/witness.cjs",

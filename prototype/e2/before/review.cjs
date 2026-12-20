@@ -26,6 +26,25 @@ function observe(trace,query,at){
   }
   return open(trace,at)
 }
+function expenses(left,right){
+  const ticks=new Map()
+  for(const [side,trace] of [['left',left],['right',right]]){
+    for(const row of trace.events)for(const [id,before,after] of row.changes){
+      if(!id.startsWith('e:')||!before||!after)continue
+      const a=before.v.interest,b=after.v.interest
+      if(!Number.isInteger(a)||!Number.isInteger(b)||a===b)continue
+      // Interest is a level on entry. Only record a committed delta, and
+      // aggregate an atomic tick before comparing two certified histories.
+      const key='entity/'+after.id+'/v/interest',tag=row.at+'/'+key
+      const pair=ticks.get(tag)??{at:row.at,key,left:0,right:0,leftSeq:[],rightSeq:[]}
+      pair[side]+=a-b
+      pair[side+'Seq'].push(row.seq)
+      ticks.set(tag,pair)
+    }
+  }
+  return [...ticks.values()].filter(p=>p.left!==p.right)
+    .sort((a,b)=>a.at-b.at||(a.key===b.key?0:a.key<b.key?-1:1))
+}
 function compare(a,b){
   const diff=paired(a,b)
   // B's decision bundles the initial level of interest with the decision
@@ -37,11 +56,13 @@ function compare(a,b){
     const a=left?.station?.perceived??[],b=right?.station?.perceived??[]
     if(!equal(a,b))perceived.push({...key,left:a,right:b})
   }
-  const layers={...diff.first,perceived:perceived[0]??null}
+  const consumption=expenses(a,b)
+  const layers={...diff.first,perceived:perceived[0]??null,consumption:consumption[0]??null}
   const counts=Object.fromEntries(Object.entries(diff.differences).map(([k,items])=>[k,items.length]))
   counts.perceived=perceived.length
+  counts.consumption=consumption.length
   const grades=['opportunity','observations','perceived','feasible','attempt','outcome','uses',
-    'transfer','obligations','physical','external']
+    'transfer','obligations','physical','external','consumption']
   const witnesses=grades.filter(k=>layers[k]).map(k=>({kind:k,...layers[k]})).sort((a,b)=>a.at-b.at)
   const changed=witnesses.length>0
   return {changed,firstDifference:witnesses[0]??null,layers,counts,net:diff.net,
