@@ -1,0 +1,18 @@
+{
+  "version": "e22/F/effect/1",
+  "before": "6b87ebff8956f7c0598ffc50d23df8930b4cc9e6",
+  "node": "v24.14.0",
+  "run": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/public/effects.cjs",
+  "stdout": "before.json",
+  "exit": 1,
+  "concern": "The cumulative net, the last committed row, and one causal contribution to that row can differ even in sign. Existing seq names the local evidence only.",
+  "scope": "Published D/1, E/1, C/v2 archives, public pre-existing programs and D/E supplements only. No formal operations.",
+  "checks": [
+    "Scan all event-time cuts of each distinct trace. Compare complete prefixes against independent executions for public anchors.",
+    "Each local effect needs multiple corroborated sources, current versions, real successful changes, and complete per-path net write history.",
+    "Separate local increment, row delta and cumulative change. Preserve opposite direction evidence outside eligible net candidates.",
+    "Distinguish inputs from autonomous choices. Do not count the same immediate or common transferred source twice.",
+    "Require actual relevant route, confirmed co-requisites and prior evidence only. Internal scores and failed attempts do not suffice.",
+    "Report any C/v2 observation digest changes individually. Require trace, initial state, change counts, net counts and path/reason certificates unchanged."
+  ]
+}
