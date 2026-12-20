@@ -1,0 +1,1727 @@
+{
+  "format": "public-claim-and-admission/1",
+  "version": {
+    "source/clauses.cjs": "63633c2a689d2452cf2a482d81e5b1dc53b32f36839f566adc2df3df5189aed8",
+    "source/index.cjs": "c0adab6b4b62385a95a39e9f9b5d75e485658ae5347f9d5541355f3fa2a9b2b5",
+    "capacity/graph.cjs": "b6cb251ffa1bd89b10ef63c93db951e4d4a594356030c314c5d0a42b1b4f2fa1",
+    "capacity/materialize.cjs": "ac948cd9bdb76d86054eb6c8c3d8049771264086796d34e9f04a5ed95ac92b25",
+    "capacity/preflight.cjs": "86b1b3e26be28617fe5fcb4f75a9f6922e7ff90aaa831dccca286b4eeb888c03",
+    "compile.cjs": "70e427c7ae4448ae74e83346372ae7daf0eb721550ea7845dd31782d85e0957a",
+    "public/admission-audit.cjs": "f18ab4e14e66b5a15765d450afeca154e4be32543ca0fbdf45fb9723f2fa1a9e"
+  },
+  "groups": {
+    "prefix": {
+      "count": 42,
+      "failures": 0
+    },
+    "suffix": {
+      "count": 8,
+      "failures": 0
+    },
+    "separate": {
+      "count": 6,
+      "failures": 0
+    },
+    "boundary": {
+      "count": 5,
+      "failures": 1
+    },
+    "local": {
+      "count": 5,
+      "failures": 0
+    },
+    "control": {
+      "count": 3,
+      "failures": 0
+    }
+  },
+  "rows": [
+    {
+      "group": "prefix",
+      "change": "前提尚未确定",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "524dd41222711f436e1d34dc76affba330d0157e6cc19f9fda48cd33dcb979f5",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "前提尚未确定",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "8d49a695704ae3db630d3fc984ce0cf43dce73b7e812bd76465a0f06e60e0aae",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "前提尚未确定",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "3ebb9accee88002659bd13eaf57d1378afff7f7ec7dd66f3acad5360ba77d05c",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未知",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "f4b5d0fa6d13a3a21586b90f09a2f03256cc4b99ed310b048050791dee96d847",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未知",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "5f87dac851f291db64273a2cf54b56783042f77c765c0e832e54e2b1c55d23a1",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未知",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "ce9e6e37e62de7d319e7f7da804f623871b0c2a497792cddbf62b2aaae64ad52",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未定",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "644a00213241a0d99035e863638a20c9b56b609223e76d5143e2454d1923dd9d",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未定",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "9f41a331b2112e6d3a046a835a5613c3a0fb325cb4de262143341e66d817367a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未定",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "61e77dbc2b6400fda58a929743c5812533da3637a53564370c98cd682c0e35b3",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "无依据",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "670418cf86c0f006371b8610847c11810c5577400d3be688e8d35d46a8654e8e",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "无依据",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "bc09c36d1fa947e70a32f9e323d00fdbe0d0b97721373ef6373eb98cb3381297",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "无依据",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "b0c7446946308d6f31899990f26db564ea0a531fa04a39475f40e005626f197c",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "说法",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "b77ade934adb055fb36c8c85c2a7ecad4500a531d452e9a0d3444b3b9ee0e050",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "说法",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "8f25593a5c5d869e7285674e0bb569a79f11ce8eee26b781d01653bda7a61fc9",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "说法",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "cecf699d97692ba70ce92287af8fbf351e3e493d98fae4bd9b11b848fab7cce6",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "我猜",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "3d0416be30e85725974937bcca1b67e4daf04216b34fd6f3a57e415869545319",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "我猜",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "ce86d15cdf8b7b53de6edc4eb29cbad9217a7b24cde651acd0c8b232db452047",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "我猜",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "fb723a32b01725ce663a30fa2441203599d5a50600e8a3b062a78fca078b29b0",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "猜测",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "8c0a3fb3c4325479cd824bff8902bfcdeaca2caee3ccd06f0cf29a9f1d75f951",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "猜测",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "43e8bc60bf03fb36d8bdb74494a69c069472666ec6584f51e48d49cebb2b1bbc",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "猜测",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "9be823509362048606667b369d4b03a4752d048ccf14f6c526118435a1f7481a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "据我了解",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "3f3581a4f460ba5aba2d1043e63a8a3c9da118304b48d4003061884876bc5f69",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "据我了解",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "e30b11168670083e6090f6d0b17af7193c32def96f7903afe0c54d1f069e915a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "据我了解",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "56c38fea26fab9821a63af909228a340dec21c27d496a8f626009ed33c3b8cfb",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "注释",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "7c3c127d2cc98fa27c6edeb416c1366aa8a2f50ee27564e6302286c08ed0fb09",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "注释",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "5b40e929cf0d70c975a0c3d8a72885a4168301e0cf7a02f754e25bc1dae4544f",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "注释",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "49b926aadbedbeae379d725e7f46dc6a33297f5f4c0a005508eb2757ceb98b49",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "在将来",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "31e193968af4b0111255a015c5764c10355f518024e9f637e3a35e7fb7bd8403",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "在将来",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "cb2947f98a8e38e20834a6ef635db05f34541491b5f291f5bb30ddbffc6a221e",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "在将来",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "98615700b63c35a336e63c8a2a7ef0cda10304c282e911ebdc3eba815c8a8133",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "推测",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "bd7d67f6d3ce8dd7293e0cde89b99d476ad8f2a2e241a340fcb14a80478e15b1",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "推测",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "a08ea3ba9e7e97b7d04bb2aad14647fe0d2efb5dd5b7e59839cb4e51e0bc7cea",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "推测",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "dd604fde94e31b640e3a46a8963b058e495f1d3dfbea0579355d6e029c8165b9",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "假想",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "8361d2d1d198fd238d00dc75705bd055d4a845bfd29b49bdd1210f025c2136ae",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "假想",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "681da659dd7c857c752f9d4ee5d48b591c5d8e4585a755d89b32c0c85d9f3373",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "假想",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "04dfc4602c5757f62bc7fb563df53f5501df2e64b61ef69a9e348aeef040772a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "尚待确认",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "a9cad5a86dd21da688df79d5add53cae408c5da9e122bb06da8c29fafb0d9d31",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "尚待确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "84c620bd9781ceb700b37297ac4a7a6b89ffa358a2c05e62bc350f2366f7c117",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "尚待确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "3a282a8c2326d5248d2464a4f8230090e11b9d26f2a0a04b68a4c2afd25e1caf",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未经确认",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "6e284e1c05bdefee998f9bee1cbb69bb2bd640ac2067a55eb6c6dc22cfd8ff72",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未经确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "589af8cadd9d88cd8ab50987d40a35cf36e7a80153b2c9dffd368347b7527dca",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "prefix",
+      "change": "未经确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "41077a6507f5eab8d7a8c9b4cc9a09d1a7658091144694e5f90fa130eeb92fae",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-scope",
+        "unknown-ownership"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "上述尚待核对",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "bc29f6a841a313ec7c5be9ad8711521229307711b7d0ddbd816bcc1c405b5df4",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause",
+        "unresolved-context",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "上述尚待核对",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "ba04d08726b0c0b2fbbc59f08edc0db65637087c2695d8587fdd0df9fb5f2cab",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "未经确认",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "bcb943adddea190bb19926a44fd7425902046942795aad8dcf9b95dce0595942",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause",
+        "unresolved-context",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "未经确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "92ba9a4c3cd4a0c2b7654e6c59ca6c99c874d1201101a204106ad21cc9628fd3",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause",
+        "unresolved-restriction"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "前述内容存疑",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "38812b9f283472d7fcc2f7d4adc7c62bb3d7469e83228bb1eaca81848540d5b1",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause",
+        "unresolved-context",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "前述内容存疑",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "1a63e007be43a8a0066905fe7e2afaeb114f1d91382dd0bfcd430bc412dc3359",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "仍待确认",
+      "mode": "no-grant",
+      "count": 1,
+      "source": "d51e2384bbc3a10c241271adc077286b92157925b899def72d13133d0646fef1",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause",
+        "unresolved-context",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "suffix",
+      "change": "仍待确认",
+      "mode": "no-submit",
+      "count": 1,
+      "source": "5d1027bc4640be226f17c8ef18a9e3e87bf8874232ecdbcb80ed59eac8e479aa",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unresolved-scope",
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "在将来",
+      "mode": "grant",
+      "count": 1,
+      "source": "9d1b433c172d1bed873dc5a3398400ea77eb2a9b898a8dcf5e04d06920790516",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 17,
+          "deleted": 16,
+          "grant": true,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "在将来",
+      "mode": "submit",
+      "count": 1,
+      "source": "5902e1a0cfad63179abb2b1e36a3305c0a62e119b5491c36e96e74cb4e6cd46a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 6,
+          "deleted": null,
+          "grant": false,
+          "submitted": true,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "未定",
+      "mode": "grant",
+      "count": 1,
+      "source": "f20f2ec98115b263f7b322ea8874ceb4b5dde6217bc56a5471dedcd140e06daf",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 17,
+          "deleted": 16,
+          "grant": true,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "未定",
+      "mode": "submit",
+      "count": 1,
+      "source": "e104b0e6dfd16aa9c25ae44bf9448d8c9b7490aa60b8bc10ac6573ce1e31fcfe",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 6,
+          "deleted": null,
+          "grant": false,
+          "submitted": true,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "未经确认",
+      "mode": "grant",
+      "count": 1,
+      "source": "a0414dc9f11fcf05c519ac038eb4668f34cbff00fc80312a54d8be03f91e0774",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 17,
+          "deleted": 16,
+          "grant": true,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "separate",
+      "change": "未经确认",
+      "mode": "submit",
+      "count": 1,
+      "source": "848bcf9f42ed50037f29bf75bb6974ace0c78de0fea035076eec8d87fa301a89",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 6,
+          "deleted": null,
+          "grant": false,
+          "submitted": true,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "boundary",
+      "change": "画架包含于r1。",
+      "mode": "isolated",
+      "count": 1,
+      "source": "0ef7a390c5587e57bafc1ccbff80dd7b634bfef7ee647bade48e3ce41eeb8354",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/unlicensed-containment"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "boundary",
+      "change": "yard包含于r1。",
+      "mode": "isolated",
+      "count": 1,
+      "source": "8d0267992ccbe5501433f06f16b4d5aa789206576801332cd36d921c8aad2813",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 4,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/unlicensed-containment"
+      ],
+      "warnings": [
+        "region-still-live",
+        "overstated-plan"
+      ]
+    },
+    {
+      "group": "boundary",
+      "change": "yard包含于r1。",
+      "mode": "isolated",
+      "count": 3,
+      "source": "a7fe9bd218fa81d64a0e5f3a370486f31cb96ef0908f5f57de1d58ca1740e959",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/unlicensed-containment",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "boundary",
+      "change": "r1包含于yard。",
+      "mode": "isolated",
+      "count": 3,
+      "source": "782489ff49583a89963604c1ccaa140fa8d328e5ce20ab403a780288a9f62d89",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/locality",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "boundary",
+      "change": "r1包含于s1。",
+      "mode": "isolated",
+      "count": 3,
+      "source": "5202762483046343483d2a9d5ec4ec1acfce287a76cee84863aaa095edf2dd7c",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/locality",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "local",
+      "change": "质量档17",
+      "mode": "isolated",
+      "count": 3,
+      "source": "63737c7a5626dc6f48da741554e88160e9fd7ad879e873b14bf36e9aedf1eaa6",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/station",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "local",
+      "change": "共0次",
+      "mode": "isolated",
+      "count": 3,
+      "source": "aa91d91e23e0d94661cdc0ebc418234069175f21cfc4a2942d422a03977b58a2",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/cadence",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "local",
+      "change": "持续8格",
+      "mode": "isolated",
+      "count": 3,
+      "source": "a830b220b48c2548745fc395d576ac92cc5a9a8c6e38c3bfdc3d0fdb5d6b411e",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/cadence",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "local",
+      "change": "最多走65步",
+      "mode": "isolated",
+      "count": 3,
+      "source": "0c26923c551c55098c9412854a8fffb7cae89e6fd8c700bd3438954c9e4396a3",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/limits",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "local",
+      "change": "兴趣101点",
+      "mode": "isolated",
+      "count": 3,
+      "source": "58e41aa37fb2e61ad68df874ac5299d5f77e7fdabe74427b65816ed9fd8af5b1",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 3,
+          "deleted": null,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [
+        "preflight/limits",
+        "unavailable-delete"
+      ],
+      "warnings": []
+    },
+    {
+      "group": "control",
+      "change": "ordinary",
+      "mode": "full",
+      "count": 3,
+      "source": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 14,
+          "deleted": 13,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v002",
+          "n": 14,
+          "deleted": 13,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        },
+        {
+          "key": "v003",
+          "n": 14,
+          "deleted": 13,
+          "grant": false,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [],
+      "warnings": []
+    },
+    {
+      "group": "control",
+      "change": "held",
+      "mode": "submit",
+      "count": 1,
+      "source": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 6,
+          "deleted": null,
+          "grant": false,
+          "submitted": true,
+          "refused": []
+        }
+      ],
+      "gaps": [],
+      "warnings": []
+    },
+    {
+      "group": "control",
+      "change": "known",
+      "mode": "grant",
+      "count": 1,
+      "source": "94982a649afe2b2947cda6194498adddb9921bb9b6b6eda3bbecc8e78f026444",
+      "slots": [
+        {
+          "key": "v001",
+          "n": 17,
+          "deleted": 16,
+          "grant": true,
+          "submitted": false,
+          "refused": []
+        }
+      ],
+      "gaps": [],
+      "warnings": []
+    }
+  ],
+  "failed": 1,
+  "simulatedEvents": 0,
+  "external": 0
+}

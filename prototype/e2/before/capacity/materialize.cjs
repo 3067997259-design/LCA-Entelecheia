@@ -126,4 +126,36 @@ function materialize(ctx,values,deleted=false){
   catch(e){return {setup:null,map:[],reason:'preflight/'+e.message}}
   return {setup,map,bounds}
 }
-module.exports={leaves,populate,certify,materialize}
+// A selected assignment might invalidate one connected area even when the
+// graph without candidate values was legitimate. Only isolate a component
+// if the same admission error is independently reproducible within it.
+// Never remove a participant to rescue a timeout or an over-budget book.
+function partition(ctx,values){
+  const original=materialize(ctx,values)
+  const fallback={ordinary:original,scope:ctx,paused:[]}
+  const localFailure=s=>s?.startsWith('preflight/')&&!s.includes('budget')&&s!=='preflight/count'
+  if(!localFailure(original.reason))return fallback
+  function sub(keys){
+    const scope=Object.create(ctx)
+    scope.kept=keys
+    scope.live=ctx.live.filter(r=>keys.has(r.key))
+    scope.links=ctx.links.filter(e=>keys.has(e.x.key)&&keys.has(e.y.key))
+    return scope
+  }
+  const kept=new Set(ctx.kept),paused=[]
+  for(const {members} of ctx.groups){
+    const keys=members.filter(k=>ctx.kept.has(k))
+    if(!keys.length)continue
+    const record=materialize(sub(new Set(keys)),values)
+    if(!record.reason)continue
+    if(!localFailure(record.reason))return fallback
+    paused.push({members:keys,reason:record.reason})
+    for(const k of keys)kept.delete(k)
+  }
+  if(!paused.some(group=>group.reason===original.reason))return fallback
+  const scope=sub(kept)
+  const ordinary=materialize(scope,values)
+  if(ordinary.reason&&kept.size)return fallback
+  return {ordinary,scope,paused}
+}
+module.exports={leaves,populate,certify,materialize,partition}

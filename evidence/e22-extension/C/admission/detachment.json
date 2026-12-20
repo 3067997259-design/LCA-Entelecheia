@@ -1,0 +1,464 @@
+[
+  {
+    "source": "从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，面积1方，质量1重。画架明确公用。yard包含于r1。north是地点。s8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。r8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。",
+    "claimed": [
+      {
+        "id": "q002",
+        "document": "d001",
+        "line": 1,
+        "start": 9,
+        "end": 16,
+        "quote": "yard是地点",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/yard/role"
+        ]
+      },
+      {
+        "id": "q004",
+        "document": "d001",
+        "line": 1,
+        "start": 24,
+        "end": 29,
+        "quote": "在yard",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "link/at/r1/yard"
+        ]
+      },
+      {
+        "id": "q006",
+        "document": "d001",
+        "line": 1,
+        "start": 35,
+        "end": 41,
+        "quote": "画架是便携物",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/画架/role"
+        ]
+      },
+      {
+        "id": "q009",
+        "document": "d001",
+        "line": 1,
+        "start": 52,
+        "end": 58,
+        "quote": "画架明确公用",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/画架/ownership"
+        ]
+      },
+      {
+        "id": "q010",
+        "document": "d001",
+        "line": 1,
+        "start": 59,
+        "end": 68,
+        "quote": "yard包含于r1",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "link/inside/yard/r1"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "members": [
+          "entity/north",
+          "entity/r8",
+          "entity/s8"
+        ],
+        "issues": []
+      },
+      {
+        "members": [
+          "entity/r1",
+          "entity/yard"
+        ],
+        "issues": [
+          "link/inside/yard/r1"
+        ]
+      },
+      {
+        "members": [
+          "entity/画架"
+        ],
+        "issues": []
+      }
+    ],
+    "kept": [
+      "north",
+      "r8",
+      "s8",
+      "画架"
+    ],
+    "aliases": [
+      [
+        "north",
+        "e001"
+      ],
+      [
+        "r1",
+        "e002"
+      ],
+      [
+        "r8",
+        "e003"
+      ],
+      [
+        "s8",
+        "e004"
+      ],
+      [
+        "yard",
+        "e005"
+      ],
+      [
+        "画架",
+        "e006"
+      ]
+    ],
+    "setup": {
+      "start": 0,
+      "until": 4,
+      "entities": [
+        {
+          "id": "e001",
+          "caps": [
+            "place"
+          ],
+          "v": {}
+        },
+        {
+          "id": "e003",
+          "caps": [
+            "person",
+            "routine"
+          ],
+          "v": {
+            "attention": true,
+            "cycles": 2,
+            "delay": 2,
+            "duration": 2,
+            "fatigue": 1,
+            "high": 4,
+            "interest": 3,
+            "low": 0,
+            "need": "reading",
+            "period": 5,
+            "ticket": 81,
+            "walk": 0
+          }
+        },
+        {
+          "id": "e004",
+          "caps": [
+            "station"
+          ],
+          "v": {
+            "active": true,
+            "capacity": 2,
+            "quality": 2,
+            "services": [
+              "reading",
+              "rest"
+            ],
+            "ticket": 89,
+            "water": 0
+          },
+          "limits": {
+            "water": 4
+          }
+        },
+        {
+          "id": "e006",
+          "caps": [
+            "portable"
+          ],
+          "v": {
+            "area": 1,
+            "mass": 1
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "at",
+          "from": "e003",
+          "to": "e001"
+        },
+        {
+          "kind": "at",
+          "from": "e004",
+          "to": "e001"
+        }
+      ],
+      "cells": [],
+      "inputs": []
+    }
+  },
+  {
+    "source": "从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。yard包含于r1。north是地点。s8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。r8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。",
+    "claimed": [
+      {
+        "id": "q002",
+        "document": "d001",
+        "line": 1,
+        "start": 9,
+        "end": 16,
+        "quote": "yard是地点",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/yard/role"
+        ]
+      },
+      {
+        "id": "q004",
+        "document": "d001",
+        "line": 1,
+        "start": 24,
+        "end": 29,
+        "quote": "在yard",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "link/at/r1/yard"
+        ]
+      },
+      {
+        "id": "q006",
+        "document": "d001",
+        "line": 1,
+        "start": 35,
+        "end": 41,
+        "quote": "画架是便携物",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/画架/role"
+        ]
+      },
+      {
+        "id": "q007",
+        "document": "d001",
+        "line": 1,
+        "start": 42,
+        "end": 47,
+        "quote": "在yard",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "link/at/画架/yard"
+        ]
+      },
+      {
+        "id": "q010",
+        "document": "d001",
+        "line": 1,
+        "start": 58,
+        "end": 64,
+        "quote": "画架明确公用",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "entity/画架/ownership"
+        ]
+      },
+      {
+        "id": "q011",
+        "document": "d001",
+        "line": 1,
+        "start": 65,
+        "end": 74,
+        "quote": "yard包含于r1",
+        "polarity": "positive",
+        "certainty": "known",
+        "speaker": "author",
+        "authority": "state-at-opening",
+        "time": "opening",
+        "scope": "book",
+        "disposition": "mapped",
+        "paths": [
+          "link/inside/yard/r1"
+        ]
+      }
+    ],
+    "components": [
+      {
+        "members": [
+          "entity/north",
+          "entity/r8",
+          "entity/s8"
+        ],
+        "issues": []
+      },
+      {
+        "members": [
+          "entity/r1",
+          "entity/yard",
+          "entity/画架"
+        ],
+        "issues": [
+          "link/inside/yard/r1"
+        ]
+      }
+    ],
+    "kept": [
+      "north",
+      "r8",
+      "s8"
+    ],
+    "aliases": [
+      [
+        "north",
+        "e001"
+      ],
+      [
+        "r1",
+        "e002"
+      ],
+      [
+        "r8",
+        "e003"
+      ],
+      [
+        "s8",
+        "e004"
+      ],
+      [
+        "yard",
+        "e005"
+      ],
+      [
+        "画架",
+        "e006"
+      ]
+    ],
+    "setup": {
+      "start": 0,
+      "until": 4,
+      "entities": [
+        {
+          "id": "e001",
+          "caps": [
+            "place"
+          ],
+          "v": {}
+        },
+        {
+          "id": "e003",
+          "caps": [
+            "person",
+            "routine"
+          ],
+          "v": {
+            "attention": true,
+            "cycles": 2,
+            "delay": 2,
+            "duration": 2,
+            "fatigue": 1,
+            "high": 4,
+            "interest": 3,
+            "low": 0,
+            "need": "reading",
+            "period": 5,
+            "ticket": 81,
+            "walk": 0
+          }
+        },
+        {
+          "id": "e004",
+          "caps": [
+            "station"
+          ],
+          "v": {
+            "active": true,
+            "capacity": 2,
+            "quality": 2,
+            "services": [
+              "reading",
+              "rest"
+            ],
+            "ticket": 89,
+            "water": 0
+          },
+          "limits": {
+            "water": 4
+          }
+        }
+      ],
+      "links": [
+        {
+          "kind": "at",
+          "from": "e003",
+          "to": "e001"
+        },
+        {
+          "kind": "at",
+          "from": "e004",
+          "to": "e001"
+        }
+      ],
+      "cells": [],
+      "inputs": []
+    }
+  }
+]

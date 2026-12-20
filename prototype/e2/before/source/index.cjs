@@ -1,7 +1,7 @@
 'use strict'
 const {createHash}=require('node:crypto')
 const {isDeepStrictEqual:equal}=require('node:util')
-const {clauses,negative}=require('./clauses.cjs')
+const {clauses,negative,segments}=require('./clauses.cjs')
 const {read}=require('./read.cjs')
 const {unitOf,typeOf,codeOrder,tagged}=require('./terms.cjs')
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
@@ -38,6 +38,39 @@ function assemble(path,rows){
   }
   return makeField(path,'unknown',null,{...evidence,reason:rows.find(r=>r.problem)?.problem??'unspecified'})
 }
+// Parse each complete sentence before publishing any of its assignments.
+// Unknown qualifiers have no authority. A later unrecognized fragment can
+// invalidate a purported grant or request, even after the verb has parsed.
+// Sentence boundaries always start a new scope.
+function* interpret(text){
+  const sentences=[...segments(text)]
+  let at=0,context=null,group=[]
+  const flush=function*(parts){
+    const ambiguous=parts.findIndex(r=>!r.entries.length&&
+      !reviewed.has(r.q.certainty)&&r.q.certainty!=='restriction')
+    for(const [i,r] of parts.entries()){
+      const sensitive=r.entries.some(([k])=>k.startsWith('input/')||k.startsWith('authority/')||
+        /^link\/(?:permit|owner|controls|requested|channel|sight)\//.test(k)||k.endsWith('/ownership'))
+      if(ambiguous>=0&&r.entries.length&&(i>ambiguous||sensitive)&&
+        !r.entries.some(([k,v])=>k==='policy/interventions'&&v===false)){
+        yield {...r,q:{...r.q,certainty:'unparsed'},deferred:r.entries.map(([k])=>k),entries:[]}
+      }else yield r
+    }
+  }
+  for(const q of clauses(text)){
+    if(q.start>=sentences[at].start+sentences[at].text.length){
+      yield*flush(group)
+      group=[]
+      while(q.start>=sentences[at].start+sentences[at].text.length)at++
+      context=null
+    }
+    const preceding=q.reset?null:context
+    const result=read(q,preceding)
+    group.push({q,preceding,entries:result.entries})
+    context=result.context
+  }
+  yield*flush(group)
+}
 function extract(text,clarifications=[]){
   check(Array.isArray(clarifications)&&clarifications.length<=16,'document/clarifications')
   const documents=[],claims=[],assignments=new Map(),gaps=[]
@@ -53,14 +86,9 @@ function extract(text,clarifications=[]){
     check(bytes<=262144,'budget')
     const document=tagged('d',documents.length+1)
     documents.push({id:document,kind:documents.length?'clarification':'first',digest:digest(raw),length:raw.length,bytes:Buffer.byteLength(raw)})
-    let context=null
-    for(const q of clauses(raw)){
+    for(const {q,entries,preceding,deferred} of interpret(raw)){
       const {line,start,quote,certainty,speaker='author'}=q
-      const preceding=q.reset?null:context
-      const result=read(q,preceding)
-      context=result.context
       const id=tagged('q',claims.length+1)
-      const entries=result.entries
       const disposition=entries.length?'mapped':reviewed.has(certainty)?'excluded':'pending'
       const authority=disposition==='excluded'?(certainty==='reported'?'utterance-only':'none'):
         disposition==='pending'?'undetermined':certainty==='assumption'?'propose-only':entries[0][0].startsWith('input/')?'submit-only':
@@ -70,7 +98,8 @@ function extract(text,clarifications=[]){
         scope:'book',disposition,paths:entries.map(([path])=>path)}
       if(!entries.length){
         if(preceding&&disposition==='pending')claim.possibleScope=preceding.prefix||'entity/'+preceding.id
-        claim.reason=disposition==='pending'?'unsupported-clause':certainty
+        if(deferred)claim.deferredPaths=deferred
+        claim.reason=deferred?'unresolved-scope':disposition==='pending'?'unsupported-clause':certainty
         if(disposition==='pending')gaps.push(gap('claim/'+id,claim.reason,['meaning-of-fragment'],'author-clarifies-before-world-lock',[id]))
       }
       for(const [path,value] of entries){

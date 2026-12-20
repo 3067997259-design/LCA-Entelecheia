@@ -49,6 +49,7 @@ function checkComponents(ctx,ledger){
     if(!reason?.startsWith('preflight/'))continue
     const issue=reason.slice(10)
     const associated=local.links.filter(e=>{
+      if(issue==='unlicensed-containment')return e.kind==='inside'&&[e.x,e.y].some(r=>r.caps.includes('person'))
       if(['cycle','multiple-location','unsupported','support','inconsistent-location'].includes(issue))
         return ['on','inside','held','fixed','at'].includes(e.kind)&&e.x.caps.includes('portable')
       if(['path','exposure','bypass','phase'].includes(issue))return ['inlet','outlet','bypass'].includes(e.kind)
@@ -78,7 +79,7 @@ function basicPlan(ledger){
     if(q.possibleScope&&ctx.rows.has(q.possibleScope))
       ctx.report(ctx.rows.get(q.possibleScope),'claim/'+q.id,'unresolved-context',['dependent-component'],
         {claims:[q.id],possibleScope:q.possibleScope})
-    if(q.certainty!=='restriction'&&q.quote.startsWith('干预'))ctx.report(null,'claim/'+q.id,'unresolved-intervention',['timeline'])
+    if(q.certainty!=='restriction'&&!q.deferredPaths&&q.quote.startsWith('干预'))ctx.report(null,'claim/'+q.id,'unresolved-intervention',['timeline'])
   }
   ctx.rule('rule/order','stable-code-unit-before-delete','order',[],
     'original keys in UTF-16 order; times ascending then intervention key; never display name or question; tickets separately explicit')

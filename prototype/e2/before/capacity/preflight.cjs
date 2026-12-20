@@ -12,6 +12,10 @@ function preflight(s){
   demand(entities.length>0&&entities.length<=64&&links.length<=192&&cells.length<=8&&inputs.length<=24,'count')
   const t=new Draft(new Tables(),start,'origin')
   rules.load(t,{format:'book/1',book:'anonymous',branch:'main',start,entities,links})
+  // Match the anonymous program boundary without importing a simulator.
+  // Holding and physical containment have separate permissions.
+  for(const {from,to} of t.links('inside'))
+    demand(![from,to].some(id=>t.entity(id).caps.includes('person')),'unlicensed-containment')
   validateSupports(t)
   reserve(t,cells,17)
   let windows=0

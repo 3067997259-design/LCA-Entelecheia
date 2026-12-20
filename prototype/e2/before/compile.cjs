@@ -5,7 +5,7 @@ const {extract,audit,check,gap,verifyGraph}=require('./source/index.cjs')
 const {tagged}=require('./source/terms.cjs')
 const {basicPlan}=require('./capacity/graph.cjs')
 const {allocate}=require('./capacity/domains.cjs')
-const {materialize,certify}=require('./capacity/materialize.cjs')
+const {materialize,certify,partition}=require('./capacity/materialize.cjs')
 const {compareTranscripts}=require('./capacity/compare.cjs')
 const plain=o=>o!==null&&typeof o==='object'&&Object.getPrototypeOf(o)===Object.prototype
 function selection(options,domains){
@@ -41,9 +41,21 @@ function compile(text,options={}){
   }
   for(const [i,values] of combinations.entries()){
     const key=tagged('v',i+1)
-    const setup=add(key,'ordinary',materialize(ctx,values))
+    const {ordinary,scope,paused}=partition(ctx,values)
+    for(const [n,{members,reason}] of paused.entries()){
+      const path='projection/'+key+'/component/'+n
+      const arms=ctx.info('control/remove')?['ordinary','deleted']:['ordinary']
+      gaps.push({...gap(path,reason,['affected-component'],'resolve-before-world-lock'),members,arms,key})
+      for(const arm of arms)unresolved.push({key,arm,reason,members})
+      for(const row of plan)if(members.includes(row.path)){
+        row.status='pending'
+        row.blockedBy.push(path)
+        ;(row.pausedVariants??=[]).push(key)
+      }
+    }
+    const setup=add(key,'ordinary',ordinary)
     const v={key,values,setup}
-    if(ctx.info('control/remove'))v.deleted=add(key,'deleted',materialize(ctx,values,true))
+    if(ctx.info('control/remove'))v.deleted=add(key,'deleted',materialize(scope,values,true))
     variants.push(v)
   }
   const selected=variants.filter(v=>Object.entries(choices).every(([k,n])=>v.values[k]===n)).map(v=>v.key)
