@@ -58,6 +58,8 @@ add('withdrawal',{...story,inputs:[...story.inputs,
 const fragments=[raw('trading').replace('，票号81','').replace('到第12格','到第3格'),
   '从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。干预i001在第3格由r1尝试拿取画架。']
 for(const text of fragments)for(const v of compile(text).variants)add('fragments',v.setup)
+for(const [group,items] of Object.entries(require('../prototype/e2/before/public/derivative-check.cjs').disclosed()))
+  for(const s of items)add(group,s)
 const out={format:'public-mechanisms/2',counts,components:[...subsets].sort(),programs:[...list].sort(),patterns:[...patterns].sort(),
   limitation:'structural filter only; prior disclosure, meanings and actual novelty require independent review'}
 const file='prototype/e2/before/public-seen.json',bytes=Buffer.from(JSON.stringify(out,null,2)+'\n')

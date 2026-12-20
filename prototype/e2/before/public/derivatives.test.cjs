@@ -5,6 +5,11 @@ const {known:legacy}=require('../../blind/known.cjs')
 const {makeD,makeE,plan}=require('../life/review-cases.cjs')
 const {compile}=require('../compile.cjs')
 const {raw}=require('./reference.cjs')
+t('所有公开授权与抽样对照均有精确登记及整册、分区排除，拒绝不能冒充程序',()=>{
+  const r=require('./derivative-check.cjs').audit()
+  a.equal(r.rows.length,33)
+  a.deepEqual(r.rows.filter(x=>!x.exact||!x.excluded||x.missing.length),[])
+})
 function indexed(s,label){
   a.ok(known(s),label)
   const nodes=publicPaths(s)
