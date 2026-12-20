@@ -25,6 +25,8 @@ function assemble(path,rows){
   const unit=unitOf(path,values[0]??null)
   const evidence={claims,unit,support:rows.map(({id,value,certainty})=>({id,value,certainty}))}
   if(inferred)Object.assign(evidence,{parents:inferred.parents,rule:'time/exact-division/1',formula:'minutes / step if remainder = 0'})
+  const uncertain=rows.find(r=>r.problem)
+  if(uncertain)return makeField(path,'unknown',null,{...evidence,reason:uncertain.problem})
   if(values.length>1||(!values.length&&domains.length>1))return makeField(path,'unknown',null,{...evidence,reason:'conflict'})
   if(values.length){
     if(domains.length)evidence.rejected={domains,reason:'explicit-or-exact-overrides-research'}

@@ -2,6 +2,7 @@
 const {Index,describe,relationsOf,authority,allocate,names,sorted}=require('./prepare.cjs')
 const {verifyGraph,check}=require('../source/index.cjs')
 const {codeOrder}=require('../source/terms.cjs')
+const {materialize}=require('./materialize.cjs')
 function groups(ctx){
   const seen=new Set(),list=[]
   for(const row of ctx.rows.values()){
@@ -22,6 +23,34 @@ function groups(ctx){
     list.push({members:sorted(frontier),issues})
   }
   return list
+}
+function checkComponents(ctx,ledger){
+  // Disconnected components may still share a registry ticket. Those
+  // conflicts have already been checked over the entire submitted book.
+  if(ctx.rootErrors.length)return
+  const issues=groups(ctx)
+  for(const {members,issues:blocked} of issues){
+    if(blocked.length)continue
+    const nodes=members.map(k=>ctx.rows.get(k))
+    if(!nodes.some(r=>r.kind==='entity'&&r.caps.length))continue
+    const keys=new Set(members)
+    if(ledger.domains.some(d=>keys.has(d.path.split('/').slice(0,2).join('/').replace(/^life\//,'entity/'))))continue
+    const local=Object.create(ctx)
+    local.live=nodes.filter(r=>r.alias)
+    local.links=ctx.edges.filter(e=>keys.has(e.x.key)&&keys.has(e.y.key))
+    const {reason}=materialize(local,{})
+    if(!reason?.startsWith('preflight/'))continue
+    const issue=reason.slice(10)
+    const associated=local.links.filter(e=>{
+      if(['cycle','multiple-location','unsupported','support','inconsistent-location'].includes(issue))
+        return ['on','inside','held','fixed','at'].includes(e.kind)&&e.x.caps.includes('portable')
+      if(['path','exposure','bypass','phase'].includes(issue))return ['inlet','outlet','bypass'].includes(e.kind)
+      return false
+    })
+    if(associated.length){
+      for(const e of associated)ctx.report(e.x,e.key,reason,['physical-compatibility'],{component:members})
+    }else ctx.report(nodes[0],nodes[0].key,reason,['admission'],{component:members})
+  }
 }
 function basicPlan(ledger){
   const ctx=new Index(ledger)
@@ -61,6 +90,7 @@ function basicPlan(ledger){
       ctx.remove=subject
     else ctx.gaps.push({path:'control/remove',reason:'unsafe-delete',blocks:['paired-control'],when:'independent-process-without-references',claims:ctx.info('control/remove').claims})
   }
+  checkComponents(ctx,ledger)
   ctx.groups=groups(ctx)
   const ordered=[...ctx.rows.values()].sort((a,b)=>codeOrder(a.key,b.key))
   for(const row of ordered){

@@ -20,7 +20,7 @@ t('冲突不能借未知换算、互斥值或把另一个单位删掉来解围',
   a.equal(valid.gaps.length,0)
 })
 t('多档域保留每条被约束排除的取值，限额前先登记所有能覆盖的值',()=>{
-  const text=hydro.replace('3格。','3格。').replace('每6格一次','每2格一次')
+  const text=hydro.replace('每6格一次','每2格一次')
   const restricted=compile(text)
   a.equal(restricted.variants.length,2)
   a.equal(restricted.coverage.allocation.excluded.length,1)

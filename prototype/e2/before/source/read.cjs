@@ -72,7 +72,7 @@ function read(q,context){
   }
   if(q.certainty==='assumption')return set(null,[])
   if((m=patterns(s,'@又名@'))&&name(m[1])&&name(m[2]))return set(m[1],[['display/'+m[1],m[2]]])
-  if((m=patterns(s,'@是(?:一位|一个|一件)?(.+)'))&&name(m[1])&&lookup(roles,m[2]))return set(m[1],[[path(m[1],'role'),roles[m[2]]]])
+  if((m=patterns(s,'@是(?:一位|一名|一个|一件)?(.+)'))&&name(m[1])&&lookup(roles,m[2]))return set(m[1],[[path(m[1],'role'),roles[m[2]]]])
   if((m=patterns(s,'@从@向@输送(水|溶质|个体)'))&&m.slice(1,4).every(name)){
     const [,id,from,to,stock]=m
     return set(id,[[path(id,'role'),'flow'],['link/inlet/'+id+'/'+from,true],['link/outlet/'+id+'/'+to,true],[state(id,'medium'),substances[stock]]])

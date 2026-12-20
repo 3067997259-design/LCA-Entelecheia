@@ -200,6 +200,17 @@ function relationsOf(ctx){
   }
 }
 function authority(ctx){
+  const tickets=new Map()
+  for(const row of ctx.rows.values()){
+    const path=row.key+'/v/ticket',n=ctx.value(path)
+    if(n===null)continue
+    if(!tickets.has(n))tickets.set(n,[])
+    tickets.get(n).push(row)
+  }
+  for(const group of tickets.values())if(group.length>1){
+    for(const row of group)ctx.report(row,row.key+'/v/ticket','duplicate-ticket',['stable-order'],
+      {collidesWith:group.filter(o=>o!==row).map(o=>o.key+'/v/ticket')})
+  }
   const pref=(kind,id)=>ctx.edges.filter(e=>e.kind===kind&&e.from===id)
   const lives=[...ctx.rows.values()].some(r=>r.tags.includes('care'))
   const ext=ctx.raw.filter(k=>k.startsWith('input/')&&k.endsWith('/kind'))
