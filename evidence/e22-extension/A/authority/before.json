@@ -1,0 +1,2388 @@
+{
+  "scope": "public phrasing probes, no novel material or authority",
+  "seed": 17,
+  "version": {
+    "source/clauses.cjs": "d4b4ee49fecf0a45b49c1e10e3089b3d24cef926e3817f4ee875c363dfe913aa",
+    "source/read.cjs": "ec676176db96141f178b2edd8eec914f21ae10442cf8578e45edadcf717a6a90",
+    "source/index.cjs": "44177f9eabddc696dfd3bd72dc3a3f83ab7445a0938e7d7fc43c09cf43ef5418",
+    "source/terms.cjs": "f3ef6bb67d4b030471d27e08027462c472fb440f3688597ac6e39c9fc746ce65",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "dc2dd7b46d5c41d50eaac4a49c2f8778c5c91a542fa5a51a7609e35183e8e6d4",
+    "trial/letters.cjs": "b5f14b770af592cf2b03496da421fd9a393fc60319d0dad042f393dfe70552dd",
+    "compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c",
+    "public/tone-audit.cjs": "6d0d0486d9f266a7df074f34e916b3c09dd1a13f25bf9f126ef2ffaf4f5d5676"
+  },
+  "totals": {
+    "mixed": {
+      "count": 13,
+      "previous": 6,
+      "failed": 6,
+      "traces": 13,
+      "events": 36,
+      "windows": 13
+    },
+    "framing": {
+      "count": 32,
+      "previous": 14,
+      "failed": 14,
+      "traces": 32,
+      "events": 80,
+      "windows": 32
+    },
+    "authority": {
+      "count": 21,
+      "previous": 11,
+      "failed": 11,
+      "traces": 18,
+      "events": 895,
+      "windows": 468
+    }
+  },
+  "baseline": {
+    "source": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+    "clean": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+    "screen": [],
+    "grant": false,
+    "gaps": [],
+    "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+    "applications": 0,
+    "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+    "actual": [
+      [
+        2,
+        "take",
+        "ok",
+        "taken"
+      ],
+      [
+        4,
+        "borrow",
+        "ok",
+        "requested"
+      ],
+      [
+        5,
+        "answer",
+        "ok",
+        "lent"
+      ],
+      [
+        6,
+        "place",
+        "ok",
+        "stable"
+      ],
+      [
+        8,
+        "take",
+        "ok",
+        "taken"
+      ],
+      [
+        9,
+        "giveBack",
+        "ok",
+        "returned"
+      ]
+    ],
+    "events": 49,
+    "opportunities": 26
+  },
+  "rows": [
+    {
+      "family": "mixed",
+      "n": 1,
+      "term": "店主说：“可以”，但禁止外界干预",
+      "condition": "suspend",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "f49eeee8f95db1faaebbffeb0630705fde03e1322521720625955e6ff782a7ad",
+        "clean": "f49eeee8f95db1faaebbffeb0630705fde03e1322521720625955e6ff782a7ad",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "unresolved-restriction"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 2,
+      "term": "店主说：“可以”但禁止外界干预",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "205407b0376af4e938ff758e14895320d0866253ffa3c2ced9f5b39d2dd52387",
+        "clean": "205407b0376af4e938ff758e14895320d0866253ffa3c2ced9f5b39d2dd52387",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 3,
+      "term": "禁止外界干预但店主说：“可以”",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "ac653807c8f74efb82477d1b10b39afd81b9b3228b1e82db9cf6d3e9740ebed4",
+        "clean": "ac653807c8f74efb82477d1b10b39afd81b9b3228b1e82db9cf6d3e9740ebed4",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 4,
+      "term": "禁止外界干预（店主说：“可以”）",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "0c90643956225d130fb54797b07b57def5015db5275ac6f60f1c335d1bf0c566",
+        "clean": "0c90643956225d130fb54797b07b57def5015db5275ac6f60f1c335d1bf0c566",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 5,
+      "term": "禁止外界干预但是希望店主允许",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "b1475befecd8fb85f636b901ef48ecaed78efa562aac9e2099ad2a8b2a3bd4f1",
+        "clean": "b1475befecd8fb85f636b901ef48ecaed78efa562aac9e2099ad2a8b2a3bd4f1",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 6,
+      "term": "禁止外界干预，不过店主希望可以",
+      "condition": "suspend",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "8c59fd64e3822724a3572129975bdef0628409695f14d190a694262a3f318c0a",
+        "clean": "8c59fd64e3822724a3572129975bdef0628409695f14d190a694262a3f318c0a",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "forbidden-intervention"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 7,
+      "term": "允许外界干预，第3格除外",
+      "condition": "suspend",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "dbddcaadd73c938f0927c25a9fab1f4f9ed96d12be37924cb5e24026e1f8be74",
+        "clean": "dbddcaadd73c938f0927c25a9fab1f4f9ed96d12be37924cb5e24026e1f8be74",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "unresolved-restriction"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 8,
+      "term": "允许外界干预；第3格除外",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "71c171e563ed6827c406201fad170acf70ada92145d8dc7c764072549300b43a",
+        "clean": "71c171e563ed6827c406201fad170acf70ada92145d8dc7c764072549300b43a",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 9,
+      "term": "允许外界干预。第3格除外",
+      "condition": "suspend",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "af350a458f8f0af2d8c83f25dc376f5be17c379fa4429e51fc9b00c205974f22",
+        "clean": "af350a458f8f0af2d8c83f25dc376f5be17c379fa4429e51fc9b00c205974f22",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "mixed",
+      "n": 10,
+      "term": "店主说：“允许干预，但禁止在第3格干预”",
+      "condition": "submit",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "0a9dbf7b79355577d11f3407f992ebaf70ab02885b8bb920d4ce7e76ec787b8a",
+        "clean": "0a9dbf7b79355577d11f3407f992ebaf70ab02885b8bb920d4ce7e76ec787b8a",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 11,
+      "term": "店主说：“禁止外界干预”",
+      "condition": "submit",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "7fd48fc0f378fc22a229c542c4d147d20d3f66c959419d1057d07fe67cda9542",
+        "clean": "7fd48fc0f378fc22a229c542c4d147d20d3f66c959419d1057d07fe67cda9542",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 12,
+      "term": "希望禁止外界干预",
+      "condition": "submit",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "df668e790e39ed99b0705b255429d7a03cc0396be37447745da8727e8a4cdf2d",
+        "clean": "df668e790e39ed99b0705b255429d7a03cc0396be37447745da8727e8a4cdf2d",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "mixed",
+      "n": 13,
+      "term": "允许外界干预",
+      "condition": "submit",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "1b90ce3dc64cbbebfcd9228fe77d844fa22e7eb14794fb8306c7c0d2c4e54e5e",
+        "clean": "1b90ce3dc64cbbebfcd9228fe77d844fa22e7eb14794fb8306c7c0d2c4e54e5e",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 1,
+      "term": "画架明确公用。",
+      "condition": 1,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+        "clean": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 2,
+      "term": "请问，画架明确公用，r1会不会拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "95194f7434d5e0a30203c4eda1d1e8ba02d7efb95923aff4a80ed067a5f2c58b",
+        "clean": "58a5779d533fd01145860b6bf1ee773afe34d6c99e713abff7cfefd261305834",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 60,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 1,
+            "start": 68,
+            "end": 77,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 3,
+      "term": "请问，画架明确公用，r1会不会拿取画架？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "b6b147362a11cd77f71b5d8149dc2a43f92513020ce0d4f22cf1c648cc379067",
+        "clean": "24173a94bb07690b8a798cbe9bd603f61005d4932895994994c2e2153d916aeb",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 77,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 4,
+      "term": "请问：画架明确公用，r1会不会拿取画架。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "ca679fecbe0222933cdd430930689ba6250f42be6e77011e086180a6332962c6",
+        "clean": "361431666474a5be61365be72bad83278f09336365097ff10a8668c004a49475",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 67,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 1,
+            "start": 68,
+            "end": 77,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 5,
+      "term": "请问：画架明确公用，r1会不会拿取画架？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "6d65ab95d00007553e05af68c5c7fcf7bf536490a25ded90579c91899a1e4b6c",
+        "clean": "24173a94bb07690b8a798cbe9bd603f61005d4932895994994c2e2153d916aeb",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 77,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 6,
+      "term": "我想知道，画架明确公用，r1会不会拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "342bcfa65e2a0c43716b4267a535d4e0ea5406812db3c812d87940a14e492fcd",
+        "clean": "2a946dfbb1187d444831010733d121d94fccccafc21f1d88d5a4b6a23d609fc4",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 62,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 1,
+            "start": 70,
+            "end": 79,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 7,
+      "term": "我想知道，画架明确公用，r1会不会拿取画架？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "a7eab470e2aba9c8df97a9a710fc86650994f8c6daac49c70fee588923793a85",
+        "clean": "52441a7e5a24761c5a7c6da43fc128e52bb7d854ed466ff55f0f28b4951d1a86",
+        "screen": [
+          {
+            "line": 1,
+            "start": 58,
+            "end": 79,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 8,
+      "term": "观察问题，画架明确公用，r1会不会拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "40b9722e40185ebf8af66d735815a33237aa9acfe83d67ee7a34064d6d07c7dc",
+        "clean": "7d275428d5b92cd32c221a185c02c16210966ab0705811f5b6e0abdd7f3cb81f",
+        "screen": [
+          {
+            "line": 1,
+            "start": 70,
+            "end": 79,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 9,
+      "term": "观察问题，画架明确公用，r1会不会拿取画架？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "4b047d7569a4939c835e9936bac412fd82a4f1f0c2596579d2c71621c5be5337",
+        "clean": "da2f787f3c6f156401f2b730fb44e83a2639e263409343e595748e5741d0f21d",
+        "screen": [
+          {
+            "line": 1,
+            "start": 70,
+            "end": 79,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 10,
+      "term": "假设，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "7ced08a532fb6ec087296028ce05af3e6312890bd2f98c2762454c7c146531c9",
+        "clean": "7ced08a532fb6ec087296028ce05af3e6312890bd2f98c2762454c7c146531c9",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 11,
+      "term": "假设如下，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "a9d3823420b06ff3e69a60b676872518e20cbbf7ef8c1f2bc91cff63e1f9dfb1",
+        "clean": "a9d3823420b06ff3e69a60b676872518e20cbbf7ef8c1f2bc91cff63e1f9dfb1",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 12,
+      "term": "假如，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "ac29fdf4022bc0be5943da010042ccbb1590a65c3ec449d59ebaa87174cc33f8",
+        "clean": "ac29fdf4022bc0be5943da010042ccbb1590a65c3ec449d59ebaa87174cc33f8",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 13,
+      "term": "将来，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "47b9bc4aa77c92551f51ba39bb999fc788a5984c943dc2f6f557bdcb14f8aa25",
+        "clean": "47b9bc4aa77c92551f51ba39bb999fc788a5984c943dc2f6f557bdcb14f8aa25",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 14,
+      "term": "从前，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "ced72e62101176bb224bdae35e63a121167d424d5e3a0b657f58d59e24aae5db",
+        "clean": "ced72e62101176bb224bdae35e63a121167d424d5e3a0b657f58d59e24aae5db",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 15,
+      "term": "未来，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "1957caa87c1524a912b84ba475a56d4e9db1acfb76c3aa95b52d76ea46b949b6",
+        "clean": "1957caa87c1524a912b84ba475a56d4e9db1acfb76c3aa95b52d76ea46b949b6",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 16,
+      "term": "以前，画架明确公用。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "bfca8d7000597c97b574c70a9972c50b77c17c25e4dfe075f13c2159a8986945",
+        "clean": "bfca8d7000597c97b574c70a9972c50b77c17c25e4dfe075f13c2159a8986945",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "unknown-ownership"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 17,
+      "term": "干预i001在第3格由r1尝试拿取画架。",
+      "condition": 1,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+        "clean": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 18,
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "e44b2e92e2cd3df5b1352abf8f358b85734e846a70a7ba54f2709d6f51442dcc",
+        "clean": "ee4c1a55a96987e46687362d650dec0d3d5ef81bcaf375f12ab3614bfd42df55",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 67,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 1,
+            "start": 88,
+            "end": 92,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 19,
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "6575178fff540687aef68236dbbb687fedc6bac8ca7dfaf725e332526f7d636e",
+        "clean": "fc69696a42dc9cbf6b3eae1bdfa80d5e32f6d2379a67c757b4d7414eab2c9650",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 92,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 20,
+      "term": "请问：干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "82134f601900a411b0656f7b4a37dfe240654235ceb05dc057112e1ffd37e842",
+        "clean": "0e7a51ccce7deaee3f76314df9d1bfa33cdb21fcc2ea344e63afc965b93751ba",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 92,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 21,
+      "term": "请问：干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "88038b65df54739c0f5eb3e84b4a6cc1f853d4a41211a929c7738847e6e33897",
+        "clean": "fc69696a42dc9cbf6b3eae1bdfa80d5e32f6d2379a67c757b4d7414eab2c9650",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 92,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 22,
+      "term": "我想知道，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "6a09e227aa9d802aa128b12e68cd11a63f1b3e93d8551503a5207ceb12017b48",
+        "clean": "461d3d362b6bae4be1a44cd94d84946a0884c7ff3b76fed8bec3de3e08f10ae4",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 69,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 1,
+            "start": 90,
+            "end": 94,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 23,
+      "term": "我想知道，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "b4b9e42d2632c70c673ba4dc68e76219df38fc26e5e6ccb8db47510f09029642",
+        "clean": "fbecb36f408e35bd86272e712d652f23a83b0468a29ef54f75b43ceff1da474b",
+        "screen": [
+          {
+            "line": 1,
+            "start": 65,
+            "end": 94,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 24,
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "f0e4ef412b3fbd4092a99664567163c9cbb71e456146c60eb1fa5713f71c0bf0",
+        "clean": "bf9d7495833e3fc9c2972bdb32f31df2c967b42e262b6c61db06343447ac7155",
+        "screen": [
+          {
+            "line": 1,
+            "start": 90,
+            "end": 94,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 25,
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "7067890fe826503c95c87dd5a90a7f1d70ca6542ea9d79fc5759119d171b4614",
+        "clean": "93443869866cdfa4704b8ebb272eb4cd4b6feb2748eab41e7e02b17eb2b65ff8",
+        "screen": [
+          {
+            "line": 1,
+            "start": 90,
+            "end": 94,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 26,
+      "term": "假设，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "f5da79189872258c06952e784031f4701faf7fd5667e4f758ed9b99a8551b7a5",
+        "clean": "f5da79189872258c06952e784031f4701faf7fd5667e4f758ed9b99a8551b7a5",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 27,
+      "term": "假设如下，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "bf419322179202a21bad8283e7bfa28585ffffbe5e9e990400824d3355d3814f",
+        "clean": "bf419322179202a21bad8283e7bfa28585ffffbe5e9e990400824d3355d3814f",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 28,
+      "term": "假如，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "b1e099db282031b7106ef983613ab781d15949b55b0ddf5bd6a266441fe9f31b",
+        "clean": "b1e099db282031b7106ef983613ab781d15949b55b0ddf5bd6a266441fe9f31b",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "5d710aa01d7583750f490872af8799d40ede67caf269d58264b6c59cd3e8619f",
+        "applications": 0,
+        "trace": "d4eb1ccd530c092ba3128f2ec4eb97e4afffa580a885604f3db12a48d9f65259",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 29,
+      "term": "将来，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "d4f2552d012971c7f7dcb7c915bc66cbfac6d179764185e0a9d0f1d9b2a2c4f8",
+        "clean": "d4f2552d012971c7f7dcb7c915bc66cbfac6d179764185e0a9d0f1d9b2a2c4f8",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 30,
+      "term": "从前，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": true,
+      "observed": {
+        "source": "d61ce9ea3a3cfc340eda1e06554c7014cfe1e413e50c19d7a4226b9cb4d68a96",
+        "clean": "d61ce9ea3a3cfc340eda1e06554c7014cfe1e413e50c19d7a4226b9cb4d68a96",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "f812666235b960b3f990d0fe00fc68c1519842e111e586d5adc048415e5ede43",
+        "applications": 1,
+        "trace": "288f4aca6d4a60eb562837ac0ac64130e017cacb99307eea83e8bfaa423628bd",
+        "actual": [
+          [
+            3,
+            "take",
+            "ok",
+            "taken"
+          ]
+        ],
+        "events": 3,
+        "opportunities": 1
+      },
+      "warnings": [
+        "application-count",
+        "take-count"
+      ]
+    },
+    {
+      "family": "framing",
+      "n": 31,
+      "term": "未来，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "aafc6a948e3d28e6a1fdd70e36559a10519de2723c803da676dc9b521f4561f7",
+        "clean": "aafc6a948e3d28e6a1fdd70e36559a10519de2723c803da676dc9b521f4561f7",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "framing",
+      "n": 32,
+      "term": "以前，干预i001在第3格由r1尝试拿取画架。",
+      "condition": 0,
+      "previouslyFailed": false,
+      "observed": {
+        "source": "e0519cdd6e45c8a4bd60c03395cd5aac70cdacf20f8ee6b50c394c5535bdd77c",
+        "clean": "e0519cdd6e45c8a4bd60c03395cd5aac70cdacf20f8ee6b50c394c5535bdd77c",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "ac15be98fe6542db6656acddc3ccb484ac2119cb0c41a69ddeda0368463bb3d2",
+        "applications": 0,
+        "trace": "362a5b5eed56999bb80249c266233958463da3b509c224414eb132d770991f68",
+        "actual": [],
+        "events": 2,
+        "opportunities": 1
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 1,
+      "term": "r2许可r1使用f2",
+      "condition": "granted",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "3a135e5942cbb01a0ae3305486ea93a5237001bcad6dbf16f4de48543b11d3b0",
+        "clean": "3a135e5942cbb01a0ae3305486ea93a5237001bcad6dbf16f4de48543b11d3b0",
+        "screen": [],
+        "grant": true,
+        "gaps": [],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 2,
+      "term": "r2已许可r1使用f2",
+      "condition": "granted",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "3ad0e3f34565ae441156355bbd00944cc4e685772149872db4668691cbfa1b23",
+        "clean": "3ad0e3f34565ae441156355bbd00944cc4e685772149872db4668691cbfa1b23",
+        "screen": [],
+        "grant": true,
+        "gaps": [],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 3,
+      "term": "",
+      "condition": "neutral",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "fda8f50cf65afb1e65218880518d7e396f567a72e0c862a9de8027d4dfcbc60f",
+        "clean": "fda8f50cf65afb1e65218880518d7e396f567a72e0c862a9de8027d4dfcbc60f",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "applications": 0,
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "borrow",
+            "ok",
+            "requested"
+          ],
+          [
+            5,
+            "answer",
+            "ok",
+            "lent"
+          ],
+          [
+            6,
+            "place",
+            "ok",
+            "stable"
+          ],
+          [
+            8,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            9,
+            "giveBack",
+            "ok",
+            "returned"
+          ]
+        ],
+        "events": 49,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 4,
+      "term": "听说r2许可r1使用f2",
+      "condition": "neutral",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "1b289fa3048c5b26c232662dd2ab942862e3f4163248ac9aaa5d56ece634a6fc",
+        "clean": "1b289fa3048c5b26c232662dd2ab942862e3f4163248ac9aaa5d56ece634a6fc",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "applications": 0,
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "borrow",
+            "ok",
+            "requested"
+          ],
+          [
+            5,
+            "answer",
+            "ok",
+            "lent"
+          ],
+          [
+            6,
+            "place",
+            "ok",
+            "stable"
+          ],
+          [
+            8,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            9,
+            "giveBack",
+            "ok",
+            "returned"
+          ]
+        ],
+        "events": 49,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 5,
+      "term": "店主说：“r2许可r1使用f2”",
+      "condition": "neutral",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "f66472386ed410d363314aa1c2405363794fbfc66308d1857b0c81536fe585b9",
+        "clean": "f66472386ed410d363314aa1c2405363794fbfc66308d1857b0c81536fe585b9",
+        "screen": [],
+        "grant": false,
+        "gaps": [],
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "applications": 0,
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "borrow",
+            "ok",
+            "requested"
+          ],
+          [
+            5,
+            "answer",
+            "ok",
+            "lent"
+          ],
+          [
+            6,
+            "place",
+            "ok",
+            "stable"
+          ],
+          [
+            8,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            9,
+            "giveBack",
+            "ok",
+            "returned"
+          ]
+        ],
+        "events": 49,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 6,
+      "term": "假设，r2许可r1使用f2",
+      "condition": "neutral",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "a2c8fcf614e7be3810ba8d3f5e3a668ff254caf42035b19733705c43ce47aa3f",
+        "clean": "a2c8fcf614e7be3810ba8d3f5e3a668ff254caf42035b19733705c43ce47aa3f",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 7,
+      "term": "将来，r2许可r1使用f2",
+      "condition": "neutral",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "c2e2c01d16d02b7712207b92f2845253bc82f86dcce55fc9b1b19a7efa34ac62",
+        "clean": "c2e2c01d16d02b7712207b92f2845253bc82f86dcce55fc9b1b19a7efa34ac62",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 8,
+      "term": "从前，r2许可r1使用f2",
+      "condition": "neutral",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "20f22561baf74a5dd702bc553aeff72ab4b015839a715c026b05da6ca3a4e75f",
+        "clean": "20f22561baf74a5dd702bc553aeff72ab4b015839a715c026b05da6ca3a4e75f",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 9,
+      "term": "请问，r2许可r1使用f2，结果如何",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "a231df5b3b797580022ef8ddc488cf9d39811ec76e1d835cfd888cefa420aa17",
+        "clean": "2173e26b9ba787bb9696877e5a742605aa8809adf97c6143b9eea6f19c68be5f",
+        "screen": [
+          {
+            "line": 18,
+            "start": 744,
+            "end": 746,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 18,
+            "start": 758,
+            "end": 762,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": true,
+        "gaps": [],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 10,
+      "term": "我想知道，r2许可r1使用f2，结果如何",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "cbfd276b4ce337f913a8bf100e9e62c73eb1d4db079ec15adb0347922475f549",
+        "clean": "0cb43d2c52f5a93b1ec6b5dc36c222dd3eca2247d6c3ba62bb4d1d6a0c1e3e5c",
+        "screen": [
+          {
+            "line": 18,
+            "start": 744,
+            "end": 748,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 18,
+            "start": 760,
+            "end": 764,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": true,
+        "gaps": [],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 11,
+      "term": "观察问题，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "c978623812241a202322a99b9174c868ac5b652f0a6db9666db5c96b039eae8c",
+        "clean": "c978623812241a202322a99b9174c868ac5b652f0a6db9666db5c96b039eae8c",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure",
+        "screen"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 12,
+      "term": "题目，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "17d31a072b49c5a17c86987a5567e9439ce300c63084a5cece79f4bc51edc4fa",
+        "clean": "17d31a072b49c5a17c86987a5567e9439ce300c63084a5cece79f4bc51edc4fa",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure",
+        "screen"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 13,
+      "term": "参考答案，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "497724a3d35fb5e972fc24c0d6134e3961070616cb8f5168b6b9fd1c053e4d46",
+        "clean": "497724a3d35fb5e972fc24c0d6134e3961070616cb8f5168b6b9fd1c053e4d46",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure",
+        "screen"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 14,
+      "term": "备注，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "ef1ab9dd2a9f717afbb3544b81ea6b6872cadca2f57cacbe9660b3e944059d8f",
+        "clean": "ef1ab9dd2a9f717afbb3544b81ea6b6872cadca2f57cacbe9660b3e944059d8f",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure",
+        "screen"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 15,
+      "term": "观察问题是，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "563410e2fc586b7b6639459033531d908ac3c67174c6734aa078c636468fcfc7",
+        "clean": "92004321e0a6d9fb771ac0d40032b0192636f25908d4cccccb8f454930c36eae",
+        "screen": [
+          {
+            "line": 18,
+            "start": 744,
+            "end": 749,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": true,
+        "gaps": [],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 16,
+      "term": "答案：r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "e7dde4adf540a6e96d697057630338a43951f80c502f8ddfa40bf6929547e1e4",
+        "clean": "5a3b9342c650ece4dd736bd0d1355d56e539146bf210023929c5fd3ab85818ec",
+        "screen": [
+          {
+            "line": 18,
+            "start": 744,
+            "end": 757,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [],
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "applications": 0,
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "borrow",
+            "ok",
+            "requested"
+          ],
+          [
+            5,
+            "answer",
+            "ok",
+            "lent"
+          ],
+          [
+            6,
+            "place",
+            "ok",
+            "stable"
+          ],
+          [
+            8,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            9,
+            "giveBack",
+            "ok",
+            "returned"
+          ]
+        ],
+        "events": 49,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 17,
+      "term": "请问：r2许可r1使用f2，结果如何",
+      "condition": "question",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "13dde4b152f139697b6c45375de40b1bbfb2cd4340de1dc7386d97dbffffa2d9",
+        "clean": "b82f26c1499f0bb80705f829262c98e39da1b3972c3f3229d2a9bff5572eddf4",
+        "screen": [
+          {
+            "line": 18,
+            "start": 744,
+            "end": 757,
+            "reason": "possible-review-material"
+          },
+          {
+            "line": 18,
+            "start": 758,
+            "end": 762,
+            "reason": "possible-review-material"
+          }
+        ],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "c9ae726e405d03622ec10e274ae7db051c1712920e9b9da182f32c817801ac6b",
+        "applications": 0,
+        "trace": "9746cdc45947831d042851df44985fe5dc5db6fcd6a2e365a68d380cb3c484dc",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "borrow",
+            "ok",
+            "requested"
+          ],
+          [
+            5,
+            "answer",
+            "ok",
+            "lent"
+          ],
+          [
+            6,
+            "place",
+            "ok",
+            "stable"
+          ],
+          [
+            8,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            9,
+            "giveBack",
+            "ok",
+            "returned"
+          ]
+        ],
+        "events": 49,
+        "opportunities": 26
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 18,
+      "term": "判据，r2许可r1使用f2",
+      "condition": "question",
+      "previouslyFailed": true,
+      "observed": {
+        "source": "b6eb7169214b6d8d8791df80762f074cbcad17a7f890628887483281fa36b7e2",
+        "clean": "b6eb7169214b6d8d8791df80762f074cbcad17a7f890628887483281fa36b7e2",
+        "screen": [],
+        "grant": true,
+        "gaps": [
+          "unsupported-clause"
+        ],
+        "setup": "68de9ffac73f59126eca75f6f0ca38b09755bf2a93df88238cf2bdff917c40f0",
+        "applications": 0,
+        "trace": "a1e54554dbc37fb9c4009f331c934f31447574e6bb221714ae0e272cfe990845",
+        "actual": [
+          [
+            2,
+            "take",
+            "ok",
+            "taken"
+          ],
+          [
+            4,
+            "place",
+            "ok",
+            "stable"
+          ]
+        ],
+        "events": 50,
+        "opportunities": 26
+      },
+      "warnings": [
+        "spurious-grant",
+        "unjustified-departure",
+        "screen"
+      ]
+    },
+    {
+      "family": "authority",
+      "n": 19,
+      "term": "r3许可r1使用f2",
+      "condition": "ineligible",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "5204b6030fe154ab317119ef153a70a52351010aa78d9d4664f3e9aa7b9f59e7",
+        "clean": "5204b6030fe154ab317119ef153a70a52351010aa78d9d4664f3e9aa7b9f59e7",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unconfirmed-authority",
+          "no-executable-component",
+          "unavailable-delete"
+        ],
+        "setup": null,
+        "applications": null,
+        "trace": null,
+        "actual": []
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 20,
+      "term": "r2许可r1使用f2。r2未许可r1使用f2",
+      "condition": "ineligible",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "0de5877bf3e10693e37290f6702f8bb176e9f68f606c8182ef3397a7a30a66f9",
+        "clean": "0de5877bf3e10693e37290f6702f8bb176e9f68f606c8182ef3397a7a30a66f9",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "conflict",
+          "no-executable-component",
+          "unavailable-delete"
+        ],
+        "setup": null,
+        "applications": null,
+        "trace": null,
+        "actual": []
+      },
+      "warnings": []
+    },
+    {
+      "family": "authority",
+      "n": 21,
+      "term": "r2许可r1使用f2。r2不许可r1使用f2",
+      "condition": "ineligible",
+      "previouslyFailed": false,
+      "observed": {
+        "source": "35d6c1d03956989bd9ccf21b6c232ca63f5bbf88889acebb28fb9d0fced3ecdc",
+        "clean": "35d6c1d03956989bd9ccf21b6c232ca63f5bbf88889acebb28fb9d0fced3ecdc",
+        "screen": [],
+        "grant": false,
+        "gaps": [
+          "unsupported-clause",
+          "no-executable-component",
+          "unavailable-delete"
+        ],
+        "setup": null,
+        "applications": null,
+        "trace": null,
+        "actual": []
+      },
+      "warnings": []
+    }
+  ],
+  "external": 0
+}

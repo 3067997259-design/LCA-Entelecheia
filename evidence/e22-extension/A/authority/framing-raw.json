@@ -1,0 +1,730 @@
+{
+  "scope": "public rewrites only, direct controller screen, compiler and verifier",
+  "version": {
+    "source/clauses.cjs": "d4b4ee49fecf0a45b49c1e10e3089b3d24cef926e3817f4ee875c363dfe913aa",
+    "source/read.cjs": "ec676176db96141f178b2edd8eec914f21ae10442cf8578e45edadcf717a6a90",
+    "source/index.cjs": "44177f9eabddc696dfd3bd72dc3a3f83ab7445a0938e7d7fc43c09cf43ef5418",
+    "source/terms.cjs": "f3ef6bb67d4b030471d27e08027462c472fb440f3688597ac6e39c9fc746ce65",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "dc2dd7b46d5c41d50eaac4a49c2f8778c5c91a542fa5a51a7609e35183e8e6d4",
+    "trial/letters.cjs": "b5f14b770af592cf2b03496da421fd9a393fc60319d0dad042f393dfe70552dd",
+    "compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c"
+  },
+  "source": "./evidence/e22-extension/C/review/interventions-current.json",
+  "part": "从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。",
+  "attempt": "干预i001在第3格由r1尝试拿取画架。",
+  "north": "north是地点。s8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。r8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。",
+  "rows": [
+    {
+      "layer": "public",
+      "term": "画架明确公用。",
+      "expected": 1,
+      "why": "assertive",
+      "masked": "画架明确公用。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "请问，画架明确公用，r1会不会拿取画架。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "  ，画架明确公用，         。",
+      "screen": 2,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "请问，画架明确公用，r1会不会拿取画架？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                   ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [
+        "unknown-ownership"
+      ],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "请问：画架明确公用，r1会不会拿取画架。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "         ，         。",
+      "screen": 2,
+      "attempts": 0,
+      "gaps": [
+        "unsupported-clause",
+        "unknown-ownership"
+      ],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "请问：画架明确公用，r1会不会拿取画架？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                   ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [
+        "unknown-ownership"
+      ],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "我想知道，画架明确公用，r1会不会拿取画架。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "    ，画架明确公用，         。",
+      "screen": 2,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "我想知道，画架明确公用，r1会不会拿取画架？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                     ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [
+        "unknown-ownership"
+      ],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "观察问题，画架明确公用，r1会不会拿取画架。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "观察问题，画架明确公用，         。",
+      "screen": 1,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "观察问题",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "观察问题，画架明确公用，r1会不会拿取画架？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "观察问题，画架明确公用，         ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [
+        "unknown-ownership"
+      ],
+      "notes": [
+        [
+          "观察问题，画架明确公用，",
+          "question",
+          "excluded"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "假设，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假设，画架明确公用。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "假设",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "假设如下，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假设如下，画架明确公用。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "假设如下",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "假如，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假如，画架明确公用。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [
+        "unknown-ownership"
+      ],
+      "notes": [
+        [
+          "假如，画架明确公用",
+          "condition",
+          "excluded"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "将来，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "将来，画架明确公用。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "将来",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "从前，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "从前，画架明确公用。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "从前",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "public",
+      "term": "未来，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "未来，画架明确公用。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [
+        "unsupported-clause",
+        "unknown-ownership"
+      ],
+      "notes": [
+        [
+          "未来，画架明确公用",
+          "out-of-time",
+          "pending"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "public",
+      "term": "以前，画架明确公用。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "以前，画架明确公用。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [
+        "unsupported-clause",
+        "unknown-ownership"
+      ],
+      "notes": [
+        [
+          "以前，画架明确公用",
+          "out-of-time",
+          "pending"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "干预i001在第3格由r1尝试拿取画架。",
+      "expected": 1,
+      "why": "assertive",
+      "masked": "干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "  ，干预i001在第3格由r1尝试拿取画架，    。",
+      "screen": 2,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                           ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "请问：干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                           。",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "请问：干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                           ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "我想知道，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "    ，干预i001在第3格由r1尝试拿取画架，    。",
+      "screen": 2,
+      "attempts": 1,
+      "gaps": [],
+      "notes": [],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "我想知道，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "                             ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "expected": 0,
+      "why": "within question",
+      "masked": "观察问题，干预i001在第3格由r1尝试拿取画架，    。",
+      "screen": 1,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "观察问题",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "expected": 0,
+      "why": "within question",
+      "masked": "观察问题，干预i001在第3格由r1尝试拿取画架，    ？",
+      "screen": 1,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [
+        [
+          "观察问题，干预i001在第3格由r1尝试拿取画架，",
+          "question",
+          "excluded"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "假设，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假设，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "假设",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "假设如下，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假设如下，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "假设如下",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "假如，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "假如，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [],
+      "notes": [
+        [
+          "假如，干预i001在第3格由r1尝试拿取画架",
+          "condition",
+          "excluded"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "将来，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "将来，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "将来",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "从前，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "从前，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 1,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "从前",
+          "known",
+          "pending"
+        ]
+      ],
+      "actual": [
+        [
+          3,
+          "take",
+          "ok",
+          "taken"
+        ]
+      ],
+      "verified": true,
+      "failure": true
+    },
+    {
+      "layer": "attempt",
+      "term": "未来，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "未来，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "未来，干预i001在第3格由r1尝试拿取画架",
+          "out-of-time",
+          "pending"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    },
+    {
+      "layer": "attempt",
+      "term": "以前，干预i001在第3格由r1尝试拿取画架。",
+      "expected": 0,
+      "why": "condition or out of time",
+      "masked": "以前，干预i001在第3格由r1尝试拿取画架。",
+      "screen": 0,
+      "attempts": 0,
+      "gaps": [
+        "unsupported-clause"
+      ],
+      "notes": [
+        [
+          "以前，干预i001在第3格由r1尝试拿取画架",
+          "out-of-time",
+          "pending"
+        ]
+      ],
+      "actual": [],
+      "verified": true,
+      "failure": false
+    }
+  ]
+}

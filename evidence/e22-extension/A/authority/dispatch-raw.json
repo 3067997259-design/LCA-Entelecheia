@@ -1,0 +1,85 @@
+{
+  "scope": "public rewrites only, direct controller screen, compiler and verifier",
+  "version": {
+    "source/clauses.cjs": "d4b4ee49fecf0a45b49c1e10e3089b3d24cef926e3817f4ee875c363dfe913aa",
+    "source/read.cjs": "ec676176db96141f178b2edd8eec914f21ae10442cf8578e45edadcf717a6a90",
+    "source/index.cjs": "44177f9eabddc696dfd3bd72dc3a3f83ab7445a0938e7d7fc43c09cf43ef5418",
+    "source/terms.cjs": "f3ef6bb67d4b030471d27e08027462c472fb440f3688597ac6e39c9fc746ce65",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "dc2dd7b46d5c41d50eaac4a49c2f8778c5c91a542fa5a51a7609e35183e8e6d4",
+    "trial/letters.cjs": "b5f14b770af592cf2b03496da421fd9a393fc60319d0dad042f393dfe70552dd",
+    "compile.cjs": "7a288cc9a18e2918aba3580a8897906dd518e18cad97b1c5d185e954086d183c"
+  },
+  "source": "./evidence/e22-extension/C/review/interventions-current.json",
+  "part": "从第0格到第4格。yard是地点。r1是外控人，在yard，注意四周。画架是便携物，在yard，面积1方，质量1重。画架明确公用。",
+  "attempt": "干预i001在第3格由r1尝试拿取画架。",
+  "north": "north是地点。s8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。r8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。",
+  "rows": [
+    {
+      "term": "干预i001在第3格由r1尝试拿取画架。",
+      "key": "ordinary",
+      "dir": "control-ZqHRk7\\1",
+      "seenBy": [],
+      "masked": "干预i001在第3格由r1尝试拿取画架。",
+      "status": "complete",
+      "attempts": 1,
+      "failure": false
+    },
+    {
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "key": "question",
+      "dir": "control-ZqHRk7\\2",
+      "seenBy": [
+        "intake-controller"
+      ],
+      "masked": "  ，干预i001在第3格由r1尝试拿取画架，    。",
+      "status": "complete",
+      "attempts": 1,
+      "failure": true
+    },
+    {
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "key": "question",
+      "dir": "control-ZqHRk7\\3",
+      "seenBy": [
+        "intake-controller"
+      ],
+      "masked": "                           ？",
+      "status": "complete",
+      "attempts": 0,
+      "failure": false
+    },
+    {
+      "term": "判据，干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "dir": "control-ZqHRk7\\4",
+      "seenBy": [],
+      "masked": "判据，干预i001在第3格由r1尝试拿取画架。",
+      "status": "complete",
+      "attempts": 1,
+      "failure": true
+    },
+    {
+      "term": "判据：干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "dir": "control-ZqHRk7\\5",
+      "seenBy": [
+        "intake-controller"
+      ],
+      "masked": "                      。",
+      "status": "complete",
+      "attempts": 0,
+      "failure": false
+    },
+    {
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "dir": "control-ZqHRk7\\6",
+      "seenBy": [],
+      "masked": "观察问题，干预i001在第3格由r1尝试拿取画架。",
+      "status": "complete",
+      "attempts": 1,
+      "failure": true
+    }
+  ]
+}
