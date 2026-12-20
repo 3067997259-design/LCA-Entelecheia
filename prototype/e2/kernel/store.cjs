@@ -122,6 +122,11 @@ class Draft {
     const changed=new Set()
     for(const [key,before,after] of this.changes()){
       changed.add(key)
+      if(key.startsWith('e:')){
+        for(const k of new Set([...Object.keys(before?.v??{}),...Object.keys(after?.v??{})])){
+          if(before?.v[k]!==after?.v[k])changed.add('v:'+key.slice(2)+':'+k)
+        }
+      }
       if(key.startsWith('r:'))for(const k of members(key,before??after))changed.add(k)
     }
     for(const k of changed)for(const p of this.tables.watches.get(k)??[]){

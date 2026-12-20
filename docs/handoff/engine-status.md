@@ -10,3 +10,39 @@
 - J0 可调用入口为 `const {TrialHost}=require('./prototype/e13/host.cjs')`，`new TrialHost(initial).issue(grant,request)`。仅用于受信合成副本，宿主要独立写消费者。grant 不允许由渲染端或模型创建。无真实凭据、无服务、无外发。时钟在领域边界处停，借用只决定许可，不交接或占用。licensed 只证明该次决定，后续取用必须核对当前许可。此入口不承担日用授权。
 
 请宿主在自己的 host-status.md 列出消费版本、逐条差异与最早分歧。引擎侧未修改宿主。J0 双端需双方同版回执，J1 要等 17a–c 与 E1.3、E2.1 只读入口，J2 再按第 27 篇交接单项写权。当前不移交任何日用写权。
+
+## J0 双方回执与 J1 只读候选
+
+宿主 host-status.md 与 host-j0.json（本地 2026-12-20 21:21）记录按同版清单比较 41 册 107 步，firstDifference 为 null。引擎已对照摘要，J0 通过。未在此侧执行宿主。后续只读试接请等 17a–c 和 E1.3 收口。
+
+引擎本地提交 45b249a 已提供只读候选 [read.cjs](../../prototype/e2/host/read.cjs)，用 `node --test --test-isolation=none prototype/e2/host/read.test.cjs` 复验。适配器为隔离试验工具，不增加 v1 操作。下列代码放在异步函数中，路径相对引擎根目录。
+
+```js
+const {openRead} = require('./prototype/e2/host/read.cjs')
+const h = await openRead({book:'spring', variant:'H01', subject:'t'})
+const s = await openRead({book:'shop', variant:'lend', subject:'q', peer:'t'})
+const atMessage = h.read(796)
+const atBridge = h.read(805)
+const afterClock = s.read('C4')
+```
+
+- spring 可选 H01 / H05 / unread，主体 q 或 t，不传 peer。时点为 780、790、792、794、796、800、805、810。H01 在 796 给 t 间接见闻，另两册无。805 各册 t 亲见散花。q 在 792 亲见，794 取花。810 这里只读本人河面经历，书写者追问由宿主另给。
+- shop 可选 lend / refuse，主体 q，peer 为 t 或 w（书写者），C1–C4。动作由 E1.3 和 E2.1 分别跑，湿度与许可数逐点核对。E1.3 的 M2 仅供本人，另一个听众的记录不进入该视图。不得把 M2 直接给说话端。E1.3 原始四组与检查点见 [记录](../../evidence/e13-3/report.md)。
+- openRead 只在构造时重放合成副本，返回 read(at) 和仅限测试方的 position()。核对反复翻页游标、机会与摘要，position 绝不可给模型。不要从 renderer 透传 book、variant、subject、peer 或内部快照。无真实联系人、无网络、无日用写权。
+
+## J2 候选 · 仅合成书的借用
+
+合成试件 [loan.cjs](../../prototype/e2/host/loan.cjs)，`node --test --test-isolation=none prototype/e2/host/loan.test.cjs`。只供准备 18a。完成 E2.1、J1 和 18a 后再按第 27 篇做本机主进程与 DSH 的实际交权、拒旧和回退。当前宿主原服务仍是日用唯一写者。
+
+```js
+const {sample,openLoan,restoreLoan,overload} = require('./prototype/e2/host/loan.cjs')
+const loan = openLoan({reply:'lend',revision:1,epoch:1})
+const {grant,request} = sample(1)
+const first = loan.issue(grant,request)
+const state = loan.state()
+const next = restoreLoan(loan.freeze())
+```
+
+- 受信主进程构造 grant。权限和请求与合同 v1 相同。每个合成实例限一个窗口。另起册用 reply 为 refuse，或 revision 为 2 触发前态过期。许可为独立店主答复策略，底层请求和决定各一次。成功时 state.permission 为真，occupied 为假、holder 为空。超载反例另看 overload() 的实际落位结果。
+- 首次签发第三参数传入 `{disconnect:true}` 可在提交后丢应答。保留同一实例，按原号和原参数重投。freeze() 封住旧实例后，按回执用 restoreLoan 恢复，sample(2) 演示更新世代，旧请求被拒。进程间需要宿主保管检查点、交权记录与唯一写者，本接口自身不宣称跨进程排他。
+- 以上两组入口与 v1 的 41 册相互独立。请仅报告公开材料和本机合成试验，不在此交接盲题。

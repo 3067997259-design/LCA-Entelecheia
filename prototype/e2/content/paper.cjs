@@ -38,7 +38,7 @@ function support({seat='paired',limit=4,licensed=true,cycles=2,initial=2,sill=0}
 function steep({sealed=false}={}){
   const b=book([entity('room','place'),person('maker'),
     entity('extract','material',{solute:3},{solute:3}),
-    entity('cup','liquid cooling',{water:4,solute:0,warmth:3},{water:4,solute:3}),
+    entity('cup','liquid cooling',{opened:true,water:4,solute:0,warmth:3},{water:4,solute:3}),
     entity('other','liquid',{water:0,solute:0,warmth:null},{water:2,solute:3})],
     [...at('room','maker','cup','other'),link('inside','extract','cup'),link('path','cup','other'),
       link('controls','maker','extract'),...(!sealed?[link('contact','extract','cup')]:[])])

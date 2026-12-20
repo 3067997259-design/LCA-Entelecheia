@@ -1,7 +1,7 @@
 'use strict'
 const {keys,demand,nat,token}=require('../kernel/store.cjs')
 const {capable}=require('./ordinary.cjs')
-const {ok,pending,blocked,location,permitted,grounded,checkPlace,destabilize,transfer,divide}=require('../kernel/mechanics.cjs')
+const {ok,pending,blocked,location,permitted,visible,grounded,chain,checkPlace,destabilize,transfer,divide}=require('../kernel/mechanics.cjs')
 const fields={
   reach:[],take:[],offer:['to'],receive:[],crease:[],place:['on'],borrow:[],answer:['to','allow'],giveBack:[],
   open:['value'],inspect:[],observe:[],collect:['to','instance'],disperse:['to','tool'],
@@ -31,6 +31,9 @@ function apply(t,actor,a){
     t.write('mail:'+a.message,{from:actor,to,source:basis.ref,subject:id,topic:basis.topic,stage:'accepted',at:t.at})
     return ok('accepted')
   }
+  for(const id of [a.item,a.to,a.on,a.tool].filter(Boolean)){
+    if(!visible(t,actor,id))return blocked('unavailable')
+  }
   if(op==='observe'){
     if(!samePlace(t,actor,id)&&!(location(t,actor)&&t.links('sight',actor,id).length)||!person.v.attention)return blocked('not-observed')
     if(!capable(e,'aggregate'))return blocked('capability')
@@ -46,11 +49,13 @@ function apply(t,actor,a){
     return ok('changed')
   }
   if(op==='separate'){
+    if(!samePlace(t,actor,id)||!samePlace(t,actor,to))return blocked('unavailable')
     if(!controls(id)||!t.links('contact',id,to).length)return blocked('permission')
     t.unlink('contact',id,to)
     return ok('separated')
   }
   if(op==='remove'){
+    if(!samePlace(t,actor,id))return blocked('unavailable')
     if(!controls(id)||!t.first('on',id))return blocked('permission')
     t.unlink('on',id)
     destabilize(t,id)
@@ -87,9 +92,9 @@ function apply(t,actor,a){
   }
   if(op==='disperse'){
     if(!capable(t.entity(a.tool),'displacer')||!controls(a.tool)||!samePlace(t,actor,a.tool)||
-      !capable(e,'aggregate')||!t.links('path',id,to).length||!Object.hasOwn(t.entity(to).v,'units'))return blocked('path')
+      !capable(e,'aggregate')||!t.links('path',id,to).length||!capable(t.entity(to),'aggregate')||!permitted(t,actor,to)||capable(t.entity(to),'catcher'))return blocked('path')
     const n=transfer(t,'units',id,to,1e6)
-    return n===null?pending('unknown-stock'):ok('dispersed',{amount:n})
+    return n===null?pending('unknown-stock'):n===0?blocked('empty-or-full'):ok('dispersed',{amount:n})
   }
   const held=t.first('held',id)
   if(op==='receive'){
@@ -141,7 +146,7 @@ function apply(t,actor,a){
     return ok('changed')
   }
   if(op==='place'){
-    if(!samePlace(t,actor,a.on)||!permitted(t,actor,a.on))return blocked('permission')
+    if(!samePlace(t,actor,a.on)||!chain(t,a.on).every(k=>permitted(t,actor,k)))return blocked('permission')
     const reason=checkPlace(t,id,a.on)
     if(reason!=='stable')return reason==='unresolved'?pending(reason):blocked(reason)
     t.unlink('held',id)
@@ -156,7 +161,7 @@ function perform(t,actor,a){
   if(result.status==='ok'&&place&&['reach','take','offer','receive','place','crease','open'].includes(a.op)){
     for(const {from} of t.links('at',null,place)){
       const p=t.entity(from)
-      if(capable(p,'person')&&p.v.attention)t.notice(from,'seen',a.op,a.item)
+      if(capable(p,'person')&&p.v.attention&&visible(t,from,a.item))t.notice(from,'seen',a.op,a.item)
     }
   }
   return result
@@ -166,7 +171,7 @@ const stages={accepted:['sent','unknown','withdrawn'],sent:['delivered','unknown
 function receipt(t,{message,to,stage}){
   const m=t.read('mail:'+message)
   if(!m||m.to!==to)return blocked('binding')
-  if(m.stage===stage)return ok('duplicate')
+  if(m.stage===stage)return stage==='unknown'?pending('unconfirmed'):ok('duplicate')
   if(!stages[m.stage].includes(stage))return blocked('stage')
   t.write('mail:'+message,{...m,stage,at:t.at})
   if(stage==='read')t.notice(to,'heard',m.topic,m.subject,'mail-'+message)

@@ -81,6 +81,19 @@ function load(t,b){
     demand(!t.links(kind,from,singular.includes(kind)?null:to).length,'duplicate-edge')
     t.link(kind,from,to)
   }
+  for(const {from,to} of t.links('offered')){
+    const holder=t.first('held',from)
+    demand(holder&&holder!==to&&t.first('at',holder)&&t.first('at',holder)===t.first('at',to),'offer')
+  }
+  for(const {from,to} of t.links('inside')){
+    const seen=new Set([from])
+    let parent=to
+    while(parent){
+      demand(!seen.has(parent),'cycle')
+      seen.add(parent)
+      parent=t.first('inside',parent)
+    }
+  }
   for(const {from} of t.links('enroute'))demand(t.entity(from).v.arrival>0&&!t.first('at',from),'travel')
   validateGraph(t)
 }

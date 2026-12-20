@@ -29,7 +29,7 @@ function process(t,key,p){
   }
   if(kind==='cooling'){
     if(e.v.warmth===null){
-      later(null,['e:'+id])
+      later(null,['v:'+id+':warmth'])
       return pending('unknown-temperature')
     }
     t.alter(id,{warmth:Math.max(0,e.v.warmth-1)})
@@ -57,7 +57,8 @@ function process(t,key,p){
   // evidence is never booked as zero throughput.
   if(n===null||routed===null){
     t.pending.clear()
-    later(null,['e:'+src,'e:'+dst,...(alt?['e:'+alt]:[])])
+    later(null,[src,dst,alt].filter(k=>k&&t.entity(k).v[medium]===null)
+      .map(k=>'v:'+k+':'+medium))
     return pending('unknown-stock')
   }
   const exhausted=condition==='melt'&&t.entity(src).v.water===0
@@ -69,4 +70,31 @@ function process(t,key,p){
   else later(period,[],{remaining:p.remaining-1})
   return ok(exhausted?'phase-ended':'flow',{amount:n,alternate:routed,medium})
 }
-module.exports={start,process}
+// Reserve from a single prestate. Concurrent flows may share an ample stock,
+// but a name, insertion order or process ID is not permission to take the last unit.
+function conflicts(t,keys,Draft){
+  const loads=new Map(), contested=new Set()
+  for(const key of keys){
+    const p=t.read(key)
+    if(p.kind!=='flow')continue
+    const trial=new Draft(t.tables,t.at,t.id)
+    process(trial,key,p)
+    const medium=trial.entity(p.subject).v.medium
+    for(const [k,before,after] of trial.changes()){
+      if(!k.startsWith('e:')||!before||!after||before.v[medium]===after.v[medium])continue
+      const stock=k+':'+medium
+      if(!loads.has(stock))loads.set(stock,{v:before.v[medium],max:before.limits[medium],changes:[]})
+      loads.get(stock).changes.push([key,after.v[medium]-before.v[medium]])
+    }
+    for(const k of trial.reads.keys())t.read(k)
+  }
+  for(const {v,max,changes} of loads.values()){
+    const amounts=changes.map(([,n])=>n)
+    const next=v+amounts.reduce((a,b)=>a+b,0)
+    if(next<0||next>max||Math.min(...amounts)<0&&Math.max(...amounts)>0)
+      for(const [k] of changes)contested.add(k)
+  }
+  for(const k of contested)t.schedule(k,null,[],{...t.read(k),reason:'simultaneous-stock'})
+  return [...contested]
+}
+module.exports={start,process,conflicts}

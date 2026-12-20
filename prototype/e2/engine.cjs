@@ -74,8 +74,15 @@ class World {
   }
   #old(id,actor,action){
     const old=this.#decisions.get(id)
-    if(old)return old.actor===actor&&equal(old.action,action)?copy(old.result):reject('id-conflict')
-    return null
+    if(!old)return null
+    if(old.actor!==actor||!equal(old.action,action))return reject('id-conflict')
+    if(['receipt','report'].includes(action.op)&&['ok','pending'].includes(old.result.status)){
+      const stage=this.#tables.records.get('mail:'+action.message)?.stage
+      if(stage==='withdrawn'&&action.stage!=='withdrawn')return reject('source')
+      if(stage==='unknown')return {status:'pending',code:'unconfirmed'}
+      if(stage&&stage!==(action.stage??'accepted'))return {status:'ok',code:stage}
+    }
+    return copy(old.result)
   }
   bind(actor,action,id,until=this.now){
     demand(token(actor)&&allowedId(id)&&nat(until,1e9),'binding')
@@ -127,6 +134,12 @@ class World {
       const at=this.next
       demand(at>=this.now,'clock-regression')
       const due=[...this.#tables.due.get(at)].sort()
+      if(this.head-start>=limit)return {settled:this.now,pending:at,target,code:'budget'}
+      if(due.filter(k=>k.startsWith('p:flow:')).length>1){
+        const t=new Draft(this.#tables,at,'@conflict:'+at)
+        const conflict=physical.conflicts(t,due,Draft)
+        if(conflict.length)this.#store(t,'@nature',{op:'resolve',subjects:conflict},{status:'pending',code:'simultaneous-stock'})
+      }
       for(const key of due){
         if(this.head-start>=limit)return {settled:this.now,pending:at,target,code:'budget'}
         const t=new Draft(this.#tables,at,'@'+at+':'+key)

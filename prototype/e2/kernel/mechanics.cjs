@@ -17,6 +17,27 @@ function chain(t,id){
 function grounded(t,id){
   return chain(t,id).some(k=>capable(t.entity(k),'anchor')||t.links('fixed',k).some(l=>capable(t.entity(l.to),'anchor')))
 }
+// All containment and attachment parents matter, including a secondary tie.
+// Deduplicate shared ancestors while rejecting mixed (inside/on/fixed) cycles.
+function ancestry(t,id,visit=()=>true){
+  const stack=new Set(),done=new Set()
+  function walk(x){
+    demand(!stack.has(x),'cycle')
+    if(done.has(x))return true
+    stack.add(x)
+    for(const k of ['on','inside','fixed','held']){
+      for(const {to} of t.links(k,x))if(!visit(k,to)||!walk(to))return false
+    }
+    stack.delete(x)
+    done.add(x)
+    return true
+  }
+  return walk(id)
+}
+function visible(t,who,id){
+  return capable(t.entity(id))&&ancestry(t,id,(k,parent)=>k!=='inside'||
+    (permitted(t,who,parent)&&t.entity(parent).v.opened===true))
+}
 function location(t,id,seen=new Set()){
   if(!id||seen.has(id))return null
   seen.add(id)
@@ -31,7 +52,7 @@ function mass(t,id){
 }
 function weight(t,id){
   let total=0
-  for(const r of t.links('on',null,id)){
+  for(const r of [...t.links('on',null,id),...t.links('inside',null,id)]){
     const w=mass(t,r.from)
     if(w===null)return null
     total+=w
@@ -55,7 +76,7 @@ function capacity(t,base,extra){
 }
 function checkPlace(t,item,base){
   const e=t.entity(item)
-  if(!capable(e,'portable')||item===base||chain(t,base).includes(item))return 'cycle'
+  if(!capable(e,'portable')||item===base||!ancestry(t,base,(_,x)=>x!==item))return 'cycle'
   if(!grounded(t,base))return 'unstable'
   const fit=capacity(t,base,e)
   if(fit)return fit
@@ -68,6 +89,7 @@ function checkPlace(t,item,base){
   return 'stable'
 }
 function validateSupports(t){
+  for(const [k,e] of t.pending)if(k.startsWith('e:'))ancestry(t,e.id)
   for(const e of t.byCap('portable')){
     const n=['held','on','inside','at'].filter(k=>t.first(k,e.id)).length
     demand(n<=1&&!t.links('held',e.id).some(()=>t.first('fixed',e.id)),'multiple-location')
@@ -91,7 +113,7 @@ function destabilize(t,id){
   for(const r of t.links('on',null,id))destabilize(t,r.from)
 }
 function retireSupport(t,id){
-  const children=t.links('on',null,id)
+  const children=[...t.links('on',null,id),...t.links('fixed',null,id)]
   t.unlink('on',null,id)
   t.unlink('on',id)
   t.unlink('fixed',null,id)
@@ -120,7 +142,11 @@ function divide(t,from,to,amount){
   transfer(t,'water',from,to,amount)
   transfer(t,'solute',from,to,share)
   t.alter(to,{warmth:a.v.warmth})
+  if(capable(b,'cooling')&&a.v.warmth>0){
+    const key='p:cooling:'+to
+    if(t.read(key)?.due==null)t.schedule(key,t.at+1,[],{kind:'cooling',subject:to,remaining:null})
+  }
   return ok('divided')
 }
-module.exports={ok,blocked,pending,permitted,chain,grounded,location,weight,checkPlace,validateSupports,
+module.exports={ok,blocked,pending,permitted,visible,chain,grounded,location,weight,checkPlace,validateSupports,
   destabilize,retireSupport,transfer,divide}
