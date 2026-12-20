@@ -1,0 +1,342 @@
+{
+  "gate": "J2",
+  "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+  "source": "4708688b33ef09729330e7015df910834747d8877f0d29cd3578f18e8e461338",
+  "contract": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+  "j1Wire": {
+    "receipt": "f405cd374a57d20f8cc875e9e3fce2ece77fa89080da385b00b05e9f47d99d3a",
+    "same": 48,
+    "order": 16,
+    "matched": 64
+  },
+  "j2Receipt": "2442b25eae5e4e7eb4da7a3195eefc9d0b6463dbd36a179d7467bbbbf721385e",
+  "version": "1.0.0",
+  "domain": "isolated shop/stand",
+  "issued": 5,
+  "checkpoints": 31,
+  "eventHashes": 40,
+  "firstDifference": null,
+  "results": [
+    {
+      "fixture": "before",
+      "crash": false,
+      "issued": 0,
+      "follow": null,
+      "checks": 0,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        },
+        {
+          "phase": "returned",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        }
+      ],
+      "final": {
+        "events": [],
+        "view": {
+          "permission": false,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 0,
+          "windowUsed": false
+        }
+      }
+    },
+    {
+      "fixture": "lend",
+      "crash": false,
+      "issued": 1,
+      "follow": "licensed",
+      "checks": 8,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        },
+        {
+          "phase": "receipt",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "verified",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "returned",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        }
+      ],
+      "final": {
+        "events": [
+          {
+            "ref": "request",
+            "digest": "9153227016d4d1eb3fb47a4744c195163ca959d257ba6b3294d9b823650bfe92"
+          },
+          {
+            "ref": "response",
+            "digest": "628fa1befd1443ea82e01d60458722bb5937f0234a2f5bcdcc3092059c76c6e6"
+          }
+        ],
+        "view": {
+          "permission": true,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 2,
+          "windowUsed": true
+        }
+      }
+    },
+    {
+      "fixture": "refuse",
+      "crash": false,
+      "issued": 1,
+      "follow": "refused",
+      "checks": 8,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "b281b53703df8bd5d84cb330457756496b65f20165bcbb7e8be689628e52951a"
+        },
+        {
+          "phase": "receipt",
+          "epoch": 2,
+          "digest": "5f30695ff69b8509826c856534a8643ec77fc04ebac352b499d7be3db69d4b38"
+        },
+        {
+          "phase": "verified",
+          "epoch": 2,
+          "digest": "5f30695ff69b8509826c856534a8643ec77fc04ebac352b499d7be3db69d4b38"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 2,
+          "digest": "5f30695ff69b8509826c856534a8643ec77fc04ebac352b499d7be3db69d4b38"
+        },
+        {
+          "phase": "returned",
+          "epoch": 2,
+          "digest": "5f30695ff69b8509826c856534a8643ec77fc04ebac352b499d7be3db69d4b38"
+        }
+      ],
+      "final": {
+        "events": [
+          {
+            "ref": "request",
+            "digest": "9153227016d4d1eb3fb47a4744c195163ca959d257ba6b3294d9b823650bfe92"
+          },
+          {
+            "ref": "response",
+            "digest": "0821c0b55ec9655d41823acba659b1df231bee012cc561b88746b8bdc5b50fcb"
+          }
+        ],
+        "view": {
+          "permission": false,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 2,
+          "windowUsed": true
+        }
+      }
+    },
+    {
+      "fixture": "stale",
+      "crash": false,
+      "issued": 1,
+      "follow": "precondition",
+      "checks": 0,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "6bd1bba403c73bdcad8a478877946df7bba0fea4f18087eb04d2145519b5ee90"
+        },
+        {
+          "phase": "receipt",
+          "epoch": 2,
+          "digest": "6bd1bba403c73bdcad8a478877946df7bba0fea4f18087eb04d2145519b5ee90"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 2,
+          "digest": "6bd1bba403c73bdcad8a478877946df7bba0fea4f18087eb04d2145519b5ee90"
+        },
+        {
+          "phase": "returned",
+          "epoch": 2,
+          "digest": "6bd1bba403c73bdcad8a478877946df7bba0fea4f18087eb04d2145519b5ee90"
+        }
+      ],
+      "final": {
+        "events": [],
+        "view": {
+          "permission": false,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 0,
+          "windowUsed": false
+        }
+      }
+    },
+    {
+      "fixture": "disconnect",
+      "crash": false,
+      "issued": 1,
+      "follow": "licensed",
+      "checks": 12,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        },
+        {
+          "phase": "receipt",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "resumed",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "verified",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "returned",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        }
+      ],
+      "final": {
+        "events": [
+          {
+            "ref": "request",
+            "digest": "9153227016d4d1eb3fb47a4744c195163ca959d257ba6b3294d9b823650bfe92"
+          },
+          {
+            "ref": "response",
+            "digest": "628fa1befd1443ea82e01d60458722bb5937f0234a2f5bcdcc3092059c76c6e6"
+          }
+        ],
+        "view": {
+          "permission": true,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 2,
+          "windowUsed": true
+        }
+      }
+    },
+    {
+      "fixture": "offline",
+      "crash": false,
+      "issued": 0,
+      "follow": null,
+      "checks": 0,
+      "snapshots": [],
+      "final": null
+    },
+    {
+      "fixture": "disconnect",
+      "crash": true,
+      "issued": 1,
+      "follow": "licensed",
+      "checks": 12,
+      "snapshots": [
+        {
+          "phase": "mounted",
+          "epoch": 2,
+          "digest": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04"
+        },
+        {
+          "phase": "receipt",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "recovered",
+          "epoch": 2,
+          "digest": "96526e3b96395e36b481978cdb774f9673b540daa2d867075b5000b82e7b8469"
+        },
+        {
+          "phase": "resumed",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "verified",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "sealed",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        },
+        {
+          "phase": "returned",
+          "epoch": 3,
+          "digest": "a4c59b29a5fbc546326ec47238b020e90511c20ec4e510a2e7d5699bbfb24485"
+        }
+      ],
+      "final": {
+        "events": [
+          {
+            "ref": "request",
+            "digest": "9153227016d4d1eb3fb47a4744c195163ca959d257ba6b3294d9b823650bfe92"
+          },
+          {
+            "ref": "response",
+            "digest": "628fa1befd1443ea82e01d60458722bb5937f0234a2f5bcdcc3092059c76c6e6"
+          }
+        ],
+        "view": {
+          "permission": true,
+          "occupied": false,
+          "holder": null,
+          "owner": "k",
+          "decisions": 2,
+          "windowUsed": true
+        }
+      }
+    }
+  ],
+  "limitation": "Local replay from published synthetic receipt. Host exclusivity, Electron, DSH and crash are host observations."
+}
