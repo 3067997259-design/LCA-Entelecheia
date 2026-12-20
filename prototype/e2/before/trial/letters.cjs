@@ -2,7 +2,7 @@
 // The controller seals proposals without disclosing either one. Only the
 // comparison may read both. Compilers receive first-letter material only.
 const {limits}=require('./limits.cjs')
-const {clauses}=require('../source/clauses.cjs')
+const {clauses,segments}=require('../source/clauses.cjs')
 const {must,shape,list,distinct,label,visible,plain,parse,digest,packed,unpack,pin,equal,validDigest,json}=require('./data.cjs')
 const {descriptor,independence,validDraft,checkReceipt,assertSelected,stagePrograms,directProgram}=require('./world.cjs')
 const {now,num,names,has,read,append,at,plainDir}=require('./archive.cjs')
@@ -45,7 +45,7 @@ function transcriptRecord(session,lane,n){
 // Review material may follow a fact, sit inside parentheses or be quoted as a
 // label. Strip the entire affected tail. Preserve reported speech that carries
 // no review label. This is an intake aid, not proof of human non-exposure.
-const reviewCue=/(?:观察问题|观察题|参考答案|问题|题目|答案|评审|期望结果|预期结果|假定结果|检查名(?:称)?|备注|评语|评分|标题|错误(?:消息|描述)|判据|审计标记|附注|提示|预期|question|answer|expected|notes?|criteria|title)(?:值|内容|栏)?[\s：:为是=＝（(“「『‘"【]|(?:请问|想知道|想观察|希望观察|希望核验|观察一下)/iu
+const reviewCue=/(?:观察问题|观察题|参考答案|问题|题目|答案|评审|期望结果|预期结果|假定结果|检查名(?:称)?|备注|评语|评分|标题|错误(?:消息|描述)|判据|审计标记|附注|提示|预期|question|answer|expected|notes?|criteria|title)(?:值|内容|栏)?(?:$|[\s，,：:为是=＝（(“「『‘"【])|(?:请问|想知道|想观察|希望观察|希望核验|观察一下)/iu
 const questionCue=/(?:后来|接下来|之后|到时|最终|最后|结果).{0,20}?(?:哪些|什么|怎样|如何|怎么样|多少|谁|哪里)|是否|会不会|能否|愿不愿|是不是|吗$|吧[？?。！!]*$/u
 function reviewFields(value){
   const pending=[value]
@@ -80,15 +80,29 @@ function hidden(c){
   const parenthesis=before.search(/[（(【\[]/u)
   return parenthesis>comma?parenthesis:comma+1
 }
-// Mask with UTF-16 spaces so the coordinates of all remaining facts survive.
+// Once an evaluation cue is reached, mask to the end of its entire
+// sentence, even when the question itself contains multiple clauses.
+// Keep offsets in UTF-16. A trailing question separator is made neutral
+// so it cannot turn an earlier, retained declaration into another question.
 function screen(value){
   const masked=value.split(''),excluded=[]
+  const sentences=[...segments(value)]
+  let cursor=0,through=-1
   for(const c of clauses(value)){
+    if(c.start<through)continue
     const offset=hidden(c)
     if(offset<0)continue
+    while(cursor<sentences.length&&sentences[cursor].start+sentences[cursor].text.length<=c.start)cursor++
+    const sentence=sentences[cursor]
+    must(sentence&&sentence.start<=c.start,'source-coordinate')
     const start=c.start+offset
-    const end=c.start+c.quote.length
+    let end=sentence.start+sentence.text.length
     for(let n=start;n<end;n++)if(!/[\r\n]/u.test(masked[n]))masked[n]=' '
+    if(sentence.question){
+      while(end<masked.length&&/\s/u.test(masked[end]))end++
+      if(masked[end]==='?'||masked[end]==='？')masked[end++]='。'
+    }
+    through=end
     excluded.push({line:c.line,start,end,reason:'possible-review-material'})
   }
   return {text:masked.join(''),excluded}

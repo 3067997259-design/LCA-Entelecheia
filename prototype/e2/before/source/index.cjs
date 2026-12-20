@@ -6,7 +6,7 @@ const {read}=require('./read.cjs')
 const {unitOf,typeOf,codeOrder,tagged}=require('./terms.cjs')
 const digest=s=>createHash('sha256').update(s,'utf8').digest('hex')
 function check(test,msg){if(!test)throw Error(msg)}
-const reviewed=new Set(['wish','question','condition','reported','possible','excluded','allowed'])
+const reviewed=new Set(['wish','question','condition','reported','possible','excluded','allowed','out-of-time'])
 const distinct=xs=>[...new Map(xs.map(x=>[JSON.stringify(x),x])).values()]
 function gap(path,reason,blocks,when='author-clarifies-before-world-lock',claims=[]){
   return {path,reason,blocks,when,claims}
