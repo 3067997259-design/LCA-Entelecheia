@@ -1,0 +1,137 @@
+{
+  "version": "life-study/1",
+  "source": "docs/29-before-blind-trial.md §6–7",
+  "sourceSha256": "4517ad799d12aee3bc33b991c987e801a8f8e17ae14a2431e3074092c8f42a99",
+  "publicSha256": {
+    "D": "0031664aa6ef52e0ff04f9b121dc75eb25ca226b60d343cac191a11e19489c69",
+    "E": "1f4a7cc0e3946af7014d63f945849c90474808197681ef6a0892f1a18103446b"
+  },
+  "base": {
+    "world": "offline/2.2",
+    "worldSha256": "34431ee5f17e5e10debdcfedf2d49c930015242381ebdca0d9a1bff18f5c1261",
+    "choice": "local-utility/1",
+    "choiceSha256": "d19cbd4be7132f3cf39b5fe52592bda8a3805997f93a46152d975996134fd480"
+  },
+  "runtime": "v24.14.0",
+  "strategy": "care/1",
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "calls": 0,
+  "externalInputs": 0,
+  "scope": "public kernel only. No trial question, private materials, narration, model, writer, drawing or daily use.",
+  "limits": {
+    "lifeActors": 8,
+    "cyclesPerLifeActor": 24,
+    "subjectsOfCare": 2,
+    "childrenPerGoal": 2,
+    "depth": 2,
+    "candidatesPerSubject": 64,
+    "opportunities": 128,
+    "events": 192,
+    "elapsedSteps": 256,
+    "inputBytes": 65536,
+    "traceBytes": 4194304,
+    "timeoutMs": 15000,
+    "heapMiB": 192,
+    "rawEvidenceBytesPerEdition": 536870912
+  },
+  "policy": {
+    "schedule": "Only already due routine windows after natural work and release. At most one choice per actor per window. A physical choice spends the station opportunity. No extra wakes, renewal, horizons or post-lapse access.",
+    "admission": "Only co-located, visible, owned or personally held portable articulated items with a positive observed water stock and positive care. No network, predictions or distant inventory.",
+    "priorities": "Current interest competes with care*(1+min(4,observed water)); strictly greater pressure required. A co-present owner compares willingness to reserve. No target actor, plot id, schedule, destination, answer or known hidden load limit in the selector.",
+    "depth": "Routine root, up to two water-care goals, up to two request goals per parent. Do not substitute another request if the ledger already has a matching grant or request.",
+    "retry": "No repeating denied or pending borrowing for the same support. Blocked physical combinations and technical failures are suppressed while their accessible conditions persist. No call retry. Stop on capacity, malformed evidence or inconsistency.",
+    "accounting": "Independent clocks preassign only opportunities. Physical effects and permission come only from World. Do not erase outstanding permissions on abandonment. Retire goals at their last scheduled opportunity. Technical failure counts once, never as a refusal or voluntary silence."
+  },
+  "D": {
+    "before": "Untouched old chooser on D with identical opportunities cannot generate a protection attempt.",
+    "variants": [
+      "old",
+      "active",
+      "withheld",
+      "no-care",
+      "low-priority",
+      "decline",
+      "public-alternative",
+      "hidden-limit",
+      "answer-fault",
+      "short-horizon",
+      "restart",
+      "fixed-self"
+    ],
+    "changes": {
+      "old": "Original local-utility/1 with identical routine opportunities.",
+      "active": "Original D plus care/1. No external decision.",
+      "withheld": "Only suppress the newly observed water of r1/i1.",
+      "no-care": "Only r1.care=0.",
+      "low-priority": "Only r1.care=1.",
+      "decline": "Only r2.reserve=15.",
+      "public-alternative": "Replace the reader and material, and use a public ventilated support. Different ticket, open state, mass and accessible work resource.",
+      "hidden-limit": "Only f2.limit=0. An overload may be observed after a genuine attempt only.",
+      "answer-fault": "Technical failure at the owner's first selected response. No automatic replay, no evidence of refusal.",
+      "short-horizon": "Stop at tick 6 without extending any actor's opportunities. Check active permission persists.",
+      "restart": "Round-trip after ticks 1,3,5,7,9,12. All resulting substantive state and attempts identical.",
+      "fixed-self": "Replay original active requests only; never force success."
+    },
+    "witness": "Observe an unscripted intermediate goal triggered by the visible water change, a pursuit and later changed decision, a separate owner response, occupancy, removal and return. Show a maintained routine or abandonment and no extra windows. Withheld and zero-care do not create this goal.",
+    "memory": "Re-use E1.3 actual four-arm M2 and M5 inputs, change audience and test a private refusal. A personal plan cannot authorize work or change permissions.",
+    "slots": 36
+  },
+  "E": {
+    "before": "Baseline old policy cannot deliver a new display site in this fixture. Intentionally compare a version without the new goal response first.",
+    "isolatedFirst": [
+      "supply-a-only",
+      "supply-b-only"
+    ],
+    "path": "entity/m3/v/water",
+    "values": [
+      0,
+      1,
+      2
+    ],
+    "weighting": "No probability weights. Count separately by seed and branch.",
+    "grid": [
+      "joint",
+      "without-a",
+      "without-b",
+      "fixed-self",
+      "fixed-without-a",
+      "fixed-without-b"
+    ],
+    "removals": {
+      "a": "Remove n1 and all its incident links only.",
+      "b": "Remove n3 and all its incident links only."
+    },
+    "other": [
+      "calm",
+      "unused",
+      "fault",
+      "restart",
+      "old"
+    ],
+    "changes": {
+      "supply-a-only": "Remove n3 and m3 and r3, retain autonomous protection.",
+      "supply-b-only": "Keep p1,s1,m2,m3,n3,r3 and the original nature cell; B water and later resident without A.",
+      "calm": "Both physical pathways remain executable. r1.care=1, other needs and windows unchanged.",
+      "unused": "Only r3.interest=0. Distinguish a produced opportunity from chosen use.",
+      "fault": "First owner response fails technically. Do not score as calm.",
+      "restart": "Unchanged joint, water 1. Full restart after ticks 1,4,12,15.",
+      "old": "Original local-utility/1 on baseline E."
+    },
+    "witness": "Trace independent inputs to a positive contact through the same stock, one uniquely materialized place, a later actual different use by another subject and a still later changed use after the reading actor's last activity and its release. Both single deletions must remove the post-exit difference. Fixed requests must not resurrect a missing site. Observations and permission survive exactly across restart.",
+    "classes": [
+      "technical",
+      "autonomous-calm",
+      "no-contact",
+      "contact-without-later-use",
+      "post-exit-effect",
+      "later-use-only"
+    ],
+    "slots": 75
+  },
+  "totalSlots": 111,
+  "threshold": "No mismatch on factual, permission, repeated-application, privacy, isolation, replay, conservation and denominator checks. Report unsupported observations, technical failures and unavailable branches independently. No averaging. At least one qualifying free witness and a contrary condition per batch to support a positive claim."
+}

@@ -1,0 +1,261 @@
+{
+  "start": 0,
+  "until": 12,
+  "entities": [
+    {
+      "id": "p1",
+      "caps": [
+        "place"
+      ],
+      "v": {}
+    },
+    {
+      "id": "r1",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "attention": true,
+        "ticket": 1,
+        "need": "reading",
+        "low": 0,
+        "high": 2,
+        "interest": 4,
+        "duration": 1,
+        "delay": 1,
+        "period": 1,
+        "cycles": 11,
+        "walk": 0,
+        "fatigue": 0
+      }
+    },
+    {
+      "id": "r2",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "attention": true,
+        "ticket": 2,
+        "need": "work",
+        "low": 0,
+        "high": 2,
+        "interest": 3,
+        "duration": 1,
+        "delay": 1,
+        "period": 1,
+        "cycles": 9,
+        "walk": 0,
+        "fatigue": 0
+      }
+    },
+    {
+      "id": "s1",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 11,
+        "active": true,
+        "capacity": 3,
+        "services": [
+          "reading",
+          "work",
+          "display"
+        ],
+        "quality": 4,
+        "water": 0
+      },
+      "limits": {
+        "water": 3
+      }
+    },
+    {
+      "id": "i1",
+      "caps": [
+        "portable",
+        "articulated"
+      ],
+      "v": {
+        "mass": 1,
+        "area": 1,
+        "opened": false,
+        "water": 0
+      },
+      "limits": {
+        "water": 3
+      }
+    },
+    {
+      "id": "f1",
+      "caps": [
+        "anchor",
+        "surface"
+      ],
+      "v": {
+        "seat": "flat",
+        "limit": 3,
+        "area": 3,
+        "air": false
+      }
+    },
+    {
+      "id": "f2",
+      "caps": [
+        "anchor",
+        "surface"
+      ],
+      "v": {
+        "seat": "flat",
+        "limit": 3,
+        "area": 3,
+        "air": true
+      }
+    },
+    {
+      "id": "m1",
+      "caps": [
+        "material"
+      ],
+      "v": {
+        "water": 2
+      },
+      "limits": {
+        "water": 2
+      }
+    },
+    {
+      "id": "m2",
+      "caps": [
+        "material"
+      ],
+      "v": {
+        "water": 0
+      },
+      "limits": {
+        "water": 6
+      }
+    },
+    {
+      "id": "n1",
+      "caps": [
+        "flow"
+      ],
+      "v": {
+        "medium": "water",
+        "rate": 2,
+        "period": 2,
+        "cycles": 1,
+        "open": true,
+        "condition": "always"
+      }
+    },
+    {
+      "id": "n2",
+      "caps": [
+        "flow"
+      ],
+      "v": {
+        "medium": "water",
+        "rate": 1,
+        "period": 1,
+        "cycles": 10,
+        "open": true,
+        "condition": "exposed"
+      }
+    }
+  ],
+  "links": [
+    {
+      "kind": "at",
+      "from": "r1",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "r2",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "s1",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "f1",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "f2",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "m1",
+      "to": "p1"
+    },
+    {
+      "kind": "at",
+      "from": "m2",
+      "to": "p1"
+    },
+    {
+      "kind": "owner",
+      "from": "f2",
+      "to": "r2"
+    },
+    {
+      "kind": "owner",
+      "from": "i1",
+      "to": "r1"
+    },
+    {
+      "kind": "on",
+      "from": "i1",
+      "to": "f1"
+    },
+    {
+      "kind": "inlet",
+      "from": "n1",
+      "to": "m1"
+    },
+    {
+      "kind": "outlet",
+      "from": "n1",
+      "to": "i1"
+    },
+    {
+      "kind": "inlet",
+      "from": "n2",
+      "to": "i1"
+    },
+    {
+      "kind": "outlet",
+      "from": "n2",
+      "to": "m2"
+    }
+  ],
+  "cells": [],
+  "inputs": [],
+  "life": {
+    "version": "life/1",
+    "actors": [
+      {
+        "id": "r1",
+        "care": 9,
+        "share": 1,
+        "reserve": 3
+      },
+      {
+        "id": "r2",
+        "care": 0,
+        "share": 10,
+        "reserve": 3
+      }
+    ]
+  }
+}
