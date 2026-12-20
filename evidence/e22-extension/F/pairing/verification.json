@@ -1,0 +1,132 @@
+{
+  "format": "F/paired-review/1",
+  "scope": "只读公开 B 归档、F 公开故障码与 pre2-2 公开压力演练。甲乙稿的重叠偏好和故障遮蔽只用于评审层复核。没有新增执行题、正式评分或作者签字。",
+  "runtime": "v24.14.0",
+  "commits": {
+    "registration": "6032e32",
+    "failure": "f0b908f",
+    "production": "0854429"
+  },
+  "files": {
+    "prototype/e2/before/trial/pairing.cjs": "b0cab7908c0bc5a26d71d58f655446d5801bef9e2763b82d22d34470d0b25203",
+    "prototype/e2/before/trial/pairing.test.cjs": "e40ca2b08d7d30ef248c0967ffa5995934155c72ba9625a6130c2184fc56494c",
+    "prototype/e2/before/public/paired-archive.cjs": "f9bd0a9f403f509e68674cd574c9ada10e75f4efda8e36ab335e9fe07cf8b3bb",
+    "prototype/e2/before/public/paired-load.cjs": "2493c1e908ef57481ea25cbe1309b6037ddb0bdae29ff92035f978e38a9abd77",
+    "prototype/e2/before/pairs/sensitivity.cjs": "44921d79a1aa9cf81f25ca9cd13ca62f71cd1d7689714b8c7663250b6276c133"
+  },
+  "evidence": {
+    "registration.json": "2bfdb968f97d1372fa309ad0ad55014642b5e80d50a2eae84ccf3c17d7fe5c10",
+    "before.json": "e52977b826d98446e69746914587ff12d32e5561160c5d27f3913fe6e076fc35",
+    "after.json": "ddd8c8e4e393ed6ee5be6d74d49f38fcb069af784f26eb1cd5e3355d2eee5a49",
+    "load-input.json.gz": "f40234a89cb044da343901c4b6b075478852ef5bfe0ee22c361376e776e8b9e2",
+    "load-summary.json": "23a147de9f29dfbbaf921554c9bd75ecbc349e96e516bb0ade590eef7b6b8589"
+  },
+  "runs": [
+    {
+      "commit": "f0b908f",
+      "command": "node prototype/e2/before/public/paired-archive.cjs --record",
+      "status": 1,
+      "failed": [
+        "overlap",
+        "allCorners",
+        "nominal",
+        "deletedOnly",
+        "unresolved",
+        "cutFailure",
+        "allFailed",
+        "coldInterrupted"
+      ]
+    },
+    {
+      "commit": "f0b908f",
+      "command": "node --permission --allow-fs-read=. prototype/e2/before/public/paired-archive.cjs --verify",
+      "status": 0,
+      "purpose": "逐项核对失败可复现"
+    },
+    {
+      "commit": "0854429",
+      "command": "node --permission --allow-fs-read=. prototype/e2/before/public/paired-archive.cjs --verify",
+      "status": 0,
+      "traces": 24,
+      "checks": 12,
+      "failed": []
+    },
+    {
+      "commit": "0854429",
+      "command": "node --max-old-space-size=192 --permission --allow-fs-read=. prototype/e2/before/public/paired-load.cjs --verify",
+      "status": 0,
+      "traces": 72,
+      "checks": 48,
+      "predicates": {
+        "primary": 97,
+        "deleted": 47
+      }
+    },
+    {
+      "command": "node --permission --allow-fs-read=. --test --test-isolation=none prototype/e2/before/trial/pairing.test.cjs",
+      "status": 0,
+      "checks": 13
+    },
+    {
+      "command": "node --test --test-isolation=none prototype/e2/before/trial/*.test.cjs",
+      "status": 1,
+      "checks": 39,
+      "passed": 32,
+      "failed": 7,
+      "raw": "evidence/e22-extension/F/effect/trial-before.txt.gz",
+      "rawUncompressedSha256": "2e6b327fa7c8df10630712896904423bf7a628a2d85efbd427a31043cc7c40a3",
+      "cause": "公开替身未传入时点，核验阶段即被拒。由替身维护者同步采用真实只读截点。"
+    },
+    {
+      "command": "node --test --test-isolation=none prototype/e2/before/trial/*.test.cjs prototype/e2/before/pairs/*.test.cjs",
+      "status": 0,
+      "checks": 68,
+      "passed": 68,
+      "failed": 0,
+      "cancelled": 0,
+      "skipped": 0,
+      "elapsedMs": 106765.165,
+      "raw": "adjacent.txt",
+      "sha256": "50618c2dd894e26cff80e33a05799968eda603629e9f47a7ce3886d823dc31d4",
+      "crlfSha256": "1aa1baf5a715853117075df523096a6de131c0fbcf7e78d86b33d64b9a8eb27c",
+      "lineEndings": "LF. Restore the byte-identical local capture by converting each LF to CRLF."
+    }
+  ],
+  "crossCheck": [
+    {
+      "score": "b7d8d6da2b06134bde1db2f1aaf5829a4c6956ba0c5dc789c5b62f9d1ed89074",
+      "gaps": 1,
+      "registered": 1,
+      "exhaustive": true,
+      "classification": "undetermined",
+      "inSample": "stable"
+    },
+    {
+      "score": "34bd35a7ae1b1ef32bcf808a7a539f9ce38b6528175526a51bf51c275acc05ea",
+      "gaps": 1,
+      "registered": 1,
+      "exhaustive": true,
+      "classification": "undetermined",
+      "inSample": "stable"
+    },
+    {
+      "score": "a6ced2a941151acbe8a724b34681520616dfde1707f2634f9548ab16ea0c4f0e",
+      "gaps": 0,
+      "registered": 1,
+      "exhaustive": true,
+      "classification": "stable",
+      "inSample": null
+    }
+  ],
+  "notes": [
+    "未更改 B 的敏感性算法及记录。主锚固定为每种干预下第一个预登记假设，交换甲乙不重排。另存所有起点已证实的同种子组合翻转。缺角时只能留下观测差异，不能证明各个单改都不起作用。",
+    "共同承认的假设仅各自对齐一次。任何一端不属于共同部分的甲乙组合都保留。两端都属于共同部分的不同假设放在域内敏感性，不列为稿间分歧。重复使用同一执行槽不增加独立样本数。",
+    "登记包含甲独有 i、乙独有 j、共有 k，合计至多 12。两稿非空时每种子每层 k + k(i+j) + ij 对，最大 52。空选择留缺口。三种子原组、删因组及各假设自身删因合计最多 348 对。",
+    "B 归档中，甲保留时长 2 格的两种席位，乙保留单席的两种时长。第 4 格 R3 使用 S3 的分歧由漏配的 0/6 校正为 6/12。公共起点 1 格 2 席须同时改动两项才翻转。跨所有起点仍可分别找到单项差异。",
+    "主项包括普通臂读数、删因是否改变该题、整体删因变化以及有可引用后效的读数。删因臂实际值单列。可比的非布尔回答按类别是否相同计一次。开放问题核对同种子两稿和删因后果，见证存在与否不推出所有开放变化均稳定。",
+    "矩形各索引依次指起点、翻转点和全部中间角。行号为零起点，以当前组 keys 的登记顺序优先，再按 17、43、107 排列。同一组的 fieldIndexes 按 fields 列表定位，跨稿 changedFieldIndexes 按两端字段地址的排序并集定位。",
+    "样本内各项的 total、tested、unknown 与状态分开，population 另列全书登记及遗漏的种子槽数。此全书分母不可在干预分组之间重复累加。未穷举、未定或暂停区域均限于实际读到的条件。预算、未执行、中断、缺口和错误不能作确定答案。",
+    "上限读取只调整评审投影。全组合边界用于估算体积，不声称所有人工选择子集都能由词法表达。测量覆盖固定公开素材的 12 个变体、72 条真实回执、48 项判据。没有同时填满每条事件、输出、元数据或全部运行时限。",
+    "load-input.json.gz 只含历史公开素材的已锁结构、末版判据、成绩与执行返回。三个整体摘要和所有轨迹摘要都回查 pre2-2 的先前登记。体积估算仅替换旧版配对字段和选择键，不重新签发成绩。"
+  ]
+}

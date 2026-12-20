@@ -1,0 +1,165 @@
+{
+  "format": "F/public-pair-load/1",
+  "runtime": "v24.14.0",
+  "source": "2b1eebfe49ca1e3b2a46eaafaf80fab9b2ec3fc5ed91668a43625df98689d3b6",
+  "sourcePack": "f40234a89cb044da343901c4b6b075478852ef5bfe0ee22c361376e776e8b9e2",
+  "mode": "read-only estimate using 72 committed public traces and 48 locked readings; no new execution or score",
+  "peak": "combinatorial pairing bound only, not a claim that arbitrary subsets are expressible proposals",
+  "limit": 25165824,
+  "originalReportBytes": 1322393,
+  "sourceSelection": {
+    "A": [
+      "v001"
+    ],
+    "B": [
+      "v009"
+    ]
+  },
+  "independent": {
+    "links": 3384,
+    "primaryChecked": 97,
+    "deletedChecked": 47,
+    "results": {
+      "primary": {
+        "stable": 83,
+        "conditional": 14
+      },
+      "deleted": {
+        "stable": 45,
+        "conditional": 2
+      }
+    },
+    "semanticReference": "archived deletion/open flags; candidate counts from archived checks",
+    "relationReference": "initial links and committed deltas on each recorded arm at each registered cut"
+  },
+  "output": {
+    "original": {
+      "registeredPairs": 42,
+      "comparisons": 42,
+      "reads": 84,
+      "pairingBytes": 154815,
+      "estimatedScoreBytes": 1349442,
+      "maxSlotBytes": 17173,
+      "maxPairBytes": 1849,
+      "totals": [
+        {
+          "total": 3,
+          "different": 3,
+          "comparable": 3,
+          "undecided": 0,
+          "byCheck": "d0879f47ce27dc2128da1b64b36e46d4cca0e27d5604a827af0cd6d4ba5a96bb"
+        },
+        {
+          "total": 3,
+          "different": 3,
+          "comparable": 3,
+          "undecided": 0,
+          "byCheck": "524c4f639fa86ab379ed057742b5dee1595223a8c4988a30a9e7764a4ad4d0f9"
+        },
+        {
+          "total": 36,
+          "different": 36,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "af6b5d451d9e5933ca982a5dace4c9fb64a18f8fec0a3ec9844f733a69ecb792"
+        }
+      ]
+    },
+    "identical": {
+      "registeredPairs": 108,
+      "comparisons": 36,
+      "reads": 72,
+      "pairingBytes": 214075,
+      "estimatedScoreBytes": 1408856,
+      "maxSlotBytes": 17173,
+      "maxPairBytes": 1168,
+      "totals": [
+        {
+          "total": 36,
+          "different": 0,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "766de744def2a4c01b3498ed01dc05d2c4cc091d4486df03eb70a5c4757fa54b"
+        },
+        {
+          "total": 36,
+          "different": 0,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "766de744def2a4c01b3498ed01dc05d2c4cc091d4486df03eb70a5c4757fa54b"
+        },
+        {
+          "total": 36,
+          "different": 36,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "af6b5d451d9e5933ca982a5dace4c9fb64a18f8fec0a3ec9844f733a69ecb792"
+        }
+      ]
+    },
+    "peak": {
+      "registeredPairs": 348,
+      "comparisons": 324,
+      "reads": 648,
+      "pairingBytes": 692772,
+      "estimatedScoreBytes": 1887497,
+      "maxSlotBytes": 17173,
+      "maxPairBytes": 1851,
+      "totals": [
+        {
+          "total": 156,
+          "different": 144,
+          "comparable": 156,
+          "undecided": 0,
+          "byCheck": "445c62b431cce6575486b75e5d3b043f4556c459a5e45efe72d81b6f59f096c8"
+        },
+        {
+          "total": 156,
+          "different": 144,
+          "comparable": 156,
+          "undecided": 0,
+          "byCheck": "52d8c77cda4223ae20b4b2c6d839c4208fcebf61ee0188b756693cb5bc63bef0"
+        },
+        {
+          "total": 36,
+          "different": 36,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "af6b5d451d9e5933ca982a5dace4c9fb64a18f8fec0a3ec9844f733a69ecb792"
+        }
+      ]
+    },
+    "swapped": {
+      "registeredPairs": 348,
+      "comparisons": 324,
+      "reads": 648,
+      "pairingBytes": 692772,
+      "estimatedScoreBytes": 1887497,
+      "maxSlotBytes": 17173,
+      "maxPairBytes": 1851,
+      "totals": [
+        {
+          "total": 156,
+          "different": 144,
+          "comparable": 156,
+          "undecided": 0,
+          "byCheck": "445c62b431cce6575486b75e5d3b043f4556c459a5e45efe72d81b6f59f096c8"
+        },
+        {
+          "total": 156,
+          "different": 144,
+          "comparable": 156,
+          "undecided": 0,
+          "byCheck": "52d8c77cda4223ae20b4b2c6d839c4208fcebf61ee0188b756693cb5bc63bef0"
+        },
+        {
+          "total": 36,
+          "different": 36,
+          "comparable": 36,
+          "undecided": 0,
+          "byCheck": "af6b5d451d9e5933ca982a5dace4c9fb64a18f8fec0a3ec9844f733a69ecb792"
+        }
+      ]
+    }
+  }
+}
