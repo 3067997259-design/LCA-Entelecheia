@@ -1,0 +1,106 @@
+✖ E1.3-4 · 撤下编号的类型、范围必须准确，不能用字符串撤回后仍留在行动记忆 (6.5856ms)
+✖ E1.3-4 · 先撤下、后推断，拒绝旧快照回投和多次复述，物理账原样 (4.3234ms)
+✖ E1.3-4 · 先推断后撤下只消去该来源及转述，亲历相互独立，重开后仍受限 (4.377ms)
+✖ E1.3-4 · 时钟和暂停不把撤下号错绑到物理序号，撤下后续无关来源不影响原判断 (7.1717ms)
+✖ E1.3-4 · 同一次相遇的延长不能变成独立经历，撤下后也不切换到同册另一笔充数 (4.2193ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 52.0496
+
+✖ failing tests:
+
+test at prototype\e13\withdrawal.test.cjs:8:1
+✖ E1.3-4 · 撤下编号的类型、范围必须准确，不能用字符串撤回后仍留在行动记忆 (6.5856ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\withdrawal.test.cjs:11:45)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: /source/,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e13\withdrawal.test.cjs:21:1
+✖ E1.3-4 · 先撤下、后推断，拒绝旧快照回投和多次复述，物理账原样 (4.3234ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'synthetic-shop-trial-encounter-1'
+  - null
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\withdrawal.test.cjs:29:7)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'synthetic-shop-trial-encounter-1',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e13\withdrawal.test.cjs:36:1
+✖ E1.3-4 · 先推断后撤下只消去该来源及转述，亲历相互独立，重开后仍受限 (4.377ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'synthetic-shop-trial-encounter-1'
+  - null
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\withdrawal.test.cjs:46:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'synthetic-shop-trial-encounter-1',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e13\withdrawal.test.cjs:61:1
+✖ E1.3-4 · 时钟和暂停不把撤下号错绑到物理序号，撤下后续无关来源不影响原判断 (7.1717ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'synthetic-shop-trial-encounter-1'
+  - null
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\withdrawal.test.cjs:74:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'synthetic-shop-trial-encounter-1',
+    expected: null,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e13\withdrawal.test.cjs:78:1
+✖ E1.3-4 · 同一次相遇的延长不能变成独立经历，撤下后也不切换到同册另一笔充数 (4.2193ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'synthetic-shop-trial-encounter-2'
+  - 'synthetic-shop-trial-encounter-1'
+                                    ^
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e13\withdrawal.test.cjs:84:5)
+      at async Test.run (node:internal/test_runner/test:1125:7)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'synthetic-shop-trial-encounter-2',
+    expected: 'synthetic-shop-trial-encounter-1',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

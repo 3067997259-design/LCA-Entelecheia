@@ -7,12 +7,13 @@
 从项目根目录执行。使用 Node 24.14.0，自带 MessageChannel 和 node:sqlite。后者会显示实验性功能提示。统一套件不读取配置、凭据或日用资料，没有网络请求。SQLite 子进程使用 `runs/people/` 下独立临时目录。
 
 ```powershell
-node --test --test-isolation=none prototype/e13/continuity.test.cjs
-node prototype/e13/people/capture-fixes.cjs --verify
+node --test --test-isolation=none prototype/e13/continuity.test.cjs prototype/e13/withdrawal.test.cjs
+node tools/check13-current.cjs
 node prototype/e13/people/verify-original.cjs
 ```
 
-- 第一条覆盖 40 项行为检查。第二条校验[修订清单](../evidence/e13-fixes/manifest.json)，重跑统一测试和 2–5 各批全部取证逻辑，逐字段核对[录制结果](../evidence/e13-fixes/results.json)。每次实测耗时 `wallMs` 不参加跨次相等判断，原始文件字节摘要仍覆盖它。没有真实供应商用量，保留 `null`。
+- 第一条含新增的 5 项撤下测试。第二条校验[修订清单](../evidence/e13-fixes/manifest.json)和[撤下修订](../evidence/e13-revocation/report.md)，重跑 2–5 各批全部取证逻辑，逐字段核对[录制结果](../evidence/e13-fixes/results.json)。每次实测耗时 `wallMs` 不参加跨次相等判断，原始文件字节摘要仍覆盖它。没有真实供应商用量，保留 `null`。
+- 前一版 `eaa16c8` 的 `capture-fixes.cjs --verify` 校验当时的源码。可在完整项目根运行 `node tools/snapshot/history.cjs --verify e13-fixed` 从旧封存件复验。
 - 第三条需要本地 Git 历史。脚本从 `cc1b96be945ad83fb380efcc8245641f00a0ebbc` 只读提取各原清单指定的 48 个文件与四份清单，另存于新建的 `runs/people/original-*`。先在副本执行原四条 `capture-N.cjs --verify`，再放入同一份 [repair-cases.cjs](../prototype/e13/people/repair-cases.cjs) 复现旧结果。原命令严格核对当时源码，在修订树上会报告摘要变化。当前树使用第二条命令。两种校验均不切分支、改索引或覆盖旧回执。
 - 相邻检查使用 `node --test --test-isolation=none prototype/e13/continuity.test.cjs prototype/e13/contract.test.cjs prototype/e13/audit.test.cjs`，本机 97 项通过。合成只读适配器另跑 `node --test --test-isolation=none prototype/e2/host/read.test.cjs`，H01、H05、送达未读及双听众检查通过。
 - 单组脱敏导出用 `node prototype/e13/people/experiment.cjs 11`。末尾可换成 00、10、01、11。离线对照台单独入口为 `node prototype/e13/desk/server.cjs`，只监听回环随机端口。旧 E1.2 模型对照台与本试验没有共享会话。原题离线 A/B 入口为 `node prototype/e13/baseline.cjs`。

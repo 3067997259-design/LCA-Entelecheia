@@ -9,23 +9,43 @@ class Conduct {
   #origin=new Map();
   #persona=freeze({name:'晴汐', preference:'倾向先自己试'});
   #events=[];
+  #excluded=new Set();
+  #withdrawn=new Set();
+  #journal=[];
   observe(day,snapshot) {
     must(Number.isSafeInteger(day) && day>=1 && day<=100,'day');
     const episode=Study.restore(snapshot);
     must(snapshot.name===this.#persona.name,'participant');
     const scope=episode.mail.scope;
     must(scope.book==='synthetic-shop' && scope.branch==='trial','scope');
-    const history=episode.audit().shop.entries;
-    const ask=history.find(r=>r.cmd.actor==='q' && r.cmd.action.op==='ask' && r.effect.reason==='asked');
-    const alternative=history.find(r=>r.cmd.actor==='q' && r.cmd.action.op==='place' && r.effect.reason==='placed');
-    if (!ask && !alternative) return null;
-    const used=ask || alternative;
+    const {shop,choices,retired}=episode.audit();
+    const history=shop.entries;
+    // A day number, a choice number and a physical journal position are
+    // different. Use the verified physical head at submission. The first
+    // qualifying act remains the encounter anchor even if its source is
+    // later withdrawn. Do not replace it with another act from this visit.
+    const anchor=choices.find(c=>c.proposal.kind==='physical' &&
+      (c.proposal.action.op==='ask' && c.effect.reason==='asked' ||
+       c.proposal.action.op==='place' && c.effect.reason==='placed'));
+    if (!anchor) return null;
+    const used=history[anchor.basis.finish[0]];
+    must(used?.cmd.actor==='q' && used.effect.reason===anchor.effect.reason,'origin');
+    const ask=used.cmd.action.op==='ask';
     // Only the causal prefix through the observed act belongs to its identity.
     // Neither a retelling nor a later choice can change its provenance.
     const origin=digest([scope,used.cmd.id,history.slice(0,used.seq)]);
+    if (this.#excluded.has(origin)) return null;
+    if (retired.includes(anchor.round)) {
+      this.#excluded.add(origin);
+      const previous=this.#origin.get(origin);
+      if(previous) this.#withdrawn.add(previous);
+      this.#journal.push(freeze({op:'observe',day,snapshot:copy(snapshot)}));
+      return null;
+    }
     if(this.#origin.has(origin)) return this.#origin.get(origin);
     const source=scope.book+'-'+scope.branch+'-encounter-'+day;
-    const entry=freeze({source,day,attempt:used.seq,mode:'own-action',instance:digest(history),
+    const entry=freeze({source,day,attempt:used.seq,mode:'own-action',
+      instance:digest(history.slice(0,used.seq+(ask && history[used.seq]?.cmd.actor==='keeper'?1:0))),
       fact:ask?'asked':'self-arranged',effect:used.effect.reason});
     const existing=this.#evidence.get(source);
     if(existing) must(same(existing,entry),'source-conflict');
@@ -33,19 +53,39 @@ class Conduct {
       this.#origin.set(origin,source);
       this.#evidence.set(source,entry);
       this.#events.push(entry);
+      this.#journal.push(freeze({op:'observe',day,snapshot:copy(snapshot)}));
     }
     return source;
   }
   retell(source) {
-    must(this.#evidence.has(source),'origin');
+    must(this.#evidence.has(source) && !this.#withdrawn.has(source),'origin');
     this.#events.push(freeze({kind:'retell',source}));
+    this.#journal.push(freeze({op:'retell',source}));
+  }
+  // Host-only archive. This intentionally includes historical sources and
+  // must never be used for a resident's current view. Resume only against
+  // the latest separately retained head, not a value supplied by data.
+  checkpoint() {
+    const data={revision:'conduct/2',journal:copy(this.#journal)};
+    return {data,head:digest(data)};
+  }
+  static restore(data,head) {
+    must(data?.revision==='conduct/2' && Array.isArray(data.journal) && digest(data)===head,'checkpoint');
+    const c=new Conduct();
+    for (const op of data.journal) {
+      if(op.op==='observe') c.observe(op.day,op.snapshot);
+      else { must(op.op==='retell','checkpoint'); c.retell(op.source); }
+    }
+    must(same(c.checkpoint().data,data),'checkpoint');
+    return c;
   }
   summary() {
-    const entries=[...this.#evidence.values()];
+    const active=e=>!this.#withdrawn.has(e.source);
+    const entries=[...this.#evidence.values()].filter(active);
     const asked=entries.filter(e=>e.fact==='asked').length;
     const counter=entries.length-asked;
     return {persona:this.#persona,independent:entries.length,asked,counter,
-      status:asked>=2?(counter?'mixed':'tentative'):'insufficient',history:copy(this.#events)};
+      status:asked>=2?(counter?'mixed':'tentative'):'insufficient',history:copy(this.#events.filter(active))};
   }
 }
 

@@ -1,0 +1,101 @@
+{
+  "runtime": "v24.14.0",
+  "hashes": {
+    "study.cjs": "94a421d4260cbf70478c206d9ab7d58ab917610ccf3f0ee3d329a50dc798f601",
+    "person.cjs": "0da8ffc9d1b08309a3e587e10f6d47ba76ce24af4955310c441f38d82fcf5b06"
+  },
+  "inputs": [
+    {
+      "id": "obj-2",
+      "retired": [
+        1
+      ],
+      "inM2": 0,
+      "recent": null,
+      "samePhysical": true,
+      "freshSource": "synthetic-shop-trial-encounter-1"
+    },
+    {
+      "id": "obj-6",
+      "retired": [
+        1
+      ],
+      "inM2": 0,
+      "recent": null,
+      "samePhysical": true,
+      "freshSource": "synthetic-shop-trial-encounter-2"
+    }
+  ],
+  "out": [
+    {
+      "id": "unwithdrawn-control",
+      "expected": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "actual": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "ok": true
+    },
+    {
+      "id": "retired-before-assessment",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "ok": false
+    },
+    {
+      "id": "reassess-after-withdrawal",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "ok": false
+    },
+    {
+      "id": "retell-after-withdrawal",
+      "expected": false,
+      "actual": true,
+      "ok": false
+    },
+    {
+      "id": "stale-old-prefix",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "ok": false
+    }
+  ]
+}

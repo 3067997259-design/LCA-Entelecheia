@@ -1,0 +1,101 @@
+{
+  "runtime": "v24.14.0",
+  "hashes": {
+    "study.cjs": "728a7e79973e53c3ab726e037b7b0abc629574d0581f8c29696e2b4a253544fc",
+    "person.cjs": "eccc9209d9944ec46ed13bd49c096ff39855831383cd89af33a2b1059dbfb005"
+  },
+  "inputs": [
+    {
+      "id": "obj-2",
+      "retired": [
+        1
+      ],
+      "inM2": 0,
+      "recent": null,
+      "samePhysical": true,
+      "freshSource": null
+    },
+    {
+      "id": "obj-6",
+      "retired": [
+        1
+      ],
+      "inM2": 0,
+      "recent": null,
+      "samePhysical": true,
+      "freshSource": null
+    }
+  ],
+  "out": [
+    {
+      "id": "unwithdrawn-control",
+      "expected": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "actual": {
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative"
+      },
+      "ok": true
+    },
+    {
+      "id": "retired-before-assessment",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "ok": true
+    },
+    {
+      "id": "reassess-after-withdrawal",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "ok": true
+    },
+    {
+      "id": "retell-after-withdrawal",
+      "expected": false,
+      "actual": false,
+      "ok": true
+    },
+    {
+      "id": "stale-old-prefix",
+      "expected": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "actual": {
+        "independent": 0,
+        "asked": 0,
+        "counter": 0,
+        "status": "insufficient"
+      },
+      "ok": true
+    }
+  ]
+}

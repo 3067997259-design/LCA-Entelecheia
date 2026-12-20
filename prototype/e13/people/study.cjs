@@ -71,7 +71,7 @@ class Study {
     this.#self = null;
   }
   retireAction(n) {
-    must(this.#choices[n-1]?.memory, 'source');
+    must(Number.isSafeInteger(n) && n>0 && this.#choices[n-1]?.memory, 'source');
     this.#retired.add(n);
   }
   // Synthetic trusted boundary. No implicit waits or changes to the last physical receipt.
