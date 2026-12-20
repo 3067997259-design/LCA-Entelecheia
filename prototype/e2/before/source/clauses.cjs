@@ -26,15 +26,20 @@ function classify(s,question){
   if(speaker||/听说|据说|转述|“|”|「|」|『|』|‘|’|"/u.test(s))return ['reported',speaker?.[1]??'unspecified']
   if(question||/是否|会不会|能否|愿不愿|是不是|吗$|怎么办|多少呢$/.test(s))return ['question']
   if(/^(?:评审|答案|参考答案|期望结果|检查名|备注|假定结果|题目|评分|标题|对话|错误消息|判据|预期|审计标记|提示)[：:为是 ]/.test(s))return ['excluded']
-  if(/假如|如果|只要|只有|若是|倘若|万一|^(?:若|除非|一旦)/.test(s))return ['condition']
-  if(/希望|期待|期盼|但愿|愿望|想让|祝愿|盼望|渴望|应该|想要|不想|打算让|请让|需要让/.test(s))return ['wish']
+  if(/假如|假使|^假定|如果|只要|只有|若是|倘若|万一|^(?:若|除非|一旦)|^(?:当|等到).+时$/.test(s))return ['condition']
+  if(/希望|期待|期盼|但愿|愿望|想让|祝愿|盼望|渴望|应该|想要|不想|打算让|请让|需要让|请.*在|应当|想在|想继续|想许可/.test(s))return ['wish']
   if(/可能|也许|或许|大概|据估计|估计|似乎|大约|不一定|疑似|据推测|不确定是否/.test(s))return ['possible']
-  if(/^(?:不许|禁止在|允许|准许|可以在|许可|可在第|不得在第)/.test(s))return ['allowed']
+  // Permission by itself is never an instruction. Unresolved prohibitions
+  // have to constrain any later concrete attempts, even across sentences.
+  if(/^(?:禁止|不许|不允许|不准|不得|无|不接受|不许可)外界干预$/.test(s))return ['known']
+  if(/禁止|不许|不得|不准|不允许|不接受|不让|严禁|不要干预|不能干预|不干预|禁止干预/.test(s))return ['restriction']
+  if(/^(?:允许|准许|可以在|许可|可在第)/.test(s))return ['allowed']
+  if(/^(?:以后|未来|明天|昨天|之后|以前|当时|最终|曾经)|(?:期间|时|以后|之后)$/.test(s))return ['out-of-time']
   if(s.startsWith('试验假设'))return ['assumption']
   if(/未明|未指定|没(?:有)?写明|尚未确定|未说明|没说明|不清楚|未知|不详|待定/.test(s))return ['unknown']
   return ['known']
 }
-function negative(s){return /不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|未许可|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
+function negative(s){return /不再|已不|不许|不得|不接受|不让|严禁|从未|不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|未许可|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
 // Split an attributive clause without losing its noun. Quoting the whole
 // construction for the item's identity preserves dependencies with modifiers.
 function business(s){

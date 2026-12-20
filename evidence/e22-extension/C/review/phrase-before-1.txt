@@ -1,0 +1,75 @@
+✖ 展开单元的显式数量、未定量和位置约束不会提前写入同名实体 (99.9148ms)
+✖ 上下文继承的负关系绑定原主体，双重否定不能产生肯定授权 (14.2757ms)
+✔ 无法识别的附属描述会暂缓相关实体，有主体的独立区不受牵连 (218.2313ms)
+✖ 主句带有条件、过去时间或假定时不擅自拆出第二个联动事实 (1.6893ms)
+✔ 同一个干预号跨确切时点、物件、主体、动作或种类冲突时，仅搁置全部可能受影响者 (123.4496ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 2
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 597.317
+
+✖ failing tests:
+
+test at prototype\e2\before\public\phrase.test.cjs:14:1
+✖ 展开单元的显式数量、未定量和位置约束不会提前写入同名实体 (99.9148ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  null !== 8
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\phrase.test.cjs:18:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: null,
+    expected: 8,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\phrase.test.cjs:27:1
+✖ 上下文继承的负关系绑定原主体，双重否定不能产生肯定授权 (14.2757ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + undefined
+  - false
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\phrase.test.cjs:30:62)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\phrase.test.cjs:44:1
+✖ 主句带有条件、过去时间或假定时不擅自拆出第二个联动事实 (1.6893ms)
+  AssertionError [ERR_ASSERTION]: s1开放的话
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\phrase.test.cjs:47:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

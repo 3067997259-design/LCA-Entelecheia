@@ -82,7 +82,10 @@ function implied(ctx,path,value,parent,why){
 function describe(ctx,row){
   const {key,id,kind}=row
   if(kind==='input'){
-    row.caps=[ctx.value(key+'/kind')]
+    // All fields in a submitted attempt must agree. Even with a known
+    // actor and item, a conflicting verb or time prevents the whole attempt.
+    for(const path of ctx.entries(key))ctx.need(row,path,'attempt')
+    row.caps=[ctx.value(key+'/kind')??'pending-attempt']
     row.identity=[key+'/id']
     row.fields=ctx.entries(key)
     return
@@ -192,10 +195,13 @@ function relationsOf(ctx){
       if(target)ctx.join(row,ctx.node('entity',target))
     }
     if(kind==='input')for(const path of ctx.entries(key)){
-      const tail=path.slice(key.length+1),value=ctx.value(path)
-      if(!value)continue
-      if(actKeys.has(tail))ctx.join(row,ctx.node('entity',value))
-      if(tail==='unit')ctx.join(row,ctx.node('cell',value))
+      const tail=path.slice(key.length+1),f=ctx.info(path)
+      // A conflict can name several possible components. Quarantine each
+      // referenced endpoint instead of silently omitting the dependency.
+      if(!actKeys.has(tail)&&tail!=='unit')continue
+      for(const id of new Set((f.support??[]).map(s=>s.value))){
+        if(typeof id==='string')ctx.join(row,ctx.node(tail==='unit'?'cell':'entity',id))
+      }
     }
   }
 }
@@ -217,7 +223,10 @@ function authority(ctx){
   for(const row of ctx.rows.values()){
     const {key,kind,id}=row
     if(kind==='input'){
-      if(ctx.value('policy/interventions')===false)ctx.report(row,key,'forbidden-intervention',['attempt'])
+      if(ctx.value('policy/interventions')===false)ctx.report(row,key,'forbidden-intervention',['attempt'],
+        {claims:ctx.info('policy/interventions').claims})
+      const denied=ctx.unknown.filter(c=>c.certainty==='restriction')
+      if(denied.length)ctx.report(row,key,'unresolved-restriction',['attempt'],{claims:denied.map(c=>c.id)})
       if(ctx.value(key+'/at')<ctx.value('time/start')||ctx.value(key+'/at')>ctx.value('time/until'))
         ctx.report(row,key+'/at','outside-period',['attempt'])
       const actor=ctx.rows.get('entity/'+ctx.value(key+'/actor'))

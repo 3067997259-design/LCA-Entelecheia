@@ -53,14 +53,14 @@ function attempt(s){
   return null
 }
 function read(q,context){
-  const s=q.quote.replace(/并不(?=注意四周$|留意周围$|开放$|通风$|在|属于)/u,'不')
+  const s=q.quote.replace(/(?:并不|已不|不再)(?=注意四周$|留意周围$|开放$|通风$|在|属于)/u,'不')
   const set=(id,entries,prefix='')=>({context:id?{id,prefix}:null,entries})
   if(q.assignments)return set(null,q.assignments)
   if(!['known','unknown','assumption'].includes(q.certainty))return set(null,[])
   let m
   if((m=/^从第(\d+)格(?:到|至)第(\d+)格$/.exec(s)))return set(null,[['time/start',+m[1]],['time/until',+m[2]]])
   if((m=/^每格(\d+)分钟$/.exec(s)))return set(null,[['time/step',+m[1]]])
-  if(s==='禁止外界干预'||s==='无外界干预')return set(null,[['policy/interventions',false]])
+  if(/^(?:禁止|不许|不允许|不准|不得|无|不接受|不许可)外界干预$/.test(s))return set(null,[['policy/interventions',false]])
   if((m=patterns(s,'对照中(?:去掉|删去)@'))&&name(m[1]))return set(null,[['control/remove',m[1]]])
   if(s.startsWith('干预')){
     const fields=attempt(s)
