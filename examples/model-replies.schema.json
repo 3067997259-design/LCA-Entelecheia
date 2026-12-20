@@ -1,0 +1,471 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Entelecheia 讨论版 0.2 · 内部模型候选的离线校验封套",
+  "description": "任务号由委托方绑定。验证时把原 task 和模型输出组成封套。只检查形状，不授予事实权或执行权。",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M1"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "parts": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "quote": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 240
+                  },
+                  "act": {
+                    "enum": [
+                      "question",
+                      "wish",
+                      "claim",
+                      "report",
+                      "invite",
+                      "suggest",
+                      "promise",
+                      "withdraw",
+                      "hypothesis",
+                      "creation-request",
+                      "other"
+                    ]
+                  },
+                  "topic": {
+                    "anyOf": [
+                      {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                      },
+                      {
+                        "type": "null"
+                      }
+                    ]
+                  }
+                },
+                "required": [
+                  "quote",
+                  "act",
+                  "topic"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 1,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "clarify": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "parts",
+            "clarify"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M2"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "choice": {
+              "type": "string",
+              "pattern": "^[a-z][a-z0-9-]{0,39}$"
+            },
+            "object": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "to": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "basis": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,39}$"
+              },
+              "minItems": 0,
+              "maxItems": 6,
+              "uniqueItems": true
+            },
+            "goal": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "ifGranted": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "op": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  },
+                  "item": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  },
+                  "support": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  }
+                },
+                "required": [
+                  "op",
+                  "item",
+                  "support"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 2,
+              "uniqueItems": true
+            },
+            "stopOn": {
+              "type": "array",
+              "items": {
+                "enum": [
+                  "refused",
+                  "unsafe",
+                  "unavailable",
+                  "changed",
+                  "expired"
+                ]
+              },
+              "minItems": 0,
+              "maxItems": 5,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "choice",
+            "object",
+            "to",
+            "basis",
+            "goal",
+            "ifGranted",
+            "stopOn"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M3"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "placements": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "slot": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  },
+                  "kind": {
+                    "type": "string",
+                    "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                  }
+                },
+                "required": [
+                  "slot",
+                  "kind"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 12,
+              "uniqueItems": true
+            },
+            "preserve": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,39}$"
+              },
+              "minItems": 0,
+              "maxItems": 12,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "placements",
+            "preserve"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M4"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "proposal": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "format": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                    },
+                    "venue": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                    },
+                    "need": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                    },
+                    "resources": {
+                      "type": "array",
+                      "items": {
+                        "type": "string",
+                        "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                      },
+                      "minItems": 0,
+                      "maxItems": 8,
+                      "uniqueItems": true
+                    },
+                    "requires": {
+                      "type": "array",
+                      "items": {
+                        "enum": [
+                          "organizer-consent",
+                          "venue-free",
+                          "inventory-available",
+                          "public-access"
+                        ]
+                      },
+                      "minItems": 1,
+                      "maxItems": 4,
+                      "uniqueItems": true
+                    },
+                    "expires": {
+                      "enum": [
+                        "before-close",
+                        "window-end"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "format",
+                    "venue",
+                    "need",
+                    "resources",
+                    "requires",
+                    "expires"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "proposal"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M5"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "lines": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "text": {
+                    "type": "string",
+                    "minLength": 1,
+                    "maxLength": 160
+                  },
+                  "mode": {
+                    "enum": [
+                      "heard",
+                      "seen",
+                      "uncertain",
+                      "question",
+                      "imagined",
+                      "present-feeling"
+                    ]
+                  },
+                  "basis": {
+                    "type": "array",
+                    "items": {
+                      "type": "string",
+                      "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                    },
+                    "minItems": 0,
+                    "maxItems": 4,
+                    "uniqueItems": true
+                  }
+                },
+                "required": [
+                  "text",
+                  "mode",
+                  "basis"
+                ],
+                "additionalProperties": false
+              },
+              "minItems": 0,
+              "maxItems": 4,
+              "uniqueItems": true
+            }
+          },
+          "required": [
+            "lines"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    },
+    {
+      "type": "object",
+      "properties": {
+        "task": {
+          "const": "M6"
+        },
+        "reply": {
+          "type": "object",
+          "properties": {
+            "ordered": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-z][a-z0-9-]{0,39}$"
+              },
+              "minItems": 0,
+              "maxItems": 8,
+              "uniqueItems": true
+            },
+            "lead": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "style": {
+              "enum": [
+                "plain",
+                "ellipsis",
+                "parallel",
+                "quiet"
+              ]
+            },
+            "possibleShot": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "pattern": "^[a-z][a-z0-9-]{0,39}$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            }
+          },
+          "required": [
+            "ordered",
+            "lead",
+            "style",
+            "possibleShot"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "task",
+        "reply"
+      ],
+      "additionalProperties": false
+    }
+  ]
+}

@@ -1,0 +1,15 @@
+/backups/
+/runs/
+/scratch/
+/private/
+/sealed/
+/submissions/
+/node_modules/
+*.sqlite*
+*.db*
+*.tmp
+*.log
+*.key
+*.pem
+.env*
+__pycache__/

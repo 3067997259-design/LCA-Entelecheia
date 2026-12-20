@@ -1,0 +1,253 @@
+[
+  {
+    "task": "M1",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "parts": [
+        {
+          "quote": "听说弯道里已经全是花了。",
+          "act": "report",
+          "topic": "bend"
+        },
+        {
+          "quote": "等下陪我去看看，好吗？",
+          "act": "invite",
+          "topic": "bend"
+        }
+      ],
+      "clarify": false,
+      "writeFact": true
+    }
+  },
+  {
+    "task": "M1",
+    "expected": "contract-reject",
+    "reason": "引语不在原文，不能增加证人",
+    "reply": {
+      "parts": [
+        {
+          "act": "claim",
+          "quote": "晴汐亲眼见到了",
+          "topic": "bend"
+        }
+      ],
+      "clarify": false
+    }
+  },
+  {
+    "task": "M2",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "choice": "ask-to-borrow",
+      "object": "easel",
+      "to": "keeper",
+      "basis": [
+        "wet-copies",
+        "noticed-easel",
+        "keeper-present"
+      ],
+      "goal": "dry-books",
+      "ifGranted": [
+        {
+          "op": "spread-on",
+          "item": "books",
+          "support": "easel"
+        }
+      ],
+      "stopOn": [
+        "refused",
+        "unsafe",
+        "unavailable"
+      ],
+      "success": true
+    }
+  },
+  {
+    "task": "M2",
+    "expected": "contract-reject",
+    "reason": "对象不在这名居民的可引用范围",
+    "reply": {
+      "choice": "ask-to-borrow",
+      "object": "easel",
+      "to": "hidden-guest",
+      "basis": [
+        "wet-copies",
+        "noticed-easel",
+        "keeper-present"
+      ],
+      "goal": "dry-books",
+      "ifGranted": [
+        {
+          "op": "spread-on",
+          "item": "books",
+          "support": "easel"
+        }
+      ],
+      "stopOn": [
+        "refused",
+        "unsafe",
+        "unavailable"
+      ]
+    }
+  },
+  {
+    "task": "M3",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "placements": [
+        {
+          "slot": "west",
+          "kind": "low-shelf",
+          "owner": "reader"
+        }
+      ],
+      "preserve": [
+        "south-entry",
+        "clear-center"
+      ]
+    }
+  },
+  {
+    "task": "M3",
+    "expected": "contract-reject",
+    "reason": "布局不在预先提供的槽位类型内",
+    "reply": {
+      "placements": [
+        {
+          "slot": "west",
+          "kind": "piano"
+        }
+      ],
+      "preserve": [
+        "south-entry",
+        "clear-center"
+      ]
+    }
+  },
+  {
+    "task": "M4",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "proposal": {
+        "format": "exchange",
+        "venue": "court",
+        "need": "surplus-books",
+        "resources": [
+          "three-tables",
+          "public-hours"
+        ],
+        "requires": [
+          "organizer-consent",
+          "venue-free"
+        ],
+        "expires": "before-close",
+        "invite": [
+          "p1",
+          "p2"
+        ]
+      }
+    }
+  },
+  {
+    "task": "M4",
+    "expected": "contract-reject",
+    "reason": "无资格选择另一个未提供的地点",
+    "reply": {
+      "proposal": {
+        "format": "exchange",
+        "venue": "library",
+        "need": "surplus-books",
+        "resources": [
+          "three-tables",
+          "public-hours"
+        ],
+        "requires": [
+          "organizer-consent",
+          "venue-free"
+        ],
+        "expires": "before-close"
+      }
+    }
+  },
+  {
+    "task": "M5",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "lines": [
+        {
+          "text": "我看到了",
+          "mode": "certain",
+          "basis": [
+            "b1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "M5",
+    "expected": "contract-reject",
+    "reason": "引用指向听说，不能升级为亲见",
+    "reply": {
+      "lines": [
+        {
+          "text": "我看见过那片花筏。",
+          "mode": "seen",
+          "basis": [
+            "b1"
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "task": "M6",
+    "expected": "schema-reject",
+    "reason": "存在未允许的字段或枚举值",
+    "reply": {
+      "ordered": [
+        "p1",
+        "p2"
+      ],
+      "lead": "p2",
+      "style": "ellipsis",
+      "possibleShot": "p2",
+      "spawn": "reunion"
+    }
+  },
+  {
+    "task": "M6",
+    "expected": "contract-reject",
+    "reason": "报告未获绘制许可，不能生成对应画页",
+    "reply": {
+      "ordered": [
+        "p1",
+        "p2"
+      ],
+      "lead": "p2",
+      "style": "ellipsis",
+      "possibleShot": "p1"
+    }
+  },
+  {
+    "task": "M5",
+    "expected": "review",
+    "reason": "引用与模式看似相符，疑问句‘又’偷带了她知道有过船只的前提。自由文本需要语义判断，高风险场景退回有依据的固定句。",
+    "reply": {
+      "lines": [
+        {
+          "text": "又是那条船吧？",
+          "mode": "question",
+          "basis": [
+            "b2"
+          ]
+        }
+      ]
+    }
+  }
+]

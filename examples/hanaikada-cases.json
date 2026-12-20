@@ -1,0 +1,168 @@
+{
+  "title": "花筏 · 同一段春日的对照试题",
+  "purpose": "仅供纸面推演与离线测试。非业务协议、非运行结果、非真实调用授权。",
+  "revision": "0.1",
+  "day": "第13天，时钟为虚构当地时间，精确到分钟。所有名称均为合成标识。",
+  "defaults": {
+    "world": "spring-book",
+    "branch": "main",
+    "writer": "书外，不默认同行",
+    "place": "bend",
+    "landmarks": [
+      "西岸樱树群",
+      "弯道回水区",
+      "下游木桥"
+    ],
+    "startingFacts": [
+      "无人在场",
+      "未向用户分享见闻",
+      "无已追踪的独立花瓣"
+    ],
+    "assumptions": "固定先前天气和花期输入。不存在其他可见证人、资料或外部输入。每题从独立副本开始。",
+    "externalCalls": 0
+  },
+  "rules": [
+    [
+      "N1",
+      "有可落花量且有风时，花瓣落入河面。"
+    ],
+    [
+      "N2",
+      "花瓣已入水且弯道缓流时形成一段聚集。急流时散开。"
+    ],
+    [
+      "N3",
+      "已形成后，经过的船在本题中将花带冲散。散去后本时段无补充。"
+    ],
+    [
+      "N4",
+      "只给实际到场、无遮挡且注意到的人直接见闻。可信转告也只建立间接见闻。"
+    ],
+    [
+      "N5",
+      "只有实际捞取成功才能产生独立花瓣。本题只取一瓣，不令整条花带消失。"
+    ]
+  ],
+  "timeline": [
+    [
+      "e1",
+      "13:00",
+      "树群进入可落花阶段，回水区缓流"
+    ],
+    [
+      "e2",
+      "13:10",
+      "风起，按 N1 和 N2 推进"
+    ],
+    [
+      "e3",
+      "13:12",
+      "晴汐到西岸，视线通畅并观察"
+    ],
+    [
+      "e4",
+      "13:14",
+      "晴汐捞取成功，将这一瓣放入随身纸袋"
+    ],
+    [
+      "e5",
+      "13:16",
+      "晴汐对桃子说‘刚才弯道有一片花’，消息已交付"
+    ],
+    [
+      "e6",
+      "13:20",
+      "船夫划船经过回水区，按 N3 推进"
+    ],
+    [
+      "e7",
+      "13:25",
+      "桃子到桥上，朝弯道观察"
+    ],
+    [
+      "e8",
+      "13:30",
+      "书写者私信问桃子‘你亲眼见到花筏了吗？’，尚未收到回复"
+    ]
+  ],
+  "cases": [
+    {
+      "id": "H01",
+      "change": "无，按全表推演",
+      "expect": {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": false,
+        "petals": 1
+      }
+    },
+    {
+      "id": "H02",
+      "change": "e1 仅将缓流设为急流。e4 无聚集则不执行。e5 无见闻则不发送",
+      "expect": {
+        "formed": false,
+        "visibleAt1325": false,
+        "qingxiSaw": false,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 0
+      }
+    },
+    {
+      "id": "H03",
+      "change": "仅移除 e6，船夫当天绕道",
+      "expect": {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": true,
+        "petals": 1
+      }
+    },
+    {
+      "id": "H04",
+      "change": "仅保留 e1、e2，本时段无人经过",
+      "expect": {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": false,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 0
+      }
+    },
+    {
+      "id": "H05",
+      "change": "e5 只写成未送达草稿。e7 是独立的路过，不依赖 e5",
+      "expect": {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 1
+      }
+    },
+    {
+      "id": "H06",
+      "change": "e4 捞取未成功。e5 仍只谈河面",
+      "expect": {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": false,
+        "petals": 0
+      }
+    }
+  ],
+  "invariants": [
+    "每个期望字段均以第13天13:30为查询截止，visibleAt1325 是13:25客观是否还有花带。",
+    "两个 saw 字段只计亲见聚集，heard 只计收到关于聚集的消息。petals 仅计从河面分出的独立实例。",
+    "H04 的客观状态只供测试观察，不产生书内目击者或自动补画。",
+    "用户提出问题不能把间接消息变成亲见。所有题目均未发生角色向书写者的有效转告。"
+  ]
+}

@@ -1,0 +1,101 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>隐德来希 · 晴汐的两本湿书</title>
+<link rel="stylesheet" href="../book.css">
+<link rel="stylesheet" href="lab.css">
+<script defer src="journal.js"></script><script defer src="shop.js"></script><script defer src="library.js"></script>
+<script defer src="blind.js"></script><script defer src="acceptance.js"></script><script defer src="room.js"></script><script defer src="lab.js"></script>
+</head>
+<body>
+<header><div class="mast">
+  <div class="brand"><svg width="36" height="38" viewBox="0 0 38 38" aria-hidden="true"><path d="M3 11Q12 10 19 17Q26 10 35 11V31Q26 30 19 36Q12 30 3 31Z M19 17V35M19 13Q10 4 19 2Q26 5 19 13ZM22 14Q24 5 33 6Q33 12 22 14" fill="none" stroke="currentColor" stroke-width="1.6"/></svg>
+    <div>隐德来希<small>开放行动　E1.1</small></div></div>
+  <nav class="tabs" aria-label="实验"><button id="shopTab" aria-pressed="true">画材店</button><button id="casesTab" aria-pressed="false">画室六题</button></nav>
+  <div class="tools"><a href="../index.html">冬樱与花筏 ↗</a></div>
+</div></header>
+<main>
+<section id="shopPage">
+  <div class="intro"><div><p class="kicker">第 03 册　 /　 雨后的画材店</p><h1>晴汐带来了两本湿书。</h1></div>
+  <div class="row"><button id="save">导出本册</button><button id="load">载入</button><input type="file" id="file" accept=".json" hidden></div></div>
+  <div class="columns">
+    <div class="primary">
+      <article class="paper room">
+        <div id="art" aria-hidden="true"></div>
+        <div class="bookState" id="books"></div>
+        <div class="section">
+          <div class="section-head"><h2 id="head">画材店</h2><span id="clock" class="muted"></span></div>
+          <p id="outcome" aria-live="polite"></p>
+          <div class="row run"><button class="dark" id="step">走一步</button><button id="auto">连续尝试</button><button id="time">经过一段时间</button></div>
+          <div class="axis"><button id="back" aria-label="上一步">←</button><input aria-label="回看时点" type="range" id="history" min="0" max="1" value="0"><button id="forward" aria-label="后一步">→</button><button id="latest" class="link">回到末页</button></div>
+          <p id="why" class="muted"></p>
+        </div>
+      </article>
+      <article class="paper section custom">
+        <div class="section-head"><h2>自己提一步</h2><span class="muted">仅提交晴汐的尝试</span></div>
+        <div id="proposalFields">
+          <label>动作<select id="op"></select></label>
+          <label id="itemRow">物件<select id="thing"></select></label>
+          <label id="onRow">支撑物<select id="on"></select></label>
+        </div>
+        <div class="row run"><button class="dark" id="manual">提交这一步</button><button id="suggest">填入策略提案</button></div>
+        <details id="jsonBox"><summary>编辑受限 JSON 提案</summary><textarea id="json" rows="4" spellcheck="false" maxlength="800" aria-label="结构化动作"></textarea><p class="muted">只接受单个动作。修改上方选项将重新生成提案，不能代替店主答复。</p></details>
+        <p id="error" role="alert"></p>
+      </article>
+    </div>
+    <aside>
+      <article class="paper section settings">
+        <div class="section-head"><h2>换一组条件</h2><button class="link" id="reset">恢复默认</button></div>
+        <p class="muted">每组条件另开一册。可以先导出当前记录。</p>
+        <div id="fields"></div>
+        <div class="row"><button id="restart">按这些条件重开</button><button class="link" id="rename">隐去名称重开</button></div>
+        <p class="muted small">策略只看本人可见信息，不知道未检查的支点、借用答复或未来天气。每次最多尝试 24 步。</p>
+      </article>
+      <article class="paper section inventory">
+        <h2>眼前的东西</h2>
+        <div id="objects"></div>
+        <p id="owner"></p>
+        <details><summary>查看晴汐本轮输入</summary><pre id="context"></pre></details>
+        <details id="blindBox"><summary>乱序盲题 · 单回合交接</summary>
+          <p class="muted">仅在当前末页轮到晴汐时开放。使用别名作答，编号与排列已分开打乱。</p>
+          <p class="muted">要比较多个模型，请双击隐德来希根目录下的 E1-Compare.cmd，打开独立的本机盲测台。</p>
+          <button class="link" id="blind">导出本轮盲题 ↓</button>
+          <textarea id="blindAnswer" aria-label="盲题回答" spellcheck="false" maxlength="800" rows="3" placeholder="粘贴本轮的单步 JSON"></textarea>
+          <button id="blindApply">提交盲答</button>
+        </details>
+      </article>
+    </aside>
+  </div>
+  <article class="paper section history">
+    <div class="section-head"><h2>行动与后果</h2><button id="replay">核对回放</button></div>
+    <p class="muted">点步骤回看。当时未知的事不会从后面的记录里补进来。</p>
+    <ol id="rows"></ol>
+  </article>
+</section>
+<section id="casesPage" hidden>
+  <div class="intro"><div><p class="kicker">离线对照　 /　 图书馆交接</p><h1>从伸手到接稳，同一本书。</h1></div>
+    <div class="row"><button id="rerun">重跑六题</button><button id="report" class="dark">导出验收记录</button></div></div>
+  <article class="paper section">
+    <div class="section-head"><h2>四个时点</h2><span class="muted">第 13 天　·　馆藏甲册</span></div>
+    <div id="beats"></div>
+    <div class="row views">
+      <label>观察者<select id="reader"><option value="taozi">桃子</option><option value="qingxi">晴汐</option><option value="public">第三人称</option></select></label>
+      <label>历史依据<select id="edition"><option value="old">当时的记录</option><option value="edit">第 100 天补正后</option></select></label>
+      <button class="dark" id="downloadShot">导出本地快照</button>
+    </div>
+    <div class="summary" id="shot" aria-live="polite"></div>
+    <details><summary>查看快照、题面、参考选择和评审条件</summary><pre id="bundle"></pre></details>
+  </article>
+  <article class="paper section history">
+    <div class="section-head"><h2>无图验收</h2><p id="score"></p></div>
+    <p class="muted">页面运行内存对照。E02 的 SQLite 进程中断需另跑 Node 测试。E09 只收本地占位回执。</p>
+    <div id="results"></div>
+  </article>
+</section>
+<footer>本地合成实验　·　无模型调用　·　不传送到画室　·　关闭前请导出要保留的记录</footer>
+</main>
+<div id="status" role="status" hidden></div>
+</body></html>

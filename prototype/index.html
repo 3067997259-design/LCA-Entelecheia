@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; img-src 'self' data:; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>隐德来希 · 书页实验台</title>
+<link rel="stylesheet" href="book.css">
+<script defer src="engine.js"></script>
+<script defer src="scene.js"></script>
+<script defer src="workbench.js"></script>
+</head>
+<body>
+<header>
+  <div class="mast">
+    <div class="brand"><svg width="35" height="35" viewBox="0 0 40 40" aria-hidden="true"><path d="M4 12Q13 10 20 17Q27 10 36 12V32Q27 30 20 36Q12 30 4 32ZM20 17V36M19 14Q12 4 22 3Q27 7 19 14ZM23 14Q27 5 34 6Q34 12 23 14" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.8"/></svg><div>隐德来希<small>书页实验台　E0.1</small></div></div>
+    <nav class="tabs" aria-label="实验场景">
+      <button id="winter" aria-pressed="true">冬樱</button><button id="spring" aria-pressed="false">花筏</button>
+    </nav>
+    <div class="tools"><button id="save">导出记录</button><button id="open">载入</button><input type="file" id="file" accept=".json" hidden></div>
+  </div>
+</header>
+<main>
+  <div class="intro"><div><p id="kicker" class="kicker"></p><h1 id="title"></h1></div><p class="note">本地合成书　·　固定候选　·　零外部调用</p></div>
+  <div class="columns">
+    <section class="primary">
+      <article class="paper scene">
+        <div class="landscape"><div id="panorama"></div><div class="caption"><p id="when"></p><h2 id="headline"></h2></div></div>
+        <div id="stats"></div>
+        <div class="space">
+          <div id="timeline" role="group" aria-label="选择时点"></div>
+          <div class="row scrub"><button id="prev">← 上一步</button><button id="next" class="dark">下一步 →</button><button id="jump">到次日</button><button id="later">到百日</button></div>
+          <div id="now" class="now" aria-live="polite"></div>
+        </div>
+      </article>
+      <article class="paper section">
+        <div class="section-head"><h2>谁能这样说？</h2><div class="tabs" role="group" aria-label="角色视角"><button id="t">桃子</button><button id="q">晴汐</button></div></div>
+        <p class="muted">只给本人已获得的依据。上方全景和实验员的账本不会传入。</p>
+        <div id="evidence"></div>
+        <div class="checkline"><label>模拟模型候选<select id="claim"></select></label><button class="dark" id="check">检查权限</button></div>
+        <div id="verdict" role="status"></div>
+        <details><summary>查看该角色实际输入</summary><pre id="payload"></pre></details>
+      </article>
+    </section>
+    <aside>
+      <article class="paper section settings">
+        <div class="section-head"><h2>改变一个前因</h2><button id="reset" class="link">还原起点</button></div>
+        <p class="muted" id="hint"></p>
+        <label id="presetRow" hidden>验收题面<select id="preset"></select></label>
+        <div id="fields"></div>
+        <label class="letter">写给桃子的私信<input id="letter" maxlength="160" autocomplete="off" placeholder="留空可不发送普通私信"></label>
+        <div class="letter-actions"><span>文字不决定事实</span><button id="apply">应用私信</button></div>
+        <p class="muted fine">更改后另起一条试验历史，按相同时点重算。导出包含已应用的私信，请只用合成内容。</p>
+      </article>
+      <article class="paper section comparison">
+        <h2>只改一项，会怎样？</h2>
+        <label class="muted">固定其他条件，对照至到访时刻<select id="compare"></select></label>
+        <div id="diff"></div>
+      </article>
+    </aside>
+  </div>
+  <article class="paper section history">
+    <div class="section-head"><h2>已发生的事</h2><div class="row"><button id="release">回收视图</button><button id="verify">核对重放</button></div></div>
+    <p id="cache" class="muted"></p>
+    <ol id="log"></ol>
+    <p class="muted">时间轴往前翻只读旧页。回收只清临时视图，账本保留，重新打开旧页会重建视图。</p>
+  </article>
+  <footer><a href="e1/index.html">进入 E1 画材店</a>　·　隐德来希　/　E0　　花量、温度作用和百日终态均为实验假设。页面不保存到日用档，关闭前可导出记录。</footer>
+</main>
+<div id="status" role="status" hidden></div>
+</body>
+</html>

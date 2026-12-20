@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>E1.2 · 晴汐的两本湿书</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../book.css">
+<link rel="stylesheet" href="bench.css">
+<script defer src="room.js"></script>
+<script defer src="bench.js"></script>
+</head>
+<body>
+<header><div class="mast">
+  <div class="brand"><svg viewBox="0 0 40 40" width="38" height="38" aria-hidden="true" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"><path d="M3 11Q12 10 19 17Q26 10 35 11V31Q26 30 19 36Q12 30 3 31Z M19 17V35M19 13Q10 4 19 2Q26 5 19 13ZM22 14Q24 5 33 6Q33 12 22 14"/></svg><div>隐德来希<small>ENTELÉCHEIA　 /　 E1.2</small></div></div>
+  <div class="tools"><span id="linkLight">正在连接本机</span><button id="export" disabled>导出对照记录 ↓</button></div>
+</div></header>
+<main>
+  <div class="intro">
+    <div><p class="kicker">画材店　 /　 行动记忆对照</p><h1>晴汐的两本湿书</h1></div>
+    <p class="note" id="counter">本页尚未发起模型请求</p>
+  </div>
+  <div class="desk">
+    <section class="paper live">
+      <div id="room" aria-hidden="true"></div>
+      <div class="facts" id="facts"></div>
+      <div class="pad">
+        <div class="section-head context"><b id="groupTitle">同一题面 · 两种记忆条件</b><span id="basisLabel">原始题面</span></div>
+        <div class="arms" id="arms" aria-label="选择要观察的组"></div>
+        <div id="contrast" class="tiny"></div>
+        <div class="section-head"><h2 id="focus">同一本书，从头翻起</h2><small id="meter"></small></div>
+        <p id="summary" aria-live="polite">每个模型从同一刻开始，物件使用相同的匿名编号。每轮只看晴汐当下能知道的事。</p>
+        <div class="row actions" id="play" hidden>
+          <button id="one">走一步</button><button class="dark" id="go">连续运行</button>
+          <button id="pause" hidden>本步后暂停</button><button id="abort" hidden>中止等待</button>
+          <button class="link danger" id="finish">结束本局</button>
+        </div>
+        <div id="notice" role="alert" hidden></div>
+        <details id="recollection" hidden><summary id="memoryLabel">晴汐记得的行动</summary><ol id="memo"></ol></details>
+        <details id="peek"><summary>查看本轮模型题面</summary><pre id="question"></pre></details>
+      </div>
+    </section>
+    <section class="paper pad panel">
+      <div class="section-head"><h2>安排实验</h2><button class="link" id="demo" disabled>加入离线策略 ＋</button></div>
+      <fieldset id="setup" disabled>
+        <div class="pair configure">
+          <label>题面<select id="basis"><option value="original">原始题面</option><option value="physical">物理修订版</option></select></label>
+          <label>建立局次<select id="planArms"><option value="pair">A + B 成对</option><option value="A">仅 A 即时</option><option value="B">仅 B 记忆</option></select></label>
+        </div>
+        <p class="tiny" id="basisHint"></p>
+        <div class="presets"><button id="astra" type="button">Astra 6.3</button><button id="carbon" type="button">Carbon</button><button id="neon" type="button">Neon</button></div>
+        <p class="tiny">点预设填入官方配置并清空待填密钥。均为低推理，Astra 每轮 4,096，Gemini 每轮 16,384 tokens。</p>
+        <label>接口格式<select id="mode">
+          <option value="chat">兼容 · Chat Completions</option>
+          <option value="chat-completion">Chat · max_completion_tokens</option>
+          <option value="responses" selected>OpenAI · Responses</option>
+          <option value="gemini">Gemini · generateContent</option>
+          <option value="messages">Anthropic · Messages</option>
+        </select></label>
+        <label>端点 URL<input id="url" type="url" spellcheck="false" autocomplete="off" maxlength="480" placeholder="https://…/v1"></label>
+        <div class="tiny" id="hint">可填 API 基址或完整请求路径</div>
+        <label>模型 ID<input id="model" spellcheck="false" autocomplete="off" maxlength="128" placeholder="填写服务商提供的模型名"></label>
+        <label>API Key<input id="key" type="password" autocomplete="new-password" spellcheck="false" maxlength="2048" placeholder="仅当前页面使用，本机服务可留空"></label>
+        <div class="pair">
+          <label>每局请求上限<input id="cap" type="number" min="1" max="32" value="24"></label>
+          <label>单轮生成上限<input id="tokens" type="number" min="64" max="32768" value="1024"></label>
+        </div>
+        <div class="pair"><label>单轮超时（秒）<input id="seconds" type="number" min="10" max="600" value="240"></label>
+        <label id="effortField">推理强度<select id="effort"><option value="default">服务默认</option><option value="low">低 · low</option><option value="medium">中 · medium</option><option value="high">高 · high</option></select></label></div>
+        <p class="tiny" id="warning">生成上限可能被推理消耗。只选该模型支持的推理强度。</p>
+        <button class="dark" id="add">建立 A / B 对照</button>
+      </fieldset>
+      <p class="tiny">建立时不发请求。每局单独确认，失败即停，不自动切换。</p>
+    </section>
+  </div>
+  <section class="paper pad block">
+    <div class="section-head"><h2>各自的选择</h2><button id="clear" class="link danger" disabled>清空本页</button></div>
+    <p class="tiny">点局次切换。相同动作因同一原因再次受阻计一次重复。用量按上游回报，缺报单列。</p>
+    <div class="scroll"><table><thead><tr><th>模型 / 局次</th><th>状态</th><th>干书</th><th>重复受阻</th><th>未还</th><th>店主工作</th><th>轮次</th><th>请求</th><th>总 token</th><th>推理</th><th>耗时</th></tr></thead><tbody id="grid"></tbody></table></div>
+    <p id="empty">可先加入离线策略，分别运行 A、B。两局都不消耗额度。</p>
+  </section>
+  <section class="paper pad block" id="ledger" hidden>
+    <div class="section-head"><h2>逐轮回看</h2><small id="which"></small></div>
+    <p class="tiny">展开一轮可查看当时的完整题面、受限动作和裁定。店主独立答复，无需额外请求。</p>
+    <div id="rows"></div>
+  </section>
+  <footer>合成书页　·　不接入画室和日用档　·　刷新会清除本页，离开前请导出</footer>
+</main>
+<dialog id="confirm">
+  <h2>确认本次运行</h2><p id="target"></p><p id="quota"></p>
+  <p class="tiny">仅发送合成盲题。上游可能计费，请确认端点可信。输出上限不含输入和其他可能的计费项。中止等待无法撤回已发出的请求。</p>
+  <div class="row"><button id="dismiss" autofocus>取消</button><button class="dark" id="approve">确认发送</button></div>
+</dialog>
+</body>
+</html>

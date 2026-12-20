@@ -1,0 +1,231 @@
+{
+  "M1": {
+    "input": {
+      "speaker": "s1",
+      "recipient": "r1",
+      "text": "听说弯道里已经全是花了。等下陪我去看看，好吗？",
+      "scope": "private_delivered",
+      "references": [
+        "bend"
+      ]
+    },
+    "output": {
+      "parts": [
+        {
+          "quote": "听说弯道里已经全是花了。",
+          "act": "report",
+          "topic": "bend"
+        },
+        {
+          "quote": "等下陪我去看看，好吗？",
+          "act": "invite",
+          "topic": "bend"
+        }
+      ],
+      "clarify": false
+    }
+  },
+  "M2": {
+    "input": {
+      "goals": [
+        "dry-books"
+      ],
+      "known": [
+        "wet-copies",
+        "noticed-easel",
+        "keeper-present"
+      ],
+      "options": [
+        "keep-plan",
+        "ask-to-borrow",
+        "look-for-airflow",
+        "wait"
+      ],
+      "objects": [
+        "easel",
+        "books"
+      ],
+      "people": [
+        "keeper"
+      ],
+      "affordances": [
+        "spread-on",
+        "prop-open"
+      ],
+      "maxSteps": 3
+    },
+    "output": {
+      "choice": "ask-to-borrow",
+      "object": "easel",
+      "to": "keeper",
+      "basis": [
+        "wet-copies",
+        "noticed-easel",
+        "keeper-present"
+      ],
+      "goal": "dry-books",
+      "ifGranted": [
+        {
+          "op": "spread-on",
+          "item": "books",
+          "support": "easel"
+        }
+      ],
+      "stopOn": [
+        "refused",
+        "unsafe",
+        "unavailable"
+      ]
+    }
+  },
+  "M3": {
+    "input": {
+      "unit": "room",
+      "sizeClass": "small",
+      "required": [
+        "south-entry",
+        "clear-center"
+      ],
+      "slots": [
+        {
+          "slot": "west",
+          "allowed": [
+            "low-shelf",
+            "bench",
+            "clear"
+          ]
+        },
+        {
+          "slot": "north",
+          "allowed": [
+            "box-stack",
+            "clear"
+          ]
+        }
+      ],
+      "maxOccupied": 2
+    },
+    "output": {
+      "placements": [
+        {
+          "slot": "west",
+          "kind": "low-shelf"
+        },
+        {
+          "slot": "north",
+          "kind": "box-stack"
+        }
+      ],
+      "preserve": [
+        "south-entry",
+        "clear-center"
+      ]
+    }
+  },
+  "M4": {
+    "input": {
+      "window": "w1",
+      "publicNeeds": [
+        "surplus-books"
+      ],
+      "venues": [
+        "court"
+      ],
+      "resources": [
+        "three-tables",
+        "public-hours"
+      ],
+      "formats": [
+        "exchange",
+        "display"
+      ],
+      "restrictions": [
+        "no-fee",
+        "before-close"
+      ]
+    },
+    "output": {
+      "proposal": {
+        "format": "exchange",
+        "venue": "court",
+        "need": "surplus-books",
+        "resources": [
+          "three-tables",
+          "public-hours"
+        ],
+        "requires": [
+          "organizer-consent",
+          "venue-free"
+        ],
+        "expires": "before-close"
+      }
+    }
+  },
+  "M5": {
+    "input": {
+      "question": "你亲眼见到花筏了吗？",
+      "facts": [
+        {
+          "ref": "b1",
+          "mode": "heard",
+          "detail": "晴汐告诉我，刚才弯道有一片花。"
+        },
+        {
+          "ref": "b2",
+          "mode": "seen",
+          "detail": "我走到桥上时，只见到散开的花瓣。"
+        }
+      ],
+      "speech": "answer-only",
+      "tone": "熟人间的简短私信"
+    },
+    "output": {
+      "lines": [
+        {
+          "text": "晴汐说，刚才弯道有一片花呢。",
+          "mode": "heard",
+          "basis": [
+            "b1"
+          ]
+        },
+        {
+          "text": "我到桥上时，只看见散开的花瓣了。",
+          "mode": "seen",
+          "basis": [
+            "b2"
+          ]
+        }
+      ]
+    }
+  },
+  "M6": {
+    "input": {
+      "form": "chapter",
+      "segments": [
+        {
+          "ref": "p1",
+          "kind": "report",
+          "content": "晴汐发来弯道有花的消息。",
+          "drawable": false
+        },
+        {
+          "ref": "p2",
+          "kind": "view",
+          "content": "桃子来到桥上，水面只剩散花。",
+          "drawable": true
+        }
+      ],
+      "focus": "当日的河岸",
+      "limit": 2
+    },
+    "output": {
+      "ordered": [
+        "p1",
+        "p2"
+      ],
+      "lead": "p2",
+      "style": "ellipsis",
+      "possibleShot": "p2"
+    }
+  }
+}

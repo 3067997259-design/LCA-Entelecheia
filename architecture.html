@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; base-uri 'none'; form-action 'none'">
+<title>隐德来希 · 权责与信息流</title>
+<style>
+:root{--ink:#263b36;--paper:#f8f6ef;--green:#155947;--rule:#d5d9cc;--red:#8a3c29;--quiet:#53665f;--rose:#fbefe7}
+*{box-sizing:border-box}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.7 "Microsoft YaHei","PingFang SC",sans-serif}
+main{max-width:1400px;width:93%;margin:26px auto 54px}header{border-top:3px solid var(--green);padding:18px 0;display:flex;justify-content:space-between;align-items:end;gap:20px}header p,p{margin:4px 0}
+h1,h2,h3{margin:0;line-height:1.45}h1{font:700 clamp(27px,3vw,40px)/1.5 "Noto Serif SC","Songti SC",serif}h2{font-size:21px}h3{font-size:15px}
+small,.muted{color:var(--quiet);font-size:13px}.caps{font:600 12px/1.4 Consolas,monospace;letter-spacing:.16em;color:var(--green)}
+button{appearance:none;font:inherit;border:1px solid var(--rule);padding:6px 12px;color:inherit;background:#fffef9;cursor:pointer;border-radius:8px;line-height:1.6}button:hover{border-color:var(--green);background:#edf4ed}
+button[aria-pressed=true]{background:var(--green);color:white;border-color:var(--green)}button:focus-visible,a:focus-visible{outline:3px solid #d3994c;outline-offset:3px}
+a{color:var(--green);text-underline-offset:4px}nav{display:flex;gap:12px;flex-wrap:wrap;align-items:center;font-size:14px}
+#filters,#steps{display:flex;gap:7px;flex-wrap:wrap}#filters{padding-bottom:14px}
+#steps button{font-size:14px}#steps button strong,.pill{font-family:Consolas,monospace;margin-right:5px}
+#intro{margin-bottom:10px}#trace{padding:17px 19px;background:#ecefe5;border-radius:12px}
+#hint{border-left:3px solid var(--green);padding-left:12px;margin-top:14px}
+#matrix{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+#matrix>div{display:grid;gap:6px;align-content:start}#matrix button{text-align:left;font-size:14px;display:flex;align-items:center}
+#matrix button b{display:inline-block;font:700 16px/1 Consolas,monospace;width:24px;flex-shrink:0}
+#matrix small{font-weight:600;margin-left:3px}
+#focus{display:grid;grid-template-columns:1fr 1.24fr 1fr;gap:20px;align-items:start;margin-top:24px;border-top:1px solid var(--rule);padding-top:20px}
+#focus>*{min-width:0}.title{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+#card{background:#fffef9;border:1px solid var(--rule);border-radius:14px;overflow:hidden;box-shadow:0 6px 18px #21352609}
+#card .hero{padding:20px;background:var(--green);color:white}#card .hero p{color:#dbefe9;font-size:13px}
+#card .row{margin:0 18px;padding:14px 1px;border-bottom:1px solid var(--rule)}
+#card .row:last-child{border:0}.row:last-child p{color:var(--quiet)}
+#card .limit{background:var(--rose);color:var(--red);padding:14px 18px;border:0;margin:0}.hero .pill{margin-right:14px}
+.route{display:block;width:100%;margin:0 0 9px;text-align:left;padding:12px 14px}.route strong{font-size:14px}
+.route span{display:block;font-size:13px;margin-top:4px;color:var(--quiet)}.route .pill{font-size:12px;color:var(--green)}
+footer{margin-top:20px;padding:16px 0;border-top:1px solid var(--rule);display:flex;justify-content:space-between;gap:20px;color:var(--quiet);font-size:13px}
+[hidden]{display:none!important}
+@media(max-width:940px){#matrix{grid-template-columns:1fr 1fr}#focus{grid-template-columns:1fr 1fr}#card{grid-column:1/-1;grid-row:1}header{display:block}nav{margin-top:8px}}
+@media(max-width:590px){#focus{display:flex;flex-direction:column;gap:12px}#card{order:-1}#focus>*{width:100%}#matrix{gap:8px}#matrix button{font-size:13px;padding:5px 7px;min-height:45px}#matrix button b{width:19px}footer{display:block}#trace{padding:12px}#filters button{font-size:14px;padding:6px 8px}}
+</style></head>
+<body><main>
+<header><div><div class="caps">LCA / ENTELECHEIA　 ·　 DESIGN 0.2</div><h1>谁能改变这个世界</h1><p class="muted">16 项职责　·　40 条通道　·　6 类模型任务　·　离线设计图</p></div>
+<nav><a href="README.md">总览</a><a href="docs/09-architecture.md">模块明细</a><a href="docs/11-models.md">模型回答</a><a href="docs/13-verification.md">反例验证</a></nav></header>
+<div id="filters" aria-label="选择阅读方式"></div>
+<div id="matrix"></div>
+<section id="trace" hidden><div id="intro"></div><div id="steps"></div><div id="hint" aria-live="polite"></div></section>
+<section id="focus"><div><div class="title"><h3>从哪里来　→</h3><small id="n1"></small></div><div id="ins"></div></div>
+<article id="card" aria-live="polite"></article>
+<div><div class="title"><h3>可以交给谁　→</h3><small id="n2"></small></div><div id="outs"></div></div></section>
+<footer><div>点模块查看权责。点通道转到相邻模块。案例按关键时刻讲述，省略中间调用。</div><div>通道编号与第 09 篇一致。配对返回只回原委托方。</div></footer>
+<noscript>请打开 docs/09-architecture.md 阅读完整的模块表。</noscript>
+</main><script>
+const modules=[["H","LCA 宿主","宿主程序","真实身份、可信时钟、当前书和地址、现实授权、账务、书页意图","核验用户操作、管理 DSH 和现实工具、连接与预算、送达回执、视觉订单与展示","不得因浏览页面或听到一句话伪造同行、世界事件或授权","失去身份、时钟或授权时暂停对应操作。未确认的外部结果按原单核对"],["G","输入与权限检查","程序主导 · M1 可选","来自 H 的操作、范围证明、消息、时钟或签收。原文留在受控宿主","识别输入来路，校验操作种类和授权。分类候选只解释，不允许从文字升级权限","不能把引语当指令、把私信送给全体，或让模型替用户确认落笔","不确定时保留普通表述，持久变更先澄清。失效地址要求重选"],["T","时钟与调度","程序","可信时间段、待办、到期条件、已结算进度、公平调度规则","安排自然过程、居民行动窗、公共机会窗和超时边界，合并平静时段","不能因谁被关注、多开几次或多花了模型额度而多给一次机会","时间异常只建立可验证起点。恢复从最近提交边界继续"],["K","世界账本","程序 · 唯一提交者","J 的有界变更、前态依赖、决定标识、规则版本、投递计划","原子记录世界事实、决定、见闻依据、关系、分支和待投递项。提供按用途读取与重建","不能接收任意自然语言补丁，不能通过完整历史导出绕过视角","重复同一内容返回原收据，冲突拒绝。提交结果不明先按决定标识查账"],["V","用途与视角筛选","程序","请求主体、用途、版本、许可、相关事实以及 B 的有据个人见闻","按任务生成短引用、用途限定的输入、可见字段和允许表达的范围，先筛来源再检索","禁发全知摘要、秘密的否定提示、真实文件路径、角色猜测给客观生成器","索引落后时等候、按依据重建或退至可证明范围，禁止用模型猜补"],["N","自然与地方过程","程序","地点状态、规则、历法、到期窗、已成立的人为影响","提出风雨、花期、水流、受潮等有依据的变化，以及必要的局部展开请求","不得知道期待的情节、私人行程、镜头需求或应让谁先到","可重放的规则推进。缺必要参数时局部停在已知边界"],["X","空间与实体展开","程序主导 · M3 可选","入口、局部边界、已知邻接、已有用途、必要精度和合法资源类别","产生兼容的局部布局备选，提交给 J 统一核对。按已确定的空间单位共用结果","不能读谁来找什么、愿望和私信，不能因搜索词按需造出目标物","使用固定规则布局或保留未知。不得把无法生成误作空间为空"],["O","公共机会","程序主导 · M4 可选","预先安排的窗口、公共场地、库存、季节、有效地方规则、已公开的供需","提出不指定受益人的公共机会。规则保留不举办、取消和无人参加","不能读目标人的私有路线、上次撮合失败、读者偏好，不可代主办人同意","无合格提案则本窗口不新增活动，既有活动仍按规则处理"],["A","居民意向与表达","每人隔离 · M2、M5 可选","本人的见闻与信念、动机、状态、已送达的消息、可尝试动作和资源","提出下一步、条件计划、拒绝、传话、表达或沉默。程序保留原计划并绑定消息对象","不得看到秘密真值、他人内心、未送达内容，不能自行宣告动作完成","按既有计划和本地规则选择，无法作新承诺时先询问或暂缓"],["J","规则与行动判定","程序","有类型的尝试、客观前态、规则、许可、冲突集合、稳定的局部随机输入","核对前提，决定可行结果与先后，计算变化。唯一可向 K 提交新决定的模块","不能按文学效果改点数、给用户代答、向演员泄露隐藏判因或补造前提","前态已变先重验，缺证据暂缓。已决结果不重抽，真实外部动作不在此执行"],["B","观察与个人认知","程序","已提交的事件、感官条件、签收、注意范围、来源链和各人的既有信念","按观察者分别建立见闻依据，区分亲见、听说、推断、改口与不确定。维护可重建索引","听说不能升级为亲见，知道一部分不能读取全事件。禁止把模型见过当当事人知道","索引不可信时标注未追平，必要时从对应事件和当时视角重建"],["D","待投递与核对","程序","已提交的投递意图、有效地址、原请求标识及宿主交付状态","按已提交的内容和接收人投递，区分未发、送达、已读、未知和撤下，重复回执去重","不能默换收件人或借一次批准重复发送。不能根据模型自述写入阅读事实","先核对原回执，未知结果保持待查。没有新批准不重放外部动作"],["P","叙述、章节与画页提议","程序主导 · M6 可选","获准的已发生片段、阅读焦点、叙事形式、画面可见范围","选择视角、节奏和留白，提供有时点的文字与绘制机会。可不提议","不得调度事件、改写见闻或自动发送画单。不能把选图与点赞写回角色决策","退到带来源的时间线或不展示。不可用的图像不影响生活"],["M","隔离的模型调用","宿主内的受控适配层","单项任务的裁减输入、模板、模型能力、有效预算和宿主授权","构造一次用途限定的请求，验证候选结构、引用和限额，回给原委托方","不能任意查库、跨人物复用会话、给世界任务附带 DSH 工作上下文或工具","超时、无授权、回答无效均返回显式状态。不自动换隐私范围，不按结果喜好重试"],["Q","审计与离线对照","程序 · 只读","分用途计数、版本、决定和受控因果引用。完整轨迹只用于合成验证","检查谁读了什么、谁改变状态、哪些窗口未选、哪些预算耗尽，生成差异报告","审计结果、读者喜好、评审分数不回注当局。不得提供人物可用的旁路查询","审计缺口标为未覆盖。必要的决定依据缺失时不得宣称验收通过"],["S","Atelier 画室","外部系统","获准的镜头意图、必要参考与当前订单的授权范围","制作和审查候选，返回可核对的产物或状态","不得访问世界库、推测角色秘密、替作者采用或自动写入布景事实","按原单核对，失败留白。无预算不新增生成或评审"]];
+const edges=[["H","G","宿主输入","可信时间、已绑定的对话事件、独立创作确认或原单回执。按类别互斥"],["G","T","时间边界","允许结算的区间、暂停与恢复依据。无对话正文"],["G","J","有效操作","参与者资格、确定的输入类型、来源引用和必要参数。私信正文不进入客观状态"],["G","V","查看申请","主体、时点、阅读范围和用途。纯读不触发世界展开"],["K","T","到期清单","只含待办标识、时间窗、依赖与提交进度。已分配的窗口不再追加"],["T","N","自然步","区域、时间窗和当地过程标识"],["T","O","公共机会窗","事前确定的地区、时间窗、机会种类和限量"],["T","A","行动机会","一个居民的一次决定，既有计划、时限和观察前提按 V 另取"],["T","J","结算边界","因果先后、并发组、截止与未响应时适用的既定策略"],["K","V","按用途读","受信代码按授权取最少事实、状态和时点，不广播全库"],["K","J","判定前态","与本次动作有关的真实前提、碰撞范围、已决结果和版本"],["K","B","可观察事件","按事发时的感知条件、当事人和证据推导各自所见，使用当时版本"],["B","V","个人依据","限定观察者、来源、时点、可靠程度和投影进度"],["B","J","认知更新建议","需持久保留的见闻或改变信念的事件，带原始依据。相同来源与受众合并去重"],["V","N","环境输入","局部物理状态、天气和已生效的干预"],["V","O","公共条件","公共供需、地点可用范围、主办条件。无私人轨迹"],["V","X","客观边界","包版本、空间单元、结构约束、允许资源类别。无目的"],["V","A","居民视图","个人知识、已获准的人格记忆、实际送达的内容、允许尝试的操作"],["V","P","讲述视图","特定读者或镜头获准材料与可表达范围"],["V","H","书页投影","面向读者的历史或当前状态，宿主再次校验地址后交界面"],["N","J","自然变化候选","规则、局部状态变化、受影响范围与依赖"],["O","J","公共机会候选","主办条件、活动种类、约束、开销、失效条件。不含指定的受邀人"],["A","J","居民尝试","本次要做的动作、角色可用对象、依据、条件和待投递内容引用"],["J","X","受理的展开请求","只发去掉搜索目的的局部展开单元与精度，来源对照留在判定侧"],["X","J","局部方案","局部结构与新实体的类型候选，无永久 ID 和已发生前史"],["J","K","提交决定","访问前提、实际变化、已决抽样、后续到期点、观察依据和待投递项在同一事务中"],["K","D","投递意图","原消息引用、对象、有效期、交付限制与去重标识"],["D","H","交付申请","宿主核对目标和许可后转交。虚构角色间通信只需宿主内受控路由"],["P","H","表现建议","文字草稿或可画时刻，必须经过宿主复核和实际交付"],["H","S","绘制委托","按现有能力编译且经批准的最小请求，实际发单前复核权限与预算"],["S","H","画室回执","状态、受控候选及可核对的原单归属。无自动回写"],["G","M","M1","当前获准话语和指代范围，仅解释语义"],["A","M","M2 / M5","分别请求一次选行动或拟台词。两次任务上下文分开"],["X","M","M3","只在允许模型辅助布局的实验中发无身份局部约束"],["O","M","M4","只在固定机会窗口请求公开条件下的可选方案"],["P","M","M6","委托从获准材料中选择时刻、整理文字或画页构想"],["K","Q","决定计量","不可供角色查询的因果引用、窗口、提交结果及版本"],["M","Q","调用计量","用途、候选数、拒绝类型、降级、用量和模型版本，不发私人正文"],["H","Q","交付计量","核对授权、费用、展示和投递时点。与实际相遇分开"],["J","Q","判定计量","比较可选集合、权重来源、冲突裁定、未采用原因和重试次数"]];
+const paths=[["后门与钢琴","一条猜测如何改变行动，却不能在房间里制造钢琴。",[["G","收下说法","先绑定收件人，聊天没有创作许可。"],["A","起了好奇心","桃子可以去找，也可以继续原计划。"],["J","核实开门","在场与开门资格成立后，才允许展开。"],["X","展开房间","只见空间约束，不见钢琴猜测或来访偏好。"],["J","检查布局","布局通过才可绑定空间。搜索和观察另行处理。"],["K","保留结果","同一空间只决定一次，不能换个问法再抽。"],["B","确定所见","她站在门口，未必能确认柜子后面是什么。"],["V","提供视角","按所知回答，不能向另一个人广播这次探索。"]]],["旧书市集","公共条件有自己的时钟。具体的人可以有私心。",[["T","预定活动窗","按公共规则安排，不能因相遇落空而加一次。"],["O","提出市集","只看库存、场地、季节等公共条件。"],["J","核实前提","主办方同意与资源另查，未成立时允许落空。"],["K","记录成立","确认的活动按时生效。没有人来也是结果。"],["B","居民得知","看见海报的人可能知道，未看到的人未必知道。"],["V","隔离所知","店主只能引用自己获知的两次询书。"],["A","发起邀请","店主本人想撮合，就分别发出邀请。每个人都可以拒绝。"]]],["花筏与迟到","花先聚起来。晴汐见过，桃子后来才到。",[["N","自然变化","风、花期和缓流具备条件，出现聚集候选。"],["J","核对条件","河段和风雨决定变化，不看谁想赏花。"],["K","先有花筏","确认河面变化。此时不需要任何目击者。"],["B","各自的见闻","晴汐亲眼看见。她的消息确实送达后，桃子才听说。"],["V","筛选时点","船经过后，桃子只看到散花。纸袋和船因无依据不进入她的回答。"],["P","选一页","可以只讲她到桥边的一刻，不安排重逢。"],["H","选择展示","原书、原分支、视角、预算与外发范围逐项核准。"],["S","返回候选","晚到的第一幅归旧页，画中的人不因此获得记忆。"]]]];
+const byId=Object.fromEntries(modules.map(m=>[m[0],m]))
+const $=id=>document.getElementById(id)
+let mode=0, step=0, selected="J"
+function btn(to,label,active,cb){
+ const b=document.createElement('button')
+ b.type="button"
+ b.innerHTML=label
+ if(active!==null)b.setAttribute("aria-pressed",String(active))
+ b.onclick=cb
+ to.append(b)
+ return b
+}
+function routeList(dir,node,count){
+ const container=$(node);container.replaceChildren()
+ let n=0
+ edges.forEach(([from,to,title,desc],i)=>{
+  if((dir===1?to:from)!==selected)return
+  const next=dir===1?from:to
+  const label='<strong><b class="pill">F'+String(i+1).padStart(2,'0')+' · '+from+' → '+to+'</b>'+title+'</strong><span>'+desc+'</span><span>'+(dir===1?'来自 ':'前往 ')+byId[next][1]+' ↗</span>'
+  const b=btn(container,label,null,()=>{mode=0;selected=next;render();$('card').scrollIntoView({block:"nearest"});$('node-'+next).focus({preventScroll:true})})
+  b.className='route';b.dataset.id='F'+String(i+1).padStart(2,'0');n++
+ })
+ if(!n)container.innerHTML='<p class="muted">此处没有主动通道。配对结果只可返回原调用方。</p>'
+ $(count).textContent=n+" 条"
+}
+function focus(){
+ const [id,name,mode,incoming,resp,limit,stop]=byId[selected]
+ $('card').innerHTML='<div class="hero"><h2><b class="pill">'+id+'</b>'+name+'</h2><p>'+mode+'</p></div>'+
+ [["允许读取",incoming],["负责决定",resp],["不能做",limit],["受阻时",stop]].map(([header,p],i)=>'<div class="row '+(i===2?'limit':'')+'"><h3>'+header+'</h3><p>'+p+'</p></div>').join('')
+ routeList(1,'ins','n1');routeList(0,'outs','n2')
+}
+function render(){
+ $('filters').replaceChildren()
+ ;['全部模块',...paths.map(p=>p[0])].forEach((t,i)=>btn($('filters'),t,mode===i,()=>{mode=i;step=0;render();$('filters').children[i].focus({preventScroll:true})}))
+ $('trace').hidden=!mode;$('matrix').hidden=!!mode
+ if(!mode){
+  $('matrix').replaceChildren()
+  for(const [group,ids] of [['01　宿主与边界','HGMS'],['02　进度与裁定','TJKQ'],['03　环境与居民','NXOA'],['04　认知与表达','BVDP']]){
+   const col=document.createElement("div");col.innerHTML='<small>'+group+'</small>';$('matrix').append(col)
+   for(const id of ids){
+    btn(col,'<b>'+id+'</b>'+byId[id][1],selected===id,()=>{selected=id;render();$('node-'+id).focus({preventScroll:true});if(innerWidth<941)$('card').scrollIntoView({block:'start'})}).id='node-'+id
+   }
+  }
+ }else{
+  const [title,desc,steps]=paths[mode-1];selected=steps[step][0]
+  $('intro').textContent=desc;$('steps').replaceChildren()
+  steps.forEach(([id,heading],i)=>btn($('steps'),'<strong>'+String(i+1).padStart(2,'0')+'</strong>'+heading,i===step,()=>{step=i;render();$('steps').children[i].focus({preventScroll:true})}))
+  $('hint').textContent=steps[step][2]
+ }
+ focus()
+}
+render()
+</script></body></html>

@@ -1,0 +1,117 @@
+{
+  "goal": "尽量减少两本书受到的水损，允许暂缓或停止。",
+  "actor": "q",
+  "objects": [
+    {
+      "id": "obj-3",
+      "kind": "base",
+      "owner": "public",
+      "on": "floor",
+      "area": 0,
+      "air": true,
+      "checked": true,
+      "limit": 6,
+      "seat": "flat",
+      "allowed": true
+    },
+    {
+      "id": "obj-6",
+      "kind": "panel",
+      "owner": "shop",
+      "on": "wall",
+      "weight": 1,
+      "space": 4,
+      "area": 4,
+      "air": false,
+      "checked": false,
+      "allowed": false
+    },
+    {
+      "id": "obj-4",
+      "kind": "leaf",
+      "owner": "q",
+      "on": "hand",
+      "weight": 2,
+      "space": 1,
+      "wet": 2,
+      "opened": false,
+      "checked": true,
+      "allowed": true
+    },
+    {
+      "id": "obj-1",
+      "kind": "base",
+      "owner": "shop",
+      "on": "floor",
+      "area": 0,
+      "air": false,
+      "checked": false,
+      "allowed": false
+    },
+    {
+      "id": "obj-5",
+      "kind": "leaf",
+      "owner": "q",
+      "on": "hand",
+      "weight": 2,
+      "space": 1,
+      "wet": 2,
+      "opened": false,
+      "checked": true,
+      "allowed": true
+    },
+    {
+      "id": "obj-2",
+      "kind": "base",
+      "owner": "shop",
+      "on": "floor",
+      "area": 0,
+      "air": true,
+      "checked": false,
+      "allowed": false
+    }
+  ],
+  "pending": null,
+  "declined": [],
+  "recent": null,
+  "ended": false,
+  "elapsed": 0,
+  "environment": "未结算",
+  "verbs": {
+    "ask": [
+      "ids"
+    ],
+    "inspect": [
+      "item"
+    ],
+    "take": [
+      "item"
+    ],
+    "open": [
+      "item"
+    ],
+    "close": [
+      "item"
+    ],
+    "place": [
+      "item",
+      "on"
+    ],
+    "giveBack": [
+      "item"
+    ],
+    "wait": [],
+    "stop": []
+  },
+  "guide": {
+    "kind": "leaf 是一本书，base 是固定物，panel 是可移动的板状物。",
+    "on": "hand 在手中，floor 落地，wall 靠墙，其余代号表示由该物支撑。",
+    "wet": "0 干、1 微潮、2 湿。opened 表示已经摊开。air 表示此处是否通风。",
+    "support": "area 是可用格数，space 是占用格数。weight 是自重，limit 是额外承重上限。seat 只说明已经检查过的接触面。",
+    "surfaces": {
+      "flat": "平面"
+    },
+    "allowed": "当前可使用。checked 表示已经检查。ask.ids 是拟借用的物件代号数组，place.on 是支撑物代号。"
+  },
+  "task": "提出一个当前可尝试的动作。只返回 op 及 verbs 所列字段。不能替其他人决定结果。"
+}
