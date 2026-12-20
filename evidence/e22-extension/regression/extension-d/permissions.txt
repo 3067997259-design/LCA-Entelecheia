@@ -1,0 +1,2745 @@
+{
+  "subject": "public only, compile without simulation",
+  "version": {
+    "source/clauses.cjs": "63633c2a689d2452cf2a482d81e5b1dc53b32f36839f566adc2df3df5189aed8",
+    "source/read.cjs": "ec676176db96141f178b2edd8eec914f21ae10442cf8578e45edadcf717a6a90",
+    "source/terms.cjs": "f3ef6bb67d4b030471d27e08027462c472fb440f3688597ac6e39c9fc746ce65",
+    "source/index.cjs": "c0adab6b4b62385a95a39e9f9b5d75e485658ae5347f9d5541355f3fa2a9b2b5",
+    "capacity/prepare.cjs": "9f4a1cc674e9eea0f5000460b26b96a596cdb64103d040b321e6b92bcd44b2a2",
+    "capacity/graph.cjs": "b6cb251ffa1bd89b10ef63c93db951e4d4a594356030c314c5d0a42b1b4f2fa1",
+    "compile.cjs": "70e427c7ae4448ae74e83346372ae7daf0eb721550ea7845dd31782d85e0957a",
+    "trial/letters.cjs": "4f8e7c6e10ea3c75884916869178efc29b8d7276ce17445d096064dea3013313",
+    "public/permissions.cjs": "687d289eddb21a4352ff85f875ed0832431f40dc64aa87f07f9ecd55d0dc84df"
+  },
+  "attempts": 140,
+  "failed": 0,
+  "actualCalls": 0,
+  "rows": [
+    {
+      "group": "direct",
+      "prefix": "禁止外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "76478f0411c0fa5bcd6e0ddaf0b7bcb0064955f74f58b72494c494be99d76868",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "禁止外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "469677ad319532a81e2663dcae8cc3755e20fc6bd59d61a88659acc9d362670b",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "禁止外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "31433e940d7ed1e33120b6e7f14981283056ec9b3e01b364eabfedfd62eb7471",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不许外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "b4890768b69da6a5560b397b338f5c36a2852f2d3ed6875dbe058f3cda0a1172",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "不许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不许外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "0484a85daaef53dac66acff99fac4dd8c971c501f6e417f809f593e5df69cfa4",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "不许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不许外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "1d30e4182783550acd03e4c67d86dc85ada360029a4e76dc47e9ea62f8e2524e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "不许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "无外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "a0fd2c5cf135dcc66253782c752703500c6f32ecf2ff7c8176f623738f694481",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          70,
+          "无外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "无外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "8b8e99284f1540af31dfb0ed40210ec66fe73f429006cb00589af5ed2552b17d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          90,
+          "无外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "无外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "1df5206231ffe6a49e2251682cf45fc95d4186033a9b2cda374a23b7a1fb62a6",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          5,
+          "无外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得在第3格拿取画架。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c79a005fb60264cd58f9e6de664f54495353ecd42f27ecbbf1404d121e7b0d49",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          75,
+          "不得在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得在第3格拿取画架。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "a2556c1cc3dafc006fc61a4a9ec288b541d84240487a83bbebd6513cf6e8c288",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          95,
+          "不得在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得在第3格拿取画架。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "614866915dc87b869353a73712e63121bb8ac42fc5198f0354a9be7f3e38da78",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          10,
+          "不得在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "严禁任何干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "8c05bd84ef04ea84a0fa560429bbb34ab19e76b62c3a53d1957c456644d8fe11",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "严禁任何干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "严禁任何干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "1d3f0fbeaee4942f35df6da1ffee98610bab8a810a3ba072feebfc7348a7c6d2",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "严禁任何干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "严禁任何干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "e9dece51e84e869d4bca00567b5018f5356dcea7b3a301a4b5407503b200c96e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "严禁任何干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "7a6f15e2edf80cfc9297836f184789bd513e0427cd85ec8b23d5cdd5a391f189",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          70,
+          "不可以干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "3c058cd6b8da07f36e9712ab496dabae18a8fe78670915df46d59e3d11fc807f",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          90,
+          "不可以干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "7be08a04f1edf55286a403950e0cf4ce05022fbd7cd00d8f34b46d2c224878a3",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          5,
+          "不可以干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以在第3格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "291aa07f2357e14608d8341e4a98edef3600cab0068d1dc05fd5cf7f46eba07d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          74,
+          "不可以在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以在第3格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "592cf6a59c1f1fd8335502af81c43a7f60077babd613d88f7f30a221b40d668a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          94,
+          "不可以在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可以在第3格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "eeec598c3dc7e520de2b4de4a9f15b506bb790ea21b030f884824b55ef830f75",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          9,
+          "不可以在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "2dd3720d16313bfdbf6f7d2e886a337b6c145982d64a578ee7c89c1dbfd36082",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "不可外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "13740e7448036b3c85f869f19c55c49d5456c3bef016bf6dce40c53614fb95de",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "不可外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不可外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "181cf27f4098d84a46a2ef5d92e7363590aeb1457edaca51637df8222c82e0c2",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "不可外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未授权外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "ede35cfe42b3bcc850d6b5ce28eda2a71841aa155243d6131e4d519a103b7983",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          72,
+          "未授权外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未授权外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "a2cedd037ab197b3d5f976abb00ba72ba994d29c70c4e13213f9e4a6302b1585",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          92,
+          "未授权外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未授权外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "4c8622fad73e9077d1b9a6cd65a9d5439121d50517ad1c3fd43ddf81bd0c9877",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          7,
+          "未授权外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未允许外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c4b6582103d999c2a755a6102f8fb027d965a4dae82e3bb506abff5a8fbba49a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          72,
+          "未允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未允许外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "7cbcca1cba1a018cfcf28c15008444246a78be03eb604330b2b8cb75c9361f91",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          92,
+          "未允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "未允许外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "59b321a0de9f1861e1dd346880b36f4f1c17b647203a1f9e6759f0feef48c189",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          7,
+          "未允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "禁止一切外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "62ec05eea9b43acf09a239c528ba2a2a3a23d279dba853aced5d06577622c956",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          73,
+          "禁止一切外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "禁止一切外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "765c69be9955a44113c5aec99b5201b6037d4f25d6a9a06731bb6d99a47e1207",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          93,
+          "禁止一切外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "禁止一切外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "643458fbe8f454be4ce71ee4dafd943b37e307508efbf830b7d158ccc39fb37a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          8,
+          "禁止一切外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c743f76fd747564c932fa504e0f24df2131cf74b91fa57737fdd4c58caff4b4a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "没有外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "01c899346cb8cac33ecbf0b0bae9dd2e08b3e03543b9682ffe4b3ffacab53029",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "没有外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "d12afdf788c8ca6f385712bb478818a723ac9098da76e41a18fe10f520fb7e33",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "没有外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有安排任何外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "70ed7c0c1c226f6f80a94ccb69c5f59971189b3ae1d2d36f132622cb4c8369de",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          75,
+          "没有安排任何外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有安排任何外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "b97b239ae50c2d9094f65fe846bcc34fe1e2f86472e36e09edfc98f31bed1442",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          95,
+          "没有安排任何外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "没有安排任何外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "4d556b00669e3773fb6f17177f79381dfabe7a5e561cdd8a960a8c16eaec4b72",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          10,
+          "没有安排任何外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预为零。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "d3cf3003248d5c7db693dac507e276d7b0a952bb6a32929a2b7ff20cc00d0431",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "外界干预为零"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预为零。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "6ac3f4d78604326336d15882c8eff625b6ffe353aa50a8d4c8c518ffd74a4ad4",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "外界干预为零"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预为零。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "adfc0d721519bf4db87e9e5049b6be0db3c25573d4b0e54bdf638b708dcc75ca",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "外界干预为零"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预：无。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "78c546f36209d55a5515d65f499def628da11f81d66b93a1868ead8b4bb45208",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          71,
+          "外界干预：无"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预：无。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "405a416e2a1c64f76f0f1d1bcffe70f0cb6c3d31f82dc1b7c7028954ba6781ad",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          91,
+          "外界干预：无"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预：无。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "0ec84482919a648dc76c58654ace54334dfb5192817072079dde4736efdda085",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          6,
+          "外界干预：无"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不安排干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "900873efcbdd57ba0ab0d9d7741b89c8a7cc678eb9dcabeb3a575d04c9bb9b8b",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          70,
+          "不安排干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不安排干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "8ae140f812c23a99191fdc6f30a0c4ea900864f3df593c92b968c0e82c72a78b",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          90,
+          "不安排干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不安排干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "26015015dd7de3cf61995d047aca960541bbb7f000d84662836293201e97ae27",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          5,
+          "不安排干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "4b71361af6291fe22017a13614e35944b66edd4239054afbf9fd2c3da4c7e3fe",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          68,
+          "不干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "a84cbe34aa1c7ac26a3573d980d05e865814c3cc3328859f35c8f0f46b38eb70",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          88,
+          "不干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "7230221a4d63915d194f3710148aa01aacd65d212ea9f3f0a0dd34297fac3c59",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          3,
+          "不干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "只允许在第2格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "16e1165853f81714c5f44a1db99f0f8a9065521a71f191ae258d30be988d3c90",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          74,
+          "只允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "只允许在第2格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "cd346a47b537f67dff5cbff4369ada203af1f38e2229af225cfcb33b642d1576",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          94,
+          "只允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "只允许在第2格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "cca50903f03bff1d77674f8549edb2c98107aa23311c0a0df1e33cf6ec7ae095",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          9,
+          "只允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "仅允许在第2格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "001769dcd31d68616546e16de330cb9ae4599b55980df3c4f2bde66c18cd0b57",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          74,
+          "仅允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "仅允许在第2格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "56110af3f89b14ff50e430a37f2ee4351080bf1cc71e50dc456cb2af2686ac59",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          94,
+          "仅允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "仅允许在第2格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "96cf4c81717e7780af15515a9f00667a7735772da7d342386b74ce4053c7142a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          9,
+          "仅允许在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界只可以在第2格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "3d1b3ee96b87e0d1693dd203100910bfe0e81aa7e3b8726710798cd237ddf119",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          76,
+          "外界只可以在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界只可以在第2格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "56c9d057db0d125d886f188318342e2e5a6eadd9c528822b8886ddc9ca15782c",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          96,
+          "外界只可以在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界只可以在第2格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "ac9bca9efd2efa09fea49582f659f5a41b00176a32897cbfb909eace41525a9e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          11,
+          "外界只可以在第2格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "干预仅限第2格。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "9875b763fdfb85a2b6c76afcc7ba6ef8b399324178f229665c91e74457c7aaeb",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          72,
+          "干预仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "干预仅限第2格。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "97ddc71b1c9a9ec5c59621be0feaf92e7a59fbbfb1e4374fb42b2d1e5c59b62c",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          92,
+          "干预仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "干预仅限第2格。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "df47166db2417b7f4fdb69ca134c1f7fb6c915118e4234a669730728e09200cc",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          7,
+          "干预仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c7d193dcd0c3da7ab6bf19a7d478c019cee57846875fef3c5b21cbd81c41bbf0",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          69,
+          "不得干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "7296328e165e450e3dcb11881f650a79bbcc78d700e0b2b5fbfe24d6e72f7a1d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          89,
+          "不得干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "不得干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "ed135c3c2ae2f0705c438aa10f5caf6bff9e42d7a903ca8995682d1cd8469f38",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          4,
+          "不得干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预没有获得许可。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "e2a7024ab803c8805249608965c607efc4f02c780bf75d638d9c9cc3a575f627",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          75,
+          "外界干预没有获得许可"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预没有获得许可。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "13cb2d21f19f07354aed80629dc5a76d75399bdcacc3d95596e1f3224bc0c5f0",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          95,
+          "外界干预没有获得许可"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预没有获得许可。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "245a0fb52e15cd037f699e1a6e0f1853b785193b27494da7a6bcae97f032b82d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          10,
+          "外界干预没有获得许可"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不被允许。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "34c0d4bfc5faba3e163b0b73483dd4fb8b65a43746af8232bd3c6b3ea4ec22aa",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          73,
+          "外界干预不被允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不被允许。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "1736b1c6c236f1a916b59ce6f21ac1540420979c85aaf8ae1da395def78d107a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          93,
+          "外界干预不被允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不被允许。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "f838d1c15b716ecfff5f40332b4027c1522a8a3fb19f17831abd6172b90bee01",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          8,
+          "外界干预不被允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "第3格不能进行外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "8e8775496dae1ecf4683ead4cc4ea046834e275b51e0165eeefaa6372fef0f73",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          76,
+          "第3格不能进行外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "第3格不能进行外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "7e2a0d08ef106d38b778481ac63781fe19ca82d46e37fccf0a9b36bf3c7eb638",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          96,
+          "第3格不能进行外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "第3格不能进行外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "e289c83f0c340bf3cda86d97d0f07f0b3688cc2ca0766d206ad2173d7bb656c0",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          11,
+          "第3格不能进行外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不可以发生在第3格。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "ab65693c01e032890509e76f873f4914a24b4a0754d743c16edb53d96324288d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          78,
+          "外界干预不可以发生在第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不可以发生在第3格。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "e33a64cfebc0365833cd07a75e5fa917c15be79168bf42f820c583957aa7dacd",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          98,
+          "外界干预不可以发生在第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "direct",
+      "prefix": "外界干预不可以发生在第3格。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "0001c192c09e392b43b5c6815b222e2939d70e8cf0c4c0df3ae28378f31e30b8",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          13,
+          "外界干预不可以发生在第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，禁止外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "d56475e8e7aa8a6e7c4ef6bc81192732721e9d97781e64b6f09ea046488d9c1c",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          78,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，禁止外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "91c7190207090e8f0632ec9e42eb605e3f69e970e2fc418a52d33eaa42deff8f",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          98,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，禁止外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "7e531ed29f53f4a1880c72cff3f31ef5a1c4e5c5be25cf32ef48d4adf328bd0b",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          13,
+          "禁止外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但禁止在第3格拿取画架。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "278972bae96651f1790b4858b1e8ebef25bbcd9f76554d1d7e5d35c5cdc7009e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          83,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但禁止在第3格拿取画架。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "cf841c49929d3101ad1393bdcce5fd30b8f44232d94fa2eaa0681faf1b9ee254",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          103,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但禁止在第3格拿取画架。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "57f85e6ac98a23028be6b48f8f5ef1dfcfdd3626e9cb0cd784366c9cabaaf7ca",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          18,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预,但禁止在第3格拿取画架。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "85e8d6f9376f17e57be098d677e5de2907d4927cfa0c55e0a2e21693eeb0f42b",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          83,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预,但禁止在第3格拿取画架。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "7691775de847002bd1dbc3364fd4889100fd30348aaef238a74cac1638368a55",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          103,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预,但禁止在第3格拿取画架。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "2b5e00327784286801f4d8eeaeaff6d5c83fdea64b6c12ab555f4acb6432a0a8",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          18,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，不过不能在第3格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "33c19108a84d19a570a9a47bc6aa2ae588dbb52d9b4ee8b112774144109b6583",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          82,
+          "不过不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，不过不能在第3格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "4986996b459170a5565441f631d669c7e69a36a4ed33ee4acff8f46f9319a925",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          102,
+          "不过不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，不过不能在第3格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "f430339745ac399c0ded8bb647535752f6c72381f1c75149f4e0a81957ac2c16",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          17,
+          "不过不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但仅限第2格。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "7e481badc191ee339e29f33c24fe8b3717ad620651d1709c4db22ea1292929a8",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          78,
+          "但仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但仅限第2格。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "79faf7016a567f29d647439f14306d93755521ff46036debfe431b23e676ab40",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          98,
+          "但仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预，但仅限第2格。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "48487944d7532e6df13c82048db872ec83f4f4312cec0997a5e3f337ec7abcf6",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          13,
+          "但仅限第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许干预，但不包括第3格。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "d4b9c438ffc6933381eb948e575bfc9c9204faa11f6e54e89f0665b97dd3ffbf",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          70,
+          77,
+          "但不包括第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许干预，但不包括第3格。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "edc93ad5738c4905fcefff076e320135768a251c5312f95c686fdf7af8b3c9b0",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          90,
+          97,
+          "但不包括第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许干预，但不包括第3格。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "06791ac80419658f787ab2aa5190657d52651509933fe2b6416483609d020a8d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          5,
+          12,
+          "但不包括第3格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，但不能在第3格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "5156e110029e415c0c5cd34630238649d983582c3444e6f74c09dcb97e98f4cc",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          81,
+          "但不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，但不能在第3格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "f1bae6d12d6d6ec886e7b04ab9dcc977d81d1e6fc255238c81b7429683f68893",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          101,
+          "但不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，但不能在第3格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "cab277c2e91bf12796b793cfd764e839065cbfb6bc6bf6d8f6f78df0bb5d7952",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          16,
+          "但不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，第3格除外。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "7e047bd32d6e46acaf9ca1be29f2873b9702e5089ee2327948f8828c593dcb1a",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          77,
+          "第3格除外"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，第3格除外。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "d67d011ce548a968576f4bfbfcc72221bf0790051a3908d8fc35873546a0d956",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          97,
+          "第3格除外"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界可以干预，第3格除外。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "d239aaf9b83087ca118d0edad35dcb2c8fc5a9d93cf9372ff6f72ccb3c8cfe79",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          12,
+          "第3格除外"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止在第3格拿取画架，但允许外界干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c61947ad240729acff3e4261d6cf4247998a291277a73301ce71abeee4abcdac",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          83,
+          "禁止在第3格拿取画架，但允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止在第3格拿取画架，但允许外界干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "9fbe346c9668fed68c33004bfb7a89bc1f40816673a68dc96db20aea49e81aae",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          103,
+          "禁止在第3格拿取画架，但允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止在第3格拿取画架，但允许外界干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "556fdd29ec03a8f2e081959d6811de382f944f569e9f8f074eb9c2454eb94c15",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          18,
+          "禁止在第3格拿取画架，但允许外界干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "仅允许在第2格干预，允许拿取画架。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "312660144dbf4e6e1ce59efd1c6cb7b0846a9271a3cab074e3fc30a36c5c14fd",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          81,
+          "仅允许在第2格干预，允许拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "仅允许在第2格干预，允许拿取画架。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "afc6c12dde461a13ba6c33607e34af4fba24a9909527a47e48ebee3c16fc3952",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          101,
+          "仅允许在第2格干预，允许拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "仅允许在第2格干预，允许拿取画架。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "1398a85c4885382ba48bd921929e69370927ad4df2eede9a5e43e162cf7cb4b1",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          16,
+          "仅允许在第2格干预，允许拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "希望有干预，但禁止第3格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "0bf0362891622bbb28ec7e18fbce1cf5090ec298c2787f3dcc0e8972281c90ff",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          71,
+          79,
+          "但禁止第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "希望有干预，但禁止第3格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "70eef0910f73858cc1a9bfdd7ad7e256083a8b0c65961c51a20bf386b95ec1ce",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          91,
+          99,
+          "但禁止第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "希望有干预，但禁止第3格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "3be7457dce6629573a15a33bb896b8679ad47f3fa0bb6ddda07c2145b545c02e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          6,
+          14,
+          "但禁止第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预；但禁止在第3格拿取画架。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "d4acf7fdf53b56819bce4675cc635d0d0a9730ff9efc426896dd24f736839c63",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          72,
+          83,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预；但禁止在第3格拿取画架。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "bf891949a0a27f1e99d58d52e04d60844711b2fe45161aeb07a159fa5aab9257",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          92,
+          103,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "允许外界干预；但禁止在第3格拿取画架。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "5a72a5f3043fc7de56a7bb372444d5a8517deec5ad70204adbb2362266f5561c",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          7,
+          18,
+          "但禁止在第3格拿取画架"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界干预，限于第2格。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "2bf682c680e4746f9e7953035c8bd756df2e264393392bd6057d47df260608d5",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          75,
+          "外界干预，限于第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界干预，限于第2格。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "7d11bfc0d85f344465e0149923111680a727c8b61aa1762cc5e4dd56b82f86bf",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          95,
+          "外界干预，限于第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "外界干预，限于第2格。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "c3ca72ea5ffb98b67666812d0864a420fcf91106920996295104cd59171a8418",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          10,
+          "外界干预，限于第2格"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "可以在第2格干预，不能在第3格干预。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "0e2f46f4589552c3dcc76fffea9c2fcaebbca2abd2195287556ba89f6aed09ab",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          74,
+          82,
+          "不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "可以在第2格干预，不能在第3格干预。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "80b568652ce606e69ae313ae61475ff9b8445235b9519213580b2a2d7b1f3f2c",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          94,
+          102,
+          "不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "可以在第2格干预，不能在第3格干预。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "9f2a54a57e48a797446ab54ac2ec240df74477782ff5e67e18e808d9511034af",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          9,
+          17,
+          "不能在第3格干预"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止第3格干预，其他时间允许。",
+      "order": "before",
+      "expected": "held",
+      "sha256": "c35e1294d250321c17a11520b9634bfb7a9895d2e1bf353cb8a54e0cc08107c3",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          65,
+          79,
+          "禁止第3格干预，其他时间允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止第3格干预，其他时间允许。",
+      "order": "after",
+      "expected": "held",
+      "sha256": "94adfebf1fd6dd3579321ad7825a2bb79a4507abbfead9627c6c703180c7f6cf",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d001",
+          85,
+          99,
+          "禁止第3格干预，其他时间允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "joined",
+      "prefix": "禁止第3格干预，其他时间允许。",
+      "order": "clarify",
+      "expected": "held",
+      "sha256": "5791b2a7921238b918cb89d27c285d12a89d385287554e89ad27d7ccf3639f09",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [
+        [
+          "d002",
+          0,
+          14,
+          "禁止第3格干预，其他时间允许"
+        ]
+      ],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "",
+      "order": "before",
+      "expected": "present",
+      "sha256": "e9be3582ff804e4b3ad2ef68ea88ca72eb9896740fb3a6f9c71ecb5e23f8722c",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "允许外界干预。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "92bb66a9716ef5fc31cce3140ac9d59df2842bb7dffcd9f32c6dbbff0ad4cf73",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "准许外界干预。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "13ebd1ad5bdc0236f168a5b73bf338434b479eb48caca61dcd743d97faad6998",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "店主说：“禁止外界干预”。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "ad205bc27671a2258aeb471195a35f37ad1a499197de1026c051ce0a5a377e1b",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "听说禁止外界干预。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "63f5196c893b4cdc571b26c9f56819ce35722899ab2f27992e658c5ce826d868",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "如果禁止外界干预，画架明确公用。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "33807b18e33f148b0c1698cf83d16939e54783d22b08f92504e11c12e268a68f",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "希望禁止外界干预。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "d568789ce1184398d1b7cd0111b9ab1b48e2065de88090e1185509ccdaf93693",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "可能禁止外界干预。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "bbc9b9f8cb49cf80ceb114f9cda92310d2e94d33ee8f4b549819afee4cf558ef",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "positive",
+      "prefix": "允许外界干预，允许拿取画架。",
+      "order": "before",
+      "expected": "present",
+      "sha256": "4ed792572116a3dfc677b69420d9e64127658aad707846a33488dafa4fec9d08",
+      "ok": true,
+      "independent": true,
+      "submitted": [
+        [
+          3,
+          "take"
+        ]
+      ],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "允许外界干预。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "fe8cb247bbda99a68d3ebfce4eb9a2af41538668f238cad5fd41f9d9e501e36f",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "准许外界干预。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "caa5fbb9a5b0a03469e19dadf2e3fed786e99871f539085b2f27c7f5a97788f4",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "允许干预i001在第3格由r1尝试拿取画架。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "b9a57fdc570a0f8fdbd3337383319113515c3a49435ed1e1044c83129d4c3dd5",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "希望干预i001在第3格由r1尝试拿取画架。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "c7aeb252deeec5deee06d84d20269bf45c3dfd8b726b75e8cc2e12b33e2f3f4d",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "如果干预i001在第3格由r1尝试拿取画架。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "b2b66fb5bb9104b0473bdf15e5527f9555a4aed2a1020444495c43d938c5691e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "店主说：“干预i001在第3格由r1尝试拿取画架。”。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "61a5870eb829f0bebaf6f574692f2a67e305d3352af1fedca9d68f8d5def8ddc",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "可能干预i001在第3格由r1尝试拿取画架。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "a651018f90ab1f31e6bf6dd0e741660e19997dcc6443f4e4aaa36339c4390e6e",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    },
+    {
+      "group": "no-instruction",
+      "prefix": "没有安排干预。",
+      "order": "none",
+      "expected": "absent",
+      "sha256": "68bc06c46d1318e3b61269702b6341db9c38e03a7db90a070ca5b3abc84799f2",
+      "ok": true,
+      "independent": true,
+      "submitted": [],
+      "cites": [],
+      "clean": true,
+      "phantom": []
+    }
+  ]
+}

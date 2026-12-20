@@ -1,0 +1,504 @@
+{
+  "scope": "public only, two rounds, no author attestation",
+  "external": 0,
+  "source": {
+    "trial/letters.cjs": "4f8e7c6e10ea3c75884916869178efc29b8d7276ce17445d096064dea3013313",
+    "trial/world.cjs": "14e3409542938db15095189b3c4780c82c3eaed064a5c50c7280b20bdef26a2c",
+    "trial/score.cjs": "d7b4c569a9ec116463ee4a02c727ddebec7457d41b526ae6efb795998a8c2e48",
+    "trial/development/fixture.cjs": "b73c9e342a829ac807b4ff94e88843fa90450b1900ff1afa29ed5ad2d7992e68",
+    "public/round-scope.cjs": "686ae0bc77e698fdbf9573695fcdf7cfe85320a97adf88768b971bdb5e02acf1"
+  },
+  "rows": [
+    {
+      "test": "distinct",
+      "live": false,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "replacement",
+      "live": false,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-writer",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [
+          {
+            "A": 1,
+            "B": 2,
+            "writer": true,
+            "session": false
+          }
+        ],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-session",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [
+          {
+            "A": 2,
+            "B": 1,
+            "writer": false,
+            "session": true
+          }
+        ],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "shared-first",
+      "live": false,
+      "requirement": "shared",
+      "r1": "repeatability-only",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [
+          {
+            "A": 1,
+            "B": 1,
+            "writer": true,
+            "session": true
+          }
+        ],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-both",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [
+          {
+            "A": 1,
+            "B": 2,
+            "writer": true,
+            "session": true
+          },
+          {
+            "A": 2,
+            "B": 1,
+            "writer": true,
+            "session": true
+          }
+        ],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "auto-last",
+      "live": false,
+      "requirement": "assisted",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [
+          {
+            "round": 2,
+            "lane": "A"
+          },
+          {
+            "round": 2,
+            "lane": "B"
+          }
+        ],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": {
+        "integrity": true,
+        "automation": "assisted",
+        "scope": "repeatability-only",
+        "errors": 0,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "automatic",
+      "live": false,
+      "requirement": "program",
+      "r1": "repeatability-only",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [
+          {
+            "round": 1,
+            "lane": "A"
+          },
+          {
+            "round": 1,
+            "lane": "B"
+          },
+          {
+            "round": 2,
+            "lane": "A"
+          },
+          {
+            "round": 2,
+            "lane": "B"
+          }
+        ],
+        "incomplete": [],
+        "assisted": false
+      },
+      "actual": {
+        "integrity": true,
+        "automation": "program",
+        "scope": "repeatability-only",
+        "errors": 0,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "budget-A",
+      "live": false,
+      "requirement": "error",
+      "r1": "repeatability-only",
+      "issues": {
+        "A": "output-budget"
+      },
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [
+          {
+            "round": 1,
+            "lane": "A"
+          }
+        ],
+        "incomplete": [
+          {
+            "round": 1,
+            "issues": {
+              "A": "output-budget"
+            }
+          }
+        ],
+        "assisted": true
+      },
+      "actual": {
+        "integrity": false,
+        "automation": "assisted",
+        "scope": "repeatability-only",
+        "errors": 1,
+        "first": {
+          "phase": "transcription",
+          "round": 1,
+          "lane": "A",
+          "reason": "output-budget"
+        },
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "budget-B",
+      "live": false,
+      "requirement": "error",
+      "r1": "repeatability-only",
+      "issues": {
+        "B": "output-budget"
+      },
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [
+          {
+            "round": 1,
+            "lane": "B"
+          }
+        ],
+        "incomplete": [
+          {
+            "round": 1,
+            "issues": {
+              "B": "output-budget"
+            }
+          }
+        ],
+        "assisted": true
+      },
+      "actual": {
+        "integrity": false,
+        "automation": "assisted",
+        "scope": "repeatability-only",
+        "errors": 1,
+        "first": {
+          "phase": "transcription",
+          "round": 1,
+          "lane": "B",
+          "reason": "output-budget"
+        },
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "budget-joint",
+      "live": false,
+      "requirement": "error",
+      "r1": "repeatability-only",
+      "issues": {
+        "joint": "output-budget"
+      },
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [],
+        "incomplete": [
+          {
+            "round": 1,
+            "issues": {
+              "joint": "output-budget"
+            }
+          }
+        ],
+        "assisted": true
+      },
+      "actual": {
+        "integrity": false,
+        "automation": "assisted",
+        "scope": "repeatability-only",
+        "errors": 1,
+        "first": {
+          "phase": "transcription",
+          "round": 1,
+          "lane": "joint",
+          "reason": "output-budget"
+        },
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "distinct",
+      "live": true,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-writer",
+      "live": true,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [
+          {
+            "A": 1,
+            "B": 2,
+            "writer": true,
+            "session": false
+          }
+        ],
+        "unassisted": [],
+        "incomplete": [],
+        "assisted": true
+      },
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "rejected",
+      "live": true,
+      "requirement": "invalid",
+      "r1": "repeatability-only",
+      "issues": {
+        "A": "choice"
+      },
+      "r2": "repeatability-only",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": {
+        "rounds": 2,
+        "collisions": [],
+        "unassisted": [
+          {
+            "round": 1,
+            "lane": "A"
+          }
+        ],
+        "incomplete": [
+          {
+            "round": 1,
+            "issues": {
+              "A": "choice"
+            }
+          }
+        ],
+        "assisted": true
+      },
+      "actual": {
+        "integrity": false,
+        "automation": "assisted",
+        "scope": "repeatability-only",
+        "errors": 1,
+        "first": {
+          "phase": "transcription",
+          "round": 1,
+          "lane": "A",
+          "reason": "choice"
+        },
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+        "replays": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1"
+      },
+      "warnings": []
+    }
+  ],
+  "failed": 0
+}

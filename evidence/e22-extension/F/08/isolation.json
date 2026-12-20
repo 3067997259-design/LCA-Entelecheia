@@ -1,0 +1,84 @@
+{
+  "status": "isolated structural controls only",
+  "roles": {
+    "transcription": {
+      "files": [
+        "prototype/e2/before/compile.cjs",
+        "prototype/e2/before/source/clauses.cjs",
+        "prototype/e2/before/source/index.cjs",
+        "prototype/e2/before/source/read.cjs",
+        "prototype/e2/before/source/terms.cjs",
+        "prototype/e2/before/trial/child.cjs",
+        "prototype/e2/before/trial/data.cjs",
+        "prototype/e2/before/trial/limits.cjs",
+        "prototype/e2/before/trial/transcription-worker.cjs",
+        "prototype/e2/blind/bytes.cjs"
+      ],
+      "stats": {
+        "started": "2026-12-20T20:37:42.232Z",
+        "elapsedMs": 341.272,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "6427815225ee4d05778a6bae06bbeffeb8e4f02732ddf8337c7a43a741e5e4a7",
+        "inputBytes": 1975,
+        "outputSha": "419069366639b371c0d4790351c6cd203304784a93f3205edf718d91c206e6c4",
+        "outputBytes": 66414,
+        "allow": "7aa571cd181281e9c27cf0797efe333df2ef2dfbd355f1c55de3a88d0a2a6e91",
+        "diagnostics": null
+      },
+      "status": "complete",
+      "code": "compiled",
+      "usage": {
+        "userMicros": 140000,
+        "systemMicros": 125000,
+        "peakKiB": 60876
+      }
+    },
+    "execution": {
+      "files": [
+        "prototype/e2/before/execute.cjs",
+        "prototype/e2/before/life/shape.cjs",
+        "prototype/e2/before/trial/child.cjs",
+        "prototype/e2/before/trial/data.cjs",
+        "prototype/e2/before/trial/execution-worker.cjs",
+        "prototype/e2/before/trial/input.cjs",
+        "prototype/e2/before/trial/limits.cjs",
+        "prototype/e2/blind/bytes.cjs",
+        "prototype/e2/blind/limits.json",
+        "prototype/e2/blind/program.cjs",
+        "prototype/e2/engine.cjs",
+        "prototype/e2/kernel/mechanics.cjs",
+        "prototype/e2/kernel/store.cjs",
+        "prototype/e2/policy/local.cjs",
+        "prototype/e2/rules/actions.cjs",
+        "prototype/e2/rules/catalog.cjs",
+        "prototype/e2/rules/community.cjs",
+        "prototype/e2/rules/expansion.cjs",
+        "prototype/e2/rules/ordinary.cjs",
+        "prototype/e2/rules/processes.cjs"
+      ],
+      "stats": {
+        "started": "2026-12-20T20:37:42.623Z",
+        "elapsedMs": 343.937,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "3309dc519fae1de602e654fec71f4b85bc56c91df0eee2405d325c50cf65afb1",
+        "inputBytes": 2507,
+        "outputSha": "88be40105da81da6dc46d1c1d0b1cf033d2d40c60bce5fadd8d71ce4c9a4d857",
+        "outputBytes": 27475,
+        "allow": "6f76c6eec8d66a784169d0ad2fd47fc7f6332ef7366b1b176bd535759476433b",
+        "diagnostics": null
+      },
+      "status": "complete",
+      "code": "settled",
+      "usage": {
+        "userMicros": 156000,
+        "systemMicros": 140000,
+        "peakKiB": 65956
+      }
+    }
+  },
+  "external": 0
+}

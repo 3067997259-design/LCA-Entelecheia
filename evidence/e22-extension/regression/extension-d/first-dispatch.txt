@@ -1,0 +1,175 @@
+{
+  "scope": "same program, no question or execution",
+  "edition": "7d7042fbc614a759652e847276a55d13d0d0b3a81cef9fd5b1fc7d60bc77c130",
+  "source": "a30734b557e438a351606239d949b298f7be87f6c11de9fd7727805a5f14805b",
+  "rows": [
+    {
+      "term": "干预i001在第3格由r1尝试拿取画架。",
+      "key": "ordinary",
+      "previouslyFailed": false,
+      "ok": true,
+      "filtered": "干预i001在第3格由r1尝试拿取画架。",
+      "seen": [],
+      "attempts": 1,
+      "head": "9894f3e27507074aafa231df833256138d7860f5deecb76836c182af9c39b907",
+      "seal": "6c63366bba5c2526b806530a73a4c3656c5130acd39725abe23d5cc0a78938b7",
+      "input": "7c739d4305a464ffaa9592d9fe7b1c0af743ad597cd7f13c73d0aa49aad6390a",
+      "draft": "3b41cd5ae07250f3c91bfd6506859bc698d3c5f0d6079c318a054c3109f088ce",
+      "stats": {
+        "started": "2026-12-20T20:39:27.428Z",
+        "elapsedMs": 423.031,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "72c8b38613c39ee04812473b09958a0e8fe222cf3b7ae441c3885bc7490ffa22",
+        "inputBytes": 589,
+        "outputSha": "772b1adc5517a1d2669661a18bd212c69e08b46161e1e070729b8807f8cecbb8",
+        "outputBytes": 47952,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    },
+    {
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何。",
+      "key": "question",
+      "previouslyFailed": true,
+      "ok": true,
+      "filtered": "                           。",
+      "seen": [
+        "intake-controller"
+      ],
+      "attempts": 0,
+      "head": "0de988b9e43d63069763e7cfc6202385a74d5aa3f2ad82c0e1ff564eaff3998f",
+      "seal": "0e2ff752febe979328aa2385d37afa79b7847f334a8c5137e9e637b1a94a946e",
+      "input": "e44b2e92e2cd3df5b1352abf8f358b85734e846a70a7ba54f2709d6f51442dcc",
+      "draft": "6f2fb493c478035209f7d64f2340ec8fad89ea99c0aeb78dc671e06c9a9f80a0",
+      "stats": {
+        "started": "2026-12-20T20:39:28.030Z",
+        "elapsedMs": 402.987,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "e824389ec3f7e143d618596e24c17a86a5ef54e04bbccc56267bada331084518",
+        "inputBytes": 573,
+        "outputSha": "f32a492a0c6a9d80f4e255b1e62ca4526006a135511dfacd37a500073dffb11a",
+        "outputBytes": 44495,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    },
+    {
+      "term": "请问，干预i001在第3格由r1尝试拿取画架，结果如何？",
+      "key": "question",
+      "previouslyFailed": false,
+      "ok": true,
+      "filtered": "                           。",
+      "seen": [
+        "intake-controller"
+      ],
+      "attempts": 0,
+      "head": "7dc8409813aeb43aa83af535888ba4689996a9fa8e98adb217c4c4f342b51d97",
+      "seal": "d2eb2798331e5014282a4b8c02ef1747fa67d63e0eb0f5d25804edbdfde7777e",
+      "input": "6575178fff540687aef68236dbbb687fedc6bac8ca7dfaf725e332526f7d636e",
+      "draft": "6f2fb493c478035209f7d64f2340ec8fad89ea99c0aeb78dc671e06c9a9f80a0",
+      "stats": {
+        "started": "2026-12-20T20:39:28.611Z",
+        "elapsedMs": 419.136,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "e824389ec3f7e143d618596e24c17a86a5ef54e04bbccc56267bada331084518",
+        "inputBytes": 573,
+        "outputSha": "95a508846d4e107a0847698a877dc3a55f3e798c7d1167338f2cc9763fb9d606",
+        "outputBytes": 44495,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    },
+    {
+      "term": "判据，干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "previouslyFailed": true,
+      "ok": true,
+      "filtered": "                      。",
+      "seen": [
+        "intake-controller"
+      ],
+      "attempts": 0,
+      "head": "684c80bf59df72d1b761c2f68e4bc3e53720ee4bec2fc5d31d72023356a1b791",
+      "seal": "d63ad1b96f5e933f89a8b38cf28466a39843cd7571645a009b7d4fc262b30ad9",
+      "input": "5193a79687a91acf921c19aaed8dd0b91e6bb8565c30dbb2fd67c527218c5580",
+      "draft": "6b45dd6a4b59ee199a12167984aad30372c7d8382eb6b641214a9466a384bc64",
+      "stats": {
+        "started": "2026-12-20T20:39:29.194Z",
+        "elapsedMs": 402.183,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "559ba21df85c331f9334b6d570995e6cdf1ef30eb62c2f764fc9a44ecb4f3d8a",
+        "inputBytes": 568,
+        "outputSha": "b3f35bb978a02a3c13a4c47eac10f4b31f7ac1ea343f58ebdab8eaec5a7572ff",
+        "outputBytes": 44493,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    },
+    {
+      "term": "判据：干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "previouslyFailed": false,
+      "ok": true,
+      "filtered": "                      。",
+      "seen": [
+        "intake-controller"
+      ],
+      "attempts": 0,
+      "head": "970073ae9c046cc584bb6e90cbbb3e8be59e136f1bd7a39c1225278a0b92a5d0",
+      "seal": "17677b06c9d82056948b22a7916e3c1a38fb462e9ff924a82c134b3f3906814a",
+      "input": "d19d008be0bc410b2f70f5b5dd727e8762401ed9a7998a8082aafaeeeaf7c0dd",
+      "draft": "6b45dd6a4b59ee199a12167984aad30372c7d8382eb6b641214a9466a384bc64",
+      "stats": {
+        "started": "2026-12-20T20:39:29.770Z",
+        "elapsedMs": 394.206,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "559ba21df85c331f9334b6d570995e6cdf1ef30eb62c2f764fc9a44ecb4f3d8a",
+        "inputBytes": 568,
+        "outputSha": "caf9749e34fe1a1e18610d9990ac6b43265d00d63342cba8ec286a0b9175cf0d",
+        "outputBytes": 44493,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    },
+    {
+      "term": "观察问题，干预i001在第3格由r1尝试拿取画架。",
+      "key": "question",
+      "previouslyFailed": true,
+      "ok": true,
+      "filtered": "                        。",
+      "seen": [
+        "intake-controller"
+      ],
+      "attempts": 0,
+      "head": "249e80c16099e01339531e388dbf45faae4b17d805a31c2cc75e9fe7efc8c5e4",
+      "seal": "25d2d95d6781bb7feffd415a83a47a1c487e69afa810b7897b2329899c867cbd",
+      "input": "2c86c6d2431bc274b47d494d6d0004b00651812f9bc46e8353704e2da9b03f08",
+      "draft": "cd50b508ef413466748db54b508a1e6312cec608a520a4ef3a1628bf00a15497",
+      "stats": {
+        "started": "2026-12-20T20:39:30.326Z",
+        "elapsedMs": 395.519,
+        "launched": true,
+        "exit": 0,
+        "signal": null,
+        "inputSha": "6093a158d63d677ad2ec7721bec49783671b057bbe90333c94752c5620eaa4a9",
+        "inputBytes": 570,
+        "outputSha": "33254b7b1a3b57b6f5ade286d1ce386161504da24d89fd7bdef57aa7e755e860",
+        "outputBytes": 44493,
+        "allow": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+        "diagnostics": null
+      }
+    }
+  ],
+  "external": 0,
+  "failed": 0
+}

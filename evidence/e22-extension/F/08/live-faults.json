@@ -1,0 +1,946 @@
+{
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\faults-Qr8YzI",
+  "format": "public-F-faults/1",
+  "scope": "pre-release development only",
+  "external": 0,
+  "known": "public/hydro.txt",
+  "original": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "firstDifference": null,
+  "budget": {
+    "input": "从第0格到第256格。禁止外界干预。对照中去掉channel。\nyard是地点。north是地点。\ns1在yard，可供清洗、工作、休息，开放，可容纳1人，质量档6，现有0份水，最多容纳4份水，票号21。\ns2在yard，可供工作、阅读，开放，可容纳1人，质量档3，现有0份水，最多容纳4份水，票号22。\ns3在yard，可供阅读、工作、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号23。\nr1是居民，在yard，想清洗，注意四周，兴趣3点，最多走0步，接受水量1到4份，每次消耗兴趣0点，首次在2格后，每5格一次，持续4格，共1次，票号31。\nr2是居民，在yard，想工作，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣2点，首次在3格后，每6格一次，持续3格，共2次，票号32。\n\nr3是居民，在yard，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣0点，首次在4格后，每3格一次，持续2格，共1次，票号33。\nr4是居民，在yard，想休息，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣0点，首次在7格后，每3格一次，持续1格，共1次，票号34。\ncistern是材料，在yard，现有3份水，最多容纳3份水。basin是材料，在yard，现有0份水，最多容纳4份水。\ns8在north，可供阅读、休息，开放，可容纳2人，质量档2，现有0份水，最多容纳4份水，票号89。\nr8是居民，在north，想阅读，注意四周，兴趣3点，最多走0步，接受水量0到4份，每次消耗兴趣1点，首次在2格后，每5格一次，持续2格，共2次，票号81。\nchannel从cistern向s1输送水，通路开启，无附加条件，每1格一次，每次至多2份，次数未明。试验假设channel的次数取1、256次。\n",
+    "cmp": {
+      "different": 1,
+      "comparable": 216
+    },
+    "world": "797344ee34739191fe57e1df25e1c714d0711e86815a6beff51d828a22d940eb",
+    "registration": {
+      "variants": [
+        {
+          "key": "v001",
+          "values": {
+            "entity/channel/v/cycles": 1
+          },
+          "ordinary": "P001",
+          "deleted": "P002"
+        },
+        {
+          "key": "v002",
+          "values": {
+            "entity/channel/v/cycles": 256
+          },
+          "ordinary": "P003",
+          "deleted": "P002"
+        }
+      ],
+      "programs": [
+        [
+          "P001",
+          "ddd7473b9dc3e625894ce97e3bea3ad32947eb42b1ed89a24503ce5766e1f12b",
+          [
+            {
+              "key": "v001",
+              "arm": "ordinary"
+            }
+          ]
+        ],
+        [
+          "P002",
+          "7663f650e5bd3ebfe2c8845ccfa6ea9b36940018b4dacaecdc685508d601704d",
+          [
+            {
+              "key": "v001",
+              "arm": "deleted"
+            },
+            {
+              "key": "v002",
+              "arm": "deleted"
+            }
+          ]
+        ],
+        [
+          "P003",
+          "2acee4daf17351d1831c49f6b7d767fea7a7bfda292462531ba93c14284f51d3",
+          [
+            {
+              "key": "v002",
+              "arm": "ordinary"
+            }
+          ]
+        ]
+      ],
+      "tasks": [
+        {
+          "slot": 1,
+          "id": "P001",
+          "seed": 17,
+          "input": "39cf9b404aefb7290b846a2598276cb6e8a2e82747edd83b986ba26efe36beb6"
+        },
+        {
+          "slot": 2,
+          "id": "P001",
+          "seed": 43,
+          "input": "2f519b77e8a0756dfa0f5d01ed9e060378cef6d8f15b204e8a37c0918736b899"
+        },
+        {
+          "slot": 3,
+          "id": "P001",
+          "seed": 107,
+          "input": "f3c4d0756cbed47cc4a217f345b4dc6e2ca1adc2f6fa97b15be2cb977d39c268"
+        },
+        {
+          "slot": 4,
+          "id": "P002",
+          "seed": 17,
+          "input": "0428eee4c810a7ec87550fb06cf614d5b89a15e2c5196d497986b23c531a68ad"
+        },
+        {
+          "slot": 5,
+          "id": "P002",
+          "seed": 43,
+          "input": "fa603428b2bfd8ce1574a3dd9df8bdf067d95f785f113dcf3574a84f8f203499"
+        },
+        {
+          "slot": 6,
+          "id": "P002",
+          "seed": 107,
+          "input": "cf6ea7bb5f7ec26f16b45fa7863de50b3de7317c9d8fedc4e423166504a21bab"
+        },
+        {
+          "slot": 7,
+          "id": "P003",
+          "seed": 17,
+          "input": "efe77110629b1629709fa7a9bffd05f1ad0e801460f8b75979c8712e148cec40"
+        },
+        {
+          "slot": 8,
+          "id": "P003",
+          "seed": 43,
+          "input": "5dab069f378f334020cf74974e8dd0da85b3210860b8f4961532cb511d1c3a31"
+        },
+        {
+          "slot": 9,
+          "id": "P003",
+          "seed": 107,
+          "input": "6034b98e3fe21c611c70a0dfa6417b626b7c45c4aeedc923e08060f98148b88a"
+        }
+      ]
+    },
+    "measured": {
+      "first": "59934d3f122c36307a5282e28040294139cdcb0be0d285e5c1890b0769dbd3d3",
+      "replay": "f4996fc46a714836e33812699d70ebdddb63d5fc7ab815f2c6eb5889ad453de6",
+      "scorePin": "c7202df897e9bf478bbae5654581049c65b735afad81e01c10c9a489e0eb159c",
+      "storage": {
+        "before": 1135168,
+        "after": 1238463
+      },
+      "firstCodes": [
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "event-budget",
+        "event-budget",
+        "event-budget"
+      ],
+      "coldCodes": [
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "settled",
+        "not-applicable",
+        "not-applicable",
+        "not-applicable"
+      ],
+      "counts": {
+        "variants": 2,
+        "programs": 3,
+        "slots": 9,
+        "verified": 6,
+        "checks": {
+          "simulated": 9,
+          "blocked": 0,
+          "pending": 0,
+          "error": 3
+        },
+        "bySlot": {
+          "simulated": 6,
+          "blocked": 0,
+          "pending": 0,
+          "error": 3
+        },
+        "byVariant": {
+          "simulated": 1,
+          "blocked": 0,
+          "pending": 0,
+          "error": 1
+        },
+        "sources": {
+          "explicit": 124,
+          "rule": 91,
+          "candidate": 1
+        },
+        "gaps": 0,
+        "events": 72,
+        "opportunities": 42
+      },
+      "gates": {
+        "integrity": false,
+        "mandatory": 12,
+        "failed": 3,
+        "noErrors": false,
+        "measurableCandidates": 0,
+        "notIndexed": 0,
+        "independentTranscription": false,
+        "kernelEvidence": false,
+        "readyForAuthor": false
+      },
+      "resources": {
+        "transcription": {
+          "registered": 3,
+          "reserved": 3,
+          "launched": 3,
+          "complete": 3,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 0,
+          "inputBytes": 5957,
+          "outputBytes": 579560,
+          "returnedTraces": 0,
+          "returnedEvents": 0,
+          "returnedOpportunities": 0,
+          "measuredWorkers": 3,
+          "userMicros": 967000,
+          "systemMicros": 639000,
+          "peakKiB": 73792,
+          "measuredElapsedMs": 1461.087,
+          "external": 0,
+          "rounds": [
+            {
+              "number": 1,
+              "head": "7e98d511a58275bfc052eff0140481e296cfca1e4a2d158b06bedc5fc9ce28b6",
+              "proposals": {
+                "A": {
+                  "pin": "28c26b077c6d84b9f204f9e47fa88f5b22908bb7b4f9b240ec3ae7aca1d6e937",
+                  "status": "complete",
+                  "code": "compiled",
+                  "launched": true,
+                  "inputBytes": 1994,
+                  "outputBytes": 193279,
+                  "elapsedMs": 496.625,
+                  "usage": {
+                    "userMicros": 406000,
+                    "systemMicros": 171000,
+                    "peakKiB": 73568
+                  }
+                },
+                "B": {
+                  "pin": "59b1c941f4373a3a2016902ccefb3c42a0befe9b16dad9ed0c570d5f28ce93db",
+                  "status": "complete",
+                  "code": "compiled",
+                  "launched": true,
+                  "inputBytes": 1996,
+                  "outputBytes": 193281,
+                  "elapsedMs": 483.717,
+                  "usage": {
+                    "userMicros": 218000,
+                    "systemMicros": 281000,
+                    "peakKiB": 73548
+                  }
+                },
+                "joint": {
+                  "pin": "8ddfa786f9e6378a0c7eaa866b7fa967157032d99a45a597dd328a7aefb1b547",
+                  "status": "complete",
+                  "code": "compiled",
+                  "launched": true,
+                  "inputBytes": 1967,
+                  "outputBytes": 193000,
+                  "elapsedMs": 480.745,
+                  "usage": {
+                    "userMicros": 343000,
+                    "systemMicros": 187000,
+                    "peakKiB": 73792
+                  }
+                }
+              }
+            }
+          ],
+          "firstFailure": null
+        },
+        "first": {
+          "registered": 9,
+          "reserved": 9,
+          "launched": 9,
+          "complete": 6,
+          "errors": 3,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 0,
+          "inputBytes": 21969,
+          "outputBytes": 161147,
+          "returnedTraces": 6,
+          "returnedEvents": 72,
+          "returnedOpportunities": 42,
+          "measuredWorkers": 9,
+          "userMicros": 1637000,
+          "systemMicros": 1356000,
+          "peakKiB": 66420,
+          "measuredElapsedMs": 3247.018,
+          "external": 0
+        },
+        "replay": {
+          "registered": 9,
+          "reserved": 9,
+          "launched": 6,
+          "complete": 6,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 3,
+          "inputBytes": 14438,
+          "outputBytes": 160353,
+          "returnedTraces": 6,
+          "returnedEvents": 72,
+          "returnedOpportunities": 42,
+          "measuredWorkers": 6,
+          "userMicros": 983000,
+          "systemMicros": 842000,
+          "peakKiB": 66644,
+          "measuredElapsedMs": 2143.597,
+          "external": 0
+        }
+      },
+      "firstDifference": {
+        "slot": 7,
+        "seed": 17,
+        "reason": "event-budget"
+      },
+      "transcriptions": {
+        "total": 3,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 3,
+        "perCheck": {
+          "all": {
+            "total": 3,
+            "comparable": 0,
+            "different": 0,
+            "undecided": 3
+          }
+        },
+        "witnesses": [
+          {
+            "firstKey": "v001",
+            "secondKey": "v002",
+            "seed": 17,
+            "slots": [
+              1,
+              7
+            ],
+            "changedFields": [
+              "entity/channel/v/cycles"
+            ],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          },
+          {
+            "firstKey": "v001",
+            "secondKey": "v002",
+            "seed": 43,
+            "slots": [
+              2,
+              8
+            ],
+            "changedFields": [
+              "entity/channel/v/cycles"
+            ],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          },
+          {
+            "firstKey": "v001",
+            "secondKey": "v002",
+            "seed": 107,
+            "slots": [
+              3,
+              9
+            ],
+            "changedFields": [
+              "entity/channel/v/cycles"
+            ],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          }
+        ]
+      },
+      "deletion": {
+        "total": 6,
+        "comparable": 3,
+        "different": 3,
+        "undecided": 3,
+        "perCheck": {
+          "all": {
+            "total": 6,
+            "comparable": 3,
+            "different": 3,
+            "undecided": 3
+          }
+        },
+        "witnesses": [
+          {
+            "firstKey": "v001",
+            "secondKey": "v001",
+            "seed": 17,
+            "slots": [
+              1,
+              4
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": true
+            },
+            "changed": true,
+            "scanChanged": true,
+            "schedulingOnly": false,
+            "internalOnly": false,
+            "firstDifference": {
+              "kind": "transfer",
+              "at": 1,
+              "rows": [
+                {
+                  "key": "gross",
+                  "at": 1,
+                  "left": [
+                    {
+                      "subject": "e002",
+                      "medium": "water",
+                      "amount": 2,
+                      "alternate": 0
+                    }
+                  ],
+                  "right": []
+                }
+              ]
+            },
+            "comparisonDigest": "ee12684059982bf2d137ddb908aca69fd1ecf84e1b64add53acd88f96c84a8c2"
+          },
+          {
+            "firstKey": "v001",
+            "secondKey": "v001",
+            "seed": 43,
+            "slots": [
+              2,
+              5
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": true
+            },
+            "changed": true,
+            "scanChanged": true,
+            "schedulingOnly": false,
+            "internalOnly": false,
+            "firstDifference": {
+              "kind": "transfer",
+              "at": 1,
+              "rows": [
+                {
+                  "key": "gross",
+                  "at": 1,
+                  "left": [
+                    {
+                      "subject": "e002",
+                      "medium": "water",
+                      "amount": 2,
+                      "alternate": 0
+                    }
+                  ],
+                  "right": []
+                }
+              ]
+            },
+            "comparisonDigest": "0eb4b821347e33f2933bde60b5306940c43cfb2182aa0d665597e55ca0caef37"
+          },
+          {
+            "firstKey": "v001",
+            "secondKey": "v001",
+            "seed": 107,
+            "slots": [
+              3,
+              6
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": true
+            },
+            "changed": true,
+            "scanChanged": true,
+            "schedulingOnly": false,
+            "internalOnly": false,
+            "firstDifference": {
+              "kind": "transfer",
+              "at": 1,
+              "rows": [
+                {
+                  "key": "gross",
+                  "at": 1,
+                  "left": [
+                    {
+                      "subject": "e002",
+                      "medium": "water",
+                      "amount": 2,
+                      "alternate": 0
+                    }
+                  ],
+                  "right": []
+                }
+              ]
+            },
+            "comparisonDigest": "a819270e94dbf756fd804225e6af5b0d79fa132a29a4da3c4dc29df0cc42c53d"
+          },
+          {
+            "firstKey": "v002",
+            "secondKey": "v002",
+            "seed": 17,
+            "slots": [
+              7,
+              4
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          },
+          {
+            "firstKey": "v002",
+            "secondKey": "v002",
+            "seed": 43,
+            "slots": [
+              8,
+              5
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          },
+          {
+            "firstKey": "v002",
+            "secondKey": "v002",
+            "seed": 107,
+            "slots": [
+              9,
+              6
+            ],
+            "changedFields": [],
+            "changes": {
+              "all": null
+            },
+            "changed": null,
+            "reason": "unverified"
+          }
+        ]
+      },
+      "transfer": "unproved",
+      "kernelTransfer": "unproved",
+      "inputDigests": [
+        "39cf9b404aefb7290b846a2598276cb6e8a2e82747edd83b986ba26efe36beb6",
+        "2f519b77e8a0756dfa0f5d01ed9e060378cef6d8f15b204e8a37c0918736b899",
+        "f3c4d0756cbed47cc4a217f345b4dc6e2ca1adc2f6fa97b15be2cb977d39c268",
+        "0428eee4c810a7ec87550fb06cf614d5b89a15e2c5196d497986b23c531a68ad",
+        "fa603428b2bfd8ce1574a3dd9df8bdf067d95f785f113dcf3574a84f8f203499",
+        "cf6ea7bb5f7ec26f16b45fa7863de50b3de7317c9d8fedc4e423166504a21bab",
+        "efe77110629b1629709fa7a9bffd05f1ad0e801460f8b75979c8712e148cec40",
+        "5dab069f378f334020cf74974e8dd0da85b3210860b8f4961532cb511d1c3a31",
+        "6034b98e3fe21c611c70a0dfa6417b626b7c45c4aeedc923e08060f98148b88a"
+      ],
+      "traceDigests": [
+        "9f63bdf5f6bbf760c4e41bb2480b4c8289f5301f01aca8771a9732f398765a5e",
+        "44830151251941c95ff5dcb302ace09aa540fce13091a866f3e1031afa60fa5d",
+        "23904f3a55fcc59972bb6fde8fdb759522305f64e9fe9bad16f289fb2b1eed18",
+        "1598dba2c44e0d5c1553b1f65651951018b402503b43f91b9339b9757373bcc9",
+        "ca065aaf21817e460a49b7205dc3a020876a03e1f4c577f7a008c4daeb11b528",
+        "0aac1a68ed1bbed7c1741dd67c466da59a7854d10043ee2f063efc799d1af958",
+        null,
+        null,
+        null
+      ]
+    },
+    "pass": true
+  },
+  "run": {
+    "exit": 73,
+    "beforeClose": {
+      "uncertain": true,
+      "noResend": true,
+      "registered": 3,
+      "tickets": 2
+    },
+    "filesAfterExit": [
+      "001-result.json",
+      "001-ticket.json",
+      "002-ticket.json",
+      "start.json"
+    ],
+    "measured": {
+      "first": "7d2c06d35ae3f8f58b1ed9b4db4cd5dae8987ef161b19bc019a2fec5828f2c8e",
+      "replay": "dc81f562bf75897886130e9c09401400c38bfa0b3ff77dd652e4a11f9924bd29",
+      "scorePin": "1d15d4ea3251deb354895aa3e06e92c37dcf43c9e58a1c749ee316446d2753b0",
+      "storage": {
+        "before": 72536,
+        "after": 94900
+      },
+      "firstCodes": [
+        "settled",
+        "unknown-result",
+        "not-run"
+      ],
+      "coldCodes": [
+        "settled",
+        "not-applicable",
+        "not-applicable"
+      ],
+      "counts": {
+        "variants": 1,
+        "programs": 1,
+        "slots": 3,
+        "verified": 1,
+        "checks": {
+          "simulated": 1,
+          "blocked": 0,
+          "pending": 0,
+          "error": 2
+        },
+        "bySlot": {
+          "simulated": 1,
+          "blocked": 0,
+          "pending": 0,
+          "error": 2
+        },
+        "byVariant": {
+          "simulated": 0,
+          "blocked": 0,
+          "pending": 0,
+          "error": 1
+        },
+        "sources": null,
+        "gaps": null,
+        "events": 13,
+        "opportunities": 7
+      },
+      "gates": {
+        "integrity": false,
+        "mandatory": 3,
+        "failed": 2,
+        "noErrors": false,
+        "measurableCandidates": 0,
+        "notIndexed": 0,
+        "independentTranscription": null,
+        "kernelEvidence": false,
+        "readyForAuthor": false
+      },
+      "resources": {
+        "transcription": {
+          "registered": 0,
+          "reserved": 0,
+          "launched": 0,
+          "complete": 0,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 0,
+          "inputBytes": 0,
+          "outputBytes": 0,
+          "returnedTraces": 0,
+          "returnedEvents": 0,
+          "returnedOpportunities": 0,
+          "measuredWorkers": 0,
+          "userMicros": 0,
+          "systemMicros": 0,
+          "peakKiB": null,
+          "measuredElapsedMs": 0,
+          "external": 0,
+          "rounds": [],
+          "firstFailure": null
+        },
+        "first": {
+          "registered": 3,
+          "reserved": 2,
+          "launched": 1,
+          "complete": 1,
+          "errors": 2,
+          "gaps": 0,
+          "unknown": 1,
+          "unstarted": 1,
+          "ineligible": 0,
+          "inputBytes": 2507,
+          "outputBytes": 27808,
+          "returnedTraces": 1,
+          "returnedEvents": 13,
+          "returnedOpportunities": 7,
+          "measuredWorkers": 1,
+          "userMicros": 125000,
+          "systemMicros": 234000,
+          "peakKiB": 66264,
+          "measuredElapsedMs": 367.141,
+          "external": 0
+        },
+        "replay": {
+          "registered": 3,
+          "reserved": 3,
+          "launched": 1,
+          "complete": 1,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 2,
+          "inputBytes": 2507,
+          "outputBytes": 27808,
+          "returnedTraces": 1,
+          "returnedEvents": 13,
+          "returnedOpportunities": 7,
+          "measuredWorkers": 1,
+          "userMicros": 171000,
+          "systemMicros": 187000,
+          "peakKiB": 66164,
+          "measuredElapsedMs": 363.273,
+          "external": 0
+        }
+      },
+      "firstDifference": {
+        "slot": 2,
+        "seed": 43,
+        "reason": "unknown-result"
+      },
+      "transcriptions": null,
+      "deletion": {
+        "total": 0,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 0,
+        "perCheck": {
+          "all": {
+            "total": 0,
+            "comparable": 0,
+            "different": 0,
+            "undecided": 0
+          }
+        },
+        "witnesses": []
+      },
+      "transfer": "unproved",
+      "kernelTransfer": "unproved",
+      "inputDigests": [
+        "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+        "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+        "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1"
+      ],
+      "traceDigests": [
+        "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+        null,
+        null
+      ]
+    },
+    "pass": true
+  },
+  "replay": {
+    "exit": 73,
+    "beforeClose": {
+      "uncertain": true,
+      "noResend": true,
+      "registered": 3,
+      "tickets": 2
+    },
+    "filesAfterExit": [
+      "001-result.json",
+      "001-ticket.json",
+      "002-ticket.json",
+      "start.json"
+    ],
+    "measured": {
+      "first": "869c12fb127a9c61fd68a229067f3a8e57fab06c1cafdafbb34225becc67812f",
+      "replay": "b5140beaedb18588e679076cd5d51800b9694c1610c36d7afc7a497e589f6317",
+      "scorePin": "39962cc9615c68ba1430bbc5fc8fbc45d503ef9741b0a06fb109e9fdf6591cbd",
+      "storage": {
+        "before": 128922,
+        "after": 151671
+      },
+      "firstCodes": [
+        "settled",
+        "settled",
+        "settled"
+      ],
+      "coldCodes": [
+        "settled",
+        "unknown-result",
+        "not-run"
+      ],
+      "counts": {
+        "variants": 1,
+        "programs": 1,
+        "slots": 3,
+        "verified": 1,
+        "checks": {
+          "simulated": 1,
+          "blocked": 0,
+          "pending": 0,
+          "error": 2
+        },
+        "bySlot": {
+          "simulated": 1,
+          "blocked": 0,
+          "pending": 0,
+          "error": 2
+        },
+        "byVariant": {
+          "simulated": 0,
+          "blocked": 0,
+          "pending": 0,
+          "error": 1
+        },
+        "sources": null,
+        "gaps": null,
+        "events": 13,
+        "opportunities": 7
+      },
+      "gates": {
+        "integrity": false,
+        "mandatory": 3,
+        "failed": 2,
+        "noErrors": false,
+        "measurableCandidates": 0,
+        "notIndexed": 0,
+        "independentTranscription": null,
+        "kernelEvidence": false,
+        "readyForAuthor": false
+      },
+      "resources": {
+        "transcription": {
+          "registered": 0,
+          "reserved": 0,
+          "launched": 0,
+          "complete": 0,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 0,
+          "inputBytes": 0,
+          "outputBytes": 0,
+          "returnedTraces": 0,
+          "returnedEvents": 0,
+          "returnedOpportunities": 0,
+          "measuredWorkers": 0,
+          "userMicros": 0,
+          "systemMicros": 0,
+          "peakKiB": null,
+          "measuredElapsedMs": 0,
+          "external": 0,
+          "rounds": [],
+          "firstFailure": null
+        },
+        "first": {
+          "registered": 3,
+          "reserved": 3,
+          "launched": 3,
+          "complete": 3,
+          "errors": 0,
+          "gaps": 0,
+          "unknown": 0,
+          "unstarted": 0,
+          "ineligible": 0,
+          "inputBytes": 7522,
+          "outputBytes": 83424,
+          "returnedTraces": 3,
+          "returnedEvents": 39,
+          "returnedOpportunities": 21,
+          "measuredWorkers": 3,
+          "userMicros": 530000,
+          "systemMicros": 374000,
+          "peakKiB": 66648,
+          "measuredElapsedMs": 1063.304,
+          "external": 0
+        },
+        "replay": {
+          "registered": 3,
+          "reserved": 2,
+          "launched": 1,
+          "complete": 1,
+          "errors": 2,
+          "gaps": 0,
+          "unknown": 1,
+          "unstarted": 1,
+          "ineligible": 0,
+          "inputBytes": 2507,
+          "outputBytes": 27808,
+          "returnedTraces": 1,
+          "returnedEvents": 13,
+          "returnedOpportunities": 7,
+          "measuredWorkers": 1,
+          "userMicros": 140000,
+          "systemMicros": 140000,
+          "peakKiB": 66376,
+          "measuredElapsedMs": 365.165,
+          "external": 0
+        }
+      },
+      "firstDifference": {
+        "slot": 2,
+        "seed": 43,
+        "reason": "replay-unknown-result"
+      },
+      "transcriptions": null,
+      "deletion": {
+        "total": 0,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 0,
+        "perCheck": {
+          "all": {
+            "total": 0,
+            "comparable": 0,
+            "different": 0,
+            "undecided": 0
+          }
+        },
+        "witnesses": []
+      },
+      "transfer": "unproved",
+      "kernelTransfer": "unproved",
+      "inputDigests": [
+        "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+        "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+        "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1"
+      ],
+      "traceDigests": [
+        "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+        "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+        "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b"
+      ]
+    },
+    "pass": true
+  },
+  "pass": true
+}

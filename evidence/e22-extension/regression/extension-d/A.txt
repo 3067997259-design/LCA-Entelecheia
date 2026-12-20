@@ -1,0 +1,15 @@
+{
+  coverage: {
+    claims: 118,
+    unhandledClaims: 0,
+    mapped: 118,
+    excluded: 0,
+    pending: 0,
+    fields: 125,
+    supported: 125,
+    semantics: 'independent-review-pending'
+  },
+  rejected: 22,
+  controls: 22,
+  cost: { elapsedMs: 307.6986, peakKiB: 74944 }
+}

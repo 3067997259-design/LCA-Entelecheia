@@ -1,0 +1,41 @@
+{
+  "tracks": {
+    "kernel": {
+      "registered": 30,
+      "complete": 30,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 324,
+      "events": 573,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "transcribed": {
+      "registered": 111,
+      "complete": 105,
+      "pending": 6,
+      "failed": 0,
+      "opportunities": 834,
+      "events": 1449,
+      "matched": 102,
+      "withoutReference": 3
+    }
+  },
+  "rawBytes": 5104288,
+  "files": {
+    "sources.json": "1c1d3d1a8f5ce33fca80d427c40abcc98127a02514c392fa0b707e8bb5cca06d",
+    "registrations.json": "c76d7c742af8531f250225466f63b65c06b7bac01c1f12bdcced259ba62eb090",
+    "reports.json": "3f269623f67367db1a9f89a8b9fbd24f49a79b77249e033516b8890aab902fa3",
+    "trace.jsonl.gz": "23b43288e1b596a91b98aedd06706171589f5a93791a043ba6069e160351f162",
+    "transcriptions.jsonl.gz": "2c6c1cb2d702c94d30dd89aa106664c7720ea6272c442f321017d3ee05eac294",
+    "capability-plan.json": "491d4bf11c1aad3226b50deb8f501c126f241db3ef08b4f500a5fe88a71f5d90",
+    "gaps.json": "3cbfbef9dfa2ef465a6624f69ca1f153618d4e22a8c80438e0279d4bb50ee83c",
+    "vocabulary.json": "3876c8eb338bc34409492bf749ce31ed6d029efeacdb4eae0a2bb616e6715d28",
+    "comparisons.json": "1ca2b1461db39304d2ae012e6462da0e7e305e357dcb2a4dde5988e48378b1de"
+  },
+  "cost": {
+    "ms": 5818.0211,
+    "peakKiB": 210004,
+    "sourceCount": 10
+  }
+}
