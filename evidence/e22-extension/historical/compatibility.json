@@ -1,0 +1,45 @@
+{
+  "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/life/review-de.cjs --verify",
+  "exit": 0,
+  "elapsedSeconds": 65.4319623,
+  "outputs": [
+    {
+      "batch": "D",
+      "review": "public-followup/1",
+      "rows": 36,
+      "cuts": 450,
+      "raw": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b",
+      "extra": {
+        "total": 33,
+        "failed": 0,
+        "pairs": 0,
+        "failPairs": 0,
+        "windows": 645,
+        "events": 1263,
+        "cuts": 408,
+        "technical": 3
+      }
+    },
+    {
+      "batch": "E",
+      "review": "public-followup/1",
+      "rows": 75,
+      "cuts": 1425,
+      "raw": "a6e4d61c44c2a71a9149fa7729f18170ff508ada9fb419efcc33fabfaa25cc00",
+      "extra": {
+        "total": 120,
+        "failed": 0,
+        "pairs": 24,
+        "failPairs": 0,
+        "windows": 3120,
+        "events": 5697,
+        "cuts": 0,
+        "technical": 0
+      }
+    }
+  ],
+  "parallelReadOnlyChecks": {
+    "transcriptionAuthority": "10/10",
+    "docLinks": "43/43"
+  }
+}

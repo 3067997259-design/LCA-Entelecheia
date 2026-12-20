@@ -1,0 +1,193 @@
+{
+  "format": "historical-batches/1",
+  "node": {
+    "version": "v24.14.0",
+    "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+  },
+  "callsToModels": 0,
+  "batches": {
+    "A": {
+      "commit": "d395cbbda087edf99786c7501542da3cbcdb1e59",
+      "files": 182,
+      "bytes": 1625698,
+      "tree": "47e445558e5b748f1bbf4dce0aee5129e489cf97602c3ccc2aa95b24d7850e7c",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/public/audit-A.cjs",
+            "runs/29-core/probe"
+          ],
+          "code": 0,
+          "elapsedMs": 466,
+          "stdout": "1530ff054ee1702443a7bcd77c11cd74a5adad37cd700d65da0ba284e394147e",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "rejected": 22,
+        "files": 11,
+        "payload": "3aa28c1aa5cb3f0d8f13d5364aafb4b47657d1ed0d78d513b5b29f3fc56e031a"
+      }
+    },
+    "C": {
+      "commit": "8a88fa70a0cd12bf82975dc71bff4c73f307e8f1",
+      "files": 231,
+      "bytes": 2280251,
+      "tree": "03e8774e6caf8be83327b8b6f622c434a7d1261f66b512e66eb79cab754b27de",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/public/study-C.cjs",
+            "--verify",
+            "evidence/e22-extension/C/v1"
+          ],
+          "code": 0,
+          "elapsedMs": 5801,
+          "stdout": "051c2d445a6fc134896ed47d3875075d1c49e458d7d60392176820659d656807",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "tracks": {
+          "kernel": {
+            "registered": 30,
+            "complete": 30,
+            "pending": 0,
+            "failed": 0,
+            "opportunities": 324,
+            "events": 573,
+            "matched": 0,
+            "withoutReference": 0
+          },
+          "transcribed": {
+            "registered": 111,
+            "complete": 105,
+            "pending": 6,
+            "failed": 0,
+            "opportunities": 834,
+            "events": 1449,
+            "matched": 102,
+            "withoutReference": 3
+          }
+        },
+        "rawBytes": 5104288,
+        "files": {
+          "sources.json": "1c1d3d1a8f5ce33fca80d427c40abcc98127a02514c392fa0b707e8bb5cca06d",
+          "registrations.json": "c76d7c742af8531f250225466f63b65c06b7bac01c1f12bdcced259ba62eb090",
+          "reports.json": "ba02c81f952179afccb9472a420aa22e6838fca095d43b382a822d9b3acaa6fe",
+          "trace.jsonl.gz": "23b43288e1b596a91b98aedd06706171589f5a93791a043ba6069e160351f162",
+          "transcriptions.jsonl.gz": "2c6c1cb2d702c94d30dd89aa106664c7720ea6272c442f321017d3ee05eac294",
+          "capability-plan.json": "491d4bf11c1aad3226b50deb8f501c126f241db3ef08b4f500a5fe88a71f5d90",
+          "gaps.json": "3cbfbef9dfa2ef465a6624f69ca1f153618d4e22a8c80438e0279d4bb50ee83c",
+          "vocabulary.json": "3876c8eb338bc34409492bf749ce31ed6d029efeacdb4eae0a2bb616e6715d28",
+          "comparisons.json": "1ca2b1461db39304d2ae012e6462da0e7e305e357dcb2a4dde5988e48378b1de"
+        }
+      }
+    },
+    "D": {
+      "commit": "27fcb5302fdbb9b752088c8c1258df6f84b1b7c1",
+      "files": 254,
+      "bytes": 2431243,
+      "tree": "9e3e1e9dee82aee257929e55515f65227944af5badd29af243896d2de2a02431",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/life/capture.cjs",
+            "D",
+            "--verify"
+          ],
+          "code": 0,
+          "elapsedMs": 4470,
+          "stdout": "6a10cbb254a8bf0b07bd2dbf27ba3a3b7b2e2e1ec3cd5b80942a4f30b3db55b1",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "checked": 36,
+        "records": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b"
+      }
+    },
+    "E": {
+      "commit": "93c09c777540f7342b3654b9e0a5fbecc49135dd",
+      "files": 275,
+      "bytes": 3519869,
+      "tree": "feb8a3732551b94c2dae03bc2d4707e3ed94e855faa5287d2a56171437b5e6bb",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/life/capture.cjs",
+            "E",
+            "--verify"
+          ],
+          "code": 0,
+          "elapsedMs": 8201,
+          "stdout": "1374e5ef29efc9b12749c5fcfbe1d0eb0b864ed1081e17ed2ec40d14029a8e07",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "checked": 75,
+        "records": "a6e4d61c44c2a71a9149fa7729f18170ff508ada9fb419efcc33fabfaa25cc00"
+      }
+    },
+    "B": {
+      "commit": "264d109604dc01a9472ced0bda351780ff3b1965",
+      "files": 295,
+      "bytes": 3479296,
+      "tree": "2af51e2e6d6e24201d2034882266c1b223662a3170fa32e44407a9801d935faa",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/pairs/lock.cjs",
+            "verify",
+            "v1"
+          ],
+          "code": 0,
+          "elapsedMs": 658,
+          "stdout": "d8d133d31ce9148b629ee50361e75e8b81f38c4780676dfd3d512f8d6205b183",
+          "stderr": "94af3384da3434ff5fb0d2d9c4de314b38bd2284d57d4eb18fdfeef304bd49c7"
+        },
+        {
+          "args": [
+            "prototype/e2/before/pairs/campaign.cjs",
+            "verify",
+            "v1"
+          ],
+          "code": 0,
+          "elapsedMs": 2319,
+          "stdout": "10b2d02f6bd27aa41fb279f0bc3e066ce8a2e433f9ccf06a7215ac527a9cae1e",
+          "stderr": "2b537d5856901d40ef347f25dde796718334ef90864f97c2583250200f3e00c4"
+        },
+        {
+          "args": [
+            "prototype/e2/before/pairs/audit.cjs",
+            "v1"
+          ],
+          "code": 0,
+          "elapsedMs": 563,
+          "stdout": "ee5edc88bf231c8199806cee99ef5dae14306850ad0ade31a31262d02ae55ee2",
+          "stderr": "aac14b5cdfab2fdf4fb76a9a347316d14c4369e0579f259ad16f0e6aa28dbf3d"
+        },
+        {
+          "args": [
+            "prototype/e2/before/pairs/campaign.cjs",
+            "replay",
+            "v1"
+          ],
+          "code": 0,
+          "elapsedMs": 74582,
+          "stdout": "25e0a8a7ac3dd3dd508b5a1c394a54121b50c763bb15e759e3992912805eb7ed",
+          "stderr": "8cee61cabdf821dd2ef725e5360de18b87ee690f9d58a5ac39cafe4729daea60"
+        }
+      ],
+      "result": {
+        "accepted": true,
+        "checked": 234,
+        "different": 0,
+        "expected": "26f29ffcd972811938c4a3ec9f69f2d11d5aeeda0e38a69d60b0e1f54d15b98c",
+        "actual": "26f29ffcd972811938c4a3ec9f69f2d11d5aeeda0e38a69d60b0e1f54d15b98c",
+        "lock": "d75a0ce1dcaa2a7a537a7b9495fff6e6af3d4b3afe4d800327dad6106e2a0e2d"
+      }
+    }
+  }
+}

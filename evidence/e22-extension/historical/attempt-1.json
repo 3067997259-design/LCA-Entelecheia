@@ -1,0 +1,134 @@
+{
+  "format": "historical-batches/1",
+  "node": {
+    "version": "v24.14.0",
+    "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+  },
+  "callsToModels": 0,
+  "batches": {
+    "A": {
+      "commit": "d395cbbda087edf99786c7501542da3cbcdb1e59",
+      "files": 182,
+      "bytes": 1625698,
+      "tree": "47e445558e5b748f1bbf4dce0aee5129e489cf97602c3ccc2aa95b24d7850e7c",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/public/audit-A.cjs",
+            "runs/29-core/probe"
+          ],
+          "code": 0,
+          "elapsedMs": 494,
+          "stdout": "fcee0e18dbe0f3579f6dde2ac2c04edbfe9d1faf6aaae2b9db205d96eff6493b",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "rejected": 22,
+        "files": 11,
+        "payload": "3aa28c1aa5cb3f0d8f13d5364aafb4b47657d1ed0d78d513b5b29f3fc56e031a"
+      }
+    },
+    "C": {
+      "commit": "8a88fa70a0cd12bf82975dc71bff4c73f307e8f1",
+      "files": 231,
+      "bytes": 2280251,
+      "tree": "03e8774e6caf8be83327b8b6f622c434a7d1261f66b512e66eb79cab754b27de",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/public/study-C.cjs",
+            "--verify",
+            "evidence/e22-extension/C/v1"
+          ],
+          "code": 0,
+          "elapsedMs": 5776,
+          "stdout": "c67ced8d35ad552e95e566fc6b26710bde7df1e8726ed6f8807b440db018bec2",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "tracks": {
+          "kernel": {
+            "registered": 30,
+            "complete": 30,
+            "pending": 0,
+            "failed": 0,
+            "opportunities": 324,
+            "events": 573,
+            "matched": 0,
+            "withoutReference": 0
+          },
+          "transcribed": {
+            "registered": 111,
+            "complete": 105,
+            "pending": 6,
+            "failed": 0,
+            "opportunities": 834,
+            "events": 1449,
+            "matched": 102,
+            "withoutReference": 3
+          }
+        },
+        "rawBytes": 5104288,
+        "files": {
+          "sources.json": "1c1d3d1a8f5ce33fca80d427c40abcc98127a02514c392fa0b707e8bb5cca06d",
+          "registrations.json": "c76d7c742af8531f250225466f63b65c06b7bac01c1f12bdcced259ba62eb090",
+          "reports.json": "ba02c81f952179afccb9472a420aa22e6838fca095d43b382a822d9b3acaa6fe",
+          "trace.jsonl.gz": "23b43288e1b596a91b98aedd06706171589f5a93791a043ba6069e160351f162",
+          "transcriptions.jsonl.gz": "2c6c1cb2d702c94d30dd89aa106664c7720ea6272c442f321017d3ee05eac294",
+          "capability-plan.json": "491d4bf11c1aad3226b50deb8f501c126f241db3ef08b4f500a5fe88a71f5d90",
+          "gaps.json": "3cbfbef9dfa2ef465a6624f69ca1f153618d4e22a8c80438e0279d4bb50ee83c",
+          "vocabulary.json": "3876c8eb338bc34409492bf749ce31ed6d029efeacdb4eae0a2bb616e6715d28",
+          "comparisons.json": "1ca2b1461db39304d2ae012e6462da0e7e305e357dcb2a4dde5988e48378b1de"
+        }
+      }
+    },
+    "D": {
+      "commit": "27fcb5302fdbb9b752088c8c1258df6f84b1b7c1",
+      "files": 254,
+      "bytes": 2431243,
+      "tree": "9e3e1e9dee82aee257929e55515f65227944af5badd29af243896d2de2a02431",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/life/capture.cjs",
+            "D",
+            "--verify"
+          ],
+          "code": 0,
+          "elapsedMs": 4506,
+          "stdout": "6a10cbb254a8bf0b07bd2dbf27ba3a3b7b2e2e1ec3cd5b80942a4f30b3db55b1",
+          "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+        }
+      ],
+      "result": {
+        "checked": 36,
+        "records": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b"
+      }
+    },
+    "E": {
+      "commit": "93c09c777540f7342b3654b9e0a5fbecc49135dd",
+      "files": 274,
+      "bytes": 3518867,
+      "tree": "009c084d0386ab68f1efdb1c0796baeec2bb7d497ee63ea7da561a9d9906ba60",
+      "calls": [
+        {
+          "args": [
+            "prototype/e2/before/life/capture.cjs",
+            "E",
+            "--verify"
+          ],
+          "code": 1,
+          "elapsedMs": 2160,
+          "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+          "stderr": "a17bf57afa1f23a45cf5cde9ced2a87254041fd9810fae656005493984b46e5b"
+        }
+      ]
+    }
+  },
+  "error": {
+    "batch": "E",
+    "reason": "E Error: Cannot find module '../../../../evidence/e22-extension/B/calibration/shared-v1.json'\nRequire stack:\n- D:\\LCA-Entelecheia\\runs\\recovery-29\\batches-audit1\\E\\prototype\\e2\\before\\life\\checks-e.cjs\n- D:\\LCA-Entelecheia\\runs\\recovery-29\\batches-audit1\\E\\prototype\\e2\\before\\life\\capture.cjs\n    at Module._resolveFilename (node:internal/modules/cjs/loader:1456:15)\n    at defaultResolveImpl (node:internal/modules/cjs/loader:1066:19)\n    at resolveForCJSWithHooks (node:internal/modules/cjs/loader:1071:22)\n    at Module._load (node:internal/modules/cjs/loader:1242:25)\n    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19)\n    at Module.require (node:internal/modules/cjs/loader:1556:12)\n    at require (node:internal/modules/helpers:152:16)\n    at calibration (D:\\LCA-Entelecheia\\runs\\recovery-29\\batches-audit1\\E\\prototype\\e2\\before\\life\\checks-e.cjs:147:16)\n    at collect (D:\\LCA-Entelecheia\\runs\\recovery-29\\batches-audit1\\E\\prototype\\e2\\before\\life\\checks-e.cjs:196:17)\n    at execu"
+  }
+}
