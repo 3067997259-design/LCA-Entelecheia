@@ -1,0 +1,47 @@
+{
+  "format": "public-duration/1",
+  "purpose": "水路歧义旧版基线。旧结构检查与实际 uses 关系，未正式收题，未为旧查询计分。",
+  "source": "0e689548e934ee82ca163e2051d5ac8dedd7fc00",
+  "appendix": "d8f2e557f98a9f27c8b5252bf0df4d779356cbd0",
+  "sourceCheck": "git diff --name-only 0e68954 -- prototype/e2 为空。第 29 篇位于后补的设计基线。",
+  "files": [
+    [
+      "docs/29-before-blind-trial.md",
+      "4517ad799d12aee3bc33b991c987e801a8f8e17ae14a2431e3074092c8f42a99"
+    ],
+    [
+      "reproduce.ps1",
+      "d17d0bcf2cb109e711fddb2be9a4b9acfb5f99abedea924c93dd662a42f1d36d"
+    ],
+    [
+      "observed.txt",
+      "77eb1a56f26e42105fcc3317cb8f72ee4eeecb4d89fcd3978467a876304aba8c"
+    ]
+  ],
+  "platform": "win32 x64",
+  "node": "v24.14.0",
+  "powershell": "7.7.0",
+  "command": "& .\\evidence\\e22-extension\\B\\legacy\\reproduce.ps1",
+  "transcripts": 6,
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "until": 12,
+  "durations": [
+    1,
+    2,
+    3
+  ],
+  "trials": 18,
+  "exit": 0,
+  "wallSeconds": 3.2620964,
+  "rerun": {
+    "purpose": "逐字节核对回执，未增加样本",
+    "exit": 0,
+    "wallSeconds": 2.9191176,
+    "sameOutput": true
+  },
+  "assertions": "所有断言均通过。R2 时长为 1 格时 R3 总用 S2。为 2、3 格时有水路用 S3，删水路用 S2。"
+}
