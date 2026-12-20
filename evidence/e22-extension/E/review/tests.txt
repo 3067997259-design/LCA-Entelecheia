@@ -1,0 +1,123 @@
+node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/review.test.cjs
+exit=1
+✔ D review · two borrowings of space on one support remain distinct until the last removal (2601.4767ms)
+✔ D review · confirmation of opening rights is not new debt, actual new grants still need writes (698.3684ms)
+✔ E review · concurrent inlets are checked as individual movements and a joint settled change (291.2278ms)
+✖ E review · late inlets meet the retained earlier stock, before the new opportunity (165.1333ms)
+✔ E review · a real use is not evidence for both causes when opening stock was enough (1424.9968ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 5355.3418
+
+✖ failing tests:
+
+test at prototype\e2\before\life\review.test.cjs:87:1
+✖ E review · late inlets meet the retained earlier stock, before the new opportunity (165.1333ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  
+  11 !== 10
+  
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\life\review.test.cjs:94:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 11,
+    expected: 10,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+
+node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/review.test.cjs prototype/e2/before/life/d.test.cjs prototype/e2/before/life/e.test.cjs prototype/e2/before/pairs/runtime.test.cjs prototype/e2/before/pairs/difference.test.cjs prototype/e2/before/pairs/variants.test.cjs prototype/e2/before/pairs/sensitivity.test.cjs prototype/e2/blind/validation/facts.test.cjs prototype/e2/growth/interval.test.cjs
+exit=0
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (265.5738ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (15.5015ms)
+✔ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (323.2461ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (120.2882ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (169.3206ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (261.7585ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (120.1783ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (362.2271ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (96.119ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (538.2614ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (174.2826ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (944.5516ms)
+✔ E registration retains an old chooser failure and independent source runs (427.127ms)
+✔ E physical contact reads a real predecessor, no predated space or overwritten identity (102.0705ms)
+✔ E removing either input prevents later use even with the same held requests (397.7569ms)
+✔ E calm, unused, failed answer and old chooser retain distinct evidence (252.9624ms)
+✔ E initial revision keeps the original storage order, later versions remain exact (549.4794ms)
+✔ E rejects invented observations, shifted rights, a broken stock version and hidden act (248.6903ms)
+✔ E stocked-value effect requires the actual read at 3 and a full path to the later use (1063.9496ms)
+✔ C public activity and anonymous reference both use the same E executor and reviewer (978.0637ms)
+✔ D review · two borrowings of space on one support remain distinct until the last removal (2252.3876ms)
+✔ D review · confirmation of opening rights is not new debt, actual new grants still need writes (680.3995ms)
+✔ E review · concurrent inlets are checked as individual movements and a joint settled change (208.0165ms)
+✔ E review · late inlets meet the retained earlier stock, before the new opportunity (136.6417ms)
+✔ E review · a real use is not evidence for both causes when opening stock was enough (1380.8521ms)
+✔ B comparison · input may change without decision or later use (2.1082ms)
+✔ B comparison · a common pre-state can have different allocations before a later input changes (3.411ms)
+✔ B comparison · unchanged trace, unread stock and run identity are different issues (8.1823ms)
+✔ B layers · changing candidate priority alone cannot add an available action (6.7789ms)
+✔ B detached audit · eight layers agree on previously archived observations (19.7183ms)
+✔ B witness · the actual membership version must bind the later observation (7.9453ms)
+✔ B runtime · original five known input programs certify, including interrupted segments (196.3487ms)
+✔ B runtime · joint and survey use the same settlement boundary as other interventions (33.1373ms)
+✔ B runtime · remove a participant, retain a now impossible proposal, never award a missing site (10.42ms)
+✔ B runtime · empty replay does not silently switch to free choice (6.6775ms)
+✔ B runtime · no scoring fields, executable variations, hidden callbacks or order repair (5.837ms)
+✔ B sensitivity · distinguish global single swaps and the two edits needed from the declared baseline (2.7132ms)
+✔ B sensitivity · a missing corner prevents a claim of joint necessity (0.6662ms)
+✔ B sensitivity · retain failures, no legal domain, budget and interrupted trials (0.9284ms)
+✔ B sensitivity · a duplicate transcript cannot double the denominator or hide inconsistency (0.6821ms)
+✔ B sensitivity · deterministic ordering even for numeric labels (1.2416ms)
+✔ B sensitivity · a preregistered missing slot cannot masquerade as stability (0.8794ms)
+✔ B variants · addresses refer to identity, never array offset (2.4196ms)
+✔ B variants · exclusions do not spend execution slots; unknown has no zero substitute (2.3582ms)
+✔ B variants · threshold probes include endpoints and both neighbors before remainder (2.4246ms)
+✔ B variants · report the unsampled remainder without losing large-grid boundary probes (1.621ms)
+✔ prior public mechanism logs · base (549.2392ms)
+✔ prior public mechanism logs · rename (504.4159ms)
+✔ prior public mechanism logs · renumber (520.7588ms)
+✔ prior public mechanism logs · permute (477.5178ms)
+✔ prior public mechanism logs · restart (1006.1716ms)
+✔ prior public mechanism logs · split (463.656ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (30.3227ms)
+✔ S4 · individual extraction is a material index with one physical origin (10.7288ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (38.3429ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (12.1762ms)
+✔ S5 · one location and actual grounding, including the attached variant (4.5471ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (29.0253ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (19.9381ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (17.0594ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (9.3856ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (3.9902ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (19.2422ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (23.9384ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (10.5396ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (32.9941ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (9.8925ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (30.9363ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (41.7588ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (15.7595ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (22.1918ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (43.0369ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (59.5477ms)
+ℹ tests 73
+ℹ suites 0
+ℹ pass 73
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 16905.1996

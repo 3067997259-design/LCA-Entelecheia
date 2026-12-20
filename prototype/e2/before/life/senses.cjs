@@ -115,6 +115,10 @@ function sense(tables,at,profile,mask) {
 
 function obligations(events) {
   const loans=[]
+  // Read journal edges, not the number of historical placements. A borrower
+  // can put two articles on the same support or return one and use it again.
+  // A later placement by somebody else is not this borrower's second use.
+  const occupied=new Map()
   for(const row of events){
     for(const [k,b,a] of row.changes){
       if(!k.startsWith('r:'))continue
@@ -123,19 +127,27 @@ function obligations(events) {
         if(a&&row.action.op==='answer'&&row.action.allow){
           loans.push({item:a.from,by:row.actor,to:a.to,grant:row.seq,asOf:row.at,
             occupied:[],released:[],returned:null,phase:'permitted'})
+          occupied.set(loans.at(-1),new Set())
         }else if(!a){
           const live=loans.find(x=>x.item===b.from&&x.to===b.to&&!x.returned)
-          if(live){live.returned=row.seq;live.phase='returned'}
+          if(live){
+            demand(occupied.get(live).size===0,'returned-occupied-support')
+            live.returned=row.seq
+            live.phase='returned'
+          }
         }
       }
       if(rel.kind==='on'){
         for(const live of loans.filter(x=>x.item===rel.to&&!x.returned)){
-          if(a&&row.actor===live.to){
+          const active=occupied.get(live)
+          if(a&&!b&&row.actor===live.to){
+            demand(!active.has(a.from),'duplicate-occupation')
+            active.add(a.from)
             live.occupied.push({item:a.from,seq:row.seq})
             live.phase='in-use'
-          }else if(!a&&live.occupied.some(x=>x.item===b.from)){
+          }else if(!a&&active.delete(b.from)){
             live.released.push({item:b.from,seq:row.seq})
-            live.phase='clear'
+            live.phase=active.size?'in-use':'clear'
           }
         }
       }

@@ -1,0 +1,187 @@
+{
+  "rows": [
+    {
+      "key": "D/17/old",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/active",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/withheld",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/no-care",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/low-priority",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/decline",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/public-alternative",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/hidden-limit",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/answer-fault",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/short-horizon",
+      "pass": true,
+      "checkpoints": 7
+    },
+    {
+      "key": "D/17/restart",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/17/fixed-self",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/old",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/active",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/withheld",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/no-care",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/low-priority",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/decline",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/public-alternative",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/hidden-limit",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/answer-fault",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/short-horizon",
+      "pass": true,
+      "checkpoints": 7
+    },
+    {
+      "key": "D/43/restart",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/43/fixed-self",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/old",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/active",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/withheld",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/no-care",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/low-priority",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/decline",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/public-alternative",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/hidden-limit",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/answer-fault",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/short-horizon",
+      "pass": true,
+      "checkpoints": 7
+    },
+    {
+      "key": "D/107/restart",
+      "pass": true,
+      "checkpoints": 13
+    },
+    {
+      "key": "D/107/fixed-self",
+      "pass": true,
+      "checkpoints": 13
+    }
+  ],
+  "total": 36,
+  "cuts": 450,
+  "failures": []
+}

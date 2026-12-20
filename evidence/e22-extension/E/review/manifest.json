@@ -1,0 +1,81 @@
+{
+  "edition": "public-followup/1",
+  "batch": "E",
+  "node": "v24.14.0",
+  "offline": true,
+  "plan": "c1c8d92b6ba5a72b0b6b49b55d0275b9e01a2257f28518ac73aba9529779b46f",
+  "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/life/review-de.cjs --verify E",
+  "history": {
+    "commit": "93c09c777540f7342b3654b9e0a5fbecc49135dd",
+    "manifest": "e7dd7db014ce68cca4b81c375994c19c230f18bedeb7b53180a5e09ba7fd7464",
+    "rows": 75,
+    "allCuts": 1425,
+    "sources": 46,
+    "artifacts": 12,
+    "diff": [
+      {
+        "name": "prototype/e2/before/life/audit-views.cjs",
+        "before": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+        "after": "27e58c83c27d4b9199e179627a90d3112d75a2643cba7289eb6e58ac2b268385"
+      },
+      {
+        "name": "prototype/e2/before/life/lifecycle-e.cjs",
+        "before": "a4efd9d704bdc29bfe73a085f98560faf8edb1b36a4f1943823f98a6f94f83d1",
+        "after": "fb0711c2cd5bade090f3412d8ebe686cd5054183267e3838500644f805594396"
+      },
+      {
+        "name": "prototype/e2/before/life/senses.cjs",
+        "before": "a3af78b39f90869479ca744eb17c133727dc508c04d2239e0c5ff376ab75dd54",
+        "after": "208362b284ab74bb8a01c67fb3a92d9462b7e164a0cb0b010cd4ad3b88edff98"
+      },
+      {
+        "name": "prototype/e2/before/life/verify.cjs",
+        "before": "bbd6b2403392741584d0a740d4c25994924e3639c460bee11c874510f6bb891e",
+        "after": "b102d8730ab4d7fde6130627294950b9800d6c65e490a8f7e9bcf0d70393b938"
+      }
+    ],
+    "records": "a6e4d61c44c2a71a9149fa7729f18170ff508ada9fb419efcc33fabfaa25cc00",
+    "denseRestartEqual": true,
+    "currentRecords": "a6e4d61c44c2a71a9149fa7729f18170ff508ada9fb419efcc33fabfaa25cc00",
+    "sameRawBytes": true,
+    "sameResultsBytes": true
+  },
+  "observation": {
+    "before": {
+      "total": 120,
+      "failed": 30,
+      "pairs": 24,
+      "failPairs": 0,
+      "windows": 3120,
+      "events": 5697,
+      "cuts": 0,
+      "technical": 0
+    },
+    "after": {
+      "total": 120,
+      "failed": 0,
+      "pairs": 24,
+      "failPairs": 0,
+      "windows": 3120,
+      "events": 5697,
+      "cuts": 0,
+      "technical": 0
+    },
+    "revisedTraces": [],
+    "applicationDigestsUnchanged": true,
+    "both": 15
+  },
+  "scripts": {
+    "prototype/e2/before/life/review-plan.json": "c1c8d92b6ba5a72b0b6b49b55d0275b9e01a2257f28518ac73aba9529779b46f",
+    "prototype/e2/before/life/review-cases.cjs": "00c605e696ae2bfcc0949eb3f96704ed2d8eef31bd61de4434dbaf390e24aed4",
+    "prototype/e2/before/life/review-de.cjs": "7f6119351d2eb3ce850636b7b79e7eb40f7e3f170b97fd3967e34302d2a279e8",
+    "prototype/e2/before/life/review.test.cjs": "38452453d86790d5e32d7c40653cae583bfa274d993d2567e9a2b87f72bc1e90"
+  },
+  "artifacts": {
+    "after.json": "9d5c30c4e91018b5fd31f80c98846a7d6f540ecacffc918cb076b3b683a912cf",
+    "all-cuts-before.json": "786500d6e15c33c432906b05f03d0cb39eec88d7a300874550c2c798a62a920f",
+    "before.json": "0c7f934e8d1671ebf4c30efe934ba6328ee15fe9812267cc04dd91d6f1769589",
+    "report.md": "4db97f972a7b6ce114df10bf939de3a0106f76d8bf29afffb806b16722da0d4f",
+    "tests.txt": "89555180b9621398f59f63c4079d557a6ccf78f6e8867cc794650a1657c05fc4"
+  }
+}

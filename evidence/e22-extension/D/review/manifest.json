@@ -1,0 +1,100 @@
+{
+  "edition": "public-followup/1",
+  "batch": "D",
+  "node": "v24.14.0",
+  "offline": true,
+  "plan": "c1c8d92b6ba5a72b0b6b49b55d0275b9e01a2257f28518ac73aba9529779b46f",
+  "command": "node --permission --allow-fs-read=. --max-old-space-size=192 prototype/e2/before/life/review-de.cjs --verify D",
+  "history": {
+    "commit": "27fcb5302fdbb9b752088c8c1258df6f84b1b7c1",
+    "manifest": "439dd5002e80a05a8026e59b6688c7e7507efd4dcc1d2517696ef32159089f30",
+    "rows": 36,
+    "allCuts": 450,
+    "sources": 53,
+    "artifacts": 8,
+    "diff": [
+      {
+        "name": "prototype/e2/before/life/audit-views.cjs",
+        "before": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+        "after": "27e58c83c27d4b9199e179627a90d3112d75a2643cba7289eb6e58ac2b268385"
+      },
+      {
+        "name": "prototype/e2/before/life/senses.cjs",
+        "before": "a3af78b39f90869479ca744eb17c133727dc508c04d2239e0c5ff376ab75dd54",
+        "after": "208362b284ab74bb8a01c67fb3a92d9462b7e164a0cb0b010cd4ad3b88edff98"
+      },
+      {
+        "name": "prototype/e2/before/life/verify.cjs",
+        "before": "40071f50b5e4954284ad633b4afe56c69973595a7b001dee1e177f457cb9ef5a",
+        "after": "b102d8730ab4d7fde6130627294950b9800d6c65e490a8f7e9bcf0d70393b938"
+      }
+    ],
+    "records": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b",
+    "denseRestartEqual": true,
+    "currentRecords": "1c5d65537a342fcdee7e752339cd9d9005bb93c569509d7bc457398c312da72b",
+    "sameRawBytes": true,
+    "sameResultsBytes": true
+  },
+  "observation": {
+    "before": {
+      "total": 33,
+      "failed": 6,
+      "pairs": 0,
+      "failPairs": 0,
+      "windows": 645,
+      "events": 1263,
+      "cuts": 408,
+      "technical": 3
+    },
+    "after": {
+      "total": 33,
+      "failed": 0,
+      "pairs": 0,
+      "failPairs": 0,
+      "windows": 645,
+      "events": 1263,
+      "cuts": 408,
+      "technical": 3
+    },
+    "revisedTraces": [
+      [
+        17,
+        "two-partially-cleared"
+      ],
+      [
+        17,
+        "two-empty"
+      ],
+      [
+        43,
+        "two-partially-cleared"
+      ],
+      [
+        43,
+        "two-empty"
+      ],
+      [
+        107,
+        "two-partially-cleared"
+      ],
+      [
+        107,
+        "two-empty"
+      ]
+    ],
+    "applicationDigestsUnchanged": true,
+    "both": 0
+  },
+  "scripts": {
+    "prototype/e2/before/life/review-plan.json": "c1c8d92b6ba5a72b0b6b49b55d0275b9e01a2257f28518ac73aba9529779b46f",
+    "prototype/e2/before/life/review-cases.cjs": "00c605e696ae2bfcc0949eb3f96704ed2d8eef31bd61de4434dbaf390e24aed4",
+    "prototype/e2/before/life/review-de.cjs": "7f6119351d2eb3ce850636b7b79e7eb40f7e3f170b97fd3967e34302d2a279e8",
+    "prototype/e2/before/life/review.test.cjs": "38452453d86790d5e32d7c40653cae583bfa274d993d2567e9a2b87f72bc1e90"
+  },
+  "artifacts": {
+    "after.json": "7228a0959f1a377ebf3881706713b314ede83f1abc989f6d3f7e3fb0bb4561b7",
+    "all-cuts-before.json": "4817122397199089683185ea5d2e8e075353b402c2dad8770c889a4103a9096d",
+    "before.json": "9a80a4aa89c17b84d0921dbf085fcd307059a9223cb3552aacd4e0e0907e99b4",
+    "report.md": "e0554b080ae01a863c0c1b03f2d33d0304772f53d56e22997a5f2b2120dc8054"
+  }
+}

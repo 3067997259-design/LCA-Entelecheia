@@ -82,7 +82,7 @@ function verify(setup,seed,trace,options={}) {
     while(k<schedules.length&&schedules[k]<until){
       const at=schedules[k],record=trace.checkpoints[k++]
       must(record&&equal(record.before,record.after),'recovery')
-      const prior=trace.events.slice(0,count),loans=rights(prior)
+      const prior=trace.events.slice(0,count),loans=rights(prior,setup.links)
       for(const m of minds.values())m.account(loans)
       const pending=storageTasks(t),dues=pending.map(([,v])=>v.due).filter(s=>s!==null)
       const snapshot={choices:trace.choices.slice(0,i),requests:trace.requests.slice(0,i),receipts,
@@ -179,7 +179,7 @@ function verify(setup,seed,trace,options={}) {
   must(j===setup.inputs.length&&equal(trace.receipts,receipts),'inputs')
   must(equal(trace.unavailable,(options.fixed??[]).filter(r=>!attempted.has(key(r)))),'unavailable')
   must(trace.technical===technical,'technical-denominator')
-  const obligations=rights(trace.events)
+  const obligations=rights(trace.events,setup.links)
   must(equal(trace.obligations,obligations)&&equal(trace.openObligations,obligations.filter(x=>!x.returned)),'obligations')
   for(const m of minds.values())m.account(obligations)
   const goals=actualMinds().flatMap(x=>x.goals)

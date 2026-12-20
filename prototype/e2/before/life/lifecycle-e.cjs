@@ -36,13 +36,35 @@ function transfers(events,route){
     const outcome=e.action.op==='resolve'?e.audit.streams.find(x=>x.subject===route.id)?.result:
       e.action.op==='flow'&&e.action.subject===route.id?e.result:null
     if(!outcome||!(outcome.amount>0))continue
-    // These public samples have at most one positive flow into a named stock
-    // per tick. Check the settled amounts, not just the proposed stream.
-    must(delta(e,route.from)===-outcome.amount&&delta(e,route.to)===outcome.amount,'net-stock',e)
+    // Check this stream's actual movement and the aggregate committed
+    // delta independently. Two positive streams can enter one stock together.
+    if(e.action.op==='resolve'){
+      const streams=e.audit.streams
+      const own=streams.find(x=>x.subject===route.id).changes
+      const total=streams.flatMap(x=>x.changes)
+      const sum=(rows,name)=>rows.reduce((n,[id,m,x])=>n+(m==='water'&&id===name?x:0),0)
+      must(sum(own,route.from)===-outcome.amount&&sum(own,route.to)===outcome.amount&&
+        delta(e,route.from)===sum(total,route.from)&&delta(e,route.to)===sum(total,route.to),'net-stock',e)
+    }else must(delta(e,route.from)===-outcome.amount&&delta(e,route.to)===outcome.amount,'net-stock',e)
     const dest=wrote(e,'e:'+route.to)
+    must(dest&&delta(e,route.to)>0,'positive-inlet',e)
     out.push({...mark(e),amount:outcome.amount,from:route.from,to:route.to,before:dest[1].v.water,after:dest[2].v.water})
   }
   return out
+}
+function encounter(events,basin,a,b){
+  if(!a.length||!b.length)return null
+  const row=a[0].seq>b[0].seq?a[0]:b[0]
+  const event=events[row.seq-2]
+  const previous=events.findLast(e=>e.seq<row.seq&&wrote(e,'e:'+basin))
+  must(reads(event,'e:'+basin,previous?.seq??1),'contact-predecessor',event)
+  // This public observer covers a collector without withdrawals. It does
+  // not infer the provenance of a mixed stock that someone drained again.
+  const flows=[...a,...b]
+  const prior=flows.filter(x=>x.seq<row.seq).reduce((n,x)=>n+x.amount,0)
+  const current=flows.filter(x=>x.seq===row.seq).reduce((n,x)=>n+x.amount,0)
+  must(row.before>=prior&&row.after-row.before===current,'contact-balance',event)
+  return mark(row)
 }
 
 function observe(trace) {
@@ -55,19 +77,18 @@ function observe(trace) {
   const press=transfers(events,ids.stock)
   const contribution=transfers(events,ids.drain)
   const independent=transfers(events,ids.feed)
-  const together=contribution.find(c=>independent.some(b=>b.seq<c.seq&&c.before>=b.amount))
-  const contact=together&&reads(bySeq(together.seq),'e:'+basin,independent.at(-1)?.seq)?mark(together):null
+  const contact=encounter(events,basin,contribution,independent)
   const natural=select('emerge',cell.unit)
   const births=events.filter(e=>wrote(e,'e:'+site)?.[2])
   must(births.length<=1&&!book.entities.some(e=>e.id===site),'unique-identity')
   const birth=births[0]
   if(birth){
     const last=events.findLast(e=>e.seq<birth.seq&&wrote(e,'e:'+basin))
-    const trigger=wrote(last,'e:'+basin)
+    const trigger=last?wrote(last,'e:'+basin)[2]:book.entities.find(x=>x.id===basin)
     const instance=wrote(birth,'e:'+site)[2]
     must(birth.actor==='@nature'&&birth.result.instance===site&&birth.action.subject===cell.unit&&
       instance.origin.at===birth.at&&instance.origin.via===birth.id&&instance.origin.unit===cell.unit&&
-      trigger?.[2].v.water>=cell.minimum&&reads(birth,'e:'+basin,last.seq),'materialized-on-evidence',birth)
+      trigger?.v.water>=cell.minimum&&reads(birth,'e:'+basin,last?.seq??1),'materialized-on-evidence',birth)
   }
   const atFirst={}
   for(const [who,view] of Object.entries(views)){
@@ -110,9 +131,12 @@ function observe(trace) {
   const remaining=displayUses.filter(row=>row.afterExit)
   const lowIntent=goals.some(g=>g.kind==='care'&&g.history.some(x=>x.state==='deferred')&&
     !g.history.some(x=>x.state==='adopted')&&g.priority.pressure<=g.priority.interest)
+  // A qualifying single-run chronology still needs the separate paired
+  // counterfactuals to establish that both sources were necessary.
   const classification=trace.technical?'technical':lowIntent&&!contact?'autonomous-calm':!contact?'no-contact':
-    !displayUses.length?'contact-without-later-use':remaining.length?'post-exit-effect':'later-use-only'
-  const versions=contact?[...press,...independent,...contribution]
+    birth&&birth.seq<=contact.seq?'pre-existing-opportunity':
+      !displayUses.length?'contact-without-later-use':remaining.length?'post-exit-effect':'later-use-only'
+  const versions=contact?[...press,...independent,...contribution].sort((a,b)=>a.seq-b.seq)
     .map(x=>({seq:x.seq,at:x.at,wrote:x.to,value:x.after,previous:bySeq(x.seq).reads.find(([k])=>k==='e:'+x.to)?.[1]})):[]
   const firstConsidered=goals.find(g=>g.kind==='care')
   return {ids,classification,amountBefore,amountAfter,pressure:press,independent,contribution,versions,contact,

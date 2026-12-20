@@ -1,0 +1,3851 @@
+{
+  "batch": "D",
+  "lock": "c1c8d92b6ba5a72b0b6b49b55d0275b9e01a2257f28518ac73aba9529779b46f",
+  "hashes": {
+    "senses.cjs": "a3af78b39f90869479ca744eb17c133727dc508c04d2239e0c5ff376ab75dd54",
+    "audit-views.cjs": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+    "verify.cjs": "bbd6b2403392741584d0a740d4c25994924e3639c460bee11c874510f6bb891e",
+    "lifecycle-e.cjs": "a4efd9d704bdc29bfe73a085f98560faf8edb1b36a4f1943823f98a6f94f83d1",
+    "review-cases.cjs": "00c605e696ae2bfcc0949eb3f96704ed2d8eef31bd61de4434dbaf390e24aed4"
+  },
+  "stats": {
+    "total": 33,
+    "failed": 6,
+    "pairs": 0,
+    "failPairs": 0,
+    "windows": 645,
+    "events": 1263,
+    "cuts": 408,
+    "technical": 3
+  },
+  "failed": [
+    {
+      "seed": 17,
+      "name": "two-partially-cleared",
+      "failed": [
+        "observed phase"
+      ]
+    },
+    {
+      "seed": 17,
+      "name": "standing-and-requested",
+      "error": "review/missing-grant at seq 4",
+      "failed": []
+    },
+    {
+      "seed": 43,
+      "name": "two-partially-cleared",
+      "failed": [
+        "observed phase"
+      ]
+    },
+    {
+      "seed": 43,
+      "name": "standing-and-requested",
+      "error": "review/missing-grant at seq 4",
+      "failed": []
+    },
+    {
+      "seed": 107,
+      "name": "two-partially-cleared",
+      "failed": [
+        "observed phase"
+      ]
+    },
+    {
+      "seed": 107,
+      "name": "standing-and-requested",
+      "error": "review/missing-grant at seq 4",
+      "failed": []
+    }
+  ],
+  "pairs": [],
+  "rows": [
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "two-in-use",
+      "input": "d2dd7e873be7db09a69cb393b807e58786e8aa5605da1a0fd93c3c3820a0beed",
+      "trace": "3a47d88de7137b25c3c099bdbd25077064a6d30147bb302a0bc4be666334895b",
+      "requests": "6c34b79e65479ba7d52d66b62bfe143345cb14d862c8f35c172c1960cabd0a60",
+      "events": 30,
+      "windows": 16,
+      "cuts": 9,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "in-use",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1",
+          "i7"
+        ],
+        "permitted": "r1",
+        "phase": "in-use",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 8,
+          "events": 30,
+          "observations": 36,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 16,
+          "uses": 7,
+          "tasks": 5,
+          "next": 9,
+          "unknown": []
+        },
+        "physicalAttempts": 8,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 9
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "two-partially-cleared",
+      "input": "205ba8c93dd53e16c9d89c8f2f7ffde9a7d4290f0ee1351c530ba5fc3fffa81f",
+      "trace": "a3598e971ca8dd1bdb04059c4a73dc4fb6721d46f605a4468e916959365b6124",
+      "requests": "b26c274fa1ec268f172e0757837da6a49b65092face0d8a0bbfe5fdffca4d817",
+      "events": 37,
+      "windows": 19,
+      "cuts": 11,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 11,
+          "actual": 11,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "clear",
+          "pass": false
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 10,
+          "events": 37,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 19,
+          "uses": 8,
+          "tasks": 1,
+          "next": 11,
+          "unknown": []
+        },
+        "physicalAttempts": 9,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 11
+      },
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "two-empty",
+      "input": "280ca2af4497dedc762ef089ee964e836f7f9dd4fbd7874da18010c669d42d14",
+      "trace": "851cfdd7e4e448318148621cfa4b0ad35c18ac07207d3816e36a3722b7317600",
+      "requests": "645aaf86d04a6c982fbc3203f209ae46d01daf406601e09b3238a5458ee042d2",
+      "events": 39,
+      "windows": 20,
+      "cuts": 12,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 12,
+          "actual": 12,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "clear",
+          "actual": "clear",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 11,
+          "events": 39,
+          "observations": 45,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 8,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 10,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 12
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "standing",
+      "input": "ddb513b6d7dc6a4dbfba923b3094e697de57b47f4970d1d52818d66138805245",
+      "trace": "14569bcc3c6e59c45daa1cedf7b272bf3e53c66d6999628bac64a7030927cdb7",
+      "requests": "9661690e3c477a9e8472774ddc4c9a9e4607cedbf0eb1f3e3cb2e3f9447dfc4c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 16,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "requested",
+      "input": "9943c116baf616b8052b4179dd4be73bf576210eb52c50750484dcc5dbb0c203",
+      "trace": "df4f2dda6400adb7e5b0f6ec90a529a57bf1642a495e970cfb2c60339f274ecf",
+      "requests": "594c45dd279a70872bb2c52b77a1b54004672e891d6d0600912f4bccd5f6e12f",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "genuine grant creates a debt",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "standing-and-requested",
+      "input": "d5e122d0012cf9dc6177c58f61263667dc3631cff3d41f1e5d92be70e640e2d0",
+      "trace": "f386f3b6e2b685571eac6d236152c7d0af05741e8977039ef1ea21ece472db37",
+      "requests": "106c5d6cda5f27581c397483a94016cab4c19ba024c6e1aceb824fc585202495",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": []
+      },
+      "error": "review/missing-grant at seq 4",
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "unseen",
+      "input": "1c27aa3c302165650156d571a3e1c0b413a5e19205823be7464eb2492939690b",
+      "trace": "05d1b76fc82d1093a5fe4949dce0bfbf6142fe327d75001a7559f4ce81f71cb0",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "masked-limit",
+      "input": "ef9e734d65bf190b500e694faa6b27949d5cbb283de56b95126ae04e7053e7b9",
+      "trace": "dbfba5fff23df837dfb6602dc5d848857ad7daa1879e1024af2fe867184a5810",
+      "requests": "eb2969e8dd7526691c5910085945db1af00c6e9dac9f028576a5ee57069dbeeb",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "d63c4e052b765748b2ad4e8c4bf8cd91ac8a65fd3b09871814acb9ca0bf46dd4",
+          "actual": "d63c4e052b765748b2ad4e8c4bf8cd91ac8a65fd3b09871814acb9ca0bf46dd4",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "overload",
+          "actual": "overload",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            5,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 38,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "private-owner",
+      "input": "17efe1e4b695f59750f18df9d796769d82fe845aeeb16177b95e237bb0074a4c",
+      "trace": "0e7442cc8364aad5ea2a6b6147a201fe5190aca93da6937d280a0e4fcff75f8e",
+      "requests": "558c12929a2d88c45770adba978dfb34415ff3faa65319edc58ce8e5115ec01c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "862580b3b77f231c2dde3736748fdb77c58ab879d166b7aae6a051b767cf76d1",
+          "actual": "862580b3b77f231c2dde3736748fdb77c58ab879d166b7aae6a051b767cf76d1",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "refused",
+          "actual": "refused",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            5,
+            "refused"
+          ]
+        ],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 41,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 14,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 5,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "answer-fault",
+      "input": "0f3773066c06112bf1d81be598ddc321c2331ec43c5fab9fed9f617cbf08a767",
+      "trace": "773b406b84a355114272ecda7109c0948aefa4a02b4d93f52c3e8cab3b9fe052",
+      "requests": "87297a72b6c7306006ad436c92a6abf41b3189f1137376f4c8773ab752a21b18",
+      "events": 33,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 1,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "fault retained",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "neither refusal nor approval",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "request remains",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "no debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 33,
+          "observations": 33,
+          "pending": 1,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 9,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 1,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 17,
+      "name": "hidden-contents",
+      "input": "df369a5cbc812137fc7be0b70dcacebb91617774f67c979c0c5d455f1783c5a6",
+      "trace": "d6f6f1e42506ab8eadfff9410b99baae67669cef88fb2f986965df62f6f9823a",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "two-in-use",
+      "input": "063bf52df1aa81cd692c65d877b9bd06ab6143c0f08ee8ecab1be0cff8526db0",
+      "trace": "2cbe88f73c46f7f112d5f8fd66e7dc73004b61af9885ed4d7a2539d59f0f04ac",
+      "requests": "b7fd29b19e70f199262d491e96650c5d3167d0087b0fab34953d9dc76308081d",
+      "events": 30,
+      "windows": 16,
+      "cuts": 9,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "in-use",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1",
+          "i7"
+        ],
+        "permitted": "r1",
+        "phase": "in-use",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 8,
+          "events": 30,
+          "observations": 36,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 16,
+          "uses": 7,
+          "tasks": 5,
+          "next": 9,
+          "unknown": []
+        },
+        "physicalAttempts": 8,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 9
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "two-partially-cleared",
+      "input": "cf4e492f843347abf1450d7b8fe8707b02d05ca157d50a0db6fe2c58659974c0",
+      "trace": "dfb49c46fe0f82771460094ee1473db214fe074d8ae3fe98254b942116e0e667",
+      "requests": "7f1258940d0cebd9e239af4cecc8ac3974459237a88052e2f26836e864b364ec",
+      "events": 37,
+      "windows": 19,
+      "cuts": 11,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 11,
+          "actual": 11,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "clear",
+          "pass": false
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 10,
+          "events": 37,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 19,
+          "uses": 8,
+          "tasks": 1,
+          "next": 11,
+          "unknown": []
+        },
+        "physicalAttempts": 9,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 11
+      },
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "two-empty",
+      "input": "ff1ce4c12a184f2c4b3df2eee531d42243383eae3cb718a3ccc09568eb6e5bdf",
+      "trace": "ac7cba78111d215395ec6b9e5d8142e04e5bcfda94c14b2a82f38b5a11d28319",
+      "requests": "d4485be123296bde09535f077002cdfbddeba0a8ad7f4b139b0e33cbef405648",
+      "events": 39,
+      "windows": 20,
+      "cuts": 12,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 12,
+          "actual": 12,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "clear",
+          "actual": "clear",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 11,
+          "events": 39,
+          "observations": 45,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 8,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 10,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 12
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "standing",
+      "input": "37ae3e73a6f6d8214aa20e6590491768a93509f6c799067bed3c4f95f2a8d297",
+      "trace": "05a644f696192dc9c7c06e6df3f232a497c540045b1b91fb64eb843371bb9d29",
+      "requests": "9661690e3c477a9e8472774ddc4c9a9e4607cedbf0eb1f3e3cb2e3f9447dfc4c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 16,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "requested",
+      "input": "f44ffe914cf3cc1cd1cb24094d1a1a640e23f56c57aba20f928bfc48c2f86d50",
+      "trace": "406377ff5eeb125946e561024032ad38ac7e4c8e683a831d9714754adaf89f2e",
+      "requests": "594c45dd279a70872bb2c52b77a1b54004672e891d6d0600912f4bccd5f6e12f",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "genuine grant creates a debt",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "standing-and-requested",
+      "input": "6c4a2b240acc5db600dfb095e04278962932f591ee5584d2079c1df844149df8",
+      "trace": "0b791ea89ece7dc26af2d9fb227bce2ee92ce36ab215097a48e93abbe37f1d40",
+      "requests": "106c5d6cda5f27581c397483a94016cab4c19ba024c6e1aceb824fc585202495",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": []
+      },
+      "error": "review/missing-grant at seq 4",
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "unseen",
+      "input": "92c276c2a3e3f26b5473d8628219f931b5c38aa29d18728d7462aceba03fb803",
+      "trace": "6c9eacd99b8aaeb7e698925fcb29d85a5644f57bfd751c54303c8d660cb0c902",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "masked-limit",
+      "input": "519b506a20cc3276cf7c45c59c0d0346ba972323cd7adda8ba5ea069f3463e5a",
+      "trace": "12a357c3e2a4a2391d2f40a16fdd8dd36b5b44f6ff324b5e659ac12ecd5b44dc",
+      "requests": "eb2969e8dd7526691c5910085945db1af00c6e9dac9f028576a5ee57069dbeeb",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "f82f9e60ab300191ae3a9f90a28cf8b2b5edd09cedcc883d7afa341fa1df4f13",
+          "actual": "f82f9e60ab300191ae3a9f90a28cf8b2b5edd09cedcc883d7afa341fa1df4f13",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "overload",
+          "actual": "overload",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            5,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 38,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "private-owner",
+      "input": "d1c8be3a04463b53153727d6b6c0c72cc9824d902834580d048e541260e17b13",
+      "trace": "a5e2a8a8e7ede6819d7f6b300312494757f29f9557f0f1ab51e99b6bdc2b36a8",
+      "requests": "558c12929a2d88c45770adba978dfb34415ff3faa65319edc58ce8e5115ec01c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "a827f3885703b7b7b092bd8db7ee9fcafaaf1937dc3ca2c11171e45d06c2739b",
+          "actual": "a827f3885703b7b7b092bd8db7ee9fcafaaf1937dc3ca2c11171e45d06c2739b",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "refused",
+          "actual": "refused",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            5,
+            "refused"
+          ]
+        ],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 41,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 14,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 5,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "answer-fault",
+      "input": "9c2631df78405bbe6e7d225e6adc172dc3baa01c1301ea3a8a4d3766616747da",
+      "trace": "95bcb1952a45776425af7644678bc7501d7ac55644113f804de7ea4d4003ee77",
+      "requests": "87297a72b6c7306006ad436c92a6abf41b3189f1137376f4c8773ab752a21b18",
+      "events": 33,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 1,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "fault retained",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "neither refusal nor approval",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "request remains",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "no debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 33,
+          "observations": 33,
+          "pending": 1,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 9,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 1,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 43,
+      "name": "hidden-contents",
+      "input": "89c33d6a21341f17bade4ed132389db0a02658e9a8ae37450ebffc98d3942ac7",
+      "trace": "ecfd8bd27c79dff107bb663813d359bda33d76f45628f5329f58fb6ee4a67680",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "two-in-use",
+      "input": "07e0b74c5bf3130f0ad4a6ae9dfa55e0b42e963a4a7882e73887952d5e39486f",
+      "trace": "cf9af36c1388401f9633c8115c1c0b6d0d351a0201c38e0bc0807f2febbc33d3",
+      "requests": "6c34b79e65479ba7d52d66b62bfe143345cb14d862c8f35c172c1960cabd0a60",
+      "events": 30,
+      "windows": 16,
+      "cuts": 9,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 9,
+          "actual": 9,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "in-use",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1",
+          "i7"
+        ],
+        "permitted": "r1",
+        "phase": "in-use",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [],
+            "returned": null,
+            "phase": "in-use"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 8,
+          "events": 30,
+          "observations": 36,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 16,
+          "uses": 7,
+          "tasks": 5,
+          "next": 9,
+          "unknown": []
+        },
+        "physicalAttempts": 8,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 9
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "two-partially-cleared",
+      "input": "7408a900ecb44fc615c1b8db9cf020f6a5990d829d248b43773ee56707579b86",
+      "trace": "f7ad1237c7702d155bb1d2165857a62f75d44e8b376e3c6034fd9724a106fb28",
+      "requests": "b26c274fa1ec268f172e0757837da6a49b65092face0d8a0bbfe5fdffca4d817",
+      "events": 37,
+      "windows": 19,
+      "cuts": 11,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 11,
+          "actual": 11,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "in-use",
+          "actual": "clear",
+          "pass": false
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 10,
+          "events": 37,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 19,
+          "uses": 8,
+          "tasks": 1,
+          "next": 11,
+          "unknown": []
+        },
+        "physicalAttempts": 9,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 11
+      },
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "two-empty",
+      "input": "44861d8478769421785851f6dd7937aee33a3d30e6dd516bdfe1f604d8168932",
+      "trace": "3c8e3e3f3352eab32c5ec6e03772c6a7bac276f36542bb9fcec9f51c834efe08",
+      "requests": "645aaf86d04a6c982fbc3203f209ae46d01daf406601e09b3238a5458ee042d2",
+      "events": 39,
+      "windows": 20,
+      "cuts": 12,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 12,
+          "actual": 12,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "actual count",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "unique grant",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "permission remains until a real return",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "both placements are actual",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "balanced releases",
+          "expected": 2,
+          "actual": 2,
+          "pass": true
+        },
+        {
+          "id": "observed phase",
+          "expected": "clear",
+          "actual": "clear",
+          "pass": true
+        },
+        {
+          "id": "not returned yet",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "root still owes the owner",
+          "expected": [
+            "f2"
+          ],
+          "actual": [
+            "f2"
+          ],
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": "r1",
+        "phase": "clear",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ],
+        "responses": [
+          [
+            6,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 24,
+            "asOf": 6,
+            "occupied": [
+              {
+                "item": "i7",
+                "seq": 27
+              },
+              {
+                "item": "i1",
+                "seq": 31
+              }
+            ],
+            "released": [
+              {
+                "item": "i7",
+                "seq": 38
+              },
+              {
+                "item": "i1",
+                "seq": 40
+              }
+            ],
+            "returned": null,
+            "phase": "clear"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 11,
+          "events": 39,
+          "observations": 45,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 8,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 10,
+        "technical": 0,
+        "goals": 5,
+        "care": 2,
+        "maxDepth": 2,
+        "open": 1,
+        "checkpoints": 12
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "standing",
+      "input": "117e75b9161e1a9407a90c0d3f681597296611b42939cfd6bccbe6be2e680f10",
+      "trace": "8c5b248e682d8678f4afe727d1ce4e3ce50e1cb3066a627454b6dffe4194f11d",
+      "requests": "9661690e3c477a9e8472774ddc4c9a9e4607cedbf0eb1f3e3cb2e3f9447dfc4c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 16,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "requested",
+      "input": "c92981778cdd406e264932fc27b6157334528d7be1b978cc5e41cbca7dd59b38",
+      "trace": "3ed3ccf8c263843ae7e0aee5e11cb9aac2476d33ce2bb9f21679dadc6ca770a4",
+      "requests": "594c45dd279a70872bb2c52b77a1b54004672e891d6d0600912f4bccd5f6e12f",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        },
+        {
+          "id": "genuine grant creates a debt",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 4,
+            "asOf": 1,
+            "occupied": [
+              {
+                "item": "i1",
+                "seq": 16
+              }
+            ],
+            "released": [
+              {
+                "item": "i1",
+                "seq": 23
+              }
+            ],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 42,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 3,
+        "care": 1,
+        "maxDepth": 1,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "standing-and-requested",
+      "input": "a43c62dce9ae1f22b8d2e9b4b31d3a2f4ddfb1ff71c9de78b1333c6bf6a0dc61",
+      "trace": "595a3b800f8d1337ca0b1048a2ff1f842038fa874cd3502cd9abbbd87e4c1632",
+      "requests": "106c5d6cda5f27581c397483a94016cab4c19ba024c6e1aceb824fc585202495",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no new debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "standing permission kept",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "existing request is answered only once",
+          "expected": [
+            "lent"
+          ],
+          "actual": [
+            "lent"
+          ],
+          "pass": true
+        },
+        {
+          "id": "request resolved",
+          "expected": null,
+          "actual": null,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [
+          "i1"
+        ],
+        "permitted": "r1",
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            1,
+            "lent"
+          ]
+        ],
+        "last": []
+      },
+      "error": "review/missing-grant at seq 4",
+      "pass": false
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "unseen",
+      "input": "fd56d1a68a3f4143f1829ec3256638207375ede30542b2ae7ca587729778eb97",
+      "trace": "39db29851da119040d2651db252e0e5944990da086d11cf7197b5f9a0ba95a0b",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "masked-limit",
+      "input": "8d24361288c09604f4f12023db84746992f51d857678c4b572adb14de9bc945c",
+      "trace": "14ac33b005e8d3902917e26e69bcb9ffd72c1f057a9a94fdb828c612b77834d3",
+      "requests": "eb2969e8dd7526691c5910085945db1af00c6e9dac9f028576a5ee57069dbeeb",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "92fd1cfd22a3c76adaeaf3f7c7c9bd131659b97b7e6b83b47ee5b0579ac06510",
+          "actual": "92fd1cfd22a3c76adaeaf3f7c7c9bd131659b97b7e6b83b47ee5b0579ac06510",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "overload",
+          "actual": "overload",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": "returned",
+        "grants": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ],
+        "responses": [
+          [
+            5,
+            "lent"
+          ]
+        ],
+        "last": [
+          {
+            "item": "f2",
+            "by": "r2",
+            "to": "r1",
+            "grant": 20,
+            "asOf": 5,
+            "occupied": [],
+            "released": [],
+            "returned": 27,
+            "phase": "returned"
+          }
+        ]
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 38,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 13,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 6,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "private-owner",
+      "input": "4adcc9b15f0e6cdb1cc9a445e89735169873e2649e68550fcfe63d343f707cbb",
+      "trace": "ff122f864a20aa1f20c6d879c2859e456e25394f1c86ad96a32c79d5a270178a",
+      "requests": "558c12929a2d88c45770adba978dfb34415ff3faa65319edc58ce8e5115ec01c",
+      "events": 40,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "identical prior personal decisions",
+          "expected": "d0b8209ced4794467235232542f403e0123b2e3df8214058666c4e05db51fc2e",
+          "actual": "d0b8209ced4794467235232542f403e0123b2e3df8214058666c4e05db51fc2e",
+          "pass": true
+        },
+        {
+          "id": "barrier",
+          "expected": "refused",
+          "actual": "refused",
+          "pass": true
+        },
+        {
+          "id": "single request",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [
+          [
+            5,
+            "refused"
+          ]
+        ],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 40,
+          "observations": 41,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 14,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 5,
+        "technical": 0,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "answer-fault",
+      "input": "d9c7670a276c8c9621462cb859ae5c510faf3c12ff45585d5daf9f04ade32233",
+      "trace": "5de8ffc496e2625a92d95e707986ef4ae2a47947573723dcaae6e2102345831b",
+      "requests": "87297a72b6c7306006ad436c92a6abf41b3189f1137376f4c8773ab752a21b18",
+      "events": 33,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 1,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "fault retained",
+          "expected": 1,
+          "actual": 1,
+          "pass": true
+        },
+        {
+          "id": "neither refusal nor approval",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "request remains",
+          "expected": "r1",
+          "actual": "r1",
+          "pass": true
+        },
+        {
+          "id": "no debt",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 33,
+          "observations": 33,
+          "pending": 1,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 9,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 3,
+        "technical": 1,
+        "goals": 4,
+        "care": 1,
+        "maxDepth": 2,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    },
+    {
+      "batch": "D",
+      "seed": 107,
+      "name": "hidden-contents",
+      "input": "382a72ed3d26182a2c6fcf78cbbc6d15aa31d9b8af7a23ac5e50c6d36d10400b",
+      "trace": "54985c4ec5a691d945a04713e948c2176b1e3f5d9d26636d6688b2f31d75af56",
+      "requests": "55ece9b61ef7f3bcd5a79062ccbaa9f7d3dc965c7984a3cbef7293810d1d74df",
+      "events": 41,
+      "windows": 20,
+      "cuts": 13,
+      "technical": 0,
+      "checks": [
+        {
+          "id": "restarts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "id": "round-trip",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no replacement or new window",
+          "expected": true,
+          "actual": true,
+          "pass": true
+        },
+        {
+          "id": "no moisture leak",
+          "expected": false,
+          "actual": false,
+          "pass": true
+        },
+        {
+          "id": "no offscreen goal",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "id": "no offscreen physical response",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        }
+      ],
+      "actual": {
+        "occupied": [],
+        "permitted": null,
+        "phase": null,
+        "grants": [],
+        "responses": [],
+        "last": []
+      },
+      "proof": {
+        "scope": "life-review/1",
+        "facts": {
+          "scope": "facts/2.2",
+          "through": 12,
+          "events": 41,
+          "observations": 40,
+          "pending": 0,
+          "people": 2,
+          "opportunities": 20,
+          "uses": 20,
+          "tasks": 0,
+          "next": null,
+          "unknown": []
+        },
+        "physicalAttempts": 0,
+        "technical": 0,
+        "goals": 2,
+        "care": 0,
+        "maxDepth": 0,
+        "open": 0,
+        "checkpoints": 13
+      },
+      "pass": true
+    }
+  ]
+}

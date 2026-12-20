@@ -1,0 +1,382 @@
+{
+  "rows": [
+    {
+      "key": "E/17/supply-a-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/supply-a-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/supply-a-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/supply-b-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/supply-b-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/supply-b-only",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/joint-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-self-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/joint-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-self-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/joint-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-self-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fixed-without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/calm",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/unused",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/fault",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/restart",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/17/old",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/joint-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-self-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/joint-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-self-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/joint-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-self-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fixed-without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/calm",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/unused",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/fault",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/restart",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/43/old",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/joint-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-self-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-a-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-b-0",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/joint-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-self-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-a-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-b-1",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/joint-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-self-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-a-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fixed-without-b-2",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/calm",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/unused",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/fault",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/restart",
+      "pass": true,
+      "checkpoints": 19
+    },
+    {
+      "key": "E/107/old",
+      "pass": true,
+      "checkpoints": 19
+    }
+  ],
+  "total": 75,
+  "cuts": 1425,
+  "failures": []
+}

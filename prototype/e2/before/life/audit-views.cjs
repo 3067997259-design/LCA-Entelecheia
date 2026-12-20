@@ -94,7 +94,7 @@ function material(t,u,at,p,mask) {
   return {local:{self,goods,surfaces,requests,grants},reads:[...readings],observations}
 }
 
-function rights(events) {
+function rights(events,initialLinks) {
   const entries=[]
   for(const event of events){
     const a=event.action
@@ -102,21 +102,33 @@ function rights(events) {
     const loan={item:a.item,by:event.actor,to:a.to,grant:event.seq,asOf:event.at,
       occupied:[],released:[],returned:null,phase:'permitted'}
     const permission=edge('permit',a.item,a.to)
+    // A pending request may coexist with an opening grant. Acknowledging it
+    // removes the request but cannot create a second right or a new loan.
+    if(event.reads.some(([k,rev])=>k===permission&&rev===1)){
+      must(initialLinks.some(r=>r.kind==='permit'&&r.from===a.item&&r.to===a.to)&&
+        !event.changes.some(([k])=>k===permission)&&event.changes.some(([k,b,v])=>
+          k===edge('requested',a.item,a.to)&&b&&!v),'reaffirmed-permission',event)
+      continue
+    }
     must(event.changes.some(([k,b,v])=>k===permission&&!b&&v?.via===event.id),'missing-grant',event)
     for(const e of events.slice(event.seq-1)){
       for(const [k,b,v] of e.changes){
         if(k===permission&&!v){
-          must(e.actor===a.to&&e.action.op==='giveBack'&&e.result.code==='returned','spurious-return',e)
+          must(e.actor===a.to&&e.action.op==='giveBack'&&e.result.code==='returned'&&
+            loan.occupied.length===loan.released.length,'spurious-return',e)
           loan.phase='returned';loan.returned=e.seq
         }
         if(!k.startsWith('r:on:'))continue
-        if(v?.to===a.item&&e.actor===a.to){
+        if(!b&&v?.to===a.item&&e.actor===a.to){
           loan.occupied.push({item:v.from,seq:e.seq})
           loan.phase='in-use'
         }
-        if(b?.to===a.item&&loan.occupied.some(o=>o.item===b.from)){
+        // Match each release to an unconsumed entry of this loan. The
+        // residual count follows from the two independent event histories.
+        if(!v&&b?.to===a.item&&loan.occupied.filter(o=>o.item===b.from).length>
+          loan.released.filter(o=>o.item===b.from).length){
           loan.released.push({item:b.from,seq:e.seq})
-          loan.phase='clear'
+          loan.phase=loan.released.length===loan.occupied.length?'clear':'in-use'
         }
       }
       if(loan.returned)break
