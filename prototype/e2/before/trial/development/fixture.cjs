@@ -5,7 +5,9 @@ const fs=require('node:fs'),path=require('node:path')
 const {Trial}=require('../session.cjs')
 const {sha,json,strict,digest,equal,must}=require('../data.cjs')
 const {compile}=require('../../../blind/program.cjs')
-const {measure}=require('../../../blind/measure/read.cjs')
+// Use the same read-only, cut-aware review as production. This adapter
+// supplies the structural program and execution receipts only.
+const {observe}=require('../../review.cjs')
 const {certify}=require('../../../blind/validation/facts.cjs')
 const {World}=require('../../../engine.cjs')
 const initial=require('../../../growth/registry/hydrology.json')
@@ -52,12 +54,6 @@ function run({setup,seed}){
   const persons=book.entities.filter(x=>x.caps.includes('person'))
   return {book,events:w.events(),now:w.now,next:w.next,
     views:Object.fromEntries(persons.map(p=>[p.id,w.view(p.id)])),tasks:w.tasks()}
-}
-function observe(trace,query){
-  if(query)return measure(trace,query)
-  return {changes:trace.events.map(e=>e.seq),net:[],effects:[],observations:Object.values(trace.views),
-    decisions:trace.events.filter(e=>e.action.op==='window').flatMap(e=>e.audit.windows.map(w=>
-      [e.at,w.subject,w.ordinal,w.attempt,w.outcome])),unfinished:[]}
 }
 function fixture(options={}){
   const out=path.resolve(__dirname,'../../../../../runs/29-trial')

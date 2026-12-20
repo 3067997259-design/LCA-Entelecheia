@@ -1,0 +1,35 @@
+{
+  "scope": "公开测试替身采用与生产一致的观察器，保留已签发的判据和事件，逐格独立重跑对照。没有正式提交。完整套件由相邻复核单独记录。",
+  "before": {
+    "source": "runs/29-pairs/paired-adjacent-first.txt",
+    "archive": "trial-before.txt.gz",
+    "uncompressedSHA256": "2e6b327fa7c8df10630712896904423bf7a628a2d85efbd427a31043cc7c40a3",
+    "uncompressedBytes": 11699,
+    "command": "node --test --test-isolation=none prototype/e2/before/trial/*.test.cjs",
+    "total": 39,
+    "passed": 32,
+    "failed": 7,
+    "issue": "公开替身缺少截止时点，开放观察也没有截断，核验报 effect-witness。"
+  },
+  "reproduction": {
+    "previous": "d88f13f",
+    "next": "当前提交用生产 observe 替代旧替身的整段占位观察，生产约束未作更改。"
+  },
+  "repaired": {
+    "cmd": "node --test --test-isolation=none --test-name-pattern=\"^F(04|05|07|13|14|18) \" prototype/e2/before/trial/*.test.cjs",
+    "status": 0,
+    "output": "✔ F07 run 第 2 号占位后真实退出，不补发、保留每一号 (5086.7908ms)\n✔ F07 replay 第 2 号占位后真实退出，不补发、保留每一号 (6119.3637ms)\n✔ F13 水路三个取值和同种子删因对照各自保留；不合并为抽样概率 (5532.2825ms)\n✔ F14 两条入口共占同一题额，内核组只有初态和世界锁，无虚构稿人 (1459.6359ms)\n✔ F04 同世界不同问法，首跑、复核与评分相互独立，所有槽位相同 (20643.0003ms)\n✔ F05 已登记一局超预算，仍有全部槽位，只复演已完成的原局 (5327.0773ms)\n✔ F18 同题同种子分别比较两稿原组、两稿删因组与每稿自己的删因对照 (5485.0777ms)\nℹ tests 7\nℹ suites 0\nℹ pass 7\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 50542.6662\n"
+  },
+  "direct": {
+    "cmd": "node --permission --allow-fs-read=. --allow-fs-write=./runs/29-trial --max-old-space-size=192 prototype/e2/before/public/effect-fixture.cjs",
+    "status": 0,
+    "result": {
+      "programs": 18,
+      "cuts": 234,
+      "effects": 66,
+      "exact": 66,
+      "scope": "public structural adapter",
+      "trialExecutions": 0
+    }
+  }
+}
