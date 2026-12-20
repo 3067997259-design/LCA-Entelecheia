@@ -1,0 +1,317 @@
+{
+  "scope": "public only, two rounds, no author attestation",
+  "external": 0,
+  "source": {
+    "trial/letters.cjs": "095e0598a5f0acf146da8c8e713ffde8a66154153ed078a421535a46a3475db9",
+    "trial/world.cjs": "14e3409542938db15095189b3c4780c82c3eaed064a5c50c7280b20bdef26a2c",
+    "trial/score.cjs": "df485f804f5e91a1e9103c9292061b1cba3b8ba16202258d0e87e585cab7dd21",
+    "trial/development/fixture.cjs": "b73c9e342a829ac807b4ff94e88843fa90450b1900ff1afa29ed5ad2d7992e68",
+    "public/round-scope.cjs": "686ae0bc77e698fdbf9573695fcdf7cfe85320a97adf88768b971bdb5e02acf1"
+  },
+  "rows": [
+    {
+      "test": "distinct",
+      "live": false,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "replacement",
+      "live": false,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-writer",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": [
+        "source-classification"
+      ]
+    },
+    {
+      "test": "cross-session",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": [
+        "source-classification"
+      ]
+    },
+    {
+      "test": "shared-first",
+      "live": false,
+      "requirement": "shared",
+      "r1": "repeatability-only",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": [
+        "source-classification"
+      ]
+    },
+    {
+      "test": "cross-both",
+      "live": false,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": [
+        "source-classification"
+      ]
+    },
+    {
+      "test": "auto-last",
+      "live": false,
+      "requirement": "assisted",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "program",
+        "scope": "repeatability-only",
+        "errors": 0,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": [
+        "earlier-assistance-discarded"
+      ]
+    },
+    {
+      "test": "automatic",
+      "live": false,
+      "requirement": "program",
+      "r1": "repeatability-only",
+      "issues": {},
+      "r2": "repeatability-only",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "repeatability-only",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "program",
+        "scope": "repeatability-only",
+        "errors": 0,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": []
+    },
+    {
+      "test": "budget-A",
+      "live": false,
+      "requirement": "error",
+      "r1": "repeatability-only",
+      "issues": {
+        "A": "output-budget"
+      },
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "assisted",
+        "scope": "not-independently-verified",
+        "errors": 1,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": [
+        "source-classification",
+        "unreported-prior-failure",
+        "earlier-fault-discarded"
+      ]
+    },
+    {
+      "test": "budget-B",
+      "live": false,
+      "requirement": "error",
+      "r1": "repeatability-only",
+      "issues": {
+        "B": "output-budget"
+      },
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "assisted",
+        "scope": "not-independently-verified",
+        "errors": 1,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": [
+        "source-classification",
+        "unreported-prior-failure",
+        "earlier-fault-discarded"
+      ]
+    },
+    {
+      "test": "budget-joint",
+      "live": false,
+      "requirement": "error",
+      "r1": "distinct-proposals-unverified",
+      "issues": {
+        "joint": "output-budget"
+      },
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "81894cc7fd4d653bbcee0e60ba700c75b045670108f7a04efaeaa69c366ed977",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "assisted",
+        "scope": "not-independently-verified",
+        "errors": 1,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f",
+        "replays": "523a355b64ca848e1e82054a0b8139f29fc3e7a0816622cf23fc5c33de081e0f"
+      },
+      "warnings": [
+        "source-classification",
+        "unreported-prior-failure",
+        "earlier-fault-discarded"
+      ]
+    },
+    {
+      "test": "distinct",
+      "live": true,
+      "requirement": "separate",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": []
+    },
+    {
+      "test": "cross-writer",
+      "live": true,
+      "requirement": "shared",
+      "r1": "distinct-proposals-unverified",
+      "issues": {},
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": null,
+      "warnings": [
+        "source-classification"
+      ]
+    },
+    {
+      "test": "rejected",
+      "live": true,
+      "requirement": "invalid",
+      "r1": "repeatability-only",
+      "issues": {
+        "A": "choice"
+      },
+      "r2": "distinct-proposals-unverified",
+      "fingerprint": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+      "level": "distinct-proposals-unverified",
+      "qualified": false,
+      "summary": null,
+      "actual": {
+        "integrity": true,
+        "automation": "assisted",
+        "scope": "not-independently-verified",
+        "errors": 1,
+        "first": null,
+        "registered": 6,
+        "verified": 18,
+        "events": 216,
+        "opportunities": 126,
+        "traces": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+        "replays": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1"
+      },
+      "warnings": [
+        "source-classification",
+        "unreported-prior-failure"
+      ]
+    }
+  ],
+  "failed": 10
+}
