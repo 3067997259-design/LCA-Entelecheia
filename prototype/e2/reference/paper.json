@@ -1,0 +1,160 @@
+{
+  "source": "docs/17 + examples/check-physics-cases.py; original inputs pinned before port",
+  "seed": 17,
+  "S1": {
+    "single": "stable",
+    "second": "overload",
+    "withoutBoard": "no-space",
+    "sloped": "no-seat",
+    "unknown": "unresolved",
+    "supported": true,
+    "lost": false,
+    "cycle": false,
+    "dry": [
+      2,
+      1,
+      0
+    ],
+    "rain": [
+      2,
+      1,
+      2
+    ],
+    "rewet": [
+      2,
+      1,
+      0,
+      1
+    ],
+    "load": [
+      3,
+      5
+    ],
+    "grantOccupied": false,
+    "work": "delayed"
+  },
+  "S2": {
+    "just": [
+      3,
+      0,
+      3
+    ],
+    "exposed": [
+      1,
+      2,
+      1
+    ],
+    "sealed": [
+      3,
+      0,
+      1
+    ],
+    "removed": [
+      2,
+      1,
+      1
+    ],
+    "divided": [
+      [
+        2,
+        2
+      ],
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ],
+      3
+    ]
+  },
+  "S3": {
+    "early": [
+      0,
+      0
+    ],
+    "late": [
+      1,
+      1,
+      1
+    ],
+    "bypass": [
+      2,
+      2,
+      3
+    ],
+    "last": [
+      1,
+      1
+    ],
+    "wrong": [
+      0,
+      1
+    ]
+  },
+  "S4": {
+    "trace": [
+      4,
+      3,
+      0
+    ],
+    "scattered": 3,
+    "bag": 1,
+    "identified": 1,
+    "heardButNotSeen": true,
+    "unread": false
+  },
+  "S5": {
+    "loose": [
+      "scarf-1",
+      "ground",
+      1
+    ],
+    "tied": [
+      "scarf-1",
+      "branch",
+      1
+    ],
+    "distinct": [
+      "scarf-2",
+      "branch",
+      1
+    ],
+    "unknown": []
+  },
+  "C1": [
+    1,
+    2
+  ],
+  "W1": [
+    2,
+    2,
+    "unlicensed-input"
+  ],
+  "W2": 1,
+  "deletions": [
+    "identity",
+    "linked",
+    "count",
+    "permeable",
+    "early"
+  ],
+  "variants": [
+    "rename",
+    "renumber",
+    "permute",
+    "remove-edge"
+  ],
+  "outOfScope": [
+    "real parameters",
+    "continuous geometry",
+    "taste",
+    "damage",
+    "annual flowering",
+    "RC1",
+    "model sampling",
+    "actual host takeover"
+  ]
+}

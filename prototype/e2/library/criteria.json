@@ -1,0 +1,121 @@
+{
+  "scope": "E2.1 fixed public W1 semantics only",
+  "references": "examples/e1-atelier-w1.json",
+  "cases": {
+    "E01": {
+      "compare": [
+        "same",
+        "different",
+        "unknown",
+        "unknown",
+        "unknown"
+      ],
+      "folded": [
+        true,
+        false
+      ],
+      "labelAfter": [
+        "乙册",
+        "甲册"
+      ],
+      "locationAfter": [
+        "slot-2",
+        "slot-1"
+      ]
+    },
+    "E02": {
+      "holder": [
+        null,
+        "q",
+        "q",
+        "t"
+      ],
+      "support": [
+        "slot-1",
+        "q",
+        "q",
+        "t"
+      ],
+      "owner": "hall",
+      "offer": [
+        null,
+        null,
+        "t",
+        null
+      ],
+      "seen": [
+        "reach",
+        "take",
+        "offer",
+        "receive"
+      ],
+      "receipts": 4,
+      "receiveCount": 1,
+      "forbidden": [
+        "premature-receive",
+        "wrong-item",
+        "wrong-recipient",
+        "reused-id-params"
+      ]
+    },
+    "E03": {
+      "originalColor": "unknown",
+      "revision": [
+        1,
+        2
+      ],
+      "newColor": "青灰",
+      "late": "archived",
+      "oldCrease": false,
+      "currentCrease": true,
+      "otherCrease": false
+    },
+    "E05": {
+      "statuses": [
+        "unknown",
+        "absent",
+        "conflict",
+        "unavailable",
+        "absent"
+      ],
+      "confirmed": "copy-b"
+    },
+    "E06": {
+      "observers": [
+        "q",
+        "t",
+        "public"
+      ],
+      "at": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "channels": [
+        "snapshot",
+        "prompt",
+        "references",
+        "review",
+        "exportPreview"
+      ],
+      "snapshots": 12,
+      "privateChangesOnlyFor": "q"
+    },
+    "E09": {
+      "modes": [
+        "now",
+        "late",
+        "off"
+      ],
+      "visualRows": [
+        2,
+        2,
+        0
+      ],
+      "originalPage": 1,
+      "externalCalls": 0
+    }
+  },
+  "failure": "Each mismatch fails. No dropped negative cases. Archive the unsatisfied constraints in the failing report. No automatic retry or target alteration."
+}

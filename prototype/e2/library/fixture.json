@@ -1,0 +1,252 @@
+{
+  "book": {
+    "format": "book/1",
+    "book": "library",
+    "branch": "main",
+    "start": 0,
+    "entities": [
+      {
+        "id": "hall",
+        "caps": [
+          "place"
+        ],
+        "v": {}
+      },
+      {
+        "id": "slot-1",
+        "caps": [
+          "anchor",
+          "surface"
+        ],
+        "v": {
+          "area": 5,
+          "limit": 6
+        }
+      },
+      {
+        "id": "slot-2",
+        "caps": [
+          "anchor",
+          "surface"
+        ],
+        "v": {
+          "area": 5,
+          "limit": 6
+        }
+      },
+      {
+        "id": "q",
+        "caps": [
+          "person"
+        ],
+        "v": {
+          "attention": true
+        }
+      },
+      {
+        "id": "t",
+        "caps": [
+          "person"
+        ],
+        "v": {
+          "attention": true
+        }
+      },
+      {
+        "id": "copy-a",
+        "caps": [
+          "portable"
+        ],
+        "v": {
+          "mass": 2,
+          "area": 2,
+          "folded": true,
+          "crease": false
+        },
+        "label": "甲册"
+      },
+      {
+        "id": "copy-b",
+        "caps": [
+          "portable"
+        ],
+        "v": {
+          "mass": 2,
+          "area": 2,
+          "folded": false,
+          "crease": false
+        },
+        "label": "乙册"
+      }
+    ],
+    "links": [
+      {
+        "kind": "at",
+        "from": "slot-1",
+        "to": "hall"
+      },
+      {
+        "kind": "at",
+        "from": "slot-2",
+        "to": "hall"
+      },
+      {
+        "kind": "at",
+        "from": "q",
+        "to": "hall"
+      },
+      {
+        "kind": "at",
+        "from": "t",
+        "to": "hall"
+      },
+      {
+        "kind": "on",
+        "from": "copy-a",
+        "to": "slot-1"
+      },
+      {
+        "kind": "owner",
+        "from": "copy-a",
+        "to": "hall"
+      },
+      {
+        "kind": "permit",
+        "from": "copy-a",
+        "to": "q"
+      },
+      {
+        "kind": "on",
+        "from": "copy-b",
+        "to": "slot-2"
+      },
+      {
+        "kind": "owner",
+        "from": "copy-b",
+        "to": "hall"
+      },
+      {
+        "kind": "permit",
+        "from": "copy-b",
+        "to": "q"
+      }
+    ]
+  },
+  "calendar": [
+    {
+      "at": 1,
+      "day": 13,
+      "local": "16:02"
+    },
+    {
+      "at": 2,
+      "day": 13,
+      "local": "16:03"
+    },
+    {
+      "at": 3,
+      "day": 13,
+      "local": "16:04"
+    },
+    {
+      "at": 4,
+      "day": 13,
+      "local": "16:05"
+    },
+    {
+      "at": 5,
+      "day": 64
+    },
+    {
+      "at": 6,
+      "day": 100
+    }
+  ],
+  "agenda": [
+    {
+      "at": 1,
+      "actor": "q",
+      "action": {
+        "op": "reach",
+        "item": "copy-a"
+      },
+      "id": "visit-1"
+    },
+    {
+      "at": 2,
+      "actor": "q",
+      "action": {
+        "op": "take",
+        "item": "copy-a"
+      },
+      "id": "visit-2"
+    },
+    {
+      "at": 3,
+      "actor": "q",
+      "action": {
+        "op": "offer",
+        "item": "copy-a",
+        "to": "t"
+      },
+      "id": "visit-3"
+    },
+    {
+      "at": 4,
+      "actor": "t",
+      "action": {
+        "op": "receive",
+        "item": "copy-a"
+      },
+      "id": "visit-4"
+    },
+    {
+      "at": 5,
+      "actor": "t",
+      "action": {
+        "op": "crease",
+        "item": "copy-a"
+      },
+      "id": "bend-1"
+    }
+  ],
+  "catalog": {
+    "source": "catalog-01",
+    "place": "hall",
+    "roles": [
+      "q",
+      "t"
+    ],
+    "slots": [
+      "slot-1",
+      "slot-2"
+    ],
+    "copies": [
+      "copy-a",
+      "copy-b"
+    ],
+    "edition": "春之卷"
+  },
+  "note": {
+    "author": "q",
+    "availableFrom": 0,
+    "revision": 1
+  },
+  "correction": {
+    "at": 3,
+    "decision": "visit-3",
+    "item": "copy-a",
+    "source": "color-fix",
+    "value": "青灰"
+  },
+  "markerVariants": [
+    "private-sentinel-harbor-637",
+    null,
+    "independent-secret-908"
+  ],
+  "deliveryModes": [
+    "now",
+    "late",
+    "off"
+  ]
+}
