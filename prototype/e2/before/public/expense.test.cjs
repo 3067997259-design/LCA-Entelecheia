@@ -1,0 +1,36 @@
+'use strict'
+const t=require('node:test'),a=require('node:assert/strict')
+const {raw}=require('./reference.cjs')
+const {compile}=require('../compile.cjs')
+const {run}=require('../execute.cjs')
+const {compare,observe}=require('../review.cjs')
+const source=raw('hydro')
+const make=(s,seed)=>run(compile(s).variants[0].setup,seed)
+t('投入相同且消费不同，首次已结算的消耗变化也算可复查的个人状态差异',()=>{
+  for(const seed of [17,43,107]){
+    const base=make(source,seed),spent=make(source.replace('每次消耗兴趣0点','每次消耗兴趣1点'),seed)
+    const active=observe(spent).net.find(q=>q.path.endsWith('/interest')&&q.at===2)
+    a.equal(active.before-active.after,1)
+    const outcome=compare(base,spent)
+    a.ok(outcome.changed)
+    a.equal(outcome.firstDifference.at,2)
+    a.equal(outcome.firstDifference.kind,'consumption')
+    a.equal(outcome.firstDifference.key,active.path)
+    a.equal(outcome.firstDifference.left,0)
+    a.equal(outcome.firstDifference.right,1)
+    a.equal(outcome.counts.uses,0)
+  }
+})
+t('同样消耗而起始值不同，不为初始值单独记一次后果',()=>{
+  const both=source.replace('每次消耗兴趣0点','每次消耗兴趣1点')
+  const a1=make(both,17),a2=make(both.replace('兴趣3点','兴趣4点'),17)
+  const x=compare(a1,a2)
+  a.equal(x.counts.consumption,0)
+  a.ok(x.internalOnly&&!x.changed)
+})
+t('仅给出单位消耗但本人没有行动，不能在本期声称实际损失',()=>{
+  const early=source.replace('到第12格','到第1格')
+  const x=compare(make(early,17),make(early.replace('每次消耗兴趣0点','每次消耗兴趣1点'),17))
+  a.equal(x.counts.consumption,0)
+  a.ok(!x.changed)
+})

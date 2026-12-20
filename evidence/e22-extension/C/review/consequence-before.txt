@@ -1,0 +1,77 @@
+✖ 公开受控句中，标记的一部分不能成为停算其他区域的理由 (115.0369ms)
+✖ 只改本人投入或优先数值，原观察、提议、净变化一致时，保留内部差异但不记为后效 (318.2377ms)
+✖ 居民确实看到不同的当地条件时，保留见闻差异，即使没有改变占用 (213.8801ms)
+✔ 未到期的日程差异、观察者以后的决定及已经发生的效果分开判 (105.9059ms)
+ℹ tests 4
+ℹ suites 0
+ℹ pass 1
+ℹ fail 3
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 967.426
+
+✖ failing tests:
+
+test at prototype\e2\before\public\consequence.test.cjs:12:1
+✖ 公开受控句中，标记的一部分不能成为停算其他区域的理由 (115.0369ms)
+  AssertionError [ERR_ASSERTION]: r10
+  + actual - expected
+
+  + 'pending'
+  - 'eligible'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\consequence.test.cjs:18:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'pending',
+    expected: 'eligible',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\consequence.test.cjs:22:1
+✖ 只改本人投入或优先数值，原观察、提议、净变化一致时，保留内部差异但不记为后效 (318.2377ms)
+  AssertionError [ERR_ASSERTION]: hydro兴趣3点
+
+  true !== false
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\consequence.test.cjs:32:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\public\consequence.test.cjs:38:1
+✖ 居民确实看到不同的当地条件时，保留见闻差异，即使没有改变占用 (213.8801ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    a.ok(d.changed&&d.layers.perceived)
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\consequence.test.cjs:44:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

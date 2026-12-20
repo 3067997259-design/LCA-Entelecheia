@@ -1,5 +1,6 @@
 'use strict'
 // Review alone can see comparison material. There is no execution entry.
+const {isDeepStrictEqual:equal}=require('node:util')
 const {verify}=require('./review/check.cjs')
 const {measure}=require('./review/exact.cjs')
 const {open}=require('./review/open.cjs')
@@ -27,12 +28,24 @@ function observe(trace,query,at){
 }
 function compare(a,b){
   const diff=paired(a,b)
-  // A scheduler version or a dormant parameter alone is not a consequence.
-  const grades=['opportunity','observations','feasible','priorities','attempt','outcome','decision','uses',
+  // B's decision bundles the initial level of interest with the decision
+  // itself. Preserve it for audit, but only compare its actual constituents
+  // (menu, attempt, outcome) here. A new perceived fact counts even if no
+  // actor pursues it. The subject's input parameters are not perceptions.
+  const perceived=[]
+  for(const {left,right,...key} of diff.differences.input){
+    const a=left?.station?.perceived??[],b=right?.station?.perceived??[]
+    if(!equal(a,b))perceived.push({...key,left:a,right:b})
+  }
+  const layers={...diff.first,perceived:perceived[0]??null}
+  const counts=Object.fromEntries(Object.entries(diff.differences).map(([k,items])=>[k,items.length]))
+  counts.perceived=perceived.length
+  const grades=['opportunity','observations','perceived','feasible','attempt','outcome','uses',
     'transfer','obligations','physical','external']
-  const witnesses=grades.filter(k=>diff.first[k]).map(k=>({kind:k,...diff.first[k]})).sort((a,b)=>a.at-b.at)
-  return {changed:witnesses.length>0,firstDifference:witnesses[0]??null,layers:diff.first,
-    counts:Object.fromEntries(grades.map(k=>[k,diff.differences[k].length])),net:diff.net,
-    schedulingOnly:!witnesses.length&&!!diff.first.schedule}
+  const witnesses=grades.filter(k=>layers[k]).map(k=>({kind:k,...layers[k]})).sort((a,b)=>a.at-b.at)
+  const changed=witnesses.length>0
+  return {changed,firstDifference:witnesses[0]??null,layers,counts,net:diff.net,
+    internalOnly:!changed&&!layers.schedule&&!!(layers.input||layers.decision||layers.priorities),
+    schedulingOnly:!changed&&!!layers.schedule}
 }
 module.exports={verify,observe,compare,known,publicPaths}

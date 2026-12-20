@@ -1,0 +1,464 @@
+{
+  "runtime": "v24.14.0",
+  "modules": [
+    [
+      "review.cjs",
+      "ab8aa05df7581797fc74dfb233f6267ac64222405a889de13e5b8accebeeeb6a"
+    ],
+    [
+      "capacity/graph.cjs",
+      "355c6d6c81e3128d659cf2673dba3ed560089219245bd6f5e97407cfb49e78af"
+    ],
+    [
+      "capacity/domains.cjs",
+      "873d079ae731e23713651ad9936f15d4e07cd6d1a83a17888d76c9600baefb30"
+    ],
+    [
+      "pairs/ledger.cjs",
+      "58fb9b6e512167c6c1b9685a9453a08cf1dabd907d134e770c13da76ed5ba764"
+    ],
+    [
+      "public/hydro.txt",
+      "b1c5ddaf3f666649dfd8c7a24385332a64f1f0fc4cf4542ae83984f18394da7f"
+    ],
+    [
+      "public/activity.txt",
+      "ef0f732c20ea802d049b5d2dbc5c381e1ad077fe9e30ffdef4f83d27d818e637"
+    ]
+  ],
+  "probes": [
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 17,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b",
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 43,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b",
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 107,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b",
+        "a4f3eedc711a0952285605b2aee1aa5015a546ee6294cfb7eae9ce6c4257a46b"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 17,
+      "key": "v002",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18",
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 43,
+      "key": "v002",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18",
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 107,
+      "key": "v002",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18",
+        "dd5a325992dafdbd3cca46cef5120fed0d64efdd2c9b9f5f255dc37b86a3ce18"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 17,
+      "key": "v003",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283",
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 43,
+      "key": "v003",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283",
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283"
+      ]
+    },
+    {
+      "name": "hydro",
+      "from": "兴趣3点",
+      "to": "兴趣4点",
+      "seed": 107,
+      "key": "v003",
+      "changed": false,
+      "marks": {
+        "input": 2,
+        "decision": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283",
+        "238758240820545c5982aa0bd99d659dd1aa08dc349301ecdbe32a90182fe283"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "护物意愿9点",
+      "to": "护物意愿8点",
+      "seed": 17,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "护物意愿9点",
+      "to": "护物意愿8点",
+      "seed": 43,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "护物意愿9点",
+      "to": "护物意愿8点",
+      "seed": 107,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 2
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "兴趣4点",
+      "to": "兴趣5点",
+      "seed": 17,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 1,
+        "decision": 1
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "兴趣4点",
+      "to": "兴趣5点",
+      "seed": 43,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 1,
+        "decision": 1
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    },
+    {
+      "name": "activity",
+      "from": "兴趣4点",
+      "to": "兴趣5点",
+      "seed": 107,
+      "key": "v001",
+      "changed": false,
+      "marks": {
+        "input": 1,
+        "priorities": 1,
+        "decision": 1
+      },
+      "net": {
+        "physical": 0,
+        "uses": 0,
+        "obligations": 0,
+        "views": 0
+      },
+      "equal": true,
+      "digest": [
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5",
+        "c56da75cd53604bade73899756de59fae99104d30be096c8dd5c39bfe158cae5"
+      ]
+    }
+  ],
+  "suspect": [
+    {
+      "id": "r8",
+      "entities": [
+        11,
+        11,
+        11
+      ],
+      "errors": [
+        "unsupported-clause"
+      ],
+      "yard": "eligible",
+      "north": "pending"
+    },
+    {
+      "id": "r10",
+      "entities": [
+        11,
+        11,
+        11
+      ],
+      "errors": [
+        "unsupported-clause"
+      ],
+      "yard": "eligible",
+      "north": "pending"
+    },
+    {
+      "id": "z10",
+      "entities": [
+        11,
+        11,
+        11
+      ],
+      "errors": [
+        "unsupported-clause"
+      ],
+      "yard": "eligible",
+      "north": "pending"
+    }
+  ],
+  "order": {
+    "before": [
+      "1/1",
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/5",
+      "1/6",
+      "2/1",
+      "2/6",
+      "3/1",
+      "3/2",
+      "3/5",
+      "3/6"
+    ],
+    "display": [
+      "1/1",
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/5",
+      "1/6",
+      "2/1",
+      "2/6",
+      "3/1",
+      "3/2",
+      "3/5",
+      "3/6"
+    ],
+    "key": [
+      "1/1",
+      "1/2",
+      "1/3",
+      "1/4",
+      "1/5",
+      "1/6",
+      "2/1",
+      "2/2",
+      "2/6",
+      "3/1",
+      "3/2",
+      "3/6"
+    ]
+  }
+}

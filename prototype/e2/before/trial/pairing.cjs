@@ -49,7 +49,7 @@ function pairReview(ports,ctx,first,slots){
     if(!a||!b)return {changed:null,reason:'unrepresented-selection'}
     if(!a?.slot.verified||!b?.slot.verified)return {changed:null,reason:'unverified'}
     if(a.scope!==b.scope)return {changed:null,reason:'different-intervention'}
-    if(a.index===b.index)return {changed:false,scanChanged:false,schedulingOnly:false,sameProgram:true,firstDifference:null}
+    if(a.index===b.index)return {changed:false,scanChanged:false,schedulingOnly:false,internalOnly:false,sameProgram:true,firstDifference:null}
     try{
       const x=first.get(a.index).reply.trace,y=first.get(b.index).reply.trace
       const diff=ports.compare(x,y)
@@ -59,7 +59,7 @@ function pairReview(ports,ctx,first,slots){
       const firstDifference=json(initial).length>8192?
         {rawTraceSlots:[a.slot.slot,b.slot.slot],sha256:digest(initial),inline:false}:initial
       return {changed:diff.changed,scanChanged:a.slot.scan!==b.slot.scan,
-        schedulingOnly:diff.schedulingOnly===true,firstDifference,comparisonDigest:digest(diff)}
+        schedulingOnly:diff.schedulingOnly===true,internalOnly:diff.internalOnly===true,firstDifference,comparisonDigest:digest(diff)}
     }catch(e){
       technical++
       return {changed:null,reason:'comparison-fault',diagnostic:digest(String(e.message))}

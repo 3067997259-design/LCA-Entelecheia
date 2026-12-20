@@ -3,6 +3,13 @@ const {Index,describe,relationsOf,authority,allocate,names,sorted}=require('./pr
 const {verifyGraph,check}=require('../source/index.cjs')
 const {codeOrder}=require('../source/terms.cjs')
 const {materialize}=require('./materialize.cjs')
+function mentioned(text,id){
+  // A Latin key has lexical boundaries even when embedded in Chinese
+  // prose. Do not quarantine r1 on a reference to r10 or a longer key.
+  if(/^[A-Za-z][A-Za-z0-9_-]*$/.test(id))
+    return new RegExp('(?:^|[^A-Za-z0-9_-])'+id+'(?![A-Za-z0-9_-])','u').test(text)
+  return text.includes(id)
+}
 function groups(ctx){
   const seen=new Set(),list=[]
   for(const row of ctx.rows.values()){
@@ -67,7 +74,7 @@ function basicPlan(ledger){
   for(const q of ctx.unknown){
     // No unsupported remainder is parsed by guessing a verb or a role.
     // If it names an active subject, quarantine that component as well.
-    for(const row of ctx.rows.values())if(q.quote.includes(row.id))ctx.report(row,'claim/'+q.id,'unsupported-clause',['ambiguous-scope'])
+    for(const row of ctx.rows.values())if(mentioned(q.quote,row.id))ctx.report(row,'claim/'+q.id,'unsupported-clause',['ambiguous-scope'])
     if(q.possibleScope&&ctx.rows.has(q.possibleScope))
       ctx.report(ctx.rows.get(q.possibleScope),'claim/'+q.id,'unresolved-context',['dependent-component'],
         {claims:[q.id],possibleScope:q.possibleScope})
