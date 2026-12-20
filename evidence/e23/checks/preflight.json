@@ -1,0 +1,37 @@
+{
+  "mode": "candidate",
+  "original": {
+    "backupPin": "0187fa038f8ba8fb8919afe8fd682ed1db1b2c247f4617c0708906a623aa267c",
+    "files": 73,
+    "archivedBytes": 771449,
+    "changed": []
+  },
+  "contract": {
+    "digest": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+    "version": "1.0.0",
+    "files": 5
+  },
+  "snapshot": {
+    "name": "e23-pre.3",
+    "commit": "defa214d5b98889a1245e6df49aedd97da4c4778",
+    "files": 59,
+    "bytes": 324374,
+    "manifestSha256": "d872f20a9f1bb16497d0fe4c273806d80054a328153377e653f9c35e95f580a8",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "candidatePin": "d872f20a9f1bb16497d0fe4c273806d80054a328153377e653f9c35e95f580a8",
+  "source": "463c3769b1e20022d6c6541bc4867b196b1c49e3c3ef8ab94d5fe2f533f1ed0e",
+  "exactFromGitAndWorkingTree": true,
+  "open2ByteMatches": 11,
+  "workerFiles": 14,
+  "authorRootAbsent": true
+}

@@ -1,0 +1,114 @@
+runs/snapshots/history-20261220153645359
+e13-1 REPRODUCED f61c50cf70e51f58e51e42ad8753c298f4c4158b99dcee03a3c6a2af90d20f54
+e13-2 REPRODUCED 8cae4a4e61d16c4f10a5b11546aa1f9445745f1f6dacacf9466e7784f030c718
+e13-3 REPRODUCED fd258a8f02f4877053147a3033d0b83929794b031a6af5ed4047bde832bff07d
+e13-4 REPRODUCED 5ce56ba6ccd90755a65ca924fabc7341c4aa801b5d2495c6de9ee5136988c342
+e13-5 REPRODUCED 2770a22464c4b8eee85ec5b6b09f04f61b3d9b6e1f1a18ef2b774debe27baa6e
+e21 REPRODUCED 77f5288446038a358f000acd131660f37adb5678557689c52aca6a8be581ea82
+e13-fixed REPRODUCED af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646
+(node:43028) ExperimentalWarning: SQLite is an experimental feature and might change at any time
+(Use `node --trace-warnings ...` to show where the warning was created)
+E13-CURRENT MATCH
+{
+  cases: 32,
+  events: 146,
+  fields: 'a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d',
+  modes: 6,
+  library: 133,
+  readViews: 10,
+  sha256: '66cdde05dd15ed139ed62da4932c08f0d009fee8798a6946c3714d4d8a678a67'
+}
+Output runs\e21-compare\20261220T154037960878Z
+Reference 39 paired scalar or composite checks
+Destinations [{"early": false, "bypass": false, "A_B_room_rain": [0, 1, 1, 0]}, {"early": false, "bypass": true, "A_B_room_rain": [0, 0, 2, 0]}, {"early": true, "bypass": false, "A_B_room_rain": [1, 1, 0, 0]}, {"early": true, "bypass": true, "A_B_room_rain": [1, 0, 1, 0]}]
+winter 72 configurations 6 boundaries 5b860b0f22d0e971d4b83127fb50d4f2d610a168e82e6c0bfe1d628f547a3955
+spring 288 configurations 9 boundaries 939e3c8e77a173dbacf2c752c649ffa01473598b6cf1ca6d0d8bda5a7d9038f3
+Mutation controls 5 caught
+Fixed-input differential complete. No claim about autonomous growth.
+PASS 41 vectors, schemas, versions, blind digest and timeline
+{
+  "target": "evidence/e22/open-2",
+  "log": "runs/free-22/open-2-ONzGhH",
+  "all": {
+    "runs": 252,
+    "failed": 0,
+    "timeout": 0,
+    "budget": 0,
+    "pending": 0,
+    "quiet": 63,
+    "interaction": 91,
+    "effect": 98,
+    "registeredEffects": 84,
+    "alsoFixed": 56,
+    "intersections": 721,
+    "verified": 252,
+    "withLaterChange": 140,
+    "witnessedAgain": 56,
+    "opportunities": 1773,
+    "attempts": 1731,
+    "used": 1647,
+    "observations": 5394,
+    "wait": 42,
+    "contested": 84,
+    "blocked": 0,
+    "narrated": 82,
+    "pictures": 246
+  },
+  "primary": {
+    "runs": 36,
+    "failed": 0,
+    "timeout": 0,
+    "budget": 0,
+    "pending": 0,
+    "quiet": 9,
+    "interaction": 13,
+    "effect": 14,
+    "registeredEffects": 12,
+    "alsoFixed": 8,
+    "intersections": 103,
+    "verified": 36,
+    "withLaterChange": 20,
+    "witnessedAgain": 8,
+    "opportunities": 243,
+    "attempts": 237,
+    "used": 225,
+    "observations": 750,
+    "wait": 6,
+    "contested": 12,
+    "blocked": 0,
+    "narrated": 0,
+    "pictures": 0
+  },
+  "discovery": true,
+  "issues": [],
+  "result": "f2b6384b6cfaa5d2bb3f6ca2bcadd1ced98156efe09c1fc5b2db3a903510a8e9",
+  "runs": 1809
+}
+{
+  "scope": "known, distinct trajectory objects only",
+  "traces": 363,
+  "events": 3221,
+  "opportunities": 1877,
+  "observations": 5656,
+  "queries": 5631,
+  "failures": []
+}
+{
+  "source": "open-1",
+  "indexSha256": "f5b5cbf1874f42625469ca0bb83b7fc213f2e0c84b016c06625f53bb3458e637",
+  "archiveObjects": 444,
+  "executions": 1809,
+  "projectedPages": 94,
+  "projectedReviews": 81,
+  "registrations": 252,
+  "opportunities": 1773,
+  "effect": 98,
+  "registered": 84,
+  "fixed": 56,
+  "bytes": 363722,
+  "sha256": "7fc61a38a54c25c5a021ed4e1fc323f5f67295fb966508ff86cc406c1e2a0ad0"
+}
+J0 41 8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb
+J1/J2 MATCH
+{"counts":{"pilot":5,"e21":32,"local":3,"open2":363},"distinct":116}
+CROSS-CHECKS COMPLETE
