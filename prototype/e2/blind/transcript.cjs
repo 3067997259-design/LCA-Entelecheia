@@ -2,12 +2,11 @@
 // This layer is human-facing and NEVER loaded into the execution worker.
 const {keys,token,nat}=require('../kernel/store.cjs')
 const {schema}=require('../rules/ordinary.cjs')
-const {identity}=require('../rules/expansion.cjs')
+const {catalogue}=require('./reference.cjs')
 const {limits,compile,named,list,unique}=require('./program.cjs')
 const {validate}=require('./measure/read.cjs')
 const {strict,text,must,fingerprint,sha}=require('./bytes.cjs')
 const {anonymize}=require('./aliases.cjs')
-const {decision}=require('./measure/query.cjs')
 const files=['worlds.json','criteria.json','mapping.json']
 const section={entities:'entity',links:'link',cells:'cell',inputs:'input'}
 const textKey=x=>typeof x==='string'&&x.trim()===x&&x.length>0&&x.length<=400&&!/[\x00-\x1f\x7f\u202a-\u202e\u2066-\u2069]/u.test(x)
@@ -53,7 +52,7 @@ function perSeed(expected){
   }
   return limits.seeds.map(()=>expected)
 }
-function checkSpec(c,setup){
+function checkSpec(c,setup,vocab){
   if(c.type==='gap'||c.type==='outside'){
     keys(c,['id','type','reason'])
     must((c.type==='gap'?['missing-law','unknown-parameter','ambiguous','no-evidence']:
@@ -69,22 +68,13 @@ function checkSpec(c,setup){
   const q=c.query
   validate(q)
   must(q.at>=setup.start&&q.at<=setup.until,'check-time')
-  const entities=new Map(setup.entities.map(e=>[e.id,e]))
-  const declared=x=>entities.has(x)||setup.cells.some(c=>identity(c)===x)||
-    setup.inputs.some(d=>d.action?.op==='collect'&&d.action.instance===x)
-  if(q.kind==='action'){
-    must(decision(q.id)&&(q.id.startsWith('@')||setup.inputs.some(x=>x.id===q.id&&x.at<=q.at)),'check-id')
-  }else if(q.kind==='window'){
-    must(entities.get(q.subject)?.caps.some(x=>x==='routine'||x==='market'),'window-subject')
-  }else if(q.kind==='saw'){
-    must(entities.get(q.who)?.caps.includes('person')&&(declared(q.subject)||setup.cells.some(c=>c.unit===q.subject)),'check-observer')
-  }else if(q.kind==='distance'){
-    must([q.from,q.to].every(x=>entities.get(x)?.caps.includes('place')),'check-topology')
-  }else if(q.kind==='link')must(q.from!==q.to&&[q.from,q.to].every(declared),'check-ends')
-  else must(declared(q.entity),'check-entity')
+  vocab.check(q)
   if(c.type==='barrier')must(q.kind==='action','not-a-barrier')
   if(c.type==='unknown')must(['state','action','window'].includes(q.kind),'unknown-query')
-  else for(const x of perSeed(c.expected))must(matching(x,q),'expected-type')
+  else for(const x of perSeed(c.expected)){
+    must(matching(x,q),'expected-type')
+    vocab.expected(q,x)
+  }
 }
 function planCase(world,criterion){
   keys(world,['id','setup'])
@@ -106,8 +96,14 @@ function planCase(world,criterion){
     put('time',{start:setup.start,until:setup.until})
     for(const [key,prefix] of Object.entries(section))setup[key].forEach((v,i)=>put(prefix+'/'+i,v))
   }
+  const vocab=setup?catalogue(setup):null,registered=new Set()
   for(const [i,c] of checks.entries()){
-    checkSpec(c,setup)
+    checkSpec(c,setup,vocab)
+    if(c.query){
+      const key=JSON.stringify([c.type,...Object.entries(c.query).sort(([a],[b])=>a<b?-1:1)])
+      must(!registered.has(key),'duplicate-query')
+      registered.add(key)
+    }
     put('check/'+i,c)
   }
   for(const [i,x] of newEffects.entries()){

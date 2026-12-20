@@ -1,0 +1,74 @@
+{
+  "verified": {
+    "name": "e23-pre.2",
+    "commit": "d91cf96dbada184eba82861f6032bb64f72fc1a0",
+    "files": 53,
+    "bytes": 294218,
+    "manifestSha256": "fe28f4f4da5bca3b7ad62b4838430ae03055016cfec9253c95da8a4e233a10bc",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "result": {
+    "mode": "known-public-only",
+    "edition": "fe28f4f4da5bca3b7ad62b4838430ae03055016cfec9253c95da8a4e233a10bc",
+    "sourceHead": "276da3937b33efccb0a241d8e74207889b583a4ebcf1363452085e8a2d2e5330",
+    "calibration": [
+      "S1",
+      "S5",
+      "H01",
+      "H05",
+      "crossing"
+    ],
+    "transcript": "0eb586151d985624e704437a378d04098f3eadadd5d31476ed14d90bacb45ead",
+    "lock": "24aa1f80355cb75d2b8c62c71e96eb47f957c19f69fc2bddc8f82ab4aaa3728f",
+    "first": "53a5c1fd0b3e45ae467c5e46e56291e7d2881addaeb57a17292e4acca4b5dd87",
+    "audit": "dcad88c15a7a476b075c0863a6e376b7a8d952a36961469eeab627face645d9e",
+    "score": "952a9fb1022d9b230a6d7a2ca23777f2852704c9a97570c303cc4d9736011f2e",
+    "counts": {
+      "cases": {
+        "simulated": 5,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "slots": {
+        "simulated": 15,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 48,
+        "blocked": 3,
+        "pending": 0,
+        "error": 0
+      },
+      "executed": 15
+    },
+    "verification": {
+      "integrityAndReplay": true,
+      "mandatory": 51,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 0
+    },
+    "transfer": "unproved",
+    "spawned": 30,
+    "peakKiB": 47984,
+    "longestMs": 143.686,
+    "maxBytes": 15937,
+    "knownRoot": "D:\\LCA-Entelecheia\\runs\\e23-known\\1797779559420-010548bbd9",
+    "blockedDuplicateFirst": true,
+    "blockedDuplicateAudit": true,
+    "external": 0
+  },
+  "verifiedAfter": true
+}

@@ -20,7 +20,7 @@
 | window | subject, ordinal, field | 主体第几次实际机会，从 1 起。outcome 为裁决类别，attempt 为目标编号或 null，available 为按现场票号排序的可行目标编号数组 |
 | action | id | 截至查询时点原决定的 result.code。未入账的拒绝或不存在的编号报错 |
 
-话题限 gathered、dispersed、inspected、collected、found、checked-empty、station、using、occupied、contact、lent、refused、reach、take、offer、receive、place、crease、open。saw 需要附本人最终视图，其余已附视图也逐一校验。action 可以指向登记的外部决定或账本内部按时点派生的决定。已提出借用请求 requested 只算表达。取得许可 permit 和已递出但仍待接收的 offered 按各自的关系变化衡量，均不代替实际持有 held。
+话题限 gathered、dispersed、inspected、collected、found、checked-empty、station、using、occupied、contact、lent、refused、reach、take、offer、receive、place、crease、open。saw 需要附本人最终视图，其余已附视图也逐一校验。action 可以指向登记的外部决定或账本内部按时点派生的决定。并流检查 `@batch:时点:p:flow:成员号` 按该刻 resolve 的实际成员核对，不依赖哪一员的排序名排第一。结果仍指整笔，不能由并流开出推得某条支流实际有流量。已提出借用请求 requested 只算表达。取得许可 permit 和已递出但仍待接收的 offered 按各自的关系变化衡量，均不代替实际持有 held。
 
 ## 真实变化与反例
 

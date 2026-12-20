@@ -33,7 +33,12 @@ function collect(f,row,windows,reading){
   const {q,seq}=reading
   if(q.at<row.at||q.kind==='saw')return
   if(q.kind==='action'){
-    if(q.id===row.id){reading.value=row.result.code;seq.push(row.seq)}
+    // An aggregate journal row takes the first sorted ID as its label.
+    // A query is about membership, independent of renaming that first ID.
+    const batch=q.id.startsWith('@batch:')
+    const match=batch ? row.action.op==='resolve'&&row.action.subjects.some(key=>
+      q.id==='@batch:'+row.at+':'+key) : q.id===row.id
+    if(match){reading.value=row.result.code;seq.push(row.seq)}
   }else if(q.kind==='window'){
     for(const x of windows)if(x.subject===q.subject&&x.ordinal===q.ordinal){
       const v=x[q.field]

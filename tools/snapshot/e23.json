@@ -25,6 +25,8 @@
     "prototype/e2/blind/program.cjs",
     "prototype/e2/blind/program.test.cjs",
     "prototype/e2/blind/protocol.md",
+    "prototype/e2/blind/reference.cjs",
+    "prototype/e2/blind/reference.test.cjs",
     "prototype/e2/blind/series.cjs",
     "prototype/e2/blind/session.cjs",
     "prototype/e2/blind/session.test.cjs",

@@ -109,8 +109,16 @@ test('未知库存保留为未知，问不到的事件在同一原账上逐项�
     exact('unearned',{kind:'window',subject:'angler',ordinal:5,field:'attempt',at:6},null),
     exact('present',{kind:'exists',entity:'angler',at:6},true)
   ],newEffects:[]}
+  // An ordinal beyond the total configured cycles is a transcription
+  // error. Keep that rejection, then check a valid ordinal that has not
+  // yet occurred, alongside the same three measurements.
+  a.throws(()=>prepareKnown([spec]),/window-ordinal/)
+  spec.checks[2].query.ordinal=1
+  spec.checks[2].query.at=0
   const {res}=single(spec)
   a.deepEqual(res.counts,{simulated:1,blocked:0,pending:2,error:1})
+  a.equal(res.checks[2].category,'error')
+  a.match(res.checks[2].reason,/missing-window/)
   a.equal(res.firstDifference.id,'quantity')
   a.equal(res.checks[0].passed,false)
   a.equal(res.checks[1].actual,null)

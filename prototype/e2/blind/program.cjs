@@ -70,7 +70,7 @@ function validateSetup(fields){
   }
   const byUnit=new Map(cells.map(c=>[c.unit,c]))
   for(const c of cells){
-    demand(!index.has(c.unit)&&!declared.has(identity(c)),'reserved-id')
+    demand(!index.has(c.unit)&&!byUnit.has(identity(c))&&!declared.has(identity(c)),'reserved-id')
     declared.add(identity(c))
   }
   let cursor=start
@@ -101,12 +101,12 @@ function validateSetup(fields){
       for(const field of ['source','message'])if(Object.hasOwn(a,field))demand(named(a[field]),'argument')
       for(const id of [a.item,a.to,a.on,a.tool].filter(Boolean))demand(declared.has(id),'unmapped-object')
       if(a.op==='collect'){
-        demand(named(a.instance)&&!declared.has(a.instance),'taken-id')
+        demand(named(a.instance)&&!declared.has(a.instance)&&!byUnit.has(a.instance),'taken-id')
         declared.add(a.instance)
       }
       if(a.op==='report'){
         demand(!byMessage.has(a.message),'report-id')
-        byMessage.set(a.message,a.to)
+        byMessage.set(a.message,{to:a.to,stage:'accepted'})
       }
     }else if(d.kind==='joint'){
       keys(d,[...common,'item','parties'])
@@ -122,7 +122,10 @@ function validateSetup(fields){
       for(const entry of d.parties)keys(entry,['id','actor'])
     }else if(d.kind==='receipt'){
       keys(d,[...common,'message','to','stage'])
-      demand(named(d.message)&&byMessage.get(d.message)===d.to&&Object.values(stages).flat().includes(d.stage),'unbound-proof')
+      const record=byMessage.get(d.message)
+      demand(named(d.message)&&record&&record.to===d.to&&Object.values(stages).flat().includes(d.stage),'unbound-proof')
+      demand(record.stage===d.stage||stages[record.stage].includes(d.stage),'receipt-order')
+      record.stage=d.stage
     }else if(d.kind==='survey'){
       keys(d,[...common,'actor','unit'])
       manual(d.actor)
