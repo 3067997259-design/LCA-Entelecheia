@@ -1,0 +1,787 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body",
+        "id",
+        "until",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "advance"
+        },
+        "channel": {
+          "const": "clock"
+        },
+        "purpose": {
+          "const": "settle"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "from",
+            "to",
+            "continuity",
+            "paused"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "from": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "to": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            },
+            "continuity": {
+              "enum": [
+                "trusted",
+                "gap"
+              ]
+            },
+            "paused": {
+              "type": "boolean"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "cursor"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "cursor": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body",
+        "id",
+        "until",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "input"
+        },
+        "channel": {
+          "const": "dm"
+        },
+        "purpose": {
+          "const": "say"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "type",
+            "recipient",
+            "source",
+            "delivery"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "type": {
+              "enum": [
+                "statement",
+                "draft"
+              ]
+            },
+            "recipient": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "source": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "delivery": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "address",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "source": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "context"
+        },
+        "channel": {
+          "const": "self"
+        },
+        "purpose": {
+          "const": "decide"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "subject",
+            "materials"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "subject": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body",
+        "id",
+        "until",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "attempt"
+        },
+        "channel": {
+          "const": "local"
+        },
+        "purpose": {
+          "const": "act"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "window",
+            "action",
+            "object",
+            "owner"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "window": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "action": {
+              "const": "borrow"
+            },
+            "object": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "owner": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "object"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "object": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body",
+        "id",
+        "until",
+        "expected"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "delivery"
+        },
+        "channel": {
+          "const": "dm"
+        },
+        "purpose": {
+          "const": "verify"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "delivery",
+            "recipient",
+            "stage",
+            "evidenceAt"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "delivery": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "recipient": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "stage": {
+              "enum": [
+                "sent",
+                "unknown",
+                "delivered",
+                "read",
+                "withdrawn"
+              ]
+            },
+            "evidenceAt": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "id": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "until": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expected": {
+          "type": "object",
+          "required": [
+            "address",
+            "source"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "address": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "source": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      }
+    },
+    {
+      "type": "object",
+      "required": [
+        "version",
+        "scope",
+        "at",
+        "actor",
+        "audience",
+        "op",
+        "channel",
+        "purpose",
+        "body"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "version": {
+          "const": "1.0.0"
+        },
+        "scope": {
+          "type": "object",
+          "required": [
+            "book",
+            "branch",
+            "epoch",
+            "rules",
+            "policy"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "book": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "branch": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "epoch": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "rules": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "policy": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            }
+          }
+        },
+        "at": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "actor": {
+          "type": "string",
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+        },
+        "audience": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+          },
+          "maxItems": 1,
+          "uniqueItems": true
+        },
+        "op": {
+          "const": "page"
+        },
+        "channel": {
+          "const": "page"
+        },
+        "purpose": {
+          "const": "display"
+        },
+        "body": {
+          "type": "object",
+          "required": [
+            "observer",
+            "phase",
+            "materials",
+            "permit"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "observer": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "phase": {
+              "type": "string",
+              "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+            },
+            "materials": {
+              "type": "array",
+              "items": {
+                "type": "string",
+                "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_-]{0,47}$"
+              },
+              "maxItems": 32,
+              "uniqueItems": true
+            },
+            "permit": {
+              "enum": [
+                "local",
+                "external"
+              ]
+            }
+          }
+        }
+      }
+    }
+  ]
+}

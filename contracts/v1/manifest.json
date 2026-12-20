@@ -1,0 +1,25 @@
+{
+  "contract": "entelecheia",
+  "version": "1.0.0",
+  "status": "released",
+  "date": "2026-12-20",
+  "compatibility": "exact",
+  "operations": [
+    "advance",
+    "input",
+    "context",
+    "attempt",
+    "delivery",
+    "page"
+  ],
+  "vectors": 41,
+  "base": 18,
+  "algorithm": "SHA-256",
+  "files": {
+    "README.md": "c5884644d0e92c626267ec08f434020fb02130eeea4b90e2af03380bce6336c1",
+    "request.schema.json": "5704ce0d6dbbed393f74705b796982694c18853a122678fb1202926a491a48e5",
+    "result.schema.json": "a1b2e887261670a3f012e671ae1c6e2e5e78cf955ade1745c00cf7f3449bb875",
+    "synthetic.json": "4c1548abd666e8fbb4d246b5b8a9690e7bef43e438c1cd987d769c42c69eb892",
+    "vectors.json": "4e79851bbb7a19cbfd738b9b9c988e9002904a8fff1fd93b58a4fab571247eb9"
+  }
+}

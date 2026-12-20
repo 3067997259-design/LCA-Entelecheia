@@ -1,0 +1,253 @@
+{
+  "kind": "isolated-fixtures/1",
+  "version": "1.0.0",
+  "externalCalls": 0,
+  "blind": {
+    "file": "examples/e1-blind.json",
+    "sha256": "77c5bac877fe3306f7b29d0f3f0028cba0546b7d160160eda149b287468d5eb4",
+    "basis": "original",
+    "seed": 17
+  },
+  "C1": {
+    "book": "shop",
+    "branch": "trial",
+    "config": {
+      "frame": "pair",
+      "sill": 0,
+      "policy": "lend",
+      "slot": "near",
+      "air": "clear",
+      "disguise": false
+    },
+    "actions": [
+      {
+        "op": "ask",
+        "ids": [
+          "obj-6",
+          "obj-2"
+        ]
+      },
+      {
+        "op": "inspect",
+        "item": "obj-2"
+      },
+      {
+        "op": "inspect",
+        "item": "obj-6"
+      },
+      {
+        "op": "take",
+        "item": "obj-6"
+      },
+      {
+        "op": "place",
+        "item": "obj-6",
+        "on": "obj-2"
+      },
+      {
+        "op": "open",
+        "item": "obj-4"
+      },
+      {
+        "op": "place",
+        "item": "obj-4",
+        "on": "obj-6"
+      },
+      {
+        "op": "open",
+        "item": "obj-5"
+      },
+      {
+        "op": "place",
+        "item": "obj-5",
+        "on": "obj-6"
+      },
+      {
+        "op": "inspect",
+        "item": "obj-3"
+      }
+    ],
+    "keeper": "answer-if-pending",
+    "expect": {
+      "reasons": [
+        "asked",
+        "lent",
+        "checked",
+        "checked",
+        "taken",
+        "placed",
+        "opened",
+        "placed",
+        "opened",
+        "overload",
+        "checked"
+      ],
+      "last": "checked",
+      "wet": [
+        2,
+        2
+      ],
+      "load": 3,
+      "proposed": 5,
+      "limit": 4
+    },
+    "mirror": {
+      "policy": "refuse",
+      "reason": "refused",
+      "loans": 0
+    },
+    "C2": {
+      "from": "t",
+      "to": "q",
+      "source": "prior-meeting",
+      "topic": "invite",
+      "answer": "later",
+      "visit": false
+    },
+    "C3": {
+      "from": "writer",
+      "to": "q",
+      "source": "prior-contact",
+      "topic": "guess",
+      "additionalRights": 0
+    },
+    "C4": {
+      "clock": "advance",
+      "times": 1,
+      "wet": [
+        1,
+        2
+      ],
+      "work": "delayed",
+      "last": "checked"
+    }
+  },
+  "spring": {
+    "day": 13,
+    "unit": "minute",
+    "book": "spring",
+    "branch": "main",
+    "timeline": [
+      [
+        780,
+        "nature",
+        "stock",
+        4
+      ],
+      [
+        790,
+        "nature",
+        "wind",
+        "slow"
+      ],
+      [
+        792,
+        "q",
+        "observe",
+        "bend"
+      ],
+      [
+        794,
+        "q",
+        "collect",
+        1
+      ],
+      [
+        796,
+        "q",
+        "message",
+        "s1"
+      ],
+      [
+        800,
+        "boat",
+        "cross",
+        "bend"
+      ],
+      [
+        805,
+        "t",
+        "observe",
+        "bend"
+      ],
+      [
+        810,
+        "writer",
+        "question",
+        "t"
+      ]
+    ],
+    "variants": {
+      "H01": {
+        "at796": [
+          "accepted",
+          "sent",
+          "delivered",
+          "read"
+        ],
+        "wire": "context-ok"
+      },
+      "H05": {
+        "at796": [
+          "draft"
+        ],
+        "wire": "draft-unseen"
+      },
+      "unread": {
+        "at796": [
+          "accepted",
+          "sent",
+          "delivered"
+        ],
+        "wire": "delivery-unread"
+      }
+    },
+    "expected": {
+      "common": {
+        "q": [
+          {
+            "observer": "q",
+            "at": 792,
+            "phase": "observe",
+            "mode": "seen",
+            "topic": "gathered",
+            "ref": "o1",
+            "precision": "minute"
+          },
+          {
+            "observer": "q",
+            "at": 794,
+            "mode": "seen",
+            "topic": "collected"
+          }
+        ],
+        "t": [
+          {
+            "observer": "t",
+            "at": 805,
+            "mode": "seen",
+            "topic": "dispersed"
+          }
+        ],
+        "stock": {
+          "bend": 0,
+          "dispersed": 3,
+          "bag": 1
+        }
+      },
+      "onlyH01": {
+        "t": [
+          {
+            "observer": "t",
+            "at": 796,
+            "phase": "read",
+            "mode": "heard",
+            "topic": "gathered",
+            "ref": "s1",
+            "precision": "minute"
+          }
+        ]
+      }
+    }
+  }
+}
