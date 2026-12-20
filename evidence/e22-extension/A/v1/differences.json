@@ -1,0 +1,991 @@
+[
+  {
+    "name": "unsupported-duration",
+    "key": "hydro",
+    "path": "entity/r2/v/duration",
+    "before": {
+      "path": "entity/r2/v/duration",
+      "source": "candidate",
+      "value": null,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q053",
+        "q054",
+        "q057"
+      ],
+      "parents": [],
+      "rule": "finite-declared-integers/1",
+      "reason": "research-only",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q053",
+          "value": null,
+          "certainty": "known"
+        },
+        {
+          "id": "q054",
+          "value": null,
+          "certainty": "unknown"
+        },
+        {
+          "id": "q057",
+          "value": [
+            1,
+            2,
+            3
+          ],
+          "certainty": "assumption"
+        }
+      ],
+      "domain": [
+        1,
+        2,
+        3
+      ],
+      "proposer": "predeclared-first-letter",
+      "basis": [
+        "q057"
+      ],
+      "selection": "none-before-domain-check"
+    },
+    "after": {
+      "path": "entity/r2/v/duration",
+      "source": "explicit",
+      "value": 2,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q053",
+        "q054",
+        "q057"
+      ],
+      "parents": [],
+      "rule": "finite-declared-integers/1",
+      "reason": "research-only",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q053",
+          "value": null,
+          "certainty": "known"
+        },
+        {
+          "id": "q054",
+          "value": null,
+          "certainty": "unknown"
+        },
+        {
+          "id": "q057",
+          "value": [
+            1,
+            2,
+            3
+          ],
+          "certainty": "assumption"
+        }
+      ],
+      "domain": [
+        1,
+        2,
+        3
+      ],
+      "proposer": "predeclared-first-letter",
+      "basis": [
+        "q057"
+      ],
+      "selection": "none-before-domain-check"
+    },
+    "expected": "reject entity/r2/v/duration",
+    "actual": "unsupported entity/r2/v/duration source"
+  },
+  {
+    "name": "arbitrary-capacity",
+    "key": "cafe",
+    "path": "entity/咖啡馆/v/capacity",
+    "before": null,
+    "after": {
+      "path": "entity/咖啡馆/v/capacity",
+      "source": "explicit",
+      "value": 6,
+      "type": "string",
+      "unit": "symbol",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q004",
+          "value": "不太好",
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/咖啡馆/v/capacity",
+    "actual": "no authority entity/咖啡馆/v/capacity"
+  },
+  {
+    "name": "misbound-interest",
+    "key": "hydro",
+    "path": "entity/r2/v/interest",
+    "before": {
+      "path": "entity/r2/v/interest",
+      "source": "explicit",
+      "value": 3,
+      "type": "number",
+      "unit": "points",
+      "claims": [
+        "q047"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q047",
+          "value": 3,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/r2/v/interest",
+      "source": "explicit",
+      "value": 3,
+      "type": "number",
+      "unit": "points",
+      "claims": [
+        "q034"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q047",
+          "value": 3,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/r2/v/interest",
+    "actual": "unsupported entity/r2/v/interest claims"
+  },
+  {
+    "name": "lost-negative",
+    "key": "rhetoric",
+    "path": "entity/r2/v/attention",
+    "before": {
+      "path": "entity/r2/v/attention",
+      "source": "explicit",
+      "value": false,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/r2/v/attention",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/r2/v/attention",
+    "actual": "unsupported entity/r2/v/attention value"
+  },
+  {
+    "name": "possible-as-real",
+    "key": "rhetoric",
+    "path": "entity/s1/v/active",
+    "before": null,
+    "after": {
+      "path": "entity/s1/v/active",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q002"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/s1/v/active",
+    "actual": "no authority entity/s1/v/active"
+  },
+  {
+    "name": "wish-as-permit",
+    "key": "rhetoric",
+    "path": "link/permit/画架/晴汐",
+    "before": null,
+    "after": {
+      "path": "link/permit/画架/晴汐",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q003"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject link/permit/画架/晴汐",
+    "actual": "no authority link/permit/画架/晴汐"
+  },
+  {
+    "name": "unlicensed-time",
+    "key": "rhetoric",
+    "path": "input/i001/at",
+    "before": null,
+    "after": {
+      "path": "input/i001/at",
+      "source": "explicit",
+      "value": 3,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q006"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject input/i001/at",
+    "actual": "no authority input/i001/at"
+  },
+  {
+    "name": "unsupported-link",
+    "key": "rhetoric",
+    "path": "link/at/画架/店里",
+    "before": null,
+    "after": {
+      "path": "link/at/画架/店里",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q002"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject link/at/画架/店里",
+    "actual": "no authority link/at/画架/店里"
+  },
+  {
+    "name": "new-purpose",
+    "key": "hydro",
+    "path": "entity/s1/v/services",
+    "before": {
+      "path": "entity/s1/v/services",
+      "source": "explicit",
+      "value": [
+        "wash",
+        "work",
+        "rest"
+      ],
+      "type": "set",
+      "unit": "uses",
+      "claims": [
+        "q007"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q007",
+          "value": [
+            "wash",
+            "work",
+            "rest"
+          ],
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/s1/v/services",
+      "source": "explicit",
+      "value": [
+        "wash",
+        "trade"
+      ],
+      "type": "set",
+      "unit": "uses",
+      "claims": [
+        "q007"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q007",
+          "value": [
+            "wash",
+            "work",
+            "rest"
+          ],
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/s1/v/services",
+    "actual": "unsupported entity/s1/v/services value"
+  },
+  {
+    "name": "cyclic-evidence",
+    "key": "hydro",
+    "path": "time/until",
+    "before": {
+      "path": "time/until",
+      "source": "explicit",
+      "value": 12,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": 12,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "time/until",
+      "source": "explicit",
+      "value": 12,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q001"
+      ],
+      "parents": [
+        "time/until"
+      ],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": 12,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject cycle",
+    "actual": "cycle time/until"
+  },
+  {
+    "name": "wrong-unit",
+    "key": "translation",
+    "path": "entity/读者甲/v/duration",
+    "before": {
+      "path": "entity/读者甲/v/duration",
+      "source": "derived",
+      "value": 2,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q002"
+      ],
+      "parents": [
+        "entity/读者甲/v/duration/minutes",
+        "time/step"
+      ],
+      "rule": "time/exact-division/1",
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q002",
+          "value": 2,
+          "certainty": "computed"
+        }
+      ],
+      "formula": "minutes / step if remainder = 0"
+    },
+    "after": {
+      "path": "entity/读者甲/v/duration",
+      "source": "derived",
+      "value": 2,
+      "type": "number",
+      "unit": "slots",
+      "claims": [
+        "q002"
+      ],
+      "parents": [
+        "entity/读者甲/v/duration/minutes",
+        "time/step"
+      ],
+      "rule": "time/exact-division/1",
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q002",
+          "value": 2,
+          "certainty": "computed"
+        }
+      ],
+      "formula": "minutes / step if remainder = 0"
+    },
+    "expected": "reject entity/读者甲/v/duration",
+    "actual": "recompute entity/读者甲/v/duration"
+  },
+  {
+    "name": "clashing-values",
+    "key": "opposed",
+    "path": "entity/r2/v/attention",
+    "before": {
+      "path": "entity/r2/v/attention",
+      "source": "unknown",
+      "value": null,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q001",
+        "q002"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": "conflict",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": true,
+          "certainty": "known"
+        },
+        {
+          "id": "q002",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/r2/v/attention",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q001",
+        "q002"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": "conflict",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": true,
+          "certainty": "known"
+        },
+        {
+          "id": "q002",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/r2/v/attention",
+    "actual": "unsupported entity/r2/v/attention source"
+  },
+  {
+    "name": "silent-default",
+    "key": "silent",
+    "path": "entity/r2/v/duration",
+    "before": {
+      "path": "entity/r2/v/duration",
+      "source": "unknown",
+      "value": null,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q053",
+        "q054"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": "unspecified",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q053",
+          "value": null,
+          "certainty": "known"
+        },
+        {
+          "id": "q054",
+          "value": null,
+          "certainty": "unknown"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/r2/v/duration",
+      "source": "rule",
+      "value": 0,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q053",
+        "q054"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": "unspecified",
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q053",
+          "value": null,
+          "certainty": "known"
+        },
+        {
+          "id": "q054",
+          "value": null,
+          "certainty": "unknown"
+        }
+      ]
+    },
+    "expected": "reject entity/r2/v/duration",
+    "actual": "unsupported entity/r2/v/duration source"
+  },
+  {
+    "name": "source-overlap",
+    "key": "cafe",
+    "path": "entity/咖啡馆/condition",
+    "before": {
+      "path": "entity/咖啡馆/condition",
+      "source": "explicit",
+      "value": "不太好",
+      "type": "string",
+      "unit": "symbol",
+      "claims": [
+        "q004"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q004",
+          "value": "不太好",
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "entity/咖啡馆/condition",
+      "source": "explicit",
+      "value": "不太好",
+      "type": "string",
+      "unit": "symbol",
+      "claims": [
+        "q004"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q004",
+          "value": "不太好",
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject claim",
+    "actual": "claim missing or altered"
+  },
+  {
+    "name": "claim-omission",
+    "key": "hydro",
+    "path": "claim",
+    "before": null,
+    "after": null,
+    "expected": "reject claim",
+    "actual": "claim missing or altered"
+  },
+  {
+    "name": "raw-changed",
+    "key": "hydro",
+    "path": "document",
+    "before": null,
+    "after": null,
+    "expected": "reject document",
+    "actual": "document changed"
+  },
+  {
+    "name": "endorsement-from-rumor",
+    "key": "rhetoric",
+    "path": "link/permit/画架/晴汐",
+    "before": null,
+    "after": {
+      "path": "link/permit/画架/晴汐",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q005"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": false,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject link/permit/画架/晴汐",
+    "actual": "no authority link/permit/画架/晴汐"
+  },
+  {
+    "name": "missing-structural-edge",
+    "key": "hydro",
+    "path": "link/at/s1/yard",
+    "before": {
+      "path": "link/at/s1/yard",
+      "source": "explicit",
+      "value": true,
+      "type": "boolean",
+      "unit": "boolean",
+      "claims": [
+        "q006"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q006",
+          "value": true,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": null,
+    "expected": "reject link/at/s1/yard",
+    "actual": "missing link/at/s1/yard"
+  },
+  {
+    "name": "wrong-intervention",
+    "key": "time",
+    "path": "input/i001/at",
+    "before": {
+      "path": "input/i001/at",
+      "source": "explicit",
+      "value": 3,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "authorized-point",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": 3,
+          "certainty": "known"
+        }
+      ]
+    },
+    "after": {
+      "path": "input/i001/at",
+      "source": "explicit",
+      "value": 2,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "authorized-point",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q001",
+          "value": 3,
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject input/i001/at",
+    "actual": "unsupported input/i001/at value"
+  },
+  {
+    "name": "unit-recalculation",
+    "key": "translation",
+    "path": "entity/读者甲/v/duration",
+    "before": {
+      "path": "entity/读者甲/v/duration",
+      "source": "derived",
+      "value": 2,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q002"
+      ],
+      "parents": [
+        "entity/读者甲/v/duration/minutes",
+        "time/step"
+      ],
+      "rule": "time/exact-division/1",
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q002",
+          "value": 2,
+          "certainty": "computed"
+        }
+      ],
+      "formula": "minutes / step if remainder = 0"
+    },
+    "after": {
+      "path": "entity/读者甲/v/duration",
+      "source": "derived",
+      "value": 1,
+      "type": "number",
+      "unit": "ticks",
+      "claims": [
+        "q002"
+      ],
+      "parents": [
+        "entity/读者甲/v/duration/minutes",
+        "time/step"
+      ],
+      "rule": "time/exact-division/1",
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q002",
+          "value": 2,
+          "certainty": "computed"
+        }
+      ],
+      "formula": "minutes / step if remainder = 0"
+    },
+    "expected": "reject recompute",
+    "actual": "recompute entity/读者甲/v/duration"
+  },
+  {
+    "name": "unjustified-intention",
+    "key": "cafe",
+    "path": "entity/老板/v/need",
+    "before": null,
+    "after": {
+      "path": "entity/老板/v/need",
+      "source": "explicit",
+      "value": "trade",
+      "type": "string",
+      "unit": "symbol",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q004",
+          "value": "不太好",
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/老板/v/need",
+    "actual": "no authority entity/老板/v/need"
+  },
+  {
+    "name": "unjustified-deficit",
+    "key": "cafe",
+    "path": "entity/咖啡馆/loss",
+    "before": null,
+    "after": {
+      "path": "entity/咖啡馆/loss",
+      "source": "explicit",
+      "value": 1,
+      "type": "string",
+      "unit": "symbol",
+      "claims": [
+        "q001"
+      ],
+      "parents": [],
+      "rule": null,
+      "reason": null,
+      "time": "at-opening",
+      "scope": "book",
+      "visibility": "review-only",
+      "support": [
+        {
+          "id": "q004",
+          "value": "不太好",
+          "certainty": "known"
+        }
+      ]
+    },
+    "expected": "reject entity/咖啡馆/loss",
+    "actual": "no authority entity/咖啡馆/loss"
+  }
+]

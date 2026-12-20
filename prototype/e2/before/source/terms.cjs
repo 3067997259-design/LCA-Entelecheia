@@ -33,7 +33,7 @@ const tagged=(prefix,i)=>prefix+String(i).padStart(3,'0')
 const idPattern='[A-Za-z\\p{Script=Han}][A-Za-z0-9_\\p{Script=Han}-]{0,31}?'
 const identifier=new RegExp('^'+idPattern+'$','u')
 function name(s){
-  return typeof s==='string'&&identifier.test(s)&&!/未明|未知|估计|应该|其实|已经|肯定|一定|必须|可能|希望|据称|刚刚|准许|假如|从前|听说|同意|不同意|只有|曾经|不是|没有|不在|不能|不要|没有|尚未|并非|并未|答案|判据|评审|备注|检查|结果|假设|如果|或者|也许|目前|以前|之后|之前|准备|想要|^无$|^不$|^没$|^未$|^那时|[不没未将要又的也曾刚若就才]$/u.test(s)&&
+  return typeof s==='string'&&identifier.test(s)&&!/喜欢|讨厌|偏好|睡觉|并不|未明|未知|不许|禁止|^不是|^是$|^会$|^在$|^正$|估计|应该|其实|已经|肯定|一定|必须|可能|希望|据称|刚刚|准许|假如|从前|听说|同意|不同意|只有|曾经|不是|没有|不在|不能|不要|没有|尚未|并非|并未|答案|判据|评审|备注|检查|结果|假设|如果|或者|也许|目前|以前|之后|之前|准备|想要|^无$|^不$|^没$|^未$|^那时|[不没未将要又的也曾刚若就才并会正还]$/u.test(s)&&
     !['constructor','prototype','__proto__','undefined','null','true','false'].includes(s)
 }
 const patterns=(s,rx)=>new RegExp('^'+rx.replaceAll('@','('+idPattern+')')+'$','u').exec(s)

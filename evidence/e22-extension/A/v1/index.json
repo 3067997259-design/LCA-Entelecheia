@@ -1,0 +1,132 @@
+{
+  "version": "A/1",
+  "baseline": "0e689548e934ee82ca163e2051d5ac8dedd7fc00",
+  "coverage": {
+    "hydro": {
+      "claims": 118,
+      "unhandledClaims": 0,
+      "mapped": 118,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 125,
+      "supported": 125,
+      "semantics": "independent-review-pending"
+    },
+    "restated": {
+      "claims": 118,
+      "unhandledClaims": 0,
+      "mapped": 118,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 125,
+      "supported": 125,
+      "semantics": "independent-review-pending"
+    },
+    "cafe": {
+      "claims": 6,
+      "unhandledClaims": 0,
+      "mapped": 6,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 14,
+      "supported": 14,
+      "semantics": "independent-review-pending"
+    },
+    "rhetoric": {
+      "claims": 6,
+      "unhandledClaims": 0,
+      "mapped": 1,
+      "excluded": 5,
+      "pending": 0,
+      "fields": 1,
+      "supported": 1,
+      "semantics": "independent-review-pending"
+    },
+    "time": {
+      "claims": 1,
+      "unhandledClaims": 0,
+      "mapped": 1,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 6,
+      "supported": 6,
+      "semantics": "independent-review-pending"
+    },
+    "silent": {
+      "claims": 117,
+      "unhandledClaims": 0,
+      "mapped": 117,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 125,
+      "supported": 125,
+      "semantics": "independent-review-pending"
+    },
+    "opposed": {
+      "claims": 2,
+      "unhandledClaims": 0,
+      "mapped": 2,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 1,
+      "supported": 1,
+      "semantics": "independent-review-pending"
+    },
+    "translation": {
+      "claims": 2,
+      "unhandledClaims": 0,
+      "mapped": 2,
+      "excluded": 0,
+      "pending": 0,
+      "fields": 3,
+      "supported": 3,
+      "semantics": "independent-review-pending"
+    }
+  },
+  "pins": {
+    "hydro": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+    "restated": "b06d756adf22b16a04261fe9b0f131e9958bd8fc6e0b28212e515fb2965bdff6",
+    "cafe": "4fe7ff8ab27b64b2472f768965a29f8f9a5051322e5672d6f0fdcdfec8e3a3d0",
+    "rhetoric": "a92db7c142fd3a93d802f19e96ebe5c497eb1b9b7996791878ae2351351cd28c",
+    "time": "5f9137069dc407ec501d4069cf814b56fd275a78dbdb09151fdb9827bb6bc151",
+    "silent": "022b3ae25de935bd183488806e8a5850355566f5115839250a9ddffba226a746",
+    "opposed": "062486a62acdb9c515754aae1c74b316b69c4f313437e0a03d2bb0f767522539",
+    "translation": "1913e3786c3b0e043d415265511a239a8e35a765a0d945948e819f36336a5753"
+  },
+  "controls": 22,
+  "rejected": 22,
+  "sameSemantics": true,
+  "claimsUnresolved": 0,
+  "externalCalls": 0,
+  "executions": 0,
+  "manualSemanticRating": "pending",
+  "limits": {
+    "bodyBytes": 262144,
+    "claims": 4096,
+    "fields": 8192,
+    "entities": 64,
+    "relations": 192,
+    "interventions": 24,
+    "questionFiles": 0,
+    "opportunities": 128,
+    "elapsedSteps": 256,
+    "variantsPerOriginal": 12
+  },
+  "cost": {
+    "elapsedMs": 222.353,
+    "peakKiB": 64276
+  },
+  "hashes": {
+    "cafe.json": "815ef95f9827bcdb85fd666790c41a0b75ce918772127e47621ccd99694547d3",
+    "differences.json": "707dfb53256779caf77013b7594744581d5495b60db34ed53b4c3009f5c244b3",
+    "field-sources.jsonl": "54bdb070b91df57ed087b772445c869abe157bd1646f171f0a973c754d993c21",
+    "hydro.json": "497a54d58721eb974014fa022a991db481e9412ebb449510d1460b17872683db",
+    "opposed.json": "c9336772b3575e2d45fc8ac2ad190d59f64869fa50de76366de7ce9ccfe83a27",
+    "restated.json": "7ff958ccd70850534a9177403f6881b25003865607302daaec22b7da61c7de2a",
+    "rhetoric.json": "eb5bfac2cc4e4d3627a361da928cd1cb827f99f73d4b6c1ef8d750cf708da84b",
+    "samples.json": "4425600a266fb35ed3b45cd1ab0b7e3688be232acc8a48a32e8272f2cd03cbcf",
+    "silent.json": "86be6cddb1d433c5f549083cba22f4dce3b8bb8d44b64e247e609650ebd36270",
+    "time.json": "0531719131fe2ad3e504840719d32a0a50d11dec912a2158d39b95963451d1f3",
+    "translation.json": "35a8925cdab0f8e2a92350834fcea1ae915c0620f7b01852f7ebaa9d3948c633"
+  }
+}

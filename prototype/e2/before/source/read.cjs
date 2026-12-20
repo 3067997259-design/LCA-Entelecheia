@@ -53,7 +53,7 @@ function attempt(s){
   return null
 }
 function read(q,context){
-  const s=q.quote
+  const s=q.quote.replace(/并不(?=注意四周$|留意周围$|开放$|通风$|在|属于)/u,'不')
   const set=(id,entries,prefix='')=>({context:id?{id,prefix}:null,entries})
   if(q.assignments)return set(null,q.assignments)
   if(!['known','unknown','assumption'].includes(q.certainty))return set(null,[])
@@ -111,6 +111,8 @@ function read(q,context){
   if((m=patterns(s,'@(?:明确)?(已许可|未许可|不许可)@使用'))&&name(m[1])&&name(m[3]))return set(m[1],[['link/permit/'+m[1]+'/'+m[3],m[2]==='已许可']])
   if((m=patterns(s,'@(由|被)@持有'))&&name(m[1])&&name(m[3]))return set(m[1],[['link/held/'+m[1]+'/'+m[3],true]])
   if((m=patterns(s,'@放在@上'))&&name(m[1])&&name(m[2]))return set(m[1],[['link/on/'+m[1]+'/'+m[2],true]])
+  if((m=patterns(s,'@喜欢在@(?:睡觉|休息)'))&&name(m[1])&&name(m[2]))
+    return set(m[1],[['preference/'+m[1]+'/restAt',m[2]]])
   const edges={'不在':'at',在:'at',位于:'at',不属于:'owner',属于:'owner',固定于:'fixed',包含于:'inside',旁路接到:'bypass',
     接触着:'contact',可通往:'path',依赖:'requires',能看到:'sight',能联系:'channel',控制:'controls',已向其提出请求:'requested'}
   for(const [word,kind] of Object.entries(edges)){

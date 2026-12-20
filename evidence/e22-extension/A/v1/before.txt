@@ -1,0 +1,117 @@
+✖ A 不能把副词黏到人名上，不能把没有提到的人变成主体 (59.3017ms)
+✖ A 偏好不是位置，否定的偏好不得变成另一只动物 (3.1537ms)
+✖ A 后置可能性只限制所修饰命题，前置条件和引语覆盖整个分句组 (1.6404ms)
+✔ A 不以时刻、地点或能行动代替实际干预 (13.077ms)
+✖ A 反向核查主体和否定的权限范围，不能用有权主体的别句话顶替 (1.9727ms)
+✔ A 旧结构释放的歧义只可作候选，不能写成第2格事实 (100.5583ms)
+✔ A 有引文也不能随意加座、换兴趣的主体、增添用途或用错单位 (72.9809ms)
+✔ A 逐字定位否定、意愿、可能性、时间和未获授权的转述 (22.241ms)
+✔ A 不忽略请求以外的原文、不覆盖矛盾，未列数量不变成零 (5.8603ms)
+✔ A 依赖有向无环，原文片段可还原，时间单位错误不采信 (51.3035ms)
+✔ A 原话保留绝对位置，时间换算重算，补充不静默覆盖已确认数值 (10.712ms)
+ℹ tests 11
+ℹ suites 0
+ℹ pass 7
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 739.5966
+
+✖ failing tests:
+
+test at prototype\e2\before\source\meaning.test.cjs:9:1
+✖ A 不能把副词黏到人名上，不能把没有提到的人变成主体 (59.3017ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   'entity/r2并/v/attention': false
+  -   'entity/r2/v/attention': false
+    }
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\meaning.test.cjs:10:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'entity/r2并/v/attention': false },
+    expected: { 'entity/r2/v/attention': false },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\meaning.test.cjs:16:1
+✖ A 偏好不是位置，否定的偏好不得变成另一只动物 (3.1537ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   'link/at/猫喜欢/窗台睡觉': true
+  -   'preference/猫/restAt': '窗台'
+    }
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\meaning.test.cjs:17:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: { 'link/at/猫喜欢/窗台睡觉': true },
+    expected: { 'preference/猫/restAt': '窗台' },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\meaning.test.cjs:21:1
+✖ A 后置可能性只限制所修饰命题，前置条件和引语覆盖整个分句组 (1.6404ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + {}
+  - {
+  -   'link/at/r2/yard': true
+  - }
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\meaning.test.cjs:22:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: {},
+    expected: { 'link/at/r2/yard': true },
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\meaning.test.cjs:36:1
+✖ A 反向核查主体和否定的权限范围，不能用有权主体的别句话顶替 (1.9727ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'positive'
+  - 'negative'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\meaning.test.cjs:41:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'positive',
+    expected: 'negative',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

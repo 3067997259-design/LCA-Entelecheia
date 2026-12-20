@@ -29,12 +29,12 @@ function classify(s,question){
   if(/假如|如果|只要|只有|若是|倘若|万一|^(?:若|除非|一旦)/.test(s))return ['condition']
   if(/希望|期待|期盼|但愿|愿望|想让|祝愿|盼望|渴望|应该|想要|不想|打算让|请让|需要让/.test(s))return ['wish']
   if(/可能|也许|或许|大概|据估计|估计|似乎|大约|不一定|疑似|据推测|不确定是否/.test(s))return ['possible']
-  if(/^(?:允许|准许|可以在|许可|可在第|不得在第)/.test(s))return ['allowed']
+  if(/^(?:不许|禁止在|允许|准许|可以在|许可|可在第|不得在第)/.test(s))return ['allowed']
   if(s.startsWith('试验假设'))return ['assumption']
   if(/未明|未指定|没(?:有)?写明|尚未确定|未说明|没说明|不清楚|未知|不详|待定/.test(s))return ['unknown']
   return ['known']
 }
-function negative(s){return /不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
+function negative(s){return /不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|未许可|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
 // Split an attributive clause without losing its noun. Quoting the whole
 // construction for the item's identity preserves dependencies with modifiers.
 function business(s){
@@ -63,17 +63,19 @@ function* clauses(text){
   for(const sentence of sentences(text)){
     const {start,line,text:s,question}=sentence
     if(s.length>4096){yield {line,start,quote:s,certainty:'unparsed',reset:true};continue}
-    const [whole,speaker='author']=classify(s,question)
+    const head=s.split(/[，,]/,1)[0]
+    const [whole,speaker='author']=classify(question||/[“”「」『』‘’"]/.test(s)?s:head,question)
     if(!['known','unknown','assumption'].includes(whole)){
       yield {line,start,quote:s,certainty:whole,speaker,reset:true}
       continue
     }
-    let first=true
+    let first=true,tail=null
     for(const m of s.matchAll(/[^，,]+/gu)){
       const part=m[0].trim()
       if(!part)continue
       const offset=start+m.index+m[0].indexOf(part)
-      const [certainty,who='author']=classify(part,false)
+      const [certainty,who='author']=tail??classify(part,false)
+      if(!['known','unknown','assumption'].includes(certainty))tail=[certainty,who]
       const split=certainty==='known'&&business(part)
       if(split){
         for(const [quote,assignments] of split)yield {line,start:offset+part.indexOf(quote),quote,certainty,speaker:who,assignments,reset:true}
