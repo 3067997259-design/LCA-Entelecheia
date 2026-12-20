@@ -1,0 +1,150 @@
+✖ 逗号后引用别人的话不改变前段事实，内层承接留在引语内 (13.1508ms)
+✖ 仅用表示开业时间的词确定是否新开，换名不产生时间证据 (17.1192ms)
+✖ 明确否定外界资格的文字保留极性，原来没有写明时不能从普通授权推导出安排 (2.1212ms)
+✖ 在引号外和让步分句中限制外部行动，不得截断后半句或提前执行 (220.7158ms)
+✔ 转述和假设的内部逗号不会放出一个独立的禁令，也不覆盖已交的实际申请 (83.0565ms)
+✔ 先有事实后有评语，必须屏蔽从评语开始的整个引用并保留原文位置 (3.1002ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 2
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 508.3388
+
+✖ failing tests:
+
+test at prototype\e2\before\source\quote-boundary.test.cjs:15:1
+✖ 逗号后引用别人的话不改变前段事实，内层承接留在引语内 (13.1508ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + []
+  - [
+  -   [
+  -     'link/at/晴汐/河边',
+  -     true
+  -   ]
+  - ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\quote-boundary.test.cjs:20:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\quote-boundary.test.cjs:27:1
+✖ 仅用表示开业时间的词确定是否新开，换名不产生时间证据 (17.1192ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    a.ok(!plain.fields.some(f=>f.path===k&&f.value!==null))
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\quote-boundary.test.cjs:32:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\quote-boundary.test.cjs:40:1
+✖ 明确否定外界资格的文字保留极性，原来没有写明时不能从普通授权推导出安排 (2.1212ms)
+  AssertionError [ERR_ASSERTION]: 外界干预：无
+  + actual - expected
+
+  + 'positive'
+  - 'negative'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\quote-boundary.test.cjs:42:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: 'positive',
+    expected: 'negative',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\quote-boundary.test.cjs:54:1
+✖ 在引号外和让步分句中限制外部行动，不得截断后半句或提前执行 (220.7158ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '禁止外界干预，店主说：“可以”'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '不干预，但他说：“可以”'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '店主说：“可以”，但是禁止外界干预'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '店主说可以，但禁止外界干预'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '希望可以干预但是禁止在第3格干预'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '允许外界干预，除非在第3格'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '若允许外界干预，则禁止在第3格干预'
+  +   },
+  +   {
+  +     n: 1,
+  +     reasons: [],
+  +     term: '允许外界干预，若在第3格则不可以'
+  +   }
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\quote-boundary.test.cjs:65:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

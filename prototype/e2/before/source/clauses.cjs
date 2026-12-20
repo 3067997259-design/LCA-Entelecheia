@@ -21,6 +21,24 @@ function* sentences(text){
     begin=i+1;first=row
   }
 }
+const closed=/^(?:禁止|不许|不允许|不准|不得|无|不接受|不许可)外界干预$/
+const contrast=/^(?:但|不过|可是|然而|同时|唯独|例外)/
+const limitation=/禁止|严禁|不许|不得|不准|不允许|不接受|不让|不被允许|不可以|不能|不可|不要干预|不干预|除外|仅限|限于|只限|只许|仅允许|只允许|不包括|不含|除非/
+const policyText=s=>/干预|外界介入/.test(s)
+function restrictive(s,context=false){
+  if(closed.test(s)||/禁止|不许|不得|不准|不允许|不接受|不让|严禁|不要干预|不能干预|不干预/.test(s))return true
+  // An incomplete restriction can suspend a submission, never grant one.
+  // A numerical limit after a comma can refer to the preceding permission.
+  return (context||policyText(s))&&
+    (limitation.test(s)||/没|未|不|无|零|仅|只|例外|限制|之外|以外|除却|取消|撤回/.test(s))
+}
+function scopeChange(s,head,policy){
+  if(!['allowed','wish','possible'].includes(head))return false
+  if(head!=='allowed'&&!contrast.test(s))return false
+  if(!restrictive(s,policy))return false
+  const [kind]=classify(s,false)
+  return !['reported','question','condition','excluded','wish','possible','out-of-time'].includes(kind)
+}
 function classify(s,question){
   const speaker=/^([^“”「」『』‘’"：:，,]{1,32}?)(?:说过|说道|表示|说(?!明)|声称|觉得|认为|告诉|写道|听说|转述|猜测)/u.exec(s)
   if(speaker||/听说|据说|转述|“|”|「|」|『|』|‘|’|"/u.test(s))return ['reported',speaker?.[1]??'unspecified']
@@ -31,8 +49,14 @@ function classify(s,question){
   if(/可能|也许|或许|大概|据估计|估计|似乎|大约|不一定|疑似|据推测|不确定是否/.test(s))return ['possible']
   // Permission by itself is never an instruction. Unresolved prohibitions
   // have to constrain any later concrete attempts, even across sentences.
-  if(/^(?:禁止|不许|不允许|不准|不得|无|不接受|不许可)外界干预$/.test(s))return ['known']
-  if(/禁止|不许|不得|不准|不允许|不接受|不让|严禁|不要干预|不能干预|不干预|禁止干预/.test(s))return ['restriction']
+  if(closed.test(s))return ['known']
+  if(restrictive(s))return ['restriction']
+  // Prevent temporal phrases containing a policy from becoming a place
+  // relation with one of the grammar particles as its subject.
+  if(policyText(s)&&!s.startsWith('干预')){
+    if(/允许|许可|准许|可以/.test(s))return ['allowed']
+    return ['restriction']
+  }
   if(/^(?:允许|准许|可以在|许可|可在第)/.test(s))return ['allowed']
   if(/^(?:本来|原先|原本|以后|未来|明天|昨天|之后|以前|当时|最终|曾经)|(?:期间|时|以后|之后)$/.test(s))return ['out-of-time']
   if(s.startsWith('试验假设'))return ['assumption']
@@ -70,15 +94,20 @@ function* clauses(text){
     if(s.length>4096){yield {line,start,quote:s,certainty:'unparsed',reset:true};continue}
     const head=s.split(/[，,]/,1)[0]
     const [whole,speaker='author']=classify(question||/[“”「」『』‘’"]/.test(s)?s:head,question)
-    if(!['known','unknown','assumption'].includes(whole)){
+    const grouped=!['known','unknown','assumption'].includes(whole)
+    const policy=policyText(s)
+    if(grouped&&!s.split(/[，,]/).slice(1).some(t=>scopeChange(t.trim(),whole,policy))){
       yield {line,start,quote:s,certainty:whole,speaker,reset:true}
       continue
     }
-    let first=true,tail=null
+    let first=true,tail=grouped?[whole,speaker]:null
     for(const m of s.matchAll(/[^，,]+/gu)){
       const part=m[0].trim()
       if(!part)continue
       const offset=start+m.index+m[0].indexOf(part)
+      // An explicit limit after a permission cannot disappear inside the
+      // permission's scope. Do not resume positive assertions on this basis.
+      if(tail&&scopeChange(part,tail[0],policy))tail=['restriction','author']
       const [certainty,who='author']=tail??classify(part,false)
       if(!['known','unknown','assumption'].includes(certainty))tail=[certainty,who]
       const split=certainty==='known'&&business(part)

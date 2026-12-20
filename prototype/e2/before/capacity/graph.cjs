@@ -78,7 +78,7 @@ function basicPlan(ledger){
     if(q.possibleScope&&ctx.rows.has(q.possibleScope))
       ctx.report(ctx.rows.get(q.possibleScope),'claim/'+q.id,'unresolved-context',['dependent-component'],
         {claims:[q.id],possibleScope:q.possibleScope})
-    if(q.quote.startsWith('干预'))ctx.report(null,'claim/'+q.id,'unresolved-intervention',['timeline'])
+    if(q.certainty!=='restriction'&&q.quote.startsWith('干预'))ctx.report(null,'claim/'+q.id,'unresolved-intervention',['timeline'])
   }
   ctx.rule('rule/order','stable-code-unit-before-delete','order',[],
     'original keys in UTF-16 order; times ascending then intervention key; never display name or question; tickets separately explicit')
