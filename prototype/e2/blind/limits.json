@@ -19,6 +19,8 @@
   "realDeliveries": false,
   "writer": "synthetic-authorized-cells-only",
   "sourceBytes": 262144,
+  "sourceLines": 4096,
+  "mapLineHits": 65536,
   "clarifications": 16,
   "partBytes": 1048576,
   "caseCount": 12,

@@ -1,0 +1,336 @@
+{
+  "S3-batch-order-false": {
+    "direct": [
+      [
+        "@batch:1:p:flow:a",
+        "simultaneous"
+      ]
+    ],
+    "anonymous": [
+      [
+        "@batch:1:p:flow:e005",
+        "simultaneous"
+      ]
+    ],
+    "graded": {
+      "id": "batch",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "action",
+        "id": "@batch:1:p:flow:e005",
+        "at": 1
+      },
+      "expected": "simultaneous",
+      "actual": "simultaneous",
+      "seq": [
+        2
+      ],
+      "effect": false,
+      "status": "ok",
+      "category": "simulated",
+      "passed": true
+    }
+  },
+  "S3-batch-order-true": {
+    "direct": [
+      [
+        "@batch:1:p:flow:a",
+        "simultaneous"
+      ]
+    ],
+    "anonymous": [
+      [
+        "@batch:1:p:flow:e001",
+        "simultaneous"
+      ]
+    ],
+    "graded": {
+      "id": "batch",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "action",
+        "id": "@batch:1:p:flow:e002",
+        "at": 1
+      },
+      "expected": "simultaneous",
+      "reason": "review/missing-action",
+      "category": "error",
+      "passed": false
+    }
+  },
+  "H01-same-label-other": {
+    "real": {
+      "at": 794,
+      "mode": "seen",
+      "topic": "collected",
+      "subject": "e012",
+      "ref": "i002"
+    },
+    "graded": {
+      "id": "picked",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "saw",
+        "who": "e007",
+        "mode": "seen",
+        "topic": "collected",
+        "subject": "e012",
+        "at": 794
+      },
+      "expected": true,
+      "actual": true,
+      "seq": [
+        5
+      ],
+      "effect": false,
+      "status": "ok",
+      "category": "simulated",
+      "passed": true
+    }
+  },
+  "H01-same-label-single": {
+    "real": {
+      "at": 794,
+      "mode": "seen",
+      "topic": "collected",
+      "subject": "e012",
+      "ref": "i002"
+    },
+    "graded": {
+      "id": "picked",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "saw",
+        "who": "e007",
+        "mode": "seen",
+        "topic": "collected",
+        "subject": "u001",
+        "at": 794
+      },
+      "expected": true,
+      "actual": false,
+      "seq": [],
+      "effect": false,
+      "status": "ok",
+      "category": "error",
+      "passed": false,
+      "reason": "different-value"
+    }
+  },
+  "S1-inactive-support": {
+    "index": [
+      "e001",
+      "e002",
+      "e003",
+      "e004",
+      "e005",
+      "e006",
+      "e007",
+      "e008",
+      "e009",
+      "e010",
+      "e011",
+      "e012",
+      "e013",
+      "e014",
+      "e015"
+    ],
+    "claims": [
+      {
+        "claim": "dry",
+        "components": [
+          "entity/13",
+          "entity/14"
+        ]
+      }
+    ],
+    "flows": [
+      [
+        "e012",
+        [
+          [
+            "e007",
+            "water",
+            -1
+          ],
+          [
+            "e010",
+            "water",
+            1
+          ]
+        ]
+      ],
+      [
+        "e013",
+        []
+      ],
+      [
+        "e014",
+        []
+      ],
+      [
+        "e015",
+        []
+      ]
+    ],
+    "first": {
+      "id": "dry",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "state",
+        "entity": "e007",
+        "field": "water",
+        "at": 1
+      },
+      "expected": 1,
+      "actual": 1,
+      "seq": [
+        6
+      ],
+      "effect": true,
+      "status": "ok",
+      "category": "simulated",
+      "passed": true
+    },
+    "candidate": {
+      "id": "S1",
+      "seed": 17,
+      "claim": "dry",
+      "facts": [
+        {
+          "ref": "entity/13",
+          "key": "e:e014",
+          "read": true
+        },
+        {
+          "ref": "entity/14",
+          "key": "e:e015",
+          "read": true
+        }
+      ],
+      "events": [
+        2,
+        3,
+        4,
+        6
+      ],
+      "traceable": true
+    },
+    "gates": {
+      "integrityAndReplay": true,
+      "mandatory": 12,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 3
+    },
+    "preAuthor": true,
+    "afterRemovingBoth": [
+      1,
+      1,
+      1
+    ]
+  },
+  "H01-receipt-order": {
+    "admitted": true,
+    "first": "invalid-input",
+    "receipts": [
+      {
+        "id": "i001",
+        "at": 792,
+        "result": {
+          "status": "ok",
+          "code": "gathered"
+        }
+      },
+      {
+        "id": "i002",
+        "at": 794,
+        "result": {
+          "status": "ok",
+          "code": "collected"
+        }
+      },
+      {
+        "id": "i003",
+        "at": 796,
+        "result": {
+          "status": "ok",
+          "code": "accepted"
+        }
+      },
+      {
+        "id": "i004",
+        "at": 796,
+        "result": {
+          "status": "rejected",
+          "code": "stage"
+        }
+      }
+    ],
+    "stats": {
+      "simulated": 0,
+      "blocked": 0,
+      "pending": 0,
+      "error": 5
+    }
+  },
+  "S5-duplicate-check": {
+    "gates": {
+      "integrityAndReplay": true,
+      "mandatory": 9,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 6
+    },
+    "case": {
+      "id": "S5",
+      "category": "simulated",
+      "bySeed": {
+        "simulated": 3,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 9,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "firstDifference": null
+    }
+  },
+  "S3-budget": {
+    "counts": {
+      "cases": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 0,
+        "error": 1
+      },
+      "slots": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 0,
+        "error": 3
+      },
+      "checks": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 0,
+        "error": 3
+      },
+      "executed": 0
+    },
+    "problems": [
+      "event-budget",
+      "event-budget",
+      "event-budget"
+    ]
+  }
+}

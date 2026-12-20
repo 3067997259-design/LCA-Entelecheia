@@ -1,0 +1,34 @@
+✔ 逐项锁词表和时间，拒绝隐藏叙事、模型、动态规则、坏单位及重键 (8.8202ms)
+✖ 仅给可执行语义，拒绝把已登记但不匹配的字段写入实例 (5.5582ms)
+✔ 原机制公开初态与种子通过同一入口，编译不改变源，不读文件名和额外参数 (91.0272ms)
+✔ 封闭子进程仅装载执行依赖，没有提问、评分、内容包或历史证据 (152.958ms)
+✔ 公开机制故障保留首段，超事件上限不会补跑或当作平静 (183.1722ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 4
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 478.8847
+
+✖ failing tests:
+
+test at prototype\e2\blind\program.test.cjs:22:1
+✖ 仅给可执行语义，拒绝把已登记但不匹配的字段写入实例 (5.5582ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at rejects (D:\LCA-Entelecheia\prototype\e2\blind\program.test.cjs:11:40)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\blind\program.test.cjs:23:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
