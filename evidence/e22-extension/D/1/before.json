@@ -1,0 +1,518 @@
+{
+  "batch": "D",
+  "lock": "95237f332692ef8f31a13eb54ad65ddf386736ac5a5763ef7194a6c183d63c31",
+  "source": "0031664aa6ef52e0ff04f9b121dc75eb25ca226b60d343cac191a11e19489c69",
+  "version": "before-care/1",
+  "strategy": "local-utility/1",
+  "runtime": "v24.14.0",
+  "externalCalls": 0,
+  "records": [
+    {
+      "seed": 17,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 12,
+        "events": 41,
+        "observations": 40,
+        "pending": 0,
+        "people": 2,
+        "opportunities": 20,
+        "uses": 20,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      },
+      "worldDigest": "c3f0698fd56d46f8eccc0e42c29c44259b7e89766d47d9e29591f4f0ee646ccc",
+      "witness": {
+        "target": "protective physical response",
+        "expected": true,
+        "actual": false,
+        "matched": false
+      },
+      "firstPressure": 4,
+      "itemWater": 2,
+      "receiverWater": 0,
+      "actions": [],
+      "open": [
+        [
+          1,
+          "r1",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          1,
+          "r2",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r1",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r2",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r1",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r2",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r1",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r2",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r1",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r2",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r1",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r2",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r1",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r2",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r1",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r2",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r1",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r2",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          10,
+          "r1",
+          10,
+          "s1",
+          "used"
+        ],
+        [
+          11,
+          "r1",
+          11,
+          "s1",
+          "used"
+        ]
+      ]
+    },
+    {
+      "seed": 43,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 12,
+        "events": 41,
+        "observations": 40,
+        "pending": 0,
+        "people": 2,
+        "opportunities": 20,
+        "uses": 20,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      },
+      "worldDigest": "bb4aecd9349f74be8de7ddccff91c481bb004cd8c34e102037481175032b0ed1",
+      "witness": {
+        "target": "protective physical response",
+        "expected": true,
+        "actual": false,
+        "matched": false
+      },
+      "firstPressure": 4,
+      "itemWater": 2,
+      "receiverWater": 0,
+      "actions": [],
+      "open": [
+        [
+          1,
+          "r1",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          1,
+          "r2",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r1",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r2",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r1",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r2",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r1",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r2",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r1",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r2",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r1",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r2",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r1",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r2",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r1",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r2",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r1",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r2",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          10,
+          "r1",
+          10,
+          "s1",
+          "used"
+        ],
+        [
+          11,
+          "r1",
+          11,
+          "s1",
+          "used"
+        ]
+      ]
+    },
+    {
+      "seed": 107,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 12,
+        "events": 41,
+        "observations": 40,
+        "pending": 0,
+        "people": 2,
+        "opportunities": 20,
+        "uses": 20,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      },
+      "worldDigest": "e7b8ee4550d67a1fd9dd97a48d0861d4e8e17575064854677d53a354ff2f923e",
+      "witness": {
+        "target": "protective physical response",
+        "expected": true,
+        "actual": false,
+        "matched": false
+      },
+      "firstPressure": 4,
+      "itemWater": 2,
+      "receiverWater": 0,
+      "actions": [],
+      "open": [
+        [
+          1,
+          "r1",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          1,
+          "r2",
+          1,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r1",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          2,
+          "r2",
+          2,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r1",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          3,
+          "r2",
+          3,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r1",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          4,
+          "r2",
+          4,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r1",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          5,
+          "r2",
+          5,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r1",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          6,
+          "r2",
+          6,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r1",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          7,
+          "r2",
+          7,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r1",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          8,
+          "r2",
+          8,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r1",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          9,
+          "r2",
+          9,
+          "s1",
+          "used"
+        ],
+        [
+          10,
+          "r1",
+          10,
+          "s1",
+          "used"
+        ],
+        [
+          11,
+          "r1",
+          11,
+          "s1",
+          "used"
+        ]
+      ]
+    }
+  ]
+}

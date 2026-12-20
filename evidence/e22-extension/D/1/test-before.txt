@@ -1,0 +1,34 @@
+node --permission --allow-fs-read=. --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/d.test.cjs
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (243.4541ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (13.7482ms)
+✖ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (337.8218ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (114.1356ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (173.4823ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (247.3756ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (111.1891ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (333.092ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (98.6811ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (529.4733ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (164.6065ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (899.645ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 11
+ℹ fail 1
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3443.3534
+
+✖ failing tests:
+
+test at prototype\e2\before\life\d.test.cjs:54:1
+✖ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (337.8218ms)
+  TypeError: Cannot read properties of undefined (reading 'seq')
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\life\d.test.cjs:68:87)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7)

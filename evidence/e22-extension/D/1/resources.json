@@ -1,0 +1,167 @@
+{
+  "runtime": "v24.14.0",
+  "arch": "x64",
+  "os": "win32",
+  "externalCalls": 0,
+  "note": "One in-memory public batch including evidence checks, not a service benchmark. Timing includes review. Extra unit regressions are separate.",
+  "wallMs": 3500.3256,
+  "cpuMicros": {
+    "user": 4109000,
+    "system": 516000
+  },
+  "initialRss": 53592064,
+  "peakKiB": 142036,
+  "clock": [
+    {
+      "key": "D/17/old",
+      "elapsedMs": 147.6511
+    },
+    {
+      "key": "D/17/active",
+      "elapsedMs": 115.0444
+    },
+    {
+      "key": "D/17/withheld",
+      "elapsedMs": 76.9656
+    },
+    {
+      "key": "D/17/no-care",
+      "elapsedMs": 67.8743
+    },
+    {
+      "key": "D/17/low-priority",
+      "elapsedMs": 62.8793
+    },
+    {
+      "key": "D/17/decline",
+      "elapsedMs": 61.7515
+    },
+    {
+      "key": "D/17/public-alternative",
+      "elapsedMs": 86.1004
+    },
+    {
+      "key": "D/17/hidden-limit",
+      "elapsedMs": 66.4034
+    },
+    {
+      "key": "D/17/answer-fault",
+      "elapsedMs": 59.4041
+    },
+    {
+      "key": "D/17/short-horizon",
+      "elapsedMs": 54.9652
+    },
+    {
+      "key": "D/17/restart",
+      "elapsedMs": 173.4143
+    },
+    {
+      "key": "D/17/fixed-self",
+      "elapsedMs": 71.0443
+    },
+    {
+      "key": "D/43/old",
+      "elapsedMs": 42.9882
+    },
+    {
+      "key": "D/43/active",
+      "elapsedMs": 61.5696
+    },
+    {
+      "key": "D/43/withheld",
+      "elapsedMs": 55.0311
+    },
+    {
+      "key": "D/43/no-care",
+      "elapsedMs": 55.0488
+    },
+    {
+      "key": "D/43/low-priority",
+      "elapsedMs": 61.8971
+    },
+    {
+      "key": "D/43/decline",
+      "elapsedMs": 59.9767
+    },
+    {
+      "key": "D/43/public-alternative",
+      "elapsedMs": 53.7008
+    },
+    {
+      "key": "D/43/hidden-limit",
+      "elapsedMs": 61.2762
+    },
+    {
+      "key": "D/43/answer-fault",
+      "elapsedMs": 47.489
+    },
+    {
+      "key": "D/43/short-horizon",
+      "elapsedMs": 37.3695
+    },
+    {
+      "key": "D/43/restart",
+      "elapsedMs": 147.9703
+    },
+    {
+      "key": "D/43/fixed-self",
+      "elapsedMs": 64.721
+    },
+    {
+      "key": "D/107/old",
+      "elapsedMs": 37.909
+    },
+    {
+      "key": "D/107/active",
+      "elapsedMs": 55.3363
+    },
+    {
+      "key": "D/107/withheld",
+      "elapsedMs": 48.1942
+    },
+    {
+      "key": "D/107/no-care",
+      "elapsedMs": 45.8819
+    },
+    {
+      "key": "D/107/low-priority",
+      "elapsedMs": 49.0113
+    },
+    {
+      "key": "D/107/decline",
+      "elapsedMs": 54.3056
+    },
+    {
+      "key": "D/107/public-alternative",
+      "elapsedMs": 53.6803
+    },
+    {
+      "key": "D/107/hidden-limit",
+      "elapsedMs": 55.6116
+    },
+    {
+      "key": "D/107/answer-fault",
+      "elapsedMs": 48.1021
+    },
+    {
+      "key": "D/107/short-horizon",
+      "elapsedMs": 39.6611
+    },
+    {
+      "key": "D/107/restart",
+      "elapsedMs": 134.4763
+    },
+    {
+      "key": "D/107/fixed-self",
+      "elapsedMs": 56.9034
+    }
+  ],
+  "worstCase": {
+    "slots": 36,
+    "events": 6912,
+    "windows": 4608,
+    "traceBytes": 150994944,
+    "slotWallMs": 540000
+  }
+}

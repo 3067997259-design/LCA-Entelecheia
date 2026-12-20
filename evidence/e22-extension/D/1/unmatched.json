@@ -1,0 +1,74 @@
+{
+  "edition": "public negative prior to sealing",
+  "batch": "D",
+  "reason": "B marks a new window without a corresponding frozen request as unpaired. It must not be classified as a voluntary wait.",
+  "probe": "Remove only the r1 ordinal 2 request from the archived full active applications, then replay at seed 17, preserving all other slots and conditions.",
+  "before": {
+    "hashes": {
+      "shape.cjs": "c7603a442fb87445340d6ca4c684014687b2ce239ea08e180a63498d5c623dd1",
+      "runtime.cjs": "63255044a4e112a7e8f2ee5d8c66ad20dce0255f89babc55ab7e38eb100ef319",
+      "care.cjs": "7fbf7d11662a92c0e8d4ffd9ac99a37e41f21943d9d371ea2687bb87d469a952",
+      "goals.cjs": "71cb8491f06d6bb709e58b21a0b10eb8132c62dadf372747042918c4998ddc4f",
+      "senses.cjs": "a3af78b39f90869479ca744eb17c133727dc508c04d2239e0c5ff376ab75dd54",
+      "verify.cjs": "98e31dab3ba3db3fa2f031054777a29a35767d7a23a178b90a9d7163538d926d",
+      "audit-views.cjs": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+      "audit-policy.cjs": "1b2be247626456e43b86315f69955dd667f128b6821f9c05845102c7fc617596"
+    },
+    "version": "life-engine/1",
+    "removed": {
+      "subject": "r1",
+      "ordinal": 2,
+      "attempt": null,
+      "kind": "physical",
+      "action": {
+        "op": "take",
+        "item": "i1"
+      }
+    },
+    "observed": {
+      "mode": "unmatched",
+      "outcome": "wait",
+      "code": "wait"
+    },
+    "expected": {
+      "mode": "unmatched",
+      "outcome": "technical",
+      "code": "unpaired"
+    },
+    "observedActions": 1
+  },
+  "after": {
+    "hashes": {
+      "shape.cjs": "901a5ceed4013a7f4f57f56897d2d6318bc64bdbb98133a679a724331665e995",
+      "runtime.cjs": "c800cf4e2a84261b84d96965f6a6b617be736e54e2304bee4c0b27f7f5aecdf1",
+      "care.cjs": "7fbf7d11662a92c0e8d4ffd9ac99a37e41f21943d9d371ea2687bb87d469a952",
+      "goals.cjs": "71cb8491f06d6bb709e58b21a0b10eb8132c62dadf372747042918c4998ddc4f",
+      "senses.cjs": "a3af78b39f90869479ca744eb17c133727dc508c04d2239e0c5ff376ab75dd54",
+      "verify.cjs": "40071f50b5e4954284ad633b4afe56c69973595a7b001dee1e177f457cb9ef5a",
+      "audit-views.cjs": "d4bbcdd1746127eb13c4547f4592a938d71319c27caaaf6e06452ca28c37ad22",
+      "audit-policy.cjs": "1b2be247626456e43b86315f69955dd667f128b6821f9c05845102c7fc617596"
+    },
+    "version": "life-engine/1",
+    "removed": {
+      "subject": "r1",
+      "ordinal": 2,
+      "attempt": null,
+      "kind": "physical",
+      "action": {
+        "op": "take",
+        "item": "i1"
+      }
+    },
+    "observed": {
+      "mode": "unmatched",
+      "outcome": "technical",
+      "code": "unpaired"
+    },
+    "expected": {
+      "mode": "unmatched",
+      "outcome": "technical",
+      "code": "unpaired"
+    },
+    "observedActions": 1
+  }
+}

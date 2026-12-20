@@ -1,0 +1,86 @@
+node --permission --allow-fs-read=. --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/d.test.cjs
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (249.3729ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (14.0043ms)
+✔ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (331.274ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (112.4181ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (166.0182ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (243.0435ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (112.2546ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (344.9089ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (95.4873ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (513.6985ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (163.3895ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (854.8429ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 12
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 3380.5152
+
+node --permission --allow-fs-read=. --test --test-isolation=none --test-reporter=spec prototype/e2/before/life/d.test.cjs prototype/e13/people/contact.test.cjs prototype/e13/people/memory.test.cjs prototype/e2/blind/validation/facts.test.cjs prototype/e2/growth/interval.test.cjs
+✔ 冻结原题和预登记设计，C0 无联系人也有自己的目标，店主和书外能力不在请求中 (80.9717ms)
+✔ C1 比对种子 17 实际回执、累计承重，拒借时不能沿用同一尝试的权利 (45.3092ms)
+✔ 收件方只在读到后有正文，发件方只有取得回执才知已读；重投、失序、未知与撤下 (4.9552ms)
+✔ C2 只给 M5 必要理由，固定回复与明确承诺、约定分开；沉默不产生草稿 (13.2298ms)
+✔ C3 听众切换、送达顺序、他人的私信从实际输入、候选到调用次数都无影响 (175.7835ms)
+✔ C4 时钟不替换最近回执，消息本身不消耗时间，无信对照与主动等待同结算点 (63.3549ms)
+✔ 只重验受影响的前提，过期地址和撤下来源不能复用；无关来信与无关检查不抢占机会 (24.2919ms)
+✔ 重复字段、伪造发言人与许可、非原题动作、伪外部工具与越界输出不推进 (9.5803ms)
+✔ 技术失败不算意愿或行动，取消后迟到结果不提交，清空不影响另一局 (39.6592ms)
+✔ 重开按实际操作重放，变造行动结果、邮件证明或观察记忆均被拒绝；撤下旧来源不会恢复 (115.5378ms)
+✔ 先校验开放计量，改道、停顿、履约、失败与换条件后的重试不能合并 (264.7876ms)
+✔ 四组固定轨迹逐字节，删去两个试验字段后其余相同。按来源抽查正、负见证 (269.9806ms)
+✔ 拒借、无来信、反序、未转述、换名和只读频率，核对实际收到的完整请求与调用窗 (1987.0395ms)
+✔ 私人标记、听众范围与来源退出，包括派生话语、动作记录和重启后的视图 (51.9609ms)
+✔ 有效义务独立保留，信息按完整条目截取，超预算停止而不移除当前约束 (57.2388ms)
+✔ 固定 C4 独立作答与整轨第一次分歧分列。重启、切组和预览不新增真实调用 (563.7523ms)
+✔ D · 锁定计划与实物基线，旧选择器没有新增保护行为 (221.0242ms)
+✔ D · 严格输入，禁止夹带目的地、姓名、外部工具、拟定反应、赠送的额外时段或含非 JSON 数据的数组 (13.5457ms)
+✔ D · 相同的时钟和机会。少了见闻、没那项需要或继续阅读，保管目标不能凭隐藏状态强加 (289.877ms)
+✔ D · 受理许可、放置、取回、归还独立成立。先占用，不能提前当作归还 (106.4434ms)
+✔ D · 不泄露拒绝理由，不能重复刷求助。撤掉私有支撑后可自行发现公用替代 (170.8599ms)
+✔ D · 当前负载上限未知。实际受阻以前两支材料一致，仍在的许可不因放弃或技术中断自动解除 (233.7498ms)
+✔ D · 技术未完成保留原请求，换读档不会代替主人回答 (112.3321ms)
+✔ D · 六次实际重开无额外申请，固定尝试重放不强写结果，缺申请不冒充本人等待 (339.2046ms)
+✔ D · 不能从无人注意或闭合容器读出目标，不得在旧检查点重新出现 (94.9917ms)
+✔ D · 每一次目的、初见来源、选择依据、债务与实物写入都可独立核对，不能只看汇总 (492.208ms)
+✔ D · 原题、额外时钟、消息与历史操作继续由旧事实核验器和独立查询器核对 (162.202ms)
+✔ D · E1.3 真正的四组收包受众与私人拒绝，表达层无私因、额外工具或义务 (746.1264ms)
+✔ prior public mechanism logs · base (533.3071ms)
+✔ prior public mechanism logs · rename (522.7808ms)
+✔ prior public mechanism logs · renumber (500.3946ms)
+✔ prior public mechanism logs · permute (455.4308ms)
+✔ prior public mechanism logs · restart (972.2501ms)
+✔ prior public mechanism logs · split (445.8568ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (26.4626ms)
+✔ S4 · individual extraction is a material index with one physical origin (9.136ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (39.267ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (10.9126ms)
+✔ S5 · one location and actual grounding, including the attached variant (5.3273ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (26.4086ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (20.3244ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (19.2658ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (11.3489ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (3.6784ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (21.4407ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (24.2279ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (6.6765ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (38.341ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (9.6497ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (31.37ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (41.1399ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (18.6169ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (22.4012ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (41.8157ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (59.5708ms)
+ℹ tests 55
+ℹ suites 0
+ℹ pass 55
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 10909.5967
