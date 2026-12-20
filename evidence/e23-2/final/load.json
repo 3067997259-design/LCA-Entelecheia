@@ -1,0 +1,55 @@
+{
+  "stage": "final",
+  "pin": "5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7",
+  "observed": "419d51a0f2e9066bccdff92a4ea8dcc15d455175c1b3d2af85028e35db470331",
+  "index": "574c27c9e5228ab83932b351ce70aed54ba4152054dafa0d04e16c002a708fa5",
+  "measured": {
+    "transcription": {
+      "count": 15,
+      "ms": 13093.232,
+      "cpuMicros": 15238000,
+      "peakKiB": 78324
+    },
+    "first": {
+      "count": 72,
+      "ms": 27873.468,
+      "cpuMicros": 24921000,
+      "peakKiB": 63908
+    },
+    "replay": {
+      "count": 72,
+      "ms": 28764.394,
+      "cpuMicros": 26651000,
+      "peakKiB": 63784
+    }
+  },
+  "bytes": 16674519,
+  "projection": {
+    "primary": {
+      "stable": 83,
+      "conditional": 14
+    },
+    "deleted": {
+      "stable": 45,
+      "conditional": 2
+    }
+  },
+  "proofs": {
+    "pre2-2/registration.json": "0ea27f307e05ef911b6f8967b1c81f9a3a05cf4da30ba85f78248c7054a92a5c",
+    "pre2-2/plan.json": "699b77f9034eadc9d4ed4641857e34a8d69c1a67aadfec1c7cc649fe3664a453",
+    "pre2-2/observed.json": "6577752ba246784da11b2c3b4b0e6ea87c797382023fb6b2b2a1da02075863cf",
+    "pre2-2/pass.json": "cf30454d2018e14b67157505cc5648867177f84cb743253d51eb3d5c982691d4",
+    "pre2-3-first/registration.json": "ec82d0fbb5693cce6c4b821b90f3d2322be9e424fbee06ad4181562cb3c9bafd",
+    "pre2-3-first/plan.json": "62aa9c4c73566627ed1c60f0025098128bc6f4a488fffe09b79cb9578eec38a9",
+    "pre2-3-first/observed.json": "79ff0509f83ef8c115235c7358fe8867fee25c1b9a3b702fc0bc7a0700b2e7e4",
+    "pre2-3-first/failure.json": "652217fbbb2cfd9cb80612e6613a883d211571d36a33b79215a8e8b15570dc85",
+    "final/registration.json": "83f5d57d57b7201481e490e4daab31c0c6e6257217b3a6ef6843f1f1386c531a",
+    "final/plan.json": "946602ae34c930118eed957f2df1f73771f0cb05ebe6563c6abaa138981c083c",
+    "final/observed.json": "419d51a0f2e9066bccdff92a4ea8dcc15d455175c1b3d2af85028e35db470331",
+    "final/pass.json": "5b8142751793a393ec3edd529ee842a33b61eaadad9e31db29482775ac467311"
+  },
+  "omitted": 6,
+  "events": 864,
+  "opportunities": 504,
+  "external": 0
+}
