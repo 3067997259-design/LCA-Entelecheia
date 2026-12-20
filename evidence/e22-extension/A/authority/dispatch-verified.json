@@ -1,0 +1,63 @@
+{
+  "rows": 6,
+  "receipts": 18,
+  "whole": "c3830e1613fc81a1f34d7bb519c14ec7839d7f95c73d29638c706184f69b28a7",
+  "content": [
+    "2b49948d3c68d8d08c96dec2da0caa3c219974c1dc3d56a4c9791ef4789f9567",
+    "b8afd9946fdd7a9013297b567d977f9600d202aa9ceb5c2f7f7322f23904b97b",
+    "db64f7a25596167a52ca8651c96d7c87ccd6565bbc4c2b6bb507244bfa836b43",
+    "935b5b046a40f96a8f5ac873ae7a124b17de030e0fefd1c254d27d628426e3b8",
+    "45aca71ccce2e0ca67358079a9784dcec344549ae1ac2151b795c3ba893ac0b1",
+    "7386f3cfc5828828b9d3b0a4c8f5d44f21b7abb36ed4e557f32f1132f76ad3ba"
+  ],
+  "verifiedBeforeComparison": [
+    "source",
+    "ticket",
+    "seal",
+    "rawText",
+    "workerOutput",
+    "draft"
+  ],
+  "separateMeasurements": [
+    "at",
+    "started",
+    "elapsedMs",
+    "usage"
+  ],
+  "differences": [
+    [
+      "started",
+      "elapsedMs",
+      "outputSha"
+    ],
+    [
+      "started",
+      "elapsedMs",
+      "outputSha",
+      "outputBytes"
+    ],
+    [
+      "started",
+      "elapsedMs",
+      "outputSha",
+      "outputBytes"
+    ],
+    [
+      "started",
+      "elapsedMs",
+      "outputSha"
+    ],
+    [
+      "started",
+      "elapsedMs",
+      "outputSha",
+      "outputBytes"
+    ],
+    [
+      "started",
+      "elapsedMs",
+      "outputSha",
+      "outputBytes"
+    ]
+  ]
+}

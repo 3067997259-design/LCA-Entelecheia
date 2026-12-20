@@ -1,0 +1,195 @@
+{
+  "inventory": {
+    "file": "plan.json",
+    "sha256": "6cee4ebc64db85db1c265999abb3adfb19f744d556dbb57b96e53cc921a9886c",
+    "bytes": 22882
+  },
+  "start": "2026-12-20T20:21:05.316Z",
+  "end": "2026-12-20T20:24:54.102Z",
+  "results": [
+    {
+      "id": "regression",
+      "start": "2026-12-20T20:21:05.534Z",
+      "end": "2026-12-20T20:21:42.856Z",
+      "elapsedMs": 37320.601,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "regression.txt",
+        "sha256": "1771dc5485432ab0631cedda65ce8a0a5309f9d91ff2d06021f9d4ab6fa7622d",
+        "bytes": 6170
+      },
+      "pass": true
+    },
+    {
+      "id": "isolation",
+      "start": "2026-12-20T20:21:42.861Z",
+      "end": "2026-12-20T20:21:44.305Z",
+      "elapsedMs": 1444.239,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "isolation.json",
+        "sha256": "ebe671c9382f294bb6d13970d47bfc9e81f27a896aa4f16aa1bd36a899f5bb12",
+        "bytes": 2922
+      },
+      "pass": true
+    },
+    {
+      "id": "live-screen",
+      "start": "2026-12-20T20:21:44.309Z",
+      "end": "2026-12-20T20:21:45.625Z",
+      "elapsedMs": 1315.672,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-screen.json",
+        "sha256": "244513e9e3a0cf28fe5aee4d1ccc8f9192bead8e1043bbfcf891c782d136e996",
+        "bytes": 8212
+      },
+      "pass": true
+    },
+    {
+      "id": "live-history",
+      "start": "2026-12-20T20:21:45.628Z",
+      "end": "2026-12-20T20:21:46.730Z",
+      "elapsedMs": 1101.828,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-history.json",
+        "sha256": "e2e188464d53a7f99dce8d4dda81b36580c40ae66beba1fd554ed3a6b8d24f55",
+        "bytes": 25208
+      },
+      "pass": true
+    },
+    {
+      "id": "live-transcription",
+      "start": "2026-12-20T20:21:46.733Z",
+      "end": "2026-12-20T20:21:59.236Z",
+      "elapsedMs": 12502.798,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-transcription.json",
+        "sha256": "8d4b020de87d2f7f2f8a2d6d2d90c75f6493a0d3a9a132e73a9c13c1b6ba6269",
+        "bytes": 17067
+      },
+      "pass": true
+    },
+    {
+      "id": "live-sources",
+      "start": "2026-12-20T20:21:59.240Z",
+      "end": "2026-12-20T20:22:12.522Z",
+      "elapsedMs": 13281.058,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-sources.json",
+        "sha256": "eb5f682dd056723a3e06a9c69fc95501cf6ce09150b5393c6dff3c8e1be6f30b",
+        "bytes": 42039
+      },
+      "pass": true
+    },
+    {
+      "id": "live-kernel",
+      "start": "2026-12-20T20:22:12.525Z",
+      "end": "2026-12-20T20:22:18.954Z",
+      "elapsedMs": 6428.904,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-kernel.json",
+        "sha256": "fc2fff7ea4312c9b34315bf67ce1c2d9ebccb5288914351657d28d2890fca1b4",
+        "bytes": 4168
+      },
+      "pass": true
+    },
+    {
+      "id": "live-faults",
+      "start": "2026-12-20T20:22:18.959Z",
+      "end": "2026-12-20T20:22:41.548Z",
+      "elapsedMs": 22589.069,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-faults.json",
+        "sha256": "f89090d4a0826e9d1a4e7b8fc2d7d5bfa38311f4b1fe2e87d17ed59b51468bc3",
+        "bytes": 27294
+      },
+      "pass": true
+    },
+    {
+      "id": "live-open",
+      "start": "2026-12-20T20:22:41.552Z",
+      "end": "2026-12-20T20:23:08.161Z",
+      "elapsedMs": 26608.696,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-open.json",
+        "sha256": "617a95560217310369d8061e2fe9df883a7bd6fa346cc3c52183fd68fb22719f",
+        "bytes": 11508
+      },
+      "pass": true
+    },
+    {
+      "id": "live-value",
+      "start": "2026-12-20T20:23:08.165Z",
+      "end": "2026-12-20T20:23:27.340Z",
+      "elapsedMs": 19175.204,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-value.json",
+        "sha256": "24c9869398167f6c1d550e3e261d068dae62f9c4abbf7b541fd23afeca41e0f3",
+        "bytes": 13145
+      },
+      "pass": true
+    },
+    {
+      "id": "live-controls",
+      "start": "2026-12-20T20:23:27.343Z",
+      "end": "2026-12-20T20:24:01.013Z",
+      "elapsedMs": 33669.772,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "live-controls.json",
+        "sha256": "15c498060bebd4a90df2e29e94911fc6aad21a7afe257c64b07dd18f0be7b7cd",
+        "bytes": 45662
+      },
+      "pass": true
+    },
+    {
+      "id": "rehearse",
+      "start": "2026-12-20T20:24:01.016Z",
+      "end": "2026-12-20T20:24:54.018Z",
+      "elapsedMs": 53002.29,
+      "exit": 0,
+      "signal": null,
+      "reason": null,
+      "output": {
+        "file": "rehearse.json",
+        "sha256": "dcc40fa7894cad86f0fea8ba4df1abd2fa3988233dd511e0b40043743b3cb3e6",
+        "bytes": 44474
+      },
+      "pass": true
+    }
+  ],
+  "drift": [],
+  "firstDifference": null,
+  "external": 0,
+  "pass": true
+}

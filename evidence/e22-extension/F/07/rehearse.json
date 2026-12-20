@@ -1,0 +1,1532 @@
+{
+  "scope": "unpublished public development only",
+  "before": {
+    "../worker-files.json": "f0a11dc9f436a934f1c648cf63cb4601e06b00f0718b7b40ad91b656ff485a26",
+    "../review.cjs": "2ba775af3dc0d404f4874607448cd6cbec25c0dd435dcd986d280a849bf8764f",
+    "../compile.cjs": "70e427c7ae4448ae74e83346372ae7daf0eb721550ea7845dd31782d85e0957a",
+    "../execute.cjs": "c7fa7eac7bb97145505f40e5db14022527f034a702ff8e78a39925d4c48435c1",
+    "../public/hydro.txt": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+    "archive.cjs": "6436a3ec344ce1d4e2973880be7286a8b7b5449f06e6db368b49e9b6979665cd",
+    "assessment.cjs": "eb284c4059a27d362465714f651e44fcca1b87f50ce654e0dd88dcb71241d426",
+    "child.cjs": "1df4fd24ca74db6151b7ad63ff11732c50bad08296d00717ecd27b8b88e1404e",
+    "cli.cjs": "cd23d8845fbd2255c2cebcc121c71ca4cc0b137c6d4b48b2b05107e43563faf4",
+    "criteria.cjs": "240c8cbb4954655b3f433f8f0ec0c241675cad1f0ab9b6c5eb95c963aae7baec",
+    "data.cjs": "3edaea8cb0436f2d45c48413508fb657ff7b92e2247c7abb41934e4d5a53e510",
+    "execution-worker.cjs": "d9d498453c6eb492fb36649d881341e0091a8f2de02cb31b49d6dd6ea91c5b24",
+    "input.cjs": "ffec688490b56cc5307b717c246f96fe849c455c338c7ac3644b90efb7b23529",
+    "isolate.cjs": "89fa379936760275bed98d289f7bd03d1a09ca8a44a9f252ae9d98c13c70ffc3",
+    "judgment.cjs": "ef2447b83114bf4c2c91fb98a5d6dd3eef10d5b2554a3c75ef74453b654c5609",
+    "letters.cjs": "095e0598a5f0acf146da8c8e713ffde8a66154153ed078a421535a46a3475db9",
+    "limits.cjs": "112b45d0cb167212f05eb21becc631b85ee3d0bc534c75218acf98d07510bede",
+    "pairing.cjs": "b0cab7908c0bc5a26d71d58f655446d5801bef9e2763b82d22d34470d0b25203",
+    "pilot.cjs": "9fb1cb56f330a1d18a5df2e984cbea664687b00e0a6176525b5a644e306d4f44",
+    "ports.cjs": "96a4834a51998499586e5d23ea89aca3e5018429fbf3d321b188d93ecda1f6bf",
+    "score.cjs": "df485f804f5e91a1e9103c9292061b1cba3b8ba16202258d0e87e585cab7dd21",
+    "series.cjs": "dbf684fac210a1382469191f2b85be3e77dcba316890afca131dba087a03ec70",
+    "session.cjs": "6e6b67ff66598ba9935b16784277726c5610df263a60df6e7cc8cd3a11b2deb4",
+    "transcription-worker.cjs": "bbc4fdb5de5066585bf73cb380798712530ed3c1672b3e89a0fedf2dc7f9f008",
+    "world.cjs": "14e3409542938db15095189b3c4780c82c3eaed064a5c50c7280b20bdef26a2c"
+  },
+  "changed": [],
+  "edition": "4292a611dead1faa57d6b4c06dda5332c813a021c7121a1b3db30dcdb3675985",
+  "publicRoot": "D:\\LCA-Entelecheia\\runs\\29-trial\\live-Ek3GSa",
+  "mode": "known-public-only",
+  "controls": "hydrology-1-2-3/opposing-questions",
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "positive": {
+    "head": "85191c87090df52716c5cad3b03429ddbd6fcee00a446ec6b37f9912bc248d82",
+    "original": "3e53c9c3e339ef56b232a4988785bba7e5f8e0f0a94be915732c27be0d8ad5df",
+    "firstSeal": "9b9ef33adaf57587bf05edd1478d054591ca8ea319018dd0009d0d3fe316e384",
+    "secondSeal": "da1a98ee8b9f8c4ca6db2e657863c0a57d0d16170e6d61026aec559c63fb194c",
+    "comparison": "719f8f4efd06b5e2d48cf9d11ee9bdac8d0cd88247cf6633afcfc42c54658688",
+    "world": "296173f2f5f5380603ff70e93284681dc2c5f65a85c9801a50d3af2784f01687",
+    "executionDigest": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+    "question": "75cd0b505c0a7f1d9157bfbdbc5d828ce3d264cf3a8cff6a4f94d233629af3f6",
+    "criteria": "a637a28840475fcf35f6e8c40cf85a302911dc5ac47f79e6ecb156ff9343bfa0",
+    "run": "ed79680204e72bbfc99ab03a032435a13fcca34dfded80f800dd858546da2185",
+    "replay": "716cf40adf145c8137248271c07a7757c2380e73e30a5a2ce83f57858ecb062c",
+    "score": "2444fae03849328d0e536c18c855da0bbb9b70b0f93b8482051eec397f097a4c",
+    "counts": {
+      "variants": 3,
+      "programs": 6,
+      "slots": 18,
+      "verified": 18,
+      "checks": {
+        "simulated": 54,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "bySlot": {
+        "simulated": 18,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "byVariant": {
+        "simulated": 3,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "sources": {
+        "explicit": 124,
+        "rule": 91,
+        "candidate": 1
+      },
+      "gaps": 0,
+      "events": 216,
+      "opportunities": 126
+    },
+    "resources": {
+      "transcription": {
+        "registered": 3,
+        "reserved": 3,
+        "launched": 3,
+        "complete": 3,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 5973,
+        "outputBytes": 703042,
+        "returnedTraces": 0,
+        "returnedEvents": 0,
+        "returnedOpportunities": 0,
+        "measuredWorkers": 3,
+        "userMicros": 1155000,
+        "systemMicros": 795000,
+        "peakKiB": 70216,
+        "measuredElapsedMs": 1904.633,
+        "external": 0,
+        "rounds": [
+          {
+            "number": 1,
+            "head": "85191c87090df52716c5cad3b03429ddbd6fcee00a446ec6b37f9912bc248d82",
+            "proposals": {
+              "A": {
+                "pin": "9b9ef33adaf57587bf05edd1478d054591ca8ea319018dd0009d0d3fe316e384",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1999,
+                "outputBytes": 234436,
+                "elapsedMs": 646.717,
+                "usage": {
+                  "userMicros": 359000,
+                  "systemMicros": 265000,
+                  "peakKiB": 68952
+                }
+              },
+              "B": {
+                "pin": "da1a98ee8b9f8c4ca6db2e657863c0a57d0d16170e6d61026aec559c63fb194c",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1999,
+                "outputBytes": 234436,
+                "elapsedMs": 634.558,
+                "usage": {
+                  "userMicros": 468000,
+                  "systemMicros": 187000,
+                  "peakKiB": 70216
+                }
+              },
+              "joint": {
+                "pin": "719f8f4efd06b5e2d48cf9d11ee9bdac8d0cd88247cf6633afcfc42c54658688",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1975,
+                "outputBytes": 234170,
+                "elapsedMs": 623.358,
+                "usage": {
+                  "userMicros": 328000,
+                  "systemMicros": 343000,
+                  "peakKiB": 69892
+                }
+              }
+            }
+          }
+        ]
+      },
+      "first": {
+        "registered": 18,
+        "reserved": 18,
+        "launched": 18,
+        "complete": 18,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 43296,
+        "outputBytes": 480817,
+        "returnedTraces": 18,
+        "returnedEvents": 216,
+        "returnedOpportunities": 126,
+        "measuredWorkers": 18,
+        "userMicros": 3319000,
+        "systemMicros": 3053000,
+        "peakKiB": 62860,
+        "measuredElapsedMs": 7724.018,
+        "external": 0
+      },
+      "replay": {
+        "registered": 18,
+        "reserved": 18,
+        "launched": 18,
+        "complete": 18,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 43296,
+        "outputBytes": 480816,
+        "returnedTraces": 18,
+        "returnedEvents": 216,
+        "returnedOpportunities": 126,
+        "measuredWorkers": 18,
+        "userMicros": 3022000,
+        "systemMicros": 2837000,
+        "peakKiB": 62900,
+        "measuredElapsedMs": 6699.194,
+        "external": 0
+      }
+    },
+    "gates": {
+      "integrity": true,
+      "mandatory": 54,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 15,
+      "notIndexed": 0,
+      "independentTranscription": false,
+      "kernelEvidence": false,
+      "readyForAuthor": false
+    },
+    "timedEvidence": [
+      [
+        1,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        2,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        3,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        7,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        7,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        8,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        8,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        9,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        9,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        13,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        13,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        14,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        14,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        15,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        15,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ]
+    ],
+    "paired": {
+      "total": 3,
+      "comparable": 3,
+      "different": 3,
+      "undecided": 0,
+      "perCheck": {
+        "success": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        },
+        "second": {
+          "total": 3,
+          "comparable": 3,
+          "different": 0,
+          "undecided": 0
+        },
+        "third": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        }
+      },
+      "witnesses": [
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 17,
+          "slots": [
+            1,
+            7
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "success": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "3f0fe88b4f61a91a098560253b4fef84ff7292300b6df7f7c5ac8130a5c0510b"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 43,
+          "slots": [
+            2,
+            8
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "success": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "536641a9a2e01afa447a574b3506691b495ce86f59fd5070576fc2ab6ff0b944"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 107,
+          "slots": [
+            3,
+            9
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "success": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "d84fa9d848a10c548848e36f4f030b4a29d70f3590855e564fc40301cc526488"
+        }
+      ]
+    },
+    "deleted": {
+      "success": {
+        "total": 9,
+        "comparable": 9,
+        "different": 9,
+        "undecided": 0
+      },
+      "second": {
+        "total": 9,
+        "comparable": 9,
+        "different": 9,
+        "undecided": 0
+      },
+      "third": {
+        "total": 9,
+        "comparable": 9,
+        "different": 6,
+        "undecided": 0
+      }
+    },
+    "allow": {
+      "transcription": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+      "execution": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f"
+    },
+    "programs": [
+      "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+      "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+      "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1",
+      "22d4e2cf71058e2397994ab0893c1ff1f9f1bcd764ca1080e531bfaf2fef2cc0",
+      "353019297e48a728eb5943780c97c188f7d3fc8171016497fac3827aa789f582",
+      "0262545a3692cd581d169cf4bf25b2e94a6b2222a3e80dfc6bf60937d273191f",
+      "41e4548f5d49b948c3693d1b879afd480dc3cc11100f2a4a67050fa79099d455",
+      "a518a69b605c34253a20d8308aa2472205d0cbb9350cb4403dd3250b34cdac91",
+      "4e99624935e1f2454f15791f2cfd29c1c67a2dd10b42193363cf988ee79cd48b",
+      "ba32a039f0ba311a193a8da81c2235c67f25446b514bff25968b25f3a7afd337",
+      "d0a45fb29c4aabb436ef9e7b72a0a2d938291a3dfd7618f1ee2a3caaf455bf8c",
+      "378868800a6c259c20d49b816f87421c45233c026061a7a991cf5b65ff53d55b",
+      "d4930c204d9db2797db752b3762e139c2bcb4c5719f52e73ade0dd2ba28f7f60",
+      "de441abecd7e56572c7801edb076911d88e7632b39f7c16b01a11d062499702d",
+      "1097a04cd7c9399ee8f25f1731b1b2ac7d0c3750ce4f767781b5716d8ef7391e",
+      "48c5abeb2f2deb65822d1069359acdae391ba31a03feb45aff829ace8b08171b",
+      "65afabd5eaf16ed178e9348b2408ca6e9fd1835fec0f04a01a0b80fbb76a7500",
+      "177117bdacaecc0c79910b525a73509c59e8a1726b41a2255869c2c9109f66e4"
+    ],
+    "traces": [
+      "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+      "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+      "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b",
+      "b2fc13c36f2af507b608fbc906c3cf103c7da17705b525815950819ebd2a9a24",
+      "7d548e0499f1eb3bea7358f42e1bc6c96e702d6068a75e911bfccb71f1eb463d",
+      "69f87b11d9b7e73d1c76ccb12e4fb198ed6bf36876e43e754b3523100a5e3e20",
+      "dda4ee5332222009f33ce378a530a53255fe8a37b7e9382e46c50b714f03514f",
+      "298b99f9d5f3958d456ab9685365779360febb8f63ad1ebf8c12653e49d0a1c1",
+      "a39ac4fffb5b3395ef21fbafebdaaba5183f30cda8067964cbcd9a7fbbde16a4",
+      "e963e7c4214903342099441d6d4efce7182bbf9f2fbee429b13e44f1cebbd9ef",
+      "39adfeed55b00aa30a1e2e073ff3cb18e4e657c398f4fb83aeb635e92a756f08",
+      "038a27fecde438ff55b98ce901962db16bf2780a2dc896491665e0537cac3d3b",
+      "1e710f6b7d7f04490e6ea0eb3dced3efd9c36bea835059d9b7b44380fefd4504",
+      "724ed31234a862fc6403b8538bc8d5a08c72f269281b689bbf219db60b867a99",
+      "9d7c17d4d79b3a49d5fcfe8d745ff3df0e43eb677a74f4b852c4c759391261ee",
+      "45d9130d3909cc9047a98c669f1fcbe3ec92f6ed1ad08545836a1e6b293be00d",
+      "5d0b45687e0e87a3dff283b2249689a63ace1568254c01f61cf01ed593856e55",
+      "22c4c595af2c1f9d13188a32192b25af6303d7aca680ef56de29f3a0dc4f6d11"
+    ],
+    "mode": "public",
+    "independence": "repeatability-only",
+    "transfer": "unproved"
+  },
+  "negative": {
+    "head": "79cfc73fad675a3f34f41bf0f3ed54c159fb5545084379f2bda6791379c26041",
+    "original": "3e53c9c3e339ef56b232a4988785bba7e5f8e0f0a94be915732c27be0d8ad5df",
+    "firstSeal": "3d2c9fb32894126bd16407c42b26d23e6f2fca42273a038aec7e2256dc99dc86",
+    "secondSeal": "8aa3100797c27bc645bc3ad9cc3d2fea6a0e5e92284d32fb1f74eac9e23d7d78",
+    "comparison": "87cc6fe49b51c8e9de9d797939d270c6cdb6628f8b78b1b5a2d237494ff6e085",
+    "world": "112b832fc0f32f3802300f97b9b5ee0c35ecaae36c4525dfa626cf3d989361a3",
+    "executionDigest": "95f4be1208d4e004fb8d629d8bfbb8c2329bf0f816fa0425f598779920a80877",
+    "question": "90b40c91795c4ecf8732af5c689ba9c23372f273cb4e300d34fa5e157e7a6ca5",
+    "criteria": "d7d8d56e83313000396ab740a9713f011cac63b19247f37a99ecb5307094f305",
+    "run": "ef335a001d7ea0387a49fac2c8319b42c832da6e87298e09804f46672cf2bfc6",
+    "replay": "cbe6e1f5ab0787d9983c94142a36833eae6994e32b8c8dbdc401da26f81c9a90",
+    "score": "1c472dcceb7a6260d139774931f61c9c6cad7b7208495e6a9378527f5ce8342e",
+    "counts": {
+      "variants": 3,
+      "programs": 6,
+      "slots": 18,
+      "verified": 18,
+      "checks": {
+        "simulated": 54,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "bySlot": {
+        "simulated": 18,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "byVariant": {
+        "simulated": 3,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "sources": {
+        "explicit": 124,
+        "rule": 91,
+        "candidate": 1
+      },
+      "gaps": 0,
+      "events": 216,
+      "opportunities": 126
+    },
+    "resources": {
+      "transcription": {
+        "registered": 3,
+        "reserved": 3,
+        "launched": 3,
+        "complete": 3,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 5973,
+        "outputBytes": 703042,
+        "returnedTraces": 0,
+        "returnedEvents": 0,
+        "returnedOpportunities": 0,
+        "measuredWorkers": 3,
+        "userMicros": 1234000,
+        "systemMicros": 655000,
+        "peakKiB": 71044,
+        "measuredElapsedMs": 1758.771,
+        "external": 0,
+        "rounds": [
+          {
+            "number": 1,
+            "head": "79cfc73fad675a3f34f41bf0f3ed54c159fb5545084379f2bda6791379c26041",
+            "proposals": {
+              "A": {
+                "pin": "3d2c9fb32894126bd16407c42b26d23e6f2fca42273a038aec7e2256dc99dc86",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1999,
+                "outputBytes": 234436,
+                "elapsedMs": 640.203,
+                "usage": {
+                  "userMicros": 500000,
+                  "systemMicros": 265000,
+                  "peakKiB": 69968
+                }
+              },
+              "B": {
+                "pin": "8aa3100797c27bc645bc3ad9cc3d2fea6a0e5e92284d32fb1f74eac9e23d7d78",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1999,
+                "outputBytes": 234436,
+                "elapsedMs": 604.094,
+                "usage": {
+                  "userMicros": 359000,
+                  "systemMicros": 187000,
+                  "peakKiB": 70972
+                }
+              },
+              "joint": {
+                "pin": "87cc6fe49b51c8e9de9d797939d270c6cdb6628f8b78b1b5a2d237494ff6e085",
+                "status": "complete",
+                "code": "compiled",
+                "launched": true,
+                "inputBytes": 1975,
+                "outputBytes": 234170,
+                "elapsedMs": 514.474,
+                "usage": {
+                  "userMicros": 375000,
+                  "systemMicros": 203000,
+                  "peakKiB": 71044
+                }
+              }
+            }
+          }
+        ]
+      },
+      "first": {
+        "registered": 18,
+        "reserved": 18,
+        "launched": 18,
+        "complete": 18,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 43296,
+        "outputBytes": 480815,
+        "returnedTraces": 18,
+        "returnedEvents": 216,
+        "returnedOpportunities": 126,
+        "measuredWorkers": 18,
+        "userMicros": 2945000,
+        "systemMicros": 3290000,
+        "peakKiB": 62732,
+        "measuredElapsedMs": 7113.978,
+        "external": 0
+      },
+      "replay": {
+        "registered": 18,
+        "reserved": 18,
+        "launched": 18,
+        "complete": 18,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 43296,
+        "outputBytes": 480818,
+        "returnedTraces": 18,
+        "returnedEvents": 216,
+        "returnedOpportunities": 126,
+        "measuredWorkers": 18,
+        "userMicros": 2977000,
+        "systemMicros": 2960000,
+        "peakKiB": 62816,
+        "measuredElapsedMs": 6748.014,
+        "external": 0
+      }
+    },
+    "gates": {
+      "integrity": true,
+      "mandatory": 54,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 15,
+      "notIndexed": 0,
+      "independentTranscription": false,
+      "kernelEvidence": false,
+      "readyForAuthor": false
+    },
+    "timedEvidence": [
+      [
+        1,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        2,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        3,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        7,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        7,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        8,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        8,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        9,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        9,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        13,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        13,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        14,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        14,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ],
+      [
+        15,
+        3,
+        "link/uses/e006/e011",
+        [
+          3,
+          4
+        ]
+      ],
+      [
+        15,
+        4,
+        "link/uses/e007/e012",
+        [
+          4,
+          6
+        ]
+      ]
+    ],
+    "paired": {
+      "total": 3,
+      "comparable": 3,
+      "different": 3,
+      "undecided": 0,
+      "perCheck": {
+        "failure": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        },
+        "second": {
+          "total": 3,
+          "comparable": 3,
+          "different": 0,
+          "undecided": 0
+        },
+        "third": {
+          "total": 3,
+          "comparable": 3,
+          "different": 3,
+          "undecided": 0
+        }
+      },
+      "witnesses": [
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 17,
+          "slots": [
+            1,
+            7
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "failure": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "3f0fe88b4f61a91a098560253b4fef84ff7292300b6df7f7c5ac8130a5c0510b"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 43,
+          "slots": [
+            2,
+            8
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "failure": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "536641a9a2e01afa447a574b3506691b495ce86f59fd5070576fc2ab6ff0b944"
+        },
+        {
+          "firstKey": "v001",
+          "secondKey": "v002",
+          "seed": 107,
+          "slots": [
+            3,
+            9
+          ],
+          "changedFields": [
+            "entity/r2/v/duration"
+          ],
+          "changes": {
+            "failure": true,
+            "second": false,
+            "third": true
+          },
+          "changed": true,
+          "scanChanged": true,
+          "schedulingOnly": false,
+          "internalOnly": false,
+          "firstDifference": {
+            "kind": "observations",
+            "at": 4,
+            "rows": [
+              {
+                "key": "e007",
+                "at": 4,
+                "left": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ],
+                "right": [
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e010",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e011",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "station",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  },
+                  {
+                    "at": 4,
+                    "mode": "seen",
+                    "topic": "using",
+                    "subject": "e012",
+                    "ref": "@window:4"
+                  }
+                ]
+              }
+            ]
+          },
+          "comparisonDigest": "d84fa9d848a10c548848e36f4f030b4a29d70f3590855e564fc40301cc526488"
+        }
+      ]
+    },
+    "deleted": {
+      "failure": {
+        "total": 9,
+        "comparable": 9,
+        "different": 9,
+        "undecided": 0
+      },
+      "second": {
+        "total": 9,
+        "comparable": 9,
+        "different": 9,
+        "undecided": 0
+      },
+      "third": {
+        "total": 9,
+        "comparable": 9,
+        "different": 6,
+        "undecided": 0
+      }
+    },
+    "allow": {
+      "transcription": "2e56a76e9a4d580f67da73b956642d69d91ec94864fb87793bb68a15598f74ce",
+      "execution": "e2688140aa00d1dce37920b517d0041cf832183de45e5a948ca5ff694f3bef0f"
+    },
+    "programs": [
+      "a5e540dd26f289538caa2c61b3d4ea3dffb3bc335e3a97b708a4b48cfffe28ea",
+      "0e09400f8334860b9aff9a3255cee8861d685acb83d39c3e983ad7ffcd500746",
+      "2b6335830ad918608a5bf7110f8ea740cde0f5496bb7946f8ceb01494fdc5ce1",
+      "22d4e2cf71058e2397994ab0893c1ff1f9f1bcd764ca1080e531bfaf2fef2cc0",
+      "353019297e48a728eb5943780c97c188f7d3fc8171016497fac3827aa789f582",
+      "0262545a3692cd581d169cf4bf25b2e94a6b2222a3e80dfc6bf60937d273191f",
+      "41e4548f5d49b948c3693d1b879afd480dc3cc11100f2a4a67050fa79099d455",
+      "a518a69b605c34253a20d8308aa2472205d0cbb9350cb4403dd3250b34cdac91",
+      "4e99624935e1f2454f15791f2cfd29c1c67a2dd10b42193363cf988ee79cd48b",
+      "ba32a039f0ba311a193a8da81c2235c67f25446b514bff25968b25f3a7afd337",
+      "d0a45fb29c4aabb436ef9e7b72a0a2d938291a3dfd7618f1ee2a3caaf455bf8c",
+      "378868800a6c259c20d49b816f87421c45233c026061a7a991cf5b65ff53d55b",
+      "d4930c204d9db2797db752b3762e139c2bcb4c5719f52e73ade0dd2ba28f7f60",
+      "de441abecd7e56572c7801edb076911d88e7632b39f7c16b01a11d062499702d",
+      "1097a04cd7c9399ee8f25f1731b1b2ac7d0c3750ce4f767781b5716d8ef7391e",
+      "48c5abeb2f2deb65822d1069359acdae391ba31a03feb45aff829ace8b08171b",
+      "65afabd5eaf16ed178e9348b2408ca6e9fd1835fec0f04a01a0b80fbb76a7500",
+      "177117bdacaecc0c79910b525a73509c59e8a1726b41a2255869c2c9109f66e4"
+    ],
+    "traces": [
+      "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+      "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+      "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b",
+      "b2fc13c36f2af507b608fbc906c3cf103c7da17705b525815950819ebd2a9a24",
+      "7d548e0499f1eb3bea7358f42e1bc6c96e702d6068a75e911bfccb71f1eb463d",
+      "69f87b11d9b7e73d1c76ccb12e4fb198ed6bf36876e43e754b3523100a5e3e20",
+      "dda4ee5332222009f33ce378a530a53255fe8a37b7e9382e46c50b714f03514f",
+      "298b99f9d5f3958d456ab9685365779360febb8f63ad1ebf8c12653e49d0a1c1",
+      "a39ac4fffb5b3395ef21fbafebdaaba5183f30cda8067964cbcd9a7fbbde16a4",
+      "e963e7c4214903342099441d6d4efce7182bbf9f2fbee429b13e44f1cebbd9ef",
+      "39adfeed55b00aa30a1e2e073ff3cb18e4e657c398f4fb83aeb635e92a756f08",
+      "038a27fecde438ff55b98ce901962db16bf2780a2dc896491665e0537cac3d3b",
+      "1e710f6b7d7f04490e6ea0eb3dced3efd9c36bea835059d9b7b44380fefd4504",
+      "724ed31234a862fc6403b8538bc8d5a08c72f269281b689bbf219db60b867a99",
+      "9d7c17d4d79b3a49d5fcfe8d745ff3df0e43eb677a74f4b852c4c759391261ee",
+      "45d9130d3909cc9047a98c669f1fcbe3ec92f6ed1ad08545836a1e6b293be00d",
+      "5d0b45687e0e87a3dff283b2249689a63ace1568254c01f61cf01ed593856e55",
+      "22c4c595af2c1f9d13188a32192b25af6303d7aca680ef56de29f3a0dc4f6d11"
+    ],
+    "mode": "public",
+    "independence": "repeatability-only",
+    "transfer": "unproved"
+  },
+  "kernel": {
+    "program": "5f81a1fe7ccae419d6a3f7d5da91da8e66d2f66a84c5adc6c88d56d265104ca9",
+    "head": "86a1ab724a53df477cf451f2dbd42009d5d171843b7231d1eb695d40520e6c49",
+    "world": "5cee627dd50cae3028a1d3c0b2ec71cc56fc3f1b7ceb65c4656bffc57d5657d2",
+    "question": "f4dfa7590254e0668133dae05ccc4f24ba7fb63e4590928ff6d37dd2915cc266",
+    "criteria": "b6a416cb6567802e5850156503147f73ea6b67e396079d377fb22fec2ac584f8",
+    "run": "592cc5246edb30abceb010e5fd660a3aa2ec63fb23ea0311e41872f31b30cc63",
+    "replay": "f6e564853fe4f93451d022843908487191f2db5c36387d8064d0afb5019e5f33",
+    "score": "5631241a4368273e8898f21d00bf7f598aefcbdf96558992a5a81643b67dc079",
+    "traces": [
+      "660e084822d8549d96ec13471f67a71747d2dfd747b8a3c71f6ed19ad42d7a92",
+      "903154f87000e795c787bf69a5ee9ff78e05ed5c1166834655046ef6ac22f3b5",
+      "dc689146ac569b9179b2aa81d8319b2d8560a85729c1d8b987f651e55fa5484b"
+    ],
+    "counts": {
+      "variants": 1,
+      "programs": 1,
+      "slots": 3,
+      "verified": 3,
+      "checks": {
+        "simulated": 3,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "bySlot": {
+        "simulated": 3,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "byVariant": {
+        "simulated": 1,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "sources": null,
+      "gaps": null,
+      "events": 39,
+      "opportunities": 21
+    },
+    "resources": {
+      "transcription": {
+        "registered": 0,
+        "reserved": 0,
+        "launched": 0,
+        "complete": 0,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 0,
+        "outputBytes": 0,
+        "returnedTraces": 0,
+        "returnedEvents": 0,
+        "returnedOpportunities": 0,
+        "measuredWorkers": 0,
+        "userMicros": 0,
+        "systemMicros": 0,
+        "peakKiB": null,
+        "measuredElapsedMs": 0,
+        "external": 0,
+        "rounds": []
+      },
+      "first": {
+        "registered": 3,
+        "reserved": 3,
+        "launched": 3,
+        "complete": 3,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 7522,
+        "outputBytes": 83425,
+        "returnedTraces": 3,
+        "returnedEvents": 39,
+        "returnedOpportunities": 21,
+        "measuredWorkers": 3,
+        "userMicros": 545000,
+        "systemMicros": 421000,
+        "peakKiB": 62540,
+        "measuredElapsedMs": 1108.591,
+        "external": 0
+      },
+      "replay": {
+        "registered": 3,
+        "reserved": 3,
+        "launched": 3,
+        "complete": 3,
+        "errors": 0,
+        "gaps": 0,
+        "unknown": 0,
+        "unstarted": 0,
+        "ineligible": 0,
+        "inputBytes": 7522,
+        "outputBytes": 83424,
+        "returnedTraces": 3,
+        "returnedEvents": 39,
+        "returnedOpportunities": 21,
+        "measuredWorkers": 3,
+        "userMicros": 436000,
+        "systemMicros": 451000,
+        "peakKiB": 62664,
+        "measuredElapsedMs": 1074.492,
+        "external": 0
+      }
+    },
+    "known": [
+      true,
+      true,
+      true
+    ],
+    "scope": "kernel-only",
+    "independentTranscription": "not-applicable",
+    "transfer": "unproved",
+    "kernelTransfer": "unproved"
+  },
+  "matchedTraces": 18,
+  "traceIndex": "f5c0f67eb08d7f1983ff83b55a0fd1109e57a3d7502a476e511c907ae44443a1",
+  "independentTranscription": "unverified",
+  "transfer": "unproved",
+  "external": 0
+}

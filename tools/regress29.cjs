@@ -117,15 +117,22 @@ function extension(){
     ['net-ledger','effect-ledger','F/effect/ledger']
   ])run(key,ro+'public/'+command+'.cjs',{equals:ext+expected+'.json'})
   run('C-versions','--permission --allow-fs-read=. tools/check-extension29.cjs',{equals:ext+'C/v3/revision.json'})
+  const intake=require('./check-intake29.cjs')
+  const checked=JSON.parse(run('receipt-history','--permission --allow-fs-read=. tools/check-intake29.cjs',
+    {equals:ext+'A/authority/dispatch-verified.json'}))
+  const base=p.join(root,'runs/29-trial')
+  const before=new Set(fs.existsSync(base)?fs.readdirSync(base):[])
   const scan=JSON.parse(run('first-dispatch',prefix+'public/dispatch-audit.cjs'))
-  const recorded=JSON.parse(fs.readFileSync(p.join(root,ext+'A/authority/dispatch-after.json')))
-  const project=report=>({...report,rows:report.rows.map(({seal,stats,...r})=>{
-    a.match(seal,/^[0-9a-f]{64}$/)
-    const {started,elapsedMs,...rest}=stats
-    a.ok(Date.parse(started)&&elapsedMs>0)
-    return {...r,stats:rest}
-  })})
-  a.deepEqual(project(scan),project(recorded))
+  const created=fs.readdirSync(base).filter(n=>n.startsWith('public-scope-')&&!before.has(n))
+    .map(n=>p.join(base,n)).filter(d=>{
+      const f=p.join(d,'1/source-001.json')
+      return fs.existsSync(f)&&sha(fs.readFileSync(f))===scan.rows[0].head
+    })
+  a.equal(created.length,1)
+  const fresh=intake.live(scan,created[0])
+  a.deepEqual(fresh.content,checked.content)
+  a.equal(fresh.whole,checked.whole)
+  receipt.steps.at(-1).independent=fresh
   for(const file of ['paired-archive','paired-load'])run(file,ro+'public/'+file+'.cjs --verify')
   run('DE',ro+'life/review-de.cjs --verify')
 }

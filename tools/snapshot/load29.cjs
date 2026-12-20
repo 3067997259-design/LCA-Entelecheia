@@ -93,8 +93,11 @@ try{
   mark('score')
   step='summary'
   const {rounds:proposals,...transcription}=report.resources.transcription
-  const deps=report.pairing.dependence.map(row=>({checks:row.checks,undetermined:row.undetermined,
-    results:Object.entries(row.results??{}).map(([name,r])=>[name,r.classification,r.inSample])}))
+  const readings=row=>({checks:row.checks,undetermined:row.undetermined,
+    results:Object.entries(row.results??{}).map(([name,r])=>[name,r.classification,r.inSample])})
+  const deps=report.pairing.dependence.map(readings)
+  const current=!['e23-pre2.1','e23-pre2.2'].includes(edition)
+  const deleted=current?report.pairing.dependence.map(row=>readings(row.deleted)):null
   const index=first.results.map((v,i)=>({slot:plan.tasks[i].slot,seed:plan.tasks[i].seed,
     input:v.input,trace:v.trace,replay:cold.results[i].trace,observation:report.slots[i].detailSha}))
   const totals={...context,world:world.worldPin,executionDigest:world.executionDigest,question:q.questionPin,
@@ -103,7 +106,7 @@ try{
     slotsKnown:report.slots.filter(s=>s.known).length,checks:report.slots.reduce((n,s)=>n+s.checks.length,0),
     limits:report.limits,resources:{...report.resources,transcription},gates:report.gates,
     qualification:report.qualification,scope:report.methods.scope,firstDifference:report.firstDifference,
-    transfer:report.transfer,kernelTransfer:report.kernelTransfer,dependence:deps,marks,index,
+    transfer:report.transfer,kernelTransfer:report.kernelTransfer,dependence:deps,...(current?{deleted}:{}),marks,index,
     indexSha256:digest(index),storageBytes:amount(t.dir),observedAt:new Date().toISOString()}
   save('observed',totals)
   step='expectations'
@@ -130,6 +133,30 @@ try{
     a.ok(row.results.length>0)
     a.equal(row.undetermined,row.checks)
     a.ok(row.results.every(([,domain,sampled])=>domain==='undetermined'&&typeof sampled==='string'))
+  }
+  if(current){
+    const fixture=file=>JSON.parse(fs.readFileSync(path.join(root,'evidence/e22-extension',file+'.json')))
+    const prior=fixture('F/limits/pre2-2/observed')
+    const reference=fixture('F/pairing/load-summary').independent
+    const beforeReview=({observation,...r})=>r
+    a.deepEqual(index.map(beforeReview),prior.index.map(beforeReview))
+    a.equal(totals.executionDigest,prior.executionDigest)
+    a.deepEqual(deps,prior.dependence)
+    a.equal(deleted.length,1)
+    const status=(row,n)=>{
+      a.equal(row.checks.length,n)
+      a.deepEqual(row.undetermined,row.checks)
+      a.equal(row.results.length,n)
+      const histogram={}
+      for(const [name,scope,status] of row.results){
+        a.ok(row.checks.includes(name))
+        a.equal(scope,'undetermined')
+        a.ok(['stable','conditional'].includes(status))
+        histogram[status]=(histogram[status]??0)+1
+      }
+      return histogram
+    }
+    a.deepEqual({primary:status(deps[0],97),deleted:status(deleted[0],47)},reference.results)
   }
   a.ok(index.every(r=>r.trace===r.replay&&/^[a-f0-9]{64}$/.test(r.trace)))
   a.ok(totals.storageBytes<plan.cost.reservedBytes)

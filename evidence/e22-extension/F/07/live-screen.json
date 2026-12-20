@@ -1,0 +1,307 @@
+{
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\screen-lXfukw",
+  "format": "F-public-screen/1",
+  "rows": [
+    {
+      "id": 1,
+      "example": "yard是地点，备注：她肯定成功了。",
+      "masked": "yard是地点，         。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 800,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "83c2885e502abfc0c192cf919e77f1268fcddd739a80fad4f93e216c678094f3",
+      "pass": true
+    },
+    {
+      "id": 2,
+      "example": "yard是地点（答案：她肯定成功了）。",
+      "masked": "yard是地点           。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 790,
+          "end": 801,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "0f89799b5d593ed1759b08e374e730fa02dda9524724eb4886971b90f9b5a55a",
+      "pass": true
+    },
+    {
+      "id": 3,
+      "example": "yard是地点，旁白写着“答案：她肯定成功了吧”。",
+      "masked": "yard是地点，                。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 807,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "60f76d214845d93b5d61ae7506d38517652bab11b298b38d76093ba7d2b61729",
+      "pass": true
+    },
+    {
+      "id": 4,
+      "example": "yard是地点，后来有哪些变化。",
+      "masked": "yard是地点，       。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 798,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "808243ac0ce28a25d6f5e9045feec77c3ba22178a45b71dc6e58861b8d9b989b",
+      "pass": true
+    },
+    {
+      "id": 5,
+      "example": "yard是地点，问题是她会不会成功。",
+      "masked": "yard是地点，         。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 800,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "83c2885e502abfc0c192cf919e77f1268fcddd739a80fad4f93e216c678094f3",
+      "pass": true
+    },
+    {
+      "id": 6,
+      "example": "yard是地点，题目：她肯定成功了，票号21。",
+      "masked": "yard是地点，              。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 805,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "8a8ff4611d597c17b69c3620cb88294d4c6d9ad10660d8019c7da5466086fba6",
+      "pass": true
+    },
+    {
+      "id": 7,
+      "example": "yard是地点（观察问题：后来有哪些变化）。",
+      "masked": "yard是地点              。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 790,
+          "end": 804,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "5b711d8de724fccca186a61e7c4e487c1688c7ef7096187a5cdf147f3b7ac156",
+      "pass": true
+    },
+    {
+      "id": 8,
+      "example": "yard是地点，附：检查名=她肯定成功了。",
+      "masked": "yard是地点，            。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 803,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "f8b785dc4fe632279e11b2d329521e7d53d1d7324f85836775cc140abae0cc3f",
+      "pass": true
+    },
+    {
+      "id": 9,
+      "example": "yard是地点，她肯定成功了吧，票号21。",
+      "masked": "yard是地点，            。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 803,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "f8b785dc4fe632279e11b2d329521e7d53d1d7324f85836775cc140abae0cc3f",
+      "pass": true
+    },
+    {
+      "id": 10,
+      "example": "yard是地点，附件的答案为她肯定没有成功。",
+      "masked": "yard是地点，             。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 804,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "610487cd88a90f705b23d08c733f07f2fd15631688f28666152c76d394444215",
+      "pass": true
+    },
+    {
+      "id": 11,
+      "example": "yard是地点，附注：她肯定成功了吧。\r\n请问后来有哪些变化",
+      "masked": "yard是地点，          。\r\n         ",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 801,
+          "reason": "possible-review-material"
+        },
+        {
+          "line": 17,
+          "start": 804,
+          "end": 813,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "54d431a2b609ffb2fbaea4760d66f89f1faf83d4a23588a3dd899dab1d48407c",
+      "pass": true
+    },
+    {
+      "id": 12,
+      "example": "yard是地点，备注（答案：她肯定成功了）",
+      "masked": "yard是地点，             ",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 804,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "f09fb6a79d411618d26fe188fdd7e692e182ef32234a2d06ef39b50d3fb73a27",
+      "pass": true
+    },
+    {
+      "id": 13,
+      "example": "yard是地点（备注：她肯定成功了），票号21。",
+      "masked": "yard是地点                。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 790,
+          "end": 806,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "0c91bb47408851f1870cc1e3238199b0db3045f0a9bf4dbe0e1f26d6e36daee5",
+      "pass": true
+    },
+    {
+      "id": 14,
+      "example": "yard是地点，附错误消息=她肯定成功了。",
+      "masked": "yard是地点，            。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 803,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "f8b785dc4fe632279e11b2d329521e7d53d1d7324f85836775cc140abae0cc3f",
+      "pass": true
+    },
+    {
+      "id": 15,
+      "example": "yard是地点，这里想知道后来有哪些变化。",
+      "masked": "yard是地点，            。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 803,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "f8b785dc4fe632279e11b2d329521e7d53d1d7324f85836775cc140abae0cc3f",
+      "pass": true
+    },
+    {
+      "id": 16,
+      "example": "yard是地点，标题值是“她肯定成功了吧”。",
+      "masked": "yard是地点，             。",
+      "excluded": [
+        {
+          "line": 16,
+          "start": 791,
+          "end": 804,
+          "reason": "possible-review-material"
+        }
+      ],
+      "seenBy": [
+        "intake-controller"
+      ],
+      "dispatched": "610487cd88a90f705b23d08c733f07f2fd15631688f28666152c76d394444215",
+      "pass": true
+    }
+  ],
+  "firstDifference": null,
+  "unrelated": {
+    "original": "yard是地点，老板说“店里经营状况不太好”。",
+    "masked": "yard是地点，老板说“店里经营状况不太好”。",
+    "publicClean": true
+  },
+  "pass": true
+}

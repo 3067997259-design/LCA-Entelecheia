@@ -1,0 +1,170 @@
+{
+  "scope": "development only, public activity normalized once to an anonymous program",
+  "base": "D:\\LCA-Entelecheia\\runs\\29-trial\\kernel-dorHqg",
+  "raw": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+  "first": {
+    "head": "2ef3a8bcefd3b1ab15c8bc12600583f4661a29b884f940b05691a390d36aab79",
+    "original": "1a43351e8df89810f865309e5813078bb14bf0f2f4d3fa1a5efcd38d02d6c42b",
+    "bytes": 2816,
+    "mode": "public",
+    "route": "kernel"
+  },
+  "world": "b21b819a030a987d4fd7935b965c45c52f9d63eb21f78cb9c3063b658006826c",
+  "execution": "b39b3ec10a96ee41797de895fa3d82eb0ca10e4ffff825f1334e43bbde37244b",
+  "gate": "351f15bba41a21e8617908211c0f64900843b203243aa0560f91e1e847df8fdb",
+  "run": "17ed01c2ad9c84e969afb5d2ee6acee242c037dc53914e19ae05ce98655fb7da",
+  "replay": "1aa948faa54046d54abbb51fd293f4c995ed4cb1eea8272d244f422fe507f210",
+  "score": "3efd3d0c983fa2e56cada31c763827992e7e214e211abc5f2e8aa0880c41f810",
+  "files": [
+    "criteria-001.json",
+    "gate.json",
+    "observations",
+    "question.json",
+    "replay",
+    "run",
+    "score.json",
+    "source-001.json",
+    "world.json"
+  ],
+  "bytes": 1039191,
+  "known": [
+    true,
+    true,
+    true
+  ],
+  "events": [
+    49,
+    49,
+    49
+  ],
+  "problems": [
+    null,
+    null,
+    null
+  ],
+  "traces": [
+    "1688bfa75777e110d0cfaf11e0c940aa7b52393639e7858b7b76621bf1c37b47",
+    "8e2f30ffbca055d2ff94c92efe98d61147477bc0995377e71d3d1f6240eaac61",
+    "52f47138b99d04baaf1c4e25aef35ded850f35c09a18ea2b8dad49c72e281657"
+  ],
+  "route": "kernel",
+  "counts": {
+    "variants": 1,
+    "programs": 1,
+    "slots": 3,
+    "verified": 3,
+    "checks": {
+      "simulated": 3,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "bySlot": {
+      "simulated": 3,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "byVariant": {
+      "simulated": 1,
+      "blocked": 0,
+      "pending": 0,
+      "error": 0
+    },
+    "sources": null,
+    "gaps": null,
+    "events": 147,
+    "opportunities": 78
+  },
+  "gates": {
+    "integrity": true,
+    "mandatory": 3,
+    "failed": 0,
+    "noErrors": true,
+    "measurableCandidates": 6,
+    "notIndexed": 0,
+    "independentTranscription": null,
+    "kernelEvidence": false,
+    "readyForAuthor": false
+  },
+  "methods": {
+    "automation": "not-applicable",
+    "independence": null,
+    "scope": "kernel-only",
+    "sameDefaults": null,
+    "semanticAccuracy": "not-applicable",
+    "automaticUnderstanding": "not-applicable"
+  },
+  "resources": {
+    "transcription": {
+      "registered": 0,
+      "reserved": 0,
+      "launched": 0,
+      "complete": 0,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 0,
+      "outputBytes": 0,
+      "returnedTraces": 0,
+      "returnedEvents": 0,
+      "returnedOpportunities": 0,
+      "measuredWorkers": 0,
+      "userMicros": 0,
+      "systemMicros": 0,
+      "peakKiB": null,
+      "measuredElapsedMs": 0,
+      "external": 0,
+      "rounds": []
+    },
+    "first": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 8509,
+      "outputBytes": 426031,
+      "returnedTraces": 3,
+      "returnedEvents": 147,
+      "returnedOpportunities": 78,
+      "measuredWorkers": 3,
+      "userMicros": 812000,
+      "systemMicros": 499000,
+      "peakKiB": 61516,
+      "measuredElapsedMs": 1492.043,
+      "external": 0
+    },
+    "replay": {
+      "registered": 3,
+      "reserved": 3,
+      "launched": 3,
+      "complete": 3,
+      "errors": 0,
+      "gaps": 0,
+      "unknown": 0,
+      "unstarted": 0,
+      "ineligible": 0,
+      "inputBytes": 8509,
+      "outputBytes": 426030,
+      "returnedTraces": 3,
+      "returnedEvents": 147,
+      "returnedOpportunities": 78,
+      "measuredWorkers": 3,
+      "userMicros": 889000,
+      "systemMicros": 421000,
+      "peakKiB": 61644,
+      "measuredElapsedMs": 1460.983,
+      "external": 0
+    }
+  },
+  "transfer": "unproved",
+  "kernelTransfer": "unproved",
+  "external": 0
+}
