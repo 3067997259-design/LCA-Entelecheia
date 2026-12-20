@@ -1,0 +1,185 @@
+✖ paper comparison · base (313.4819ms)
+✖ paper comparison · rename (272.8348ms)
+✖ paper comparison · renumber (205.1285ms)
+✖ paper comparison · permute (242.2164ms)
+✖ paper comparison · restart (374.3042ms)
+✖ paper comparison · split (123.3081ms)
+✔ five information-loss witnesses, no hidden duplicate variable (55.0975ms)
+✔ causal deletion and restoration · the same actors cannot use nonexistent paths (12.2531ms)
+✔ raw first and last state, rejection, withdrawn evidence and loading from an older cut (10.438ms)
+✖ unsettled prerequisite remains local, no null-to-zero conversion (20.857ms)
+✔ A12 · empty fork and arbitrary historical queries do not reroll natural outcomes (2.1189ms)
+✔ S1 alternative combination, independent working gap and delayed recovery (3.1927ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 5
+ℹ fail 7
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1704.3836
+
+✖ failing tests:
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · base (313.4819ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · rename (272.8348ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · renumber (205.1285ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · permute (242.2164ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · restart (374.3042ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:9:3
+✖ paper comparison · split (123.3081ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'read'
+  - 'delivered'
+
+      at audit (D:\LCA-Entelecheia\prototype\e2\reference\check.cjs:44:18)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:12:31)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'read',
+    expected: 'delivered',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\paper.test.cjs:75:1
+✖ unsettled prerequisite remains local, no null-to-zero conversion (20.857ms)
+  AssertionError [ERR_ASSERTION]: The expression evaluated to a falsy value:
+
+    assert.ok(w.tasks().some(([,p])=>p.due===null&&p.watch.length))
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\paper.test.cjs:83:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

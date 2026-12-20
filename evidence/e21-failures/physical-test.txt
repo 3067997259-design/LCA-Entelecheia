@@ -1,0 +1,186 @@
+✔ S1 · top surface permit cannot increase the load on an unlicensed lower support (13.7881ms)
+✔ S1 · a preloaded handoff cannot outlive a missing original holder (1.3082ms)
+✖ S1 · two missing positions are not evidence for a preloaded handoff (3.1969ms)
+✖ S1 · a closed inner or outer container hides both a support and its dependents (7.6331ms)
+✖ S1 · a place attempt does not disclose a concealed destination (3.152ms)
+✖ S1 · observers need access to the contents even when both containers are open (2.9936ms)
+✖ S1 · a nested load still consumes the capacity of the lowest support (5.3049ms)
+✖ S1 · an object cannot rest on its own contents, either at load or by an action (2.1741ms)
+✖ S1/S2 · permission to manipulate a nearby object does not grant reach across locations (1.9643ms)
+✔ S2 · an empty cooled vessel becomes active when it receives warm liquid (4.0158ms)
+✔ S3 · competing inlet or outlet claims suspend together while an unrelated process continues (14.3357ms)
+✔ S4 · a hull may disturb the river but may not populate a private container (1.2741ms)
+✖ S4 · no dispersion is credited when the receiving group has no capacity (0.9107ms)
+✔ S4 · access to the location does not reveal the individually tracked contents of a private bag (3.7511ms)
+✔ S5 · the recipient of a broken tie must be rechecked, even when it was not resting on the support (1.0543ms)
+✔ S4 · a duplicate unknown confirmation is still pending; reloading never revives an unavailable report (4.6937ms)
+ℹ tests 16
+ℹ suites 0
+ℹ pass 8
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 104.0628
+
+✖ failing tests:
+
+test at prototype\e2\reference\audit.test.cjs:34:1
+✖ S1 · two missing positions are not evidence for a preloaded handoff (3.1969ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:40:17)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:56:1
+✖ S1 · a closed inner or outer container hides both a support and its dependents (7.6331ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"checked"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:64:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:75:1
+✖ S1 · a place attempt does not disclose a concealed destination (3.152ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   code: 'unavailable',
+  -   code: 'permission',
+      status: 'blocked'
+    }
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:80:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:85:1
+✖ S1 · observers need access to the contents even when both containers are open (2.9936ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:93:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:100:1
+✖ S1 · a nested load still consumes the capacity of the lowest support (5.3049ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"stable"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:113:20)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:121:1
+✖ S1 · an object cannot rest on its own contents, either at load or by an action (2.1741ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"stable"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:127:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:135:1
+✖ S1/S2 · permission to manipulate a nearby object does not grant reach across locations (1.9643ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"unstable"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:146:15)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:229:1
+✖ S4 · no dispersion is credited when the receiving group has no capacity (0.9107ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"dispersed","amount":0}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:237:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }

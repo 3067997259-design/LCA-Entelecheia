@@ -1,0 +1,8 @@
+s1-indirect-permit [{"status":"ok","code":"taken"},{"status":"ok","code":"stable"},{"status":"ok","code":"stable"},[]]
+s2-cooling-recipient [{"status":"ok","code":"divided"},{"water":2,"solute":1,"warmth":0},{"water":2,"solute":1,"warmth":1},[]]
+s3-key-order [[1,0],[0,1]]
+s4-hull-to-bag [{"status":"ok","code":"dispersed","amount":1},{"units":1},[]]
+s4-hidden-object [{"status":"ok","code":"collected"},{"status":"ok","code":"checked"},{"observations":[{"at":800,"mode":"seen","topic":"inspected","subject":"single","ref":"spy"}]}]
+s5-fixed-lost [{"water":0,"phase":"ended","area":5,"limit":4},[],[]]
+s1-phantom-offer [{"status":"ok","code":"taken"},{"status":"ok","code":"received"},[{"kind":"held","from":"board","to":"artist","since":0,"via":"receive"}]]
+s4-status-replay [{"status":"ok","code":"sent"},{"status":"pending","code":"unconfirmed"},{"status":"ok","code":"duplicate"},{"status":"ok","code":"delivered"},{"status":"ok","code":"read"},{"status":"ok","code":"withdrawn"},{"status":"ok","code":"read"},{"status":"ok","code":"accepted"},{"observations":[]}]

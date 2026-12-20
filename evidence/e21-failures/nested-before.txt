@@ -1,0 +1,104 @@
+{ outer: false, inner: true, position: 'inside' }
+artist { op: 'inspect', item: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'reach', item: 'board' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'inspect', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'take', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'reach', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'missing' } { status: 'blocked', code: 'permission' }
+{ observations: [] }
+{ outer: true, inner: false, position: 'inside' }
+artist { op: 'inspect', item: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'reach', item: 'board' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'inspect', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'take', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'reach', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'missing' } { status: 'blocked', code: 'permission' }
+{ observations: [] }
+{ outer: true, inner: true, position: 'inside' }
+artist { op: 'inspect', item: 'board' } { status: 'ok', code: 'checked' }
+artist { op: 'reach', item: 'board' } { status: 'ok', code: 'reached' }
+owner { op: 'inspect', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'take', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'reach', item: 'tag' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'board' } { status: 'ok', code: 'stable' }
+artist { op: 'place', item: 'token', on: 'missing' } { status: 'blocked', code: 'not-held' }
+{
+  observations: [
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'reach',
+      subject: 'board',
+      ref: 'reach'
+    },
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'place',
+      subject: 'token',
+      ref: 'try-board'
+    }
+  ]
+}
+{ outer: false, inner: true, position: 'on' }
+artist { op: 'inspect', item: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'reach', item: 'board' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'inspect', item: 'tag' } { status: 'ok', code: 'checked' }
+owner { op: 'take', item: 'tag' } { status: 'ok', code: 'taken' }
+owner { op: 'reach', item: 'tag' } { status: 'ok', code: 'reached' }
+artist { op: 'place', item: 'token', on: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'missing' } { status: 'blocked', code: 'permission' }
+{
+  observations: [
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'inspected',
+      subject: 'tag',
+      ref: 'try-inspect'
+    },
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'take',
+      subject: 'tag',
+      ref: 'try-take'
+    },
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'reach',
+      subject: 'tag',
+      ref: 'try-reach'
+    }
+  ]
+}
+{ outer: true, inner: false, position: 'fixed' }
+artist { op: 'inspect', item: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'reach', item: 'board' } { status: 'blocked', code: 'unavailable' }
+owner { op: 'inspect', item: 'tag' } { status: 'ok', code: 'checked' }
+owner { op: 'take', item: 'tag' } { status: 'blocked', code: 'in-use' }
+owner { op: 'reach', item: 'tag' } { status: 'ok', code: 'reached' }
+artist { op: 'place', item: 'token', on: 'board' } { status: 'blocked', code: 'unavailable' }
+artist { op: 'place', item: 'token', on: 'missing' } { status: 'blocked', code: 'permission' }
+{
+  observations: [
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'inspected',
+      subject: 'tag',
+      ref: 'try-inspect'
+    },
+    {
+      at: 0,
+      mode: 'seen',
+      topic: 'reach',
+      subject: 'tag',
+      ref: 'try-reach'
+    }
+  ]
+}
+missing holder accepted

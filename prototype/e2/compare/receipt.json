@@ -1,0 +1,1166 @@
+{
+  "revision": "E2.1-cross/1",
+  "utc": "2026-12-20T13:46:26.300066+00:00",
+  "runtime": {
+    "node": "v24.14.0",
+    "python": "3.13.5"
+  },
+  "inputs": {
+    "examples/check-physics-cases.py": "f771ceb08e4a557a6ab78ca809e3c19328627bfa0d4c98fe3e2812082705dee1",
+    "examples/hanaikada-cases.json": "ad9e17e31159dfbb879875ef0c8be0bfac06f1bde672965e263632ae83c8ff38",
+    "prototype/engine.js": "6c317c201f3125e726fa7c61b9dc5ca9ee9e3cace53a46ee6fae0f4fe696492e",
+    "prototype/e2/engine.cjs": "cc1d30c9f1465fb7145207ac66c1602a534e5933854d1b5503dddf4190a208a0",
+    "prototype/e2/content/paper.cjs": "ce303c9eaeed9851d639007c0e9a6b659ff1495661fe909975fb9508b65a4f30",
+    "prototype/e2/reference/run.cjs": "28ae932febdc0b5de4eda0ccf5d7ac9ee5b131aba8b49c997c36c4446fc06e58",
+    "prototype/e2/reference/paper.json": "9e22d8bedb707a5d36343481e6eaf712f8e6f4f49432d2392876c3039884f1f7",
+    "prototype/e2/compare/criteria.json": "f90e78649e4d3578b7ffbbcffa4e1c118409b93e8abb6c76921b7ef6d4c0a37c",
+    "prototype/e2/compare/probe.cjs": "6292b282acf1cf7dfcaf20a874c5a0c4bdfefa450863895f35b1b125007a142d",
+    "prototype/e2/compare/diff.py": "e139e36324a1641b01f4c227b1842758f02af749bacc78f607bb5660acf95b60",
+    "prototype/e2/kernel/database.cjs": "c7a9c6558b7e4efac44815f85aacc3a5f3f2bdb9635359e118671dfe915bffb3",
+    "prototype/e2/kernel/mechanics.cjs": "09e9c763799e55df42fdcc39b0d875a5000ca6dfdb675a3964258a04f13f6329",
+    "prototype/e2/kernel/store.cjs": "257907124d816c75b475f1f0ef9a7b8d49ced153f83162328508bfb3a99c07af",
+    "prototype/e2/rules/actions.cjs": "f0554fbb1abbbd9b1a6c7f00a6d22810fa7077a6ea171103d1ae73b1716f2b32",
+    "prototype/e2/rules/ordinary.cjs": "b5c0050d5c3da3e51cf3ee02f40476e654c5bf3d80850933e7a9321492f39e51",
+    "prototype/e2/rules/processes.cjs": "7b35eaa22e2d22e6e1ed6bde6e595bce5c58d17489565188eea2723b92830d77"
+  },
+  "classification": "fixed mechanism differential",
+  "realCalls": 0,
+  "reference": [
+    "PASS easel",
+    "PASS tea",
+    "PASS roof",
+    "PASS flowers",
+    "PASS scarf",
+    "PASS combined",
+    "PASS cause_scope",
+    "PASS contrasts",
+    "Paper models only: S1-S5, H01-H06, C1, W1-W2 and five information-loss witnesses."
+  ],
+  "direct": {
+    "S1 single": [
+      "stable",
+      "stable"
+    ],
+    "S1 second": [
+      "overload",
+      "overload"
+    ],
+    "S1 no board": [
+      "no-space",
+      "no-space"
+    ],
+    "S1 slanted back": [
+      "no-seat",
+      "no-seat"
+    ],
+    "S1 unknown": [
+      "unresolved",
+      "unresolved"
+    ],
+    "S1 supported": [
+      true,
+      true
+    ],
+    "S1 support lost": [
+      false,
+      false
+    ],
+    "S1 floating cycle": [
+      false,
+      false
+    ],
+    "S1 dries": [
+      [
+        2,
+        1,
+        0
+      ],
+      [
+        2,
+        1,
+        0
+      ]
+    ],
+    "S1 rain": [
+      [
+        2,
+        1,
+        2
+      ],
+      [
+        2,
+        1,
+        2
+      ]
+    ],
+    "S2 just added": [
+      [
+        3,
+        0,
+        3
+      ],
+      [
+        3,
+        0,
+        3
+      ]
+    ],
+    "S2 exposed": [
+      [
+        1,
+        2,
+        1
+      ],
+      [
+        1,
+        2,
+        1
+      ]
+    ],
+    "S2 sealed": [
+      [
+        3,
+        0,
+        1
+      ],
+      [
+        3,
+        0,
+        1
+      ]
+    ],
+    "S2 removed": [
+      [
+        2,
+        1,
+        1
+      ],
+      [
+        2,
+        1,
+        1
+      ]
+    ],
+    "S2 divided": [
+      [
+        {
+          "a": 2,
+          "b": 2
+        },
+        {
+          "a": 1,
+          "b": 1
+        },
+        {
+          "a": 1,
+          "b": 1
+        },
+        3
+      ],
+      [
+        {
+          "a": 2,
+          "b": 2
+        },
+        {
+          "a": 1,
+          "b": 1
+        },
+        {
+          "a": 1,
+          "b": 1
+        },
+        3
+      ]
+    ],
+    "S3 repair first": [
+      [
+        0,
+        0
+      ],
+      [
+        0,
+        0
+      ]
+    ],
+    "S3 repair later": [
+      [
+        1,
+        1,
+        1
+      ],
+      [
+        1,
+        1,
+        1
+      ]
+    ],
+    "S3 bypass": [
+      [
+        2,
+        2,
+        3
+      ],
+      [
+        2,
+        2,
+        3
+      ]
+    ],
+    "S3 no retroactive fix": [
+      [
+        1,
+        1
+      ],
+      [
+        1,
+        1
+      ]
+    ],
+    "H01": [
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": false,
+        "petals": 1
+      },
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziSaw": false,
+        "taoziHeard": true,
+        "petals": 1
+      }
+    ],
+    "H02": [
+      {
+        "formed": false,
+        "visibleAt1325": false,
+        "qingxiSaw": false,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 0
+      },
+      {
+        "formed": false,
+        "visibleAt1325": false,
+        "qingxiSaw": false,
+        "taoziSaw": false,
+        "taoziHeard": false,
+        "petals": 0
+      }
+    ],
+    "H03": [
+      {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": true,
+        "petals": 1
+      },
+      {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": true,
+        "taoziSaw": true,
+        "taoziHeard": true,
+        "petals": 1
+      }
+    ],
+    "H04": [
+      {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": false,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 0
+      },
+      {
+        "formed": true,
+        "visibleAt1325": true,
+        "qingxiSaw": false,
+        "taoziSaw": false,
+        "taoziHeard": false,
+        "petals": 0
+      }
+    ],
+    "H05": [
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": false,
+        "taoziSaw": false,
+        "petals": 1
+      },
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziSaw": false,
+        "taoziHeard": false,
+        "petals": 1
+      }
+    ],
+    "H06": [
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziHeard": true,
+        "taoziSaw": false,
+        "petals": 0
+      },
+      {
+        "formed": true,
+        "visibleAt1325": false,
+        "qingxiSaw": true,
+        "taoziSaw": false,
+        "taoziHeard": true,
+        "petals": 0
+      }
+    ],
+    "S5 loose": [
+      [
+        [
+          [
+            "scarf-1",
+            "ground"
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            "scarf-1",
+            "ground"
+          ]
+        ],
+        1
+      ]
+    ],
+    "S5 tied": [
+      [
+        [
+          [
+            "scarf-1",
+            "branch"
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            "scarf-1",
+            "branch"
+          ]
+        ],
+        1
+      ]
+    ],
+    "S5 distinct scarf": [
+      [
+        [
+          [
+            "scarf-2",
+            "branch"
+          ]
+        ],
+        1
+      ],
+      [
+        [
+          [
+            "scarf-2",
+            "branch"
+          ]
+        ],
+        1
+      ]
+    ],
+    "C1 roof sealed first": [
+      1,
+      1
+    ],
+    "C1 roof sealed later": [
+      2,
+      2
+    ],
+    "W1 baseline": [
+      2,
+      2
+    ],
+    "W1 wish alone": [
+      2,
+      2
+    ],
+    "W2 closed in time": [
+      1,
+      1
+    ],
+    "W1 direct wish as driver": [
+      "unlicensed-input",
+      "unlicensed-input"
+    ],
+    "distinguishable before projecting out identity": [
+      true,
+      true
+    ],
+    "distinguishable before projecting out linked": [
+      true,
+      true
+    ],
+    "distinguishable before projecting out count": [
+      true,
+      true
+    ],
+    "distinguishable before projecting out permeable": [
+      true,
+      true
+    ],
+    "distinguishable before projecting out early": [
+      true,
+      true
+    ]
+  },
+  "traceCount": 32,
+  "cycleAdmission": "cycle",
+  "finiteWater": [
+    {
+      "book": 1,
+      "air": 1,
+      "cloud": 2
+    },
+    {
+      "book": 0,
+      "air": 2,
+      "cloud": 2
+    },
+    {
+      "book": 1,
+      "air": 1,
+      "cloud": 2
+    },
+    {
+      "book": 2,
+      "air": 1,
+      "cloud": 1
+    }
+  ],
+  "roofRain": [
+    {
+      "rain": 0,
+      "inside": 0,
+      "drain": 2
+    },
+    {
+      "rain": 2,
+      "inside": 1,
+      "drain": 1
+    },
+    {
+      "rain": 0,
+      "inside": 1,
+      "drain": 3
+    },
+    {
+      "rain": 2,
+      "inside": 2,
+      "drain": 0
+    },
+    {
+      "rain": 0,
+      "inside": 3,
+      "drain": 1
+    },
+    {
+      "rain": 0,
+      "inside": 1,
+      "drain": 1
+    }
+  ],
+  "separateOutlets": [
+    {
+      "early": false,
+      "bypass": false,
+      "A_B_room_rain": [
+        0,
+        1,
+        1,
+        0
+      ]
+    },
+    {
+      "early": false,
+      "bypass": true,
+      "A_B_room_rain": [
+        0,
+        0,
+        2,
+        0
+      ]
+    },
+    {
+      "early": true,
+      "bypass": false,
+      "A_B_room_rain": [
+        1,
+        1,
+        0,
+        0
+      ]
+    },
+    {
+      "early": true,
+      "bypass": true,
+      "A_B_room_rain": [
+        1,
+        0,
+        1,
+        0
+      ]
+    }
+  ],
+  "ablations": {
+    "identity": [
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": {
+          "identity": "scarf-2",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-2",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "linked": [
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": true,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "branch"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "count": [
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 2,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "overload"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "permeable": [
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": false,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              3,
+              0,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      }
+    ],
+    "early": [
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": true
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              0,
+              0
+            ]
+          ]
+        ]
+      },
+      {
+        "input": {
+          "identity": "scarf-1",
+          "linked": false,
+          "count": 1,
+          "permeable": true,
+          "early": false
+        },
+        "observed": [
+          [
+            "melt",
+            [
+              [
+                [
+                  "scarf-1",
+                  "ground"
+                ]
+              ],
+              1
+            ]
+          ],
+          [
+            "placement",
+            "stable"
+          ],
+          [
+            "steep",
+            [
+              1,
+              2,
+              1
+            ]
+          ],
+          [
+            "leak",
+            [
+              1,
+              1
+            ]
+          ]
+        ]
+      }
+    ]
+  },
+  "springCases": {
+    "H01": {
+      "quantities": {
+        "tree": 0,
+        "bend": 0,
+        "loose": 3,
+        "bag": 1
+      },
+      "e0Hash": "725a95f0cb26b3bc8199396f0d5ec7dbb8429d181854976e690ad746a69c7f8a",
+      "e2Hash": "725a95f0cb26b3bc8199396f0d5ec7dbb8429d181854976e690ad746a69c7f8a"
+    },
+    "H02": {
+      "quantities": {
+        "tree": 0,
+        "bend": 0,
+        "loose": 4,
+        "bag": 0
+      },
+      "e0Hash": "c10b19841e3f4c5175889f3e02f26152178256e5e520a55a43d2dc911716f258",
+      "e2Hash": "c10b19841e3f4c5175889f3e02f26152178256e5e520a55a43d2dc911716f258"
+    },
+    "H03": {
+      "quantities": {
+        "tree": 0,
+        "bend": 3,
+        "loose": 0,
+        "bag": 1
+      },
+      "e0Hash": "753dac9adcacfe4f546c46cb7c5347369e6a56b12a902ba375079665cb591d75",
+      "e2Hash": "753dac9adcacfe4f546c46cb7c5347369e6a56b12a902ba375079665cb591d75"
+    },
+    "H04": {
+      "quantities": {
+        "tree": 0,
+        "bend": 4,
+        "loose": 0,
+        "bag": 0
+      },
+      "e0Hash": "27058b1bde5af3b3658401c8bd1acd8804892b11de630b16b5a01c0e1f084e9f",
+      "e2Hash": "27058b1bde5af3b3658401c8bd1acd8804892b11de630b16b5a01c0e1f084e9f"
+    },
+    "H05": {
+      "quantities": {
+        "tree": 0,
+        "bend": 0,
+        "loose": 3,
+        "bag": 1
+      },
+      "e0Hash": "0fd828006dd2f9e4f45fb3eaa6a3a567fa975b42a43b74f87ba8d35a75bab89d",
+      "e2Hash": "0fd828006dd2f9e4f45fb3eaa6a3a567fa975b42a43b74f87ba8d35a75bab89d"
+    },
+    "H06": {
+      "quantities": {
+        "tree": 0,
+        "bend": 0,
+        "loose": 4,
+        "bag": 0
+      },
+      "e0Hash": "a6c46316f3591b0381060f1ceea59deb0d6b4d5268031f7efa316319866e0d02",
+      "e2Hash": "a6c46316f3591b0381060f1ceea59deb0d6b4d5268031f7efa316319866e0d02"
+    }
+  },
+  "springAfterLift": {
+    "canopy": 0,
+    "bend": 3,
+    "loose": 0,
+    "petals": 1,
+    "formed": true,
+    "visible": true,
+    "qPresent": true,
+    "tPresent": false,
+    "qSaw": "gathered",
+    "tSaw": null,
+    "heard": false,
+    "mail": "none",
+    "origin": [
+      "bend",
+      794,
+      "bag"
+    ],
+    "identityStable": true
+  },
+  "springAtBridge": {
+    "canopy": 0,
+    "bend": 0,
+    "loose": 3,
+    "petals": 1,
+    "formed": true,
+    "visible": false,
+    "qPresent": true,
+    "tPresent": true,
+    "qSaw": "gathered",
+    "tSaw": "dispersed",
+    "heard": true,
+    "mail": "sent",
+    "origin": [
+      "bend",
+      794,
+      "bag"
+    ],
+    "identityStable": true
+  },
+  "e0Version": "E0.1",
+  "matched": {
+    "winter": {
+      "configurations": 72,
+      "boundariesPerConfig": 6,
+      "e0": "5b860b0f22d0e971d4b83127fb50d4f2d610a168e82e6c0bfe1d628f547a3955",
+      "e2": "5b860b0f22d0e971d4b83127fb50d4f2d610a168e82e6c0bfe1d628f547a3955"
+    },
+    "spring": {
+      "configurations": 288,
+      "boundariesPerConfig": 9,
+      "e0": "939e3c8e77a173dbacf2c752c649ffa01473598b6cf1ca6d0d8bda5a7d9038f3",
+      "e2": "939e3c8e77a173dbacf2c752c649ffa01473598b6cf1ca6d0d8bda5a7d9038f3"
+    }
+  },
+  "negativeControls": [
+    {
+      "injected": "break-stock",
+      "caught": {
+        "where": "stock after @790:p:flow:wind",
+        "observed": {
+          "water": 0,
+          "solute": 0,
+          "units": 5
+        },
+        "reference": {
+          "water": 0,
+          "solute": 0,
+          "units": 4
+        }
+      }
+    },
+    {
+      "injected": "promote-hearsay",
+      "caught": {
+        "where": "time of observation",
+        "observed": 796,
+        "reference": 805
+      }
+    },
+    {
+      "injected": "alter-source",
+      "caught": {
+        "where": "identity origin",
+        "observed": {
+          "from": "loose",
+          "at": 794,
+          "via": "step-1"
+        },
+        "reference": {
+          "from": "bend",
+          "at": 794,
+          "via": "step-1"
+        }
+      }
+    },
+    {
+      "injected": "rubber-stamp-placement",
+      "caught": {
+        "where": "actual support second",
+        "observed": [],
+        "reference": [
+          [
+            "second",
+            "board"
+          ]
+        ]
+      }
+    },
+    {
+      "injected": "misattribute-link",
+      "caught": {
+        "where": "S5 tied",
+        "observed": [
+          [
+            [
+              "scarf-1",
+              "ground"
+            ]
+          ],
+          1
+        ],
+        "reference": [
+          [
+            [
+              "scarf-1",
+              "branch"
+            ]
+          ],
+          1
+        ]
+      }
+    }
+  ],
+  "raw": {
+    "inputs.json": "70e0b5acb76afb13c04c2a85c76fa05ba1f19a959e0b2034672ec094be506356",
+    "paper-results.json": "338158668bf73523719892d9c9b7e057cdd432ee0892225c828a7a53d0d5e3a7",
+    "paper.json": "d69813178aa12cf73dc5d305cb01e4142753e9095f2d933939177beb77b62ed9",
+    "per-config.json": "795dd70bc8142e2d68c7c54d7d185ad285b06087f7b30ab6a0ae478c20a36a3b",
+    "public.json": "713b141971db55a9e58c502bf1b47dd02686fb4efd54767428b6b7576e36cd61"
+  }
+}

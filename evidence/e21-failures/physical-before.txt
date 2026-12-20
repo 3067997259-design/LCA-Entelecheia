@@ -1,0 +1,5 @@
+["S1 inside load",{"status":"ok","code":"taken"},{"status":"ok","code":"stable"},{"status":"ok","code":"stable"},[{"kind":"on","from":"board","to":"stand","since":0,"via":"mount"},{"kind":"on","from":"first","to":"board","since":0,"via":"load"}],[{"kind":"inside","from":"second","to":"first","since":0,"via":"origin"}],4]
+["S1 cycle",{"status":"ok","code":"stable"},[{"kind":"on","from":"first","to":"board","since":0,"via":"mount"}],[{"kind":"inside","from":"board","to":"first","since":0,"via":"origin"}]]
+["S1 remote",{"status":"ok","code":"taken"},{"status":"ok","code":"stable"},{"status":"ok","code":"unstable"},[]]
+["S2 remote",{"status":"ok","code":"separated"},[]]
+["S4 full",{"status":"ok","code":"dispersed","amount":0},{"units":4,"threshold":2},{"units":0,"threshold":2}]

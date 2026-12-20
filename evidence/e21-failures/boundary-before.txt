@@ -1,0 +1,106 @@
+✖ A08 · simultaneous contact in one decision cannot be decided by arrival order (8.4402ms)
+✖ A08 · no ghost, repeated, stale or unlicensed contact can cost the other person the resource (3.0855ms)
+✖ A12 · idempotent submission must bind the entire decision window (4.2781ms)
+✖ A14 · an unfinished time slice can checkpoint but never act like settled ground (2.1863ms)
+✖ A12/14 · adjacent flows read the same prestate, including a dry middle and a full outlet (2.5139ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 50.2008
+
+✖ failing tests:
+
+test at prototype\e2\reference\boundary.test.cjs:7:1
+✖ A08 · simultaneous contact in one decision cannot be decided by arrival order (8.4402ms)
+  TypeError: w.compete is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\boundary.test.cjs:13:24)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17)
+
+test at prototype\e2\reference\boundary.test.cjs:32:1
+✖ A08 · no ghost, repeated, stale or unlicensed contact can cost the other person the resource (3.0855ms)
+  TypeError: w.compete is not a function
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\boundary.test.cjs:35:18)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3)
+
+test at prototype\e2\reference\boundary.test.cjs:44:1
+✖ A12 · idempotent submission must bind the entire decision window (4.2781ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+  + actual - expected
+
+  + 'taken'
+  - 'id-conflict'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\boundary.test.cjs:49:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'taken',
+    expected: 'id-conflict',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\boundary.test.cjs:54:1
+✖ A14 · an unfinished time slice can checkpoint but never act like settled ground (2.1863ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  1 !== 0
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\boundary.test.cjs:60:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 1,
+    expected: 0,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\boundary.test.cjs:72:1
+✖ A12/14 · adjacent flows read the same prestate, including a dry middle and a full outlet (2.5139ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      1,
+  +   0,
+      1,
+  -   0
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\boundary.test.cjs:80:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }

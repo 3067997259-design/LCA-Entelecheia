@@ -1,0 +1,106 @@
+✔ S1 · top surface permit cannot increase the load on an unlicensed lower support (14.588ms)
+✔ S1 · a preloaded handoff cannot outlive a missing original holder (1.1299ms)
+✖ S1 · two missing positions are not evidence for a preloaded handoff (3.3996ms)
+✖ S1 · a closed inner or outer container hides both a support and its dependents (10.0326ms)
+✖ S1 · a place attempt does not disclose a concealed destination (4.9553ms)
+✖ S1 · observers need access to the contents even when both containers are open (3.9645ms)
+✔ S2 · an empty cooled vessel becomes active when it receives warm liquid (7.8764ms)
+✔ S3 · competing inlet or outlet claims suspend together while an unrelated process continues (17.7366ms)
+✔ S4 · a hull may disturb the river but may not populate a private container (2.2429ms)
+✔ S4 · access to the location does not reveal the individually tracked contents of a private bag (6.0185ms)
+✔ S5 · the recipient of a broken tie must be rechecked, even when it was not resting on the support (1.7176ms)
+✔ S4 · a duplicate unknown confirmation is still pending; reloading never revives an unavailable report (6.7626ms)
+ℹ tests 12
+ℹ suites 0
+ℹ pass 8
+ℹ fail 4
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 110.408
+
+✖ failing tests:
+
+test at prototype\e2\reference\audit.test.cjs:34:1
+✖ S1 · two missing positions are not evidence for a preloaded handoff (3.3996ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:40:17)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:56:1
+✖ S1 · a closed inner or outer container hides both a support and its dependents (10.0326ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"checked"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:9:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:64:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:75:1
+✖ S1 · a place attempt does not disclose a concealed destination (4.9553ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    {
+  +   code: 'unavailable',
+  -   code: 'permission',
+      status: 'blocked'
+    }
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:80:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Object],
+    expected: [Object],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:85:1
+✖ S1 · observers need access to the contents even when both containers are open (3.9645ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  true !== false
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:93:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: true,
+    expected: false,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

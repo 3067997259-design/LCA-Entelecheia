@@ -1,0 +1,86 @@
+{
+  "paper.txt": {
+    "original": "runs/baseline/paper.log",
+    "digest": "c2c28e69db1023bcd6a5a916badc6db133d415f7f18f8174c5934848d68a18ca"
+  },
+  "README.md": {
+    "original": "runs/e21-audit/README.md",
+    "digest": "80d2aaaff5537e65e0141b0687eee4069b61cb628af20995b6b0d4f02de1f112"
+  },
+  "actual-after.txt": {
+    "original": "runs/e21-audit/actual-after.txt",
+    "digest": "6a0535d417f189584d512084719f9cded18e5bf6d8fb944acf06a483505898f5"
+  },
+  "actual-before.txt": {
+    "original": "runs/e21-audit/actual-before.txt",
+    "digest": "76621a06d09c475a75e812d381da16a810dbbccad1f7ca8aa38987ab22753ff7"
+  },
+  "after-initial-fixes.txt": {
+    "original": "runs/e21-audit/after-initial-fixes.txt",
+    "digest": "805d746ade291ee9ebf87951f87a29b1fc810444cc09ce7da69aded758d8c740"
+  },
+  "boundary-after.txt": {
+    "original": "runs/e21-audit/boundary-after.txt",
+    "digest": "02b8bbb0b37cd34dc0b2acb9a56875ef4f8409f2431ec2db9f3db9d706b96500"
+  },
+  "boundary-before.txt": {
+    "original": "runs/e21-audit/boundary-before.txt",
+    "digest": "d71b0204014104f28a8689c5d17a4e970625b628e2e8f1d1a73180340bf6e4cc"
+  },
+  "expanded-test.txt": {
+    "original": "runs/e21-audit/expanded-test.txt",
+    "digest": "1096c322c6d49e5fb1cab6cba5605ff471ae668a596216131bee5bd6af881353"
+  },
+  "nested-before.txt": {
+    "original": "runs/e21-audit/nested-before.txt",
+    "digest": "aa6425a4fbb4e3981ece34909602bc3f213e0662a83ec992595c875817d0ffbd"
+  },
+  "nested-verified.txt": {
+    "original": "runs/e21-audit/nested-verified.txt",
+    "digest": "b5b8714f0a058cbcfb22a50198ad8be3da3b6edf510f33931ec65f06d4e94927"
+  },
+  "nested.cjs": {
+    "original": "runs/e21-audit/nested.cjs",
+    "digest": "b698a6756ef790f943f460ecd87715c04df70efc6d1794b7c7cdc30b9d2fd04c"
+  },
+  "paper-verified.txt": {
+    "original": "runs/e21-audit/paper-verified.txt",
+    "digest": "c8a9f5a30da837ba5114fea1f0fadd90f0e91e772aaa9f43563e3888555fecb7"
+  },
+  "physical-before.txt": {
+    "original": "runs/e21-audit/physical-before.txt",
+    "digest": "67836994687063917c80aff47e04cfa3f68a1bffa40b56289a41ef342dd0e18b"
+  },
+  "physical-test.txt": {
+    "original": "runs/e21-audit/physical-test.txt",
+    "digest": "4db2ae197b9036c32521a26a6509688e4c840cb4fdfbcf7a5eab4bf280a75334"
+  },
+  "physical-verified.txt": {
+    "original": "runs/e21-audit/physical-verified.txt",
+    "digest": "3aa1f199016e60a0300588d591cec3d8b7a91fb21ea698e032218bb6e6d00e75"
+  },
+  "physical.cjs": {
+    "original": "runs/e21-audit/physical.cjs",
+    "digest": "4f90e97babfa9ca63497ffb4c6ae7817dcc982204c505082e540d84d64ff7b77"
+  },
+  "pre-test.txt": {
+    "original": "runs/e21-audit/pre-test.txt",
+    "digest": "07585813ec6312ebae9adb99dfde6b20957510a8d4d9cef54d2bf4a942abd878"
+  },
+  "probe-verified.txt": {
+    "original": "runs/e21-audit/probe-verified.txt",
+    "digest": "805d746ade291ee9ebf87951f87a29b1fc810444cc09ce7da69aded758d8c740"
+  },
+  "probe.cjs": {
+    "original": "runs/e21-audit/probe.cjs",
+    "digest": "3e85407ccef17824b0d50bfc22a6f8e95db5168bb74c32d300c12a42f1aee8dc"
+  },
+  "recheck-1.txt": {
+    "original": "runs/e21-audit/recheck-1.txt",
+    "digest": "d55d7c528f2489024858d76e30a6e593e7309739c16275fb8a2ae607ce661a1a"
+  },
+  "verified.txt": {
+    "original": "runs/e21-audit/verified.txt",
+    "digest": "eb54104cb7141dc07a8901a36e003989913220c656a8ee1cc78be0bff4c80087"
+  }
+}

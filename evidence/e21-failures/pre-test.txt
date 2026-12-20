@@ -1,0 +1,187 @@
+✖ S1 · top surface permit cannot increase the load on an unlicensed lower support (18.3421ms)
+✖ S1 · a preloaded handoff cannot outlive a missing original holder (5.5224ms)
+✖ S2 · an empty cooled vessel becomes active when it receives warm liquid (9.8274ms)
+✖ S3 · reassigning a local id cannot pick the winner of a shortage (2.4568ms)
+✖ S4 · a hull may disturb the river but may not populate a private container (2.6672ms)
+✖ S4 · access to the location does not reveal the individually tracked contents of a private bag (5.3467ms)
+✖ S5 · the recipient of a broken tie must be rechecked, even when it was not resting on the support (2.2932ms)
+✖ S4 · a duplicate unknown confirmation is still pending; reloading never revives an unavailable report (7.0166ms)
+ℹ tests 8
+ℹ suites 0
+ℹ pass 0
+ℹ fail 8
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 111.7199
+
+✖ failing tests:
+
+test at prototype\e2\reference\audit.test.cjs:13:1
+✖ S1 · top surface permit cannot increase the load on an unlicensed lower support (18.3421ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"stable"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:10:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:23:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:29:1
+✖ S1 · a preloaded handoff cannot outlive a missing original holder (5.5224ms)
+  AssertionError [ERR_ASSERTION]: Missing expected exception.
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:32:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: undefined,
+    expected: undefined,
+    operator: 'throws',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:35:1
+✖ S2 · an empty cooled vessel becomes active when it receives warm liquid (9.8274ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      2,
+      1,
+  +   1
+  -   0
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:49:14)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:55:1
+✖ S3 · reassigning a local id cannot pick the winner of a shortage (2.4568ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      0,
+  +   1,
+      0,
+  -   1
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:72:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [Array],
+    expected: [Array],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:75:1
+✖ S4 · a hull may disturb the river but may not populate a private container (2.6672ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"dispersed","amount":1}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:10:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:79:3)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:86:1
+✖ S4 · access to the location does not reveal the individually tracked contents of a private bag (5.3467ms)
+  AssertionError [ERR_ASSERTION]: {"status":"ok","code":"checked"}
+      at blocked (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:10:25)
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:96:5)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:103:1
+✖ S5 · the recipient of a broken tie must be rechecked, even when it was not resting on the support (2.2932ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  0 !== 1
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:111:12)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 0,
+    expected: 1,
+    operator: 'strictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\reference\audit.test.cjs:117:1
+✖ S4 · a duplicate unknown confirmation is still pending; reloading never revives an unavailable report (7.0166ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly equal:
+
+  'ok' !== 'pending'
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\reference\audit.test.cjs:127:10)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: 'ok',
+    expected: 'pending',
+    operator: 'strictEqual',
+    diff: 'simple'
+  }

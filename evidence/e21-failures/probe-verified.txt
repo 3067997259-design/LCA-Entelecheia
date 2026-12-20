@@ -1,0 +1,8 @@
+s1-indirect-permit [{"status":"ok","code":"taken"},{"status":"ok","code":"stable"},{"status":"blocked","code":"permission"},[]]
+s2-cooling-recipient [{"status":"ok","code":"divided"},{"opened":true,"water":2,"solute":1,"warmth":0},{"water":2,"solute":1,"warmth":0},[]]
+s3-key-order [[0,0],[0,0]]
+s4-hull-to-bag [{"status":"blocked","code":"path"},{"units":0},[]]
+s4-hidden-object [{"status":"ok","code":"collected"},{"status":"blocked","code":"unavailable"},{"observations":[]}]
+s5-fixed-lost [{"water":0,"phase":"ended","area":5,"limit":4},[{"kind":"on","from":"scarf-1","to":"ground","since":1,"via":"@1:p:flow:thaw"}],[]]
+s1-phantom-offer {"load":"offer"}
+s4-status-replay [{"status":"ok","code":"sent"},{"status":"pending","code":"unconfirmed"},{"status":"pending","code":"unconfirmed"},{"status":"ok","code":"delivered"},{"status":"ok","code":"read"},{"status":"ok","code":"withdrawn"},{"status":"rejected","code":"source"},{"status":"rejected","code":"source"},{"observations":[]}]

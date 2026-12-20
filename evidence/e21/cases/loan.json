@@ -1,0 +1,1189 @@
+{
+  "lend": {
+    "x": {
+      "grant": {
+        "scope": {
+          "book": "shop",
+          "branch": "trial",
+          "epoch": 1,
+          "rules": "ordinary-1",
+          "policy": "daily-2"
+        },
+        "actor": "q",
+        "channel": "local",
+        "audience": [
+          "k"
+        ],
+        "purpose": "act",
+        "materials": [
+          "u1"
+        ],
+        "display": false
+      },
+      "request": {
+        "version": "1.0.0",
+        "op": "attempt",
+        "scope": {
+          "book": "shop",
+          "branch": "trial",
+          "epoch": 1,
+          "rules": "ordinary-1",
+          "policy": "daily-2"
+        },
+        "actor": "q",
+        "at": 0,
+        "channel": "local",
+        "audience": [
+          "k"
+        ],
+        "purpose": "act",
+        "body": {
+          "window": "w1",
+          "action": "borrow",
+          "object": "u1",
+          "owner": "k"
+        },
+        "id": "loan-1",
+        "until": 1,
+        "expected": {
+          "object": 1
+        }
+      }
+    },
+    "first": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "ok",
+      "code": "licensed",
+      "data": {
+        "object": "u1",
+        "licensedTo": "q",
+        "revision": 2
+      }
+    },
+    "prior": {
+      "format": "loan/1",
+      "epoch": 1,
+      "reply": "lend",
+      "revision": 1,
+      "history": [
+        {
+          "grant": {
+            "scope": {
+              "book": "shop",
+              "branch": "trial",
+              "epoch": 1,
+              "rules": "ordinary-1",
+              "policy": "daily-2"
+            },
+            "actor": "q",
+            "channel": "local",
+            "audience": [
+              "k"
+            ],
+            "purpose": "act",
+            "materials": [
+              "u1"
+            ],
+            "display": false
+          },
+          "request": {
+            "version": "1.0.0",
+            "op": "attempt",
+            "scope": {
+              "book": "shop",
+              "branch": "trial",
+              "epoch": 1,
+              "rules": "ordinary-1",
+              "policy": "daily-2"
+            },
+            "actor": "q",
+            "at": 0,
+            "channel": "local",
+            "audience": [
+              "k"
+            ],
+            "purpose": "act",
+            "body": {
+              "window": "w1",
+              "action": "borrow",
+              "object": "u1",
+              "owner": "k"
+            },
+            "id": "loan-1",
+            "until": 1,
+            "expected": {
+              "object": 1
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 2,
+          "at": 0,
+          "id": "request",
+          "actor": "artist",
+          "action": {
+            "op": "borrow",
+            "item": "stand"
+          },
+          "rule": "offline/1",
+          "reads": [
+            [
+              "e:artist",
+              1
+            ],
+            [
+              "g:held:artist:*",
+              0
+            ],
+            [
+              "g:on:artist:*",
+              0
+            ],
+            [
+              "g:inside:artist:*",
+              0
+            ],
+            [
+              "g:fixed:artist:*",
+              0
+            ],
+            [
+              "g:at:artist:*",
+              1
+            ],
+            [
+              "r:at:artist:studio",
+              1
+            ],
+            [
+              "e:stand",
+              1
+            ],
+            [
+              "g:on:stand:*",
+              0
+            ],
+            [
+              "g:inside:stand:*",
+              0
+            ],
+            [
+              "g:fixed:stand:*",
+              0
+            ],
+            [
+              "g:held:stand:*",
+              0
+            ],
+            [
+              "g:at:stand:*",
+              1
+            ],
+            [
+              "r:at:stand:studio",
+              1
+            ],
+            [
+              "g:owner:stand:*",
+              1
+            ],
+            [
+              "r:owner:stand:owner",
+              1
+            ],
+            [
+              "r:permit:stand:artist",
+              0
+            ],
+            [
+              "r:requested:stand:artist",
+              0
+            ]
+          ],
+          "changes": [
+            [
+              "r:requested:stand:artist",
+              null,
+              {
+                "kind": "requested",
+                "from": "stand",
+                "to": "artist",
+                "since": 0,
+                "via": "request"
+              }
+            ]
+          ],
+          "result": {
+            "status": "ok",
+            "code": "requested"
+          },
+          "audit": {
+            "binding": {
+              "from": 0,
+              "until": 0,
+              "pre": [
+                [
+                  "e:artist",
+                  1
+                ],
+                [
+                  "g:held:artist:*",
+                  0
+                ],
+                [
+                  "g:on:artist:*",
+                  0
+                ],
+                [
+                  "g:inside:artist:*",
+                  0
+                ],
+                [
+                  "g:fixed:artist:*",
+                  0
+                ],
+                [
+                  "g:at:artist:*",
+                  1
+                ],
+                [
+                  "r:at:artist:studio",
+                  1
+                ],
+                [
+                  "e:stand",
+                  1
+                ],
+                [
+                  "g:on:stand:*",
+                  0
+                ],
+                [
+                  "g:inside:stand:*",
+                  0
+                ],
+                [
+                  "g:fixed:stand:*",
+                  0
+                ],
+                [
+                  "g:held:stand:*",
+                  0
+                ],
+                [
+                  "g:at:stand:*",
+                  1
+                ],
+                [
+                  "r:at:stand:studio",
+                  1
+                ],
+                [
+                  "g:owner:stand:*",
+                  1
+                ],
+                [
+                  "r:owner:stand:owner",
+                  1
+                ],
+                [
+                  "r:permit:stand:artist",
+                  0
+                ],
+                [
+                  "r:requested:stand:artist",
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": 0,
+          "id": "response",
+          "actor": "owner",
+          "action": {
+            "op": "answer",
+            "item": "stand",
+            "to": "artist",
+            "allow": true
+          },
+          "rule": "offline/1",
+          "reads": [
+            [
+              "e:owner",
+              1
+            ],
+            [
+              "g:held:owner:*",
+              0
+            ],
+            [
+              "g:on:owner:*",
+              0
+            ],
+            [
+              "g:inside:owner:*",
+              0
+            ],
+            [
+              "g:fixed:owner:*",
+              0
+            ],
+            [
+              "g:at:owner:*",
+              1
+            ],
+            [
+              "r:at:owner:studio",
+              1
+            ],
+            [
+              "e:stand",
+              1
+            ],
+            [
+              "g:on:stand:*",
+              0
+            ],
+            [
+              "g:inside:stand:*",
+              0
+            ],
+            [
+              "g:fixed:stand:*",
+              0
+            ],
+            [
+              "g:held:stand:*",
+              0
+            ],
+            [
+              "e:artist",
+              1
+            ],
+            [
+              "g:on:artist:*",
+              0
+            ],
+            [
+              "g:inside:artist:*",
+              0
+            ],
+            [
+              "g:fixed:artist:*",
+              0
+            ],
+            [
+              "g:held:artist:*",
+              0
+            ],
+            [
+              "g:at:stand:*",
+              1
+            ],
+            [
+              "r:at:stand:studio",
+              1
+            ],
+            [
+              "g:owner:stand:*",
+              1
+            ],
+            [
+              "r:owner:stand:owner",
+              1
+            ],
+            [
+              "r:requested:stand:artist",
+              2
+            ],
+            [
+              "g:at:artist:*",
+              1
+            ],
+            [
+              "r:at:artist:studio",
+              1
+            ],
+            [
+              "r:permit:stand:artist",
+              0
+            ],
+            [
+              "o:artist:response:heard:lent:stand",
+              0
+            ]
+          ],
+          "changes": [
+            [
+              "r:requested:stand:artist",
+              {
+                "kind": "requested",
+                "from": "stand",
+                "to": "artist",
+                "since": 0,
+                "via": "request"
+              },
+              null
+            ],
+            [
+              "r:permit:stand:artist",
+              null,
+              {
+                "kind": "permit",
+                "from": "stand",
+                "to": "artist",
+                "since": 0,
+                "via": "response"
+              }
+            ],
+            [
+              "o:artist:response:heard:lent:stand",
+              null,
+              {
+                "who": "artist",
+                "at": 0,
+                "mode": "heard",
+                "topic": "lent",
+                "subject": "stand",
+                "ref": "response"
+              }
+            ]
+          ],
+          "result": {
+            "status": "ok",
+            "code": "lent"
+          },
+          "audit": {
+            "binding": {
+              "from": 0,
+              "until": 0,
+              "pre": [
+                [
+                  "e:owner",
+                  1
+                ],
+                [
+                  "g:held:owner:*",
+                  0
+                ],
+                [
+                  "g:on:owner:*",
+                  0
+                ],
+                [
+                  "g:inside:owner:*",
+                  0
+                ],
+                [
+                  "g:fixed:owner:*",
+                  0
+                ],
+                [
+                  "g:at:owner:*",
+                  1
+                ],
+                [
+                  "r:at:owner:studio",
+                  1
+                ],
+                [
+                  "e:stand",
+                  1
+                ],
+                [
+                  "g:on:stand:*",
+                  0
+                ],
+                [
+                  "g:inside:stand:*",
+                  0
+                ],
+                [
+                  "g:fixed:stand:*",
+                  0
+                ],
+                [
+                  "g:held:stand:*",
+                  0
+                ],
+                [
+                  "e:artist",
+                  1
+                ],
+                [
+                  "g:on:artist:*",
+                  0
+                ],
+                [
+                  "g:inside:artist:*",
+                  0
+                ],
+                [
+                  "g:fixed:artist:*",
+                  0
+                ],
+                [
+                  "g:held:artist:*",
+                  0
+                ],
+                [
+                  "g:at:stand:*",
+                  1
+                ],
+                [
+                  "r:at:stand:studio",
+                  1
+                ],
+                [
+                  "g:owner:stand:*",
+                  1
+                ],
+                [
+                  "r:owner:stand:owner",
+                  1
+                ],
+                [
+                  "r:requested:stand:artist",
+                  2
+                ],
+                [
+                  "g:at:artist:*",
+                  1
+                ],
+                [
+                  "r:at:artist:studio",
+                  1
+                ],
+                [
+                  "r:permit:stand:artist",
+                  0
+                ],
+                [
+                  "o:artist:response:heard:lent:stand",
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "checksum": "225385e3fab83fe93e6ab7c6a952253ee1b034d6f1d51b99e38c0351345c67f6"
+    },
+    "state": {
+      "permission": true,
+      "occupied": false,
+      "holder": null,
+      "owner": "k",
+      "decisions": 2,
+      "windowUsed": true
+    },
+    "rejected": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "scope",
+      "data": null
+    },
+    "after": {
+      "permission": true,
+      "occupied": false,
+      "holder": null,
+      "owner": "k",
+      "decisions": 2,
+      "windowUsed": true
+    }
+  },
+  "refuse": {
+    "x": {
+      "grant": {
+        "scope": {
+          "book": "shop",
+          "branch": "trial",
+          "epoch": 1,
+          "rules": "ordinary-1",
+          "policy": "daily-2"
+        },
+        "actor": "q",
+        "channel": "local",
+        "audience": [
+          "k"
+        ],
+        "purpose": "act",
+        "materials": [
+          "u1"
+        ],
+        "display": false
+      },
+      "request": {
+        "version": "1.0.0",
+        "op": "attempt",
+        "scope": {
+          "book": "shop",
+          "branch": "trial",
+          "epoch": 1,
+          "rules": "ordinary-1",
+          "policy": "daily-2"
+        },
+        "actor": "q",
+        "at": 0,
+        "channel": "local",
+        "audience": [
+          "k"
+        ],
+        "purpose": "act",
+        "body": {
+          "window": "w1",
+          "action": "borrow",
+          "object": "u1",
+          "owner": "k"
+        },
+        "id": "loan-1",
+        "until": 1,
+        "expected": {
+          "object": 1
+        }
+      }
+    },
+    "first": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "blocked",
+      "code": "refused",
+      "data": {
+        "object": "u1",
+        "licensedTo": null,
+        "revision": 1
+      }
+    },
+    "prior": {
+      "format": "loan/1",
+      "epoch": 1,
+      "reply": "refuse",
+      "revision": 1,
+      "history": [
+        {
+          "grant": {
+            "scope": {
+              "book": "shop",
+              "branch": "trial",
+              "epoch": 1,
+              "rules": "ordinary-1",
+              "policy": "daily-2"
+            },
+            "actor": "q",
+            "channel": "local",
+            "audience": [
+              "k"
+            ],
+            "purpose": "act",
+            "materials": [
+              "u1"
+            ],
+            "display": false
+          },
+          "request": {
+            "version": "1.0.0",
+            "op": "attempt",
+            "scope": {
+              "book": "shop",
+              "branch": "trial",
+              "epoch": 1,
+              "rules": "ordinary-1",
+              "policy": "daily-2"
+            },
+            "actor": "q",
+            "at": 0,
+            "channel": "local",
+            "audience": [
+              "k"
+            ],
+            "purpose": "act",
+            "body": {
+              "window": "w1",
+              "action": "borrow",
+              "object": "u1",
+              "owner": "k"
+            },
+            "id": "loan-1",
+            "until": 1,
+            "expected": {
+              "object": 1
+            }
+          }
+        }
+      ],
+      "events": [
+        {
+          "seq": 2,
+          "at": 0,
+          "id": "request",
+          "actor": "artist",
+          "action": {
+            "op": "borrow",
+            "item": "stand"
+          },
+          "rule": "offline/1",
+          "reads": [
+            [
+              "e:artist",
+              1
+            ],
+            [
+              "g:held:artist:*",
+              0
+            ],
+            [
+              "g:on:artist:*",
+              0
+            ],
+            [
+              "g:inside:artist:*",
+              0
+            ],
+            [
+              "g:fixed:artist:*",
+              0
+            ],
+            [
+              "g:at:artist:*",
+              1
+            ],
+            [
+              "r:at:artist:studio",
+              1
+            ],
+            [
+              "e:stand",
+              1
+            ],
+            [
+              "g:on:stand:*",
+              0
+            ],
+            [
+              "g:inside:stand:*",
+              0
+            ],
+            [
+              "g:fixed:stand:*",
+              0
+            ],
+            [
+              "g:held:stand:*",
+              0
+            ],
+            [
+              "g:at:stand:*",
+              1
+            ],
+            [
+              "r:at:stand:studio",
+              1
+            ],
+            [
+              "g:owner:stand:*",
+              1
+            ],
+            [
+              "r:owner:stand:owner",
+              1
+            ],
+            [
+              "r:permit:stand:artist",
+              0
+            ],
+            [
+              "r:requested:stand:artist",
+              0
+            ]
+          ],
+          "changes": [
+            [
+              "r:requested:stand:artist",
+              null,
+              {
+                "kind": "requested",
+                "from": "stand",
+                "to": "artist",
+                "since": 0,
+                "via": "request"
+              }
+            ]
+          ],
+          "result": {
+            "status": "ok",
+            "code": "requested"
+          },
+          "audit": {
+            "binding": {
+              "from": 0,
+              "until": 0,
+              "pre": [
+                [
+                  "e:artist",
+                  1
+                ],
+                [
+                  "g:held:artist:*",
+                  0
+                ],
+                [
+                  "g:on:artist:*",
+                  0
+                ],
+                [
+                  "g:inside:artist:*",
+                  0
+                ],
+                [
+                  "g:fixed:artist:*",
+                  0
+                ],
+                [
+                  "g:at:artist:*",
+                  1
+                ],
+                [
+                  "r:at:artist:studio",
+                  1
+                ],
+                [
+                  "e:stand",
+                  1
+                ],
+                [
+                  "g:on:stand:*",
+                  0
+                ],
+                [
+                  "g:inside:stand:*",
+                  0
+                ],
+                [
+                  "g:fixed:stand:*",
+                  0
+                ],
+                [
+                  "g:held:stand:*",
+                  0
+                ],
+                [
+                  "g:at:stand:*",
+                  1
+                ],
+                [
+                  "r:at:stand:studio",
+                  1
+                ],
+                [
+                  "g:owner:stand:*",
+                  1
+                ],
+                [
+                  "r:owner:stand:owner",
+                  1
+                ],
+                [
+                  "r:permit:stand:artist",
+                  0
+                ],
+                [
+                  "r:requested:stand:artist",
+                  0
+                ]
+              ]
+            }
+          }
+        },
+        {
+          "seq": 3,
+          "at": 0,
+          "id": "response",
+          "actor": "owner",
+          "action": {
+            "op": "answer",
+            "item": "stand",
+            "to": "artist",
+            "allow": false
+          },
+          "rule": "offline/1",
+          "reads": [
+            [
+              "e:owner",
+              1
+            ],
+            [
+              "g:held:owner:*",
+              0
+            ],
+            [
+              "g:on:owner:*",
+              0
+            ],
+            [
+              "g:inside:owner:*",
+              0
+            ],
+            [
+              "g:fixed:owner:*",
+              0
+            ],
+            [
+              "g:at:owner:*",
+              1
+            ],
+            [
+              "r:at:owner:studio",
+              1
+            ],
+            [
+              "e:stand",
+              1
+            ],
+            [
+              "g:on:stand:*",
+              0
+            ],
+            [
+              "g:inside:stand:*",
+              0
+            ],
+            [
+              "g:fixed:stand:*",
+              0
+            ],
+            [
+              "g:held:stand:*",
+              0
+            ],
+            [
+              "e:artist",
+              1
+            ],
+            [
+              "g:on:artist:*",
+              0
+            ],
+            [
+              "g:inside:artist:*",
+              0
+            ],
+            [
+              "g:fixed:artist:*",
+              0
+            ],
+            [
+              "g:held:artist:*",
+              0
+            ],
+            [
+              "g:at:stand:*",
+              1
+            ],
+            [
+              "r:at:stand:studio",
+              1
+            ],
+            [
+              "g:owner:stand:*",
+              1
+            ],
+            [
+              "r:owner:stand:owner",
+              1
+            ],
+            [
+              "r:requested:stand:artist",
+              2
+            ],
+            [
+              "g:at:artist:*",
+              1
+            ],
+            [
+              "r:at:artist:studio",
+              1
+            ],
+            [
+              "o:artist:response:heard:refused:stand",
+              0
+            ]
+          ],
+          "changes": [
+            [
+              "r:requested:stand:artist",
+              {
+                "kind": "requested",
+                "from": "stand",
+                "to": "artist",
+                "since": 0,
+                "via": "request"
+              },
+              null
+            ],
+            [
+              "o:artist:response:heard:refused:stand",
+              null,
+              {
+                "who": "artist",
+                "at": 0,
+                "mode": "heard",
+                "topic": "refused",
+                "subject": "stand",
+                "ref": "response"
+              }
+            ]
+          ],
+          "result": {
+            "status": "ok",
+            "code": "refused"
+          },
+          "audit": {
+            "binding": {
+              "from": 0,
+              "until": 0,
+              "pre": [
+                [
+                  "e:owner",
+                  1
+                ],
+                [
+                  "g:held:owner:*",
+                  0
+                ],
+                [
+                  "g:on:owner:*",
+                  0
+                ],
+                [
+                  "g:inside:owner:*",
+                  0
+                ],
+                [
+                  "g:fixed:owner:*",
+                  0
+                ],
+                [
+                  "g:at:owner:*",
+                  1
+                ],
+                [
+                  "r:at:owner:studio",
+                  1
+                ],
+                [
+                  "e:stand",
+                  1
+                ],
+                [
+                  "g:on:stand:*",
+                  0
+                ],
+                [
+                  "g:inside:stand:*",
+                  0
+                ],
+                [
+                  "g:fixed:stand:*",
+                  0
+                ],
+                [
+                  "g:held:stand:*",
+                  0
+                ],
+                [
+                  "e:artist",
+                  1
+                ],
+                [
+                  "g:on:artist:*",
+                  0
+                ],
+                [
+                  "g:inside:artist:*",
+                  0
+                ],
+                [
+                  "g:fixed:artist:*",
+                  0
+                ],
+                [
+                  "g:held:artist:*",
+                  0
+                ],
+                [
+                  "g:at:stand:*",
+                  1
+                ],
+                [
+                  "r:at:stand:studio",
+                  1
+                ],
+                [
+                  "g:owner:stand:*",
+                  1
+                ],
+                [
+                  "r:owner:stand:owner",
+                  1
+                ],
+                [
+                  "r:requested:stand:artist",
+                  2
+                ],
+                [
+                  "g:at:artist:*",
+                  1
+                ],
+                [
+                  "r:at:artist:studio",
+                  1
+                ],
+                [
+                  "o:artist:response:heard:refused:stand",
+                  0
+                ]
+              ]
+            }
+          }
+        }
+      ],
+      "checksum": "01e6764c33553099874f265c201b8e5606ecf68d897915ca38fdb754d06342f0"
+    },
+    "state": {
+      "permission": false,
+      "occupied": false,
+      "holder": null,
+      "owner": "k",
+      "decisions": 2,
+      "windowUsed": true
+    },
+    "rejected": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "scope",
+      "data": null
+    },
+    "after": {
+      "permission": false,
+      "occupied": false,
+      "holder": null,
+      "owner": "k",
+      "decisions": 2,
+      "windowUsed": true
+    }
+  },
+  "overload": {
+    "result": "overload",
+    "first": 1,
+    "second": 1,
+    "occupied": 1
+  }
+}

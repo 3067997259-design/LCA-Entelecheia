@@ -1,0 +1,1968 @@
+{
+  "base": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "9319e077d8f3d9481da09d854ffee27cefa0c6da32266e3aff5008a520e62708"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "6bee612d17a63c50a22b7ed0a682af101616abfb82de9c6d5560b16e0a5c6da4"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "5b418cf6c3a9560254a4b3ec0b551e6dba71250d20404403432418eef0fcca0a"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "b6d1eb1613106b238e386aaad8efec50fe83ff919ad518c1d8f41252b867d3d0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "92bc040c161c32fa8a37c9bee1518167947368a7d044a18c90d0a0394bc3f524"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "bb1d202e9cce37a9b3c7885d1f8e730b9f4a9629d6e511baa85e1af61d063667"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "daefb6ef47665b47cbe9b8ad466bd2e5a1e5b610430263ead998c19b8c5b49b9"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "cdc8688b0b5bffb814a8ad64c2bc547a769a35ac4ad16275a49068801d8d0047"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "e71f6a705cff56367131def8be9b381f7c80439934b711352249b398e91a15eb"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "45515da377195b8b0bcdb5eb33043ea5a9c8629287c8d5ca36387b78c8738855"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "7d2bee361a135bea2c60097b6e588444f7b08672e0dee6e4f4e5141ee7e84aa0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d1fa5d2367a3bba12d8b242ab9e95191c2ee3453e85a15e2f906588c6709812f"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "4ecb327366324319f4b803f2a69a5c392ff42f0dcc8bc6fd0b515213d57d872e"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "ddb9086a8d15e3ec023263b5a2a35bbc68e763c475b8679895be06a98de564f2"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "363a3825bb6ed9dda4d5a8256a5caab01481706af7957e0e4eb64e53308263da"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "06e9a93ba8a2cbde7017a60c38e9eb0b6c31e9c7e15c0f20cde9deb09e22a888"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "b0f26c2e85bd14395b7a6d4092adefc7aaaba98950feffb2d8f623e719a7e807"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8560b880e160f71285cd80935d6fccaf7d586ddf2b35556f921736e5b3bdd5e0"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "a8e5c15d81bd897cfa216e09edfee117db24a026278940e431c42efd5d2386fe"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8f4976a605c41718f58b9a879308bc6a07526be7dd43cf7b27e6e354b441bfc4"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "9bc492c593f48493f7723717587ac869f42b1dfdd5c8b8c2b25744d4e45d9353"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "60ba2661b3630fe71aa63d0506ba49fff3c8e77e27bc09b8f865eb229b4aa9e7"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "e3284f5ad3a370b1a662ab26e163d197efc9f96a64a903e122256cea391e33d3"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "1278cf1134275c2de48c2f48c108e4cf94d67842505ae30767951455bc2d82c2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a2f3572514f116bdd8b42237b76a75ed892770f628911a18d41fd94cf39d99d3"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "afad1011c709a9d7b04174670511b178e772af0aa661c88d796f424495816495"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "0bebef1aeb1a79f7d172607117960dc92372b27d1fe7ce358d57caa9aebf8fba"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "48fd3e18078a3eee3666e8613bbc317b919b53299c8e0c84a64850457b540054"
+      }
+    ]
+  },
+  "rename": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "55cb0af7ff98fcf9e371d62289662c8eef225a66e16bad911f3f6cbea8f5836d"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "4cad85f13f61e6c95480e6e7ef8ce5ac6a7130b3952eb5d57f856da385e373b4"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "2a1b3e035eab3d069c721e174930b4bfa6defe0f5336822c1cac04a0be0751d2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "b6d1eb1613106b238e386aaad8efec50fe83ff919ad518c1d8f41252b867d3d0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "92bc040c161c32fa8a37c9bee1518167947368a7d044a18c90d0a0394bc3f524"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "bb1d202e9cce37a9b3c7885d1f8e730b9f4a9629d6e511baa85e1af61d063667"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "bd13330e9f82ac83ec5580e9a6a02a0217c706491144dc4bca30250fdcc15f24"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "87255c2088fa76d6729269f2a4a767f632fe9eda8a833ec5511cfe22b7ee2b63"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "7046b42c50c77f8ba79919a9586ef0c2f3ffde246be7539d3f0c899ce71cadd2"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "523a53cb9224ec224c2b6eeaca1ea42560ec9f56a59db3e90d3aff91dd535fda"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "9b39294ceaf4479dadd76e66612ca5a168c280b052a4064dd1ad8fd18dfff54f"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "2f7febc35c212051e9067ca8b2ffa9d9f18ec800a9e2aaaeb5106350e31ab455"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "37a9cb48111995bb78d397aa7b27ded4e0a6fbdb3cb94e38b9ae4ec139c27ed8"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "75a3994fdad77e372534b29123843f976e0ec0c89f35b60ef5131c9d94e17c5c"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "f2da1051c03bc3b23c426f594a99717b6f14217edb16a00d2cd9e79e9b651aac"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "db46e4b37bc553c5ab92dbea3bf1945a5c6e7de63d70342bb2a77db010fd58af"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "ae31ce85fb00fd2a728fff229a9feeb1b18a33cf419a249ad2474c8ad24813bb"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "765180a2d58d0bee4a41f734f7113a4b736ece892f42af0a667d8cca9e0ae882"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "de6257171d3997e69cd15bf178e0033f9aaed8731b89e13b0f15abd9014bfcaf"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "de6257171d3997e69cd15bf178e0033f9aaed8731b89e13b0f15abd9014bfcaf"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "ae31ce85fb00fd2a728fff229a9feeb1b18a33cf419a249ad2474c8ad24813bb"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "59ef2300be429bf37a54d487f3f28167ba183aafc6b8c238b74872d2c6414f22"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "ad1b4fe22a155fdb1c0b6d7e1985befac58786fc8bbb68c54efe5b527f00a9eb"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "aabd90e615ee97eebac525a9c7f24feef1d002cd7a3f818d2b4d9d3b43ca987c"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "aeeca10a54e2a77661eec4c11bae0cabec2de6758cef19b08d61207ebb62baf9"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "535c6ec76fc5181db9d515c58667435d41ce917508625ac0aa774ebd9f069253"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "2e874218cf608ac11d5da9c1e0f66bcafae74148f15d987ea3c982ea508ab187"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "3116f860229a3e022b6aa708b48be5b523c7b9aa1d7bf90262ee509a68695623"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d9c66a0b9fbc7c78b5afd0c889ce526b368444912104db5ae9a67cb7f98c7432"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "dff68420bb8ea2b52193d06062de84aedd0dae7c429a4eefc84adcf7c37ed556"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "264dba6e43fc63df10613ac0107e62739569421c55b8a485df54ad619e99a473"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a387ad7c14b46a84125e18f858fc47ef7ee341ddd854b8a6ca5fe2bbc03d9be9"
+      }
+    ]
+  },
+  "renumber": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "1c12f01290c2d429d0e2dbfd46dabc58b968b2c2145ebee2f5e67d2213ac1aaa"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "dc9f210925a1166ba2ad1faee0c320b09a91b68acc5fa9698f3e75555320e872"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "419fbb2a133aabfa624aaca8fa047154f00d55e87bf3a84fac4bc9c97bf2e763"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "1b39c00ef83f98adbf7283368635e00f5859d8eb34764a84d72ee993ee87c844"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "31388ed0291f2b5b79213617d943a7abdc3a10b1db522876349a35161b8dc093"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "98a91001c3595f388ceafaf70883a6fd3ff37d5062c2baa16ee5ef7ed55a5bf9"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "5a4be7971b1a8e9c2d14f9a20fd2a6b95410b0f66683e8b324829053599620ec"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "8397ea4830b6324e42ae55917d2e342e233841f24bd6fac85fdf30a9c63a6dd3"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "0846583f744245baf3895e690812d92d751f1b4d8407fd2c831ea4a947f515d9"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "e3bda71ec2db5cd0d0a3370726c4b20f2e507c71c1bae76806868155b38ac75d"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "dc7f32f8168227622b0f81a4fbc87240132197c70d9765d7fd287d8675a6fb21"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "ef5a80c3053a7d53011e4d8ac1793c4758d153dd92d642276ee025fa5e78f847"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "4a02ce60a7b329b24c9f679d716d0f6a97df2dbf01ee73b889d2f65069bca44b"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "1fd77517dd6a3e8b410c0f9c3981a296a8be8996c2f2afb9b2dac7d32f67fab4"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "8d0f2caa0a095b9a4c96225db5904bd153bee8dd88a3a9c6f1111b66bafa8b53"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "bcaeb5a4b22c987e8a61f903730051898d296a859610e2bcd8a10f1dcf4a66c1"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "296ed97234b7ce0bf7cbdfbc7579f4d8535998e1ade3c7807ecaf5a45a1c7ab2"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "18a8c82ed8db07c1400f2646312f62410c366b0535cb09b9fe4f72b2eb13c909"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "8f54e37243b39badb77140a3255933c484861ce59d0ec11934b5385204e4bf81"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "8f54e37243b39badb77140a3255933c484861ce59d0ec11934b5385204e4bf81"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "296ed97234b7ce0bf7cbdfbc7579f4d8535998e1ade3c7807ecaf5a45a1c7ab2"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "d5c7ada1e7d9ff393aa9e9f8106d861a094706ec545e131f709a959c1ef955b5"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "16ad46602759483c88922f344963cf24d4f1fa2bd31ea0e7c131dffcc56452dd"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "57044075c1dee854c86ee6063dbb9cd12cc26fad1e7882210f04962aefff9702"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "f5f97f909bef0ea1335305950687fc7bf17ffb0faface87ff8b7477d8e3a794a"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "c19b6afc1c4603b86db1acd5f9956c8489329449197ddb01f77df1c1830af719"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "838528b8c1bf0df44317e520808eb54b6d97c2c85c0c94a5b1a4273f581c562b"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "183e8d2f928b29b8ee88302096f39d7b002f3ea993237a9ec6df0c24746d49a9"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "09ec14baf2c4a7469c0d868646dc5149140a6859598423635e5543f9c30631b2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "45eb312587f540d61a6dbd0e4a6e817a2f982cbc96cb0bae5d043c121fbdfbf9"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "45eb312587f540d61a6dbd0e4a6e817a2f982cbc96cb0bae5d043c121fbdfbf9"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d25eb69f418208b7cfbd9a9a6a031c0ffa286508bd68ae99eb870283fd7140de"
+      }
+    ]
+  },
+  "permute": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "9319e077d8f3d9481da09d854ffee27cefa0c6da32266e3aff5008a520e62708"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "6bee612d17a63c50a22b7ed0a682af101616abfb82de9c6d5560b16e0a5c6da4"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "5b418cf6c3a9560254a4b3ec0b551e6dba71250d20404403432418eef0fcca0a"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "b6d1eb1613106b238e386aaad8efec50fe83ff919ad518c1d8f41252b867d3d0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "92bc040c161c32fa8a37c9bee1518167947368a7d044a18c90d0a0394bc3f524"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "bb1d202e9cce37a9b3c7885d1f8e730b9f4a9629d6e511baa85e1af61d063667"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "daefb6ef47665b47cbe9b8ad466bd2e5a1e5b610430263ead998c19b8c5b49b9"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "cdc8688b0b5bffb814a8ad64c2bc547a769a35ac4ad16275a49068801d8d0047"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "e71f6a705cff56367131def8be9b381f7c80439934b711352249b398e91a15eb"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "45515da377195b8b0bcdb5eb33043ea5a9c8629287c8d5ca36387b78c8738855"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "7d2bee361a135bea2c60097b6e588444f7b08672e0dee6e4f4e5141ee7e84aa0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d1fa5d2367a3bba12d8b242ab9e95191c2ee3453e85a15e2f906588c6709812f"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "4ecb327366324319f4b803f2a69a5c392ff42f0dcc8bc6fd0b515213d57d872e"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "ddb9086a8d15e3ec023263b5a2a35bbc68e763c475b8679895be06a98de564f2"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "363a3825bb6ed9dda4d5a8256a5caab01481706af7957e0e4eb64e53308263da"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "06e9a93ba8a2cbde7017a60c38e9eb0b6c31e9c7e15c0f20cde9deb09e22a888"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "b0f26c2e85bd14395b7a6d4092adefc7aaaba98950feffb2d8f623e719a7e807"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8560b880e160f71285cd80935d6fccaf7d586ddf2b35556f921736e5b3bdd5e0"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "a8e5c15d81bd897cfa216e09edfee117db24a026278940e431c42efd5d2386fe"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8f4976a605c41718f58b9a879308bc6a07526be7dd43cf7b27e6e354b441bfc4"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "9bc492c593f48493f7723717587ac869f42b1dfdd5c8b8c2b25744d4e45d9353"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "60ba2661b3630fe71aa63d0506ba49fff3c8e77e27bc09b8f865eb229b4aa9e7"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "e3284f5ad3a370b1a662ab26e163d197efc9f96a64a903e122256cea391e33d3"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "1278cf1134275c2de48c2f48c108e4cf94d67842505ae30767951455bc2d82c2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a2f3572514f116bdd8b42237b76a75ed892770f628911a18d41fd94cf39d99d3"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "afad1011c709a9d7b04174670511b178e772af0aa661c88d796f424495816495"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "0bebef1aeb1a79f7d172607117960dc92372b27d1fe7ce358d57caa9aebf8fba"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "48fd3e18078a3eee3666e8613bbc317b919b53299c8e0c84a64850457b540054"
+      }
+    ]
+  },
+  "restart": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "9319e077d8f3d9481da09d854ffee27cefa0c6da32266e3aff5008a520e62708"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "6bee612d17a63c50a22b7ed0a682af101616abfb82de9c6d5560b16e0a5c6da4"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "5b418cf6c3a9560254a4b3ec0b551e6dba71250d20404403432418eef0fcca0a"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "b6d1eb1613106b238e386aaad8efec50fe83ff919ad518c1d8f41252b867d3d0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "92bc040c161c32fa8a37c9bee1518167947368a7d044a18c90d0a0394bc3f524"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "bb1d202e9cce37a9b3c7885d1f8e730b9f4a9629d6e511baa85e1af61d063667"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "daefb6ef47665b47cbe9b8ad466bd2e5a1e5b610430263ead998c19b8c5b49b9"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "cdc8688b0b5bffb814a8ad64c2bc547a769a35ac4ad16275a49068801d8d0047"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "e71f6a705cff56367131def8be9b381f7c80439934b711352249b398e91a15eb"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "45515da377195b8b0bcdb5eb33043ea5a9c8629287c8d5ca36387b78c8738855"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "7d2bee361a135bea2c60097b6e588444f7b08672e0dee6e4f4e5141ee7e84aa0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d1fa5d2367a3bba12d8b242ab9e95191c2ee3453e85a15e2f906588c6709812f"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "4ecb327366324319f4b803f2a69a5c392ff42f0dcc8bc6fd0b515213d57d872e"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "ddb9086a8d15e3ec023263b5a2a35bbc68e763c475b8679895be06a98de564f2"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "363a3825bb6ed9dda4d5a8256a5caab01481706af7957e0e4eb64e53308263da"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "06e9a93ba8a2cbde7017a60c38e9eb0b6c31e9c7e15c0f20cde9deb09e22a888"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "b0f26c2e85bd14395b7a6d4092adefc7aaaba98950feffb2d8f623e719a7e807"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8560b880e160f71285cd80935d6fccaf7d586ddf2b35556f921736e5b3bdd5e0"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "a8e5c15d81bd897cfa216e09edfee117db24a026278940e431c42efd5d2386fe"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8f4976a605c41718f58b9a879308bc6a07526be7dd43cf7b27e6e354b441bfc4"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "9bc492c593f48493f7723717587ac869f42b1dfdd5c8b8c2b25744d4e45d9353"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "60ba2661b3630fe71aa63d0506ba49fff3c8e77e27bc09b8f865eb229b4aa9e7"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "e3284f5ad3a370b1a662ab26e163d197efc9f96a64a903e122256cea391e33d3"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "1278cf1134275c2de48c2f48c108e4cf94d67842505ae30767951455bc2d82c2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a2f3572514f116bdd8b42237b76a75ed892770f628911a18d41fd94cf39d99d3"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "afad1011c709a9d7b04174670511b178e772af0aa661c88d796f424495816495"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "0bebef1aeb1a79f7d172607117960dc92372b27d1fe7ce358d57caa9aebf8fba"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "48fd3e18078a3eee3666e8613bbc317b919b53299c8e0c84a64850457b540054"
+      }
+    ]
+  },
+  "split": {
+    "trials": 32,
+    "events": 146,
+    "fields": "a9908ed6e1a74005583afa8c7048b69d7788c3a53161ceae5fef14a097a3508d",
+    "raw": [
+      {
+        "events": 9,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "9319e077d8f3d9481da09d854ffee27cefa0c6da32266e3aff5008a520e62708"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "6bee612d17a63c50a22b7ed0a682af101616abfb82de9c6d5560b16e0a5c6da4"
+      },
+      {
+        "events": 6,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "5b418cf6c3a9560254a4b3ec0b551e6dba71250d20404403432418eef0fcca0a"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "b6d1eb1613106b238e386aaad8efec50fe83ff919ad518c1d8f41252b867d3d0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "92bc040c161c32fa8a37c9bee1518167947368a7d044a18c90d0a0394bc3f524"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 0,
+        "digest": "bb1d202e9cce37a9b3c7885d1f8e730b9f4a9629d6e511baa85e1af61d063667"
+      },
+      {
+        "events": 10,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "daefb6ef47665b47cbe9b8ad466bd2e5a1e5b610430263ead998c19b8c5b49b9"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          8,
+          0,
+          0
+        ],
+        "until": 3,
+        "digest": "cdc8688b0b5bffb814a8ad64c2bc547a769a35ac4ad16275a49068801d8d0047"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "e71f6a705cff56367131def8be9b381f7c80439934b711352249b398e91a15eb"
+      },
+      {
+        "events": 4,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "45515da377195b8b0bcdb5eb33043ea5a9c8629287c8d5ca36387b78c8738855"
+      },
+      {
+        "events": 5,
+        "stocks": [
+          4,
+          3,
+          0
+        ],
+        "until": 2,
+        "digest": "7d2bee361a135bea2c60097b6e588444f7b08672e0dee6e4f4e5141ee7e84aa0"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "d1fa5d2367a3bba12d8b242ab9e95191c2ee3453e85a15e2f906588c6709812f"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "4ecb327366324319f4b803f2a69a5c392ff42f0dcc8bc6fd0b515213d57d872e"
+      },
+      {
+        "events": 3,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 2,
+        "digest": "ddb9086a8d15e3ec023263b5a2a35bbc68e763c475b8679895be06a98de564f2"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "363a3825bb6ed9dda4d5a8256a5caab01481706af7957e0e4eb64e53308263da"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          4,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "06e9a93ba8a2cbde7017a60c38e9eb0b6c31e9c7e15c0f20cde9deb09e22a888"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "b0f26c2e85bd14395b7a6d4092adefc7aaaba98950feffb2d8f623e719a7e807"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a42a21304d282a4b4c44fbd72040e8076a9c7ead597a6cfac88a3f9ba26f14b1"
+      },
+      {
+        "events": 2,
+        "stocks": [
+          3,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "52de293002494a95910675fe4256e355520cd07ebb9d6afe8d6f1fb966a4cdae"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8560b880e160f71285cd80935d6fccaf7d586ddf2b35556f921736e5b3bdd5e0"
+      },
+      {
+        "events": 7,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "a8e5c15d81bd897cfa216e09edfee117db24a026278940e431c42efd5d2386fe"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "8f4976a605c41718f58b9a879308bc6a07526be7dd43cf7b27e6e354b441bfc4"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 790,
+        "digest": "9bc492c593f48493f7723717587ac869f42b1dfdd5c8b8c2b25744d4e45d9353"
+      },
+      {
+        "events": 9,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "60ba2661b3630fe71aa63d0506ba49fff3c8e77e27bc09b8f865eb229b4aa9e7"
+      },
+      {
+        "events": 12,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "e3284f5ad3a370b1a662ab26e163d197efc9f96a64a903e122256cea391e33d3"
+      },
+      {
+        "events": 11,
+        "stocks": [
+          0,
+          0,
+          4
+        ],
+        "until": 805,
+        "digest": "1278cf1134275c2de48c2f48c108e4cf94d67842505ae30767951455bc2d82c2"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "a2f3572514f116bdd8b42237b76a75ed892770f628911a18d41fd94cf39d99d3"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "afad1011c709a9d7b04174670511b178e772af0aa661c88d796f424495816495"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "0bebef1aeb1a79f7d172607117960dc92372b27d1fe7ce358d57caa9aebf8fba"
+      },
+      {
+        "events": 1,
+        "stocks": [
+          1,
+          0,
+          0
+        ],
+        "until": 1,
+        "digest": "48fd3e18078a3eee3666e8613bbc317b919b53299c8e0c84a64850457b540054"
+      }
+    ]
+  },
+  "library": {
+    "comparisons": 133,
+    "mismatch": []
+  }
+}

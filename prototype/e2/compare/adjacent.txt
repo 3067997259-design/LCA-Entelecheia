@@ -1,0 +1,37 @@
+✔ paper comparison · base (174.2777ms)
+✔ paper comparison · rename (134.2598ms)
+✔ paper comparison · renumber (130.0664ms)
+✔ paper comparison · permute (123.0531ms)
+✔ paper comparison · restart (250.4047ms)
+✔ paper comparison · split (97.1887ms)
+✔ five information-loss witnesses, no hidden duplicate variable (30.6275ms)
+✔ causal deletion and restoration · the same actors cannot use nonexistent paths (8.0236ms)
+✔ raw first and last state, rejection, withdrawn evidence and loading from an older cut (6.2474ms)
+✔ unsettled prerequisite remains local, no null-to-zero conversion (8.8402ms)
+✔ A12 · empty fork and arbitrary historical queries do not reroll natural outcomes (1.8232ms)
+✔ S1 alternative combination, independent working gap and delayed recovery (2.5993ms)
+✔ H01 真实题面各字段及百日旧页 (1.4251ms)
+✔ H02 真实题面各字段及百日旧页 (0.3475ms)
+✔ H03 真实题面各字段及百日旧页 (0.3014ms)
+✔ H04 真实题面各字段及百日旧页 (0.1853ms)
+✔ H05 真实题面各字段及百日旧页 (0.2432ms)
+✔ H06 真实题面各字段及百日旧页 (0.2729ms)
+✔ 冬樱 · 形式、存在时间与过去分离 (0.4148ms)
+✔ 冬樱 · 只改落笔或只改寒潮，不补二十年及特殊品种 (0.683ms)
+✔ W1 · 改愿望不能提前改花、增加机会或改变别人的见闻 (0.9777ms)
+✔ 明确邀请可以改变空闲居民的动作，工作中按原计划 (0.8529ms)
+✔ 隔离证据 · 草稿、亲见、听说、用过的花瓣不混用 (0.5665ms)
+✔ 恶意或不合格的模型候选不能写入世界，也没有重抽 (0.6209ms)
+✔ 空闲、无人见证、放弃传话与没有花带均为有效结果 (0.4999ms)
+✔ 旧页只读、重复边界幂等、释放后可重建，禁止跳读未来 (0.641ms)
+✔ 损坏或跨版本的文件拒收，导出的副本不能回改状态 (2.0984ms)
+✔ 360 种输入 · 连续、整段、逐边界重载、百日后回读及逐步花量守恒 (462.4916ms)
+✔ 固定答句只引用允许的个人证据，拒绝将转述升级为亲见或泄露纸袋 (0.9954ms)
+ℹ tests 29
+ℹ suites 0
+ℹ pass 29
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1482.36

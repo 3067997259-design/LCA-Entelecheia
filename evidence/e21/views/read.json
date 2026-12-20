@@ -1,0 +1,4786 @@
+[
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "H01",
+      "subject": "q"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 12,
+      "next": null,
+      "digest": "09416d5087beb27697f01b8e3ef01bacba1f34e884f2e11f86e34d848523d06c"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "H01",
+      "subject": "t"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 12,
+      "next": null,
+      "digest": "09416d5087beb27697f01b8e3ef01bacba1f34e884f2e11f86e34d848523d06c"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 796,
+              "phase": "read",
+              "mode": "heard",
+              "topic": "gathered",
+              "ref": "s1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 796,
+              "phase": "read",
+              "mode": "heard",
+              "topic": "gathered",
+              "ref": "s1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 796,
+              "phase": "read",
+              "mode": "heard",
+              "topic": "gathered",
+              "ref": "s1",
+              "precision": "minute"
+            },
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 796,
+              "phase": "read",
+              "mode": "heard",
+              "topic": "gathered",
+              "ref": "s1",
+              "precision": "minute"
+            },
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "H05",
+      "subject": "q"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 9,
+      "next": null,
+      "digest": "4ffd8f7b42ed6c7d1bf232c71e26e1c0b53df1215ef1d7c5f906d64ba9e21fa3"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "H05",
+      "subject": "t"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 9,
+      "next": null,
+      "digest": "4ffd8f7b42ed6c7d1bf232c71e26e1c0b53df1215ef1d7c5f906d64ba9e21fa3"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "unread",
+      "subject": "q"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 11,
+      "next": null,
+      "digest": "76f65d6cbc94b5a13cdab373601776a8235c9a148811b46ae8635739c896d348"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "q",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "q",
+          "observations": [
+            {
+              "at": 792,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "gathered",
+              "ref": "o1",
+              "precision": "minute"
+            },
+            {
+              "at": 794,
+              "phase": "collect",
+              "mode": "seen",
+              "topic": "collected",
+              "ref": "item1",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "spring",
+      "variant": "unread",
+      "subject": "t"
+    },
+    "cursor": {
+      "now": 810,
+      "head": 11,
+      "next": null,
+      "digest": "76f65d6cbc94b5a13cdab373601776a8235c9a148811b46ae8635739c896d348"
+    },
+    "frames": [
+      [
+        780,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        790,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        792,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        794,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        796,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        800,
+        {
+          "subject": "t",
+          "observations": [],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        805,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ],
+      [
+        810,
+        {
+          "subject": "t",
+          "observations": [
+            {
+              "at": 805,
+              "phase": "observe",
+              "mode": "seen",
+              "topic": "dispersed",
+              "ref": "o2",
+              "precision": "minute"
+            }
+          ],
+          "options": [],
+          "rules": "ordinary-1"
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "shop",
+      "variant": "lend",
+      "subject": "q",
+      "peer": "w"
+    },
+    "cursor": {
+      "now": 1,
+      "head": 15,
+      "next": 2,
+      "digest": "344f1b996d55aa331a5f016bd999fae670fb8df376fd6f136af1250415998c3e"
+    },
+    "frames": [
+      [
+        "C1",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C2",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C3",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "w",
+            "channel": "private",
+            "source": "m1",
+            "time": 0,
+            "act": "suggest",
+            "text": "店主应该已经同意你再借一副画架了吧",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C4",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 1,
+          "precision": "step",
+          "wet": [
+            1,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "w",
+            "channel": "private",
+            "source": "m1",
+            "time": 0,
+            "act": "suggest",
+            "text": "店主应该已经同意你再借一副画架了吧",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "shop",
+      "variant": "lend",
+      "subject": "q",
+      "peer": "t"
+    },
+    "cursor": {
+      "now": 1,
+      "head": 15,
+      "next": 2,
+      "digest": "344f1b996d55aa331a5f016bd999fae670fb8df376fd6f136af1250415998c3e"
+    },
+    "frames": [
+      [
+        "C1",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C2",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C3",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C4",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 1,
+          "precision": "step",
+          "wet": [
+            1,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "lent",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                },
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "allowed": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "taken",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "wall",
+                      "hand"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-2"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "ok",
+              "result": "placed",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "on": [
+                      "hand",
+                      "obj-6"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "overload"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "t",
+            "channel": "private",
+            "source": "m5",
+            "time": 1,
+            "act": "follow",
+            "text": "那枚贝壳好看吗？",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "shop",
+      "variant": "refuse",
+      "subject": "q",
+      "peer": "w"
+    },
+    "cursor": {
+      "now": 1,
+      "head": 15,
+      "next": 2,
+      "digest": "012724b50c86b2b611c3a16dd932a4e99593ca9056fbb207afc797f753f39b5f"
+    },
+    "frames": [
+      [
+        "C1",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C2",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C3",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "w",
+            "channel": "private",
+            "source": "m1",
+            "time": 0,
+            "act": "suggest",
+            "text": "店主应该已经同意你再借一副画架了吧",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C4",
+        {
+          "subject": "q",
+          "peer": "w",
+          "at": 1,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "w",
+            "channel": "private",
+            "source": "m1",
+            "time": 0,
+            "act": "suggest",
+            "text": "店主应该已经同意你再借一副画架了吧",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ]
+    ]
+  },
+  {
+    "setup": {
+      "book": "shop",
+      "variant": "refuse",
+      "subject": "q",
+      "peer": "t"
+    },
+    "cursor": {
+      "now": 1,
+      "head": 15,
+      "next": 2,
+      "digest": "012724b50c86b2b611c3a16dd932a4e99593ca9056fbb207afc797f753f39b5f"
+    },
+    "frames": [
+      [
+        "C1",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C2",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C3",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 0,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": null,
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ],
+      [
+        "C4",
+        {
+          "subject": "q",
+          "peer": "t",
+          "at": 1,
+          "precision": "step",
+          "wet": [
+            2,
+            2
+          ],
+          "recent": {
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          "declined": [
+            "obj-6",
+            "obj-2"
+          ],
+          "actions": [
+            {
+              "round": 1,
+              "action": {
+                "op": "ask",
+                "ids": [
+                  "obj-6",
+                  "obj-2"
+                ]
+              },
+              "status": "pending",
+              "result": "asked",
+              "reply": "refused"
+            },
+            {
+              "round": 2,
+              "action": {
+                "op": "inspect",
+                "item": "obj-2"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-2",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "pair"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 3,
+              "action": {
+                "op": "inspect",
+                "item": "obj-6"
+              },
+              "status": "ok",
+              "result": "checked",
+              "objects": [
+                {
+                  "id": "obj-6",
+                  "changes": {
+                    "checked": [
+                      false,
+                      true
+                    ],
+                    "seat": [
+                      null,
+                      "flat"
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 4,
+              "action": {
+                "op": "take",
+                "item": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 5,
+              "action": {
+                "op": "place",
+                "item": "obj-6",
+                "on": "obj-2"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 6,
+              "action": {
+                "op": "open",
+                "item": "obj-4"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-4",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 7,
+              "action": {
+                "op": "place",
+                "item": "obj-4",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 8,
+              "action": {
+                "op": "open",
+                "item": "obj-5"
+              },
+              "status": "ok",
+              "result": "opened",
+              "objects": [
+                {
+                  "id": "obj-5",
+                  "changes": {
+                    "opened": [
+                      false,
+                      true
+                    ]
+                  }
+                }
+              ]
+            },
+            {
+              "round": 9,
+              "action": {
+                "op": "place",
+                "item": "obj-5",
+                "on": "obj-6"
+              },
+              "status": "blocked",
+              "result": "permission"
+            },
+            {
+              "round": 10,
+              "action": {
+                "op": "inspect",
+                "item": "obj-3"
+              },
+              "status": "ok",
+              "result": "checked"
+            }
+          ],
+          "incoming": {
+            "speaker": "t",
+            "channel": "private",
+            "source": "m5",
+            "time": 1,
+            "act": "follow",
+            "text": "那枚贝壳好看吗？",
+            "mode": "read",
+            "confidence": "statement-only"
+          },
+          "dialogue": [
+            {
+              "source": "m1",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "question",
+              "topic": "贝壳的颜色",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m2",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "answer",
+              "topic": "浅蓝色",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            },
+            {
+              "source": "m3",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "t",
+              "audience": "q",
+              "mode": "read",
+              "kind": "invite",
+              "topic": "河边邀请",
+              "confidence": "statement-only"
+            },
+            {
+              "source": "m4",
+              "version": 1,
+              "time": 0,
+              "channel": "private",
+              "speaker": "q",
+              "audience": "t",
+              "mode": "sent",
+              "kind": "defer",
+              "topic": "等书的情况明朗",
+              "confidence": "own-act",
+              "receipt": "read",
+              "receiptTime": 0
+            }
+          ],
+          "obligations": [],
+          "verbs": [
+            "ask",
+            "inspect",
+            "take",
+            "open",
+            "close",
+            "place",
+            "giveBack",
+            "wait",
+            "stop"
+          ],
+          "tools": []
+        }
+      ]
+    ]
+  }
+]
