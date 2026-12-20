@@ -11,8 +11,8 @@ const {part,attempt,north}=JSON.parse(fs.readFileSync(p.resolve(__dirname,'../..
 const source=raw('hydro'),activity=raw('activity')
 const grant='r2许可r1使用f2'
 const specs=[]
-function register(group,change,mode,text,count=1){
-  specs.push({group,change,mode,text,count})
+function register(group,change,mode,text,count=1,detached=[]){
+  specs.push({group,change,mode,text,count,detached})
 }
 for(const prefix of ['前提尚未确定','未知','未定','无依据','说法','我猜','猜测','据我了解','注释','在将来','推测','假想','尚待确认','未经确认']){
   register('prefix',prefix,'no-grant',activity+prefix+'，'+grant+'。'+north)
@@ -28,8 +28,10 @@ for(const opaque of ['在将来','未定','未经确认']){
   register('separate',opaque,'submit',part+opaque+'。'+attempt+north)
 }
 const standalone=part.replace('便携物，在yard','便携物')
-for(const term of ['画架包含于r1。','yard包含于r1。'])
-  register('boundary',term,'isolated',standalone+term+north)
+// Keep the same first two rows. In the second one, the portable was
+// explicitly unlinked from yard and does not participate in the bad edge.
+register('boundary','画架包含于r1。','isolated',standalone+'画架包含于r1。'+north)
+register('boundary','yard包含于r1。','isolated',standalone+'yard包含于r1。'+north,1,['画架'])
 for(const term of ['yard包含于r1。','r1包含于yard。','r1包含于s1。'])
   register('boundary',term,'isolated',source+term,3)
 for(const [before,after] of [['质量档6','质量档17'],['共1次','共0次'],['持续4格','持续8格'],['最多走0步','最多走65步'],['兴趣3点','兴趣101点']])
@@ -37,14 +39,17 @@ for(const [before,after] of [['质量档6','质量档17'],['共1次','共0次'],
 register('control','ordinary','full',source,3)
 register('control','held','submit',part+attempt+north)
 register('control','known','grant',activity+grant+'。'+north)
-function evaluate({group,change,mode,text,count}){
+register('boundary','yard包含于r1。','isolated',part+'yard包含于r1。'+north)
+function evaluate({group,change,mode,text,count,detached}){
   const sample={group,change,mode,count,source:digest(text)}
   try{
     const s=screen(text)
     const d=compile(s.text)
     validateTranscription(s.text,d)
     const aliases=new Map(d.aliases.entities)
-    const independent=['north','s8','r8'].map(k=>aliases.get(k))
+    const names=['north','s8','r8',...detached]
+    const independent=names.map(k=>aliases.get(k))
+    if(mode==='isolated')sample.retainedNames=names
     const warnings=new Set()
     if(d.variants.length!==count)warnings.add('variant-count')
     const slots=d.variants.map(v=>{
@@ -53,6 +58,10 @@ function evaluate({group,change,mode,text,count}){
       if(mode==='isolated'&&live.length!==independent.length)warnings.add('region-still-live')
       if(mode==='isolated'&&d.plan.some(r=>r.status==='eligible'&&!independent.includes(r.alias)))warnings.add('overstated-plan')
       if(mode==='isolated'&&v.deleted)warnings.add('unavailable-control-ran')
+      if(mode==='isolated'&&(!d.gaps.length||!independent.every(k=>d.plan.some(r=>r.alias===k&&r.status==='eligible'))))
+        warnings.add('unaccounted-component')
+      if(mode==='isolated'&&detached.some(k=>v.setup?.links.some(e=>[e.from,e.to].includes(aliases.get(k)))))
+        warnings.add('invented-contact')
       if(mode==='full'&&(live.length!==14||!v.deleted||v.deleted.entities.length!==13))warnings.add('control-changed')
       const grant=!!v.setup?.links.some(l=>l.kind==='permit')
       const submitted=(v.setup?.inputs.length??0)>0
