@@ -2,17 +2,17 @@
 const {patterns,name}=require('./terms.cjs')
 // Text offsets use the same UTF-16 coordinate space as String.slice. Keep
 // source bytes, line endings and directional quotes outside the tokenizer.
-function* sentences(text){
-  let row=1,begin=0,first=1,quoted=null,depth=0
-  const closes={'“':'”','「':'」','『':'』','‘':'’','"':'"'}
+const closes={'“':'”','「':'」','『':'』','‘':'’','"':'"'}
+function* segments(text,commas=false){
+  let row=1,begin=0,first=1
+  const quoted=[]
+  const separator=commas?/[，,]/u:/[。；！？;\r\n?!]/u
   for(let i=0;i<=text.length;i++){
     const c=text[i]
     if(c==='\n'||c==='\r'&&text[i+1]!=='\n')row++
-    if(quoted){
-      if(c===quoted&&--depth===0)quoted=null
-      else if(closes[c]===quoted)depth++
-    }else if(closes[c]){quoted=closes[c];depth=1}
-    if(i!==text.length&&(quoted||!/[。；！？;\r\n?!]/u.test(c)))continue
+    if(quoted.length&&c===quoted.at(-1))quoted.pop()
+    else if(Object.hasOwn(closes,c))quoted.push(closes[c])
+    if(i!==text.length&&(quoted.length||!separator.test(c)))continue
     const line=text.slice(begin,i).trim()
     if(line){
       const offset=text.indexOf(line,begin)
@@ -32,18 +32,26 @@ function restrictive(s,context=false){
   return (context||policyText(s))&&
     (limitation.test(s)||/没|未|不|无|零|仅|只|例外|限制|之外|以外|除却|取消|撤回/.test(s))
 }
-function scopeChange(s,head,policy){
-  if(!['allowed','wish','possible'].includes(head))return false
-  if(head!=='allowed'&&!contrast.test(s))return false
+function scopeChange(s,head,policy,closedSpeech=false){
+  // A restriction outside a quotation or after an explicitly conditional
+  // permission is unresolved. It cannot be extracted from inside speech.
   if(!restrictive(s,policy))return false
+  if(!['allowed','wish','possible','condition','reported'].includes(head))return false
+  if(head==='reported'&&!closedSpeech&&!contrast.test(s))return false
+  if(['wish','possible'].includes(head)&&!contrast.test(s))return false
+  if(head==='condition'&&!/^(?:则|那么|就|但)/.test(s))return false
   const [kind]=classify(s,false)
-  return !['reported','question','condition','excluded','wish','possible','out-of-time'].includes(kind)
+  if(kind==='condition')return head==='allowed'&&policy
+  return !['reported','question','excluded','wish','possible','out-of-time'].includes(kind)
 }
 function classify(s,question){
   const speaker=/^([^“”「」『』‘’"：:，,]{1,32}?)(?:说过|说道|表示|说(?!明)|声称|觉得|认为|告诉|写道|听说|转述|猜测)/u.exec(s)
   if(speaker||/听说|据说|转述|“|”|「|」|『|』|‘|’|"/u.test(s))return ['reported',speaker?.[1]??'unspecified']
   if(question||/是否|会不会|能否|愿不愿|是不是|吗$|怎么办|多少呢$/.test(s))return ['question']
   if(/^(?:评审|答案|参考答案|期望结果|检查名|备注|假定结果|题目|评分|标题|对话|错误消息|判据|预期|审计标记|提示)[：:为是 ]/.test(s))return ['excluded']
+  const contrastAt=s.search(/但是|不过|然而|但(?!愿)/u)
+  if(contrastAt>0&&policyText(s)&&restrictive(s.slice(contrastAt),true)&&
+    !/希望|如果|假如|想要|听说|据说|可能/.test(s.slice(contrastAt)))return ['restriction']
   if(/的话$|假如|假使|^假定|如果|只要|只有|若是|倘若|万一|^(?:若|除非|一旦)|^(?:当|等到).+时$/.test(s))return ['condition']
   if(/希望|期待|期盼|但愿|愿望|想让|祝愿|盼望|渴望|应该|想要|不想|打算让|请让|需要让|请.*在|应当|想在|想继续|想许可/.test(s))return ['wish']
   if(/可能|也许|或许|大概|据估计|估计|似乎|大约|不一定|疑似|据推测|不确定是否/.test(s))return ['possible']
@@ -63,17 +71,17 @@ function classify(s,question){
   if(/未明|未指定|没(?:有)?写明|尚未确定|未说明|没说明|不清楚|未知|不详|待定/.test(s))return ['unknown']
   return ['known']
 }
-function negative(s){return /不再|已不|不许|不得|不接受|不让|严禁|从未|不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|未许可|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
+function negative(s){return (policyText(s)&&/不|无|零|未授权|未允许|没有/.test(s))||/不再|已不|不许|不得|不接受|不让|严禁|从未|不能|不准|不在|不注意|不留意|不开放|不通风|不同意|未开|不太好|没有|不属于|未许可|不许可|禁止|不允许|没答应|不想|不是|不愿|无主|^无|^不|^非/.test(s)}
 // Split an attributive clause without losing its noun. Quoting the whole
 // construction for the item's identity preserves dependencies with modifiers.
 function business(s){
-  const m=patterns(s,'@(?:新开了|开了|新设了)(一家)(?:(经营状况|生意)(不太好|不好|很好|一般)的)?@')
-  if(m&&name(m[1])&&name(m[5])){
-    const [,place,,aspect,quality,shop]=m
+  const m=patterns(s,'@(新开了|开了|新设了)(一家)(?:(经营状况|生意)(不太好|不好|很好|一般)的)?@')
+  if(m&&name(m[1])&&name(m[6])){
+    const [,place,opening,,aspect,quality,shop]=m
     return [
       [s,[['entity/'+shop+'/role','business'],['entity/'+shop+'/identity',shop],['entity/'+shop+'/quantity',1]]],
       [place,[['link/at/'+shop+'/'+place,true],['entity/'+place+'/identity',place]]],
-      [s.includes('新开了')?'新开了':s.includes('新设了')?'新设了':'开了',[['entity/'+shop+'/openedRecently',s.includes('新')]]],
+      ...(opening.startsWith('新')?[[opening,[['entity/'+shop+'/openedRecently',true]]]]:[]),
       ...(aspect?[[aspect+quality,[['entity/'+shop+'/condition',quality]]]]:[])
     ]
   }
@@ -89,25 +97,26 @@ function business(s){
   return null
 }
 function* clauses(text){
-  for(const sentence of sentences(text)){
+  for(const sentence of segments(text)){
     const {start,line,text:s,question}=sentence
     if(s.length>4096){yield {line,start,quote:s,certainty:'unparsed',reset:true};continue}
-    const head=s.split(/[，,]/,1)[0]
-    const [whole,speaker='author']=classify(question||/[“”「」『』‘’"]/.test(s)?s:head,question)
+    const parts=[...segments(s,true)]
+    if(!parts.length){yield {line,start,quote:s,certainty:'unparsed',reset:true};continue}
+    const head=parts[0].text
+    const [whole,speaker='author']=classify(question?s:head,question)
     const grouped=!['known','unknown','assumption'].includes(whole)
     const policy=policyText(s)
-    if(grouped&&!s.split(/[，,]/).slice(1).some(t=>scopeChange(t.trim(),whole,policy))){
+    const afterSpeech=i=>i>0&&/[”」』’"]$/u.test(parts[i-1].text)
+    if(grouped&&!parts.some(({text},i)=>i>0&&scopeChange(text,whole,policy,afterSpeech(i)))){
       yield {line,start,quote:s,certainty:whole,speaker,reset:true}
       continue
     }
     let first=true,tail=grouped?[whole,speaker]:null
-    for(const m of s.matchAll(/[^，,]+/gu)){
-      const part=m[0].trim()
-      if(!part)continue
-      const offset=start+m.index+m[0].indexOf(part)
+    for(const [i,segment] of parts.entries()){
+      const part=segment.text,offset=start+segment.start
       // An explicit limit after a permission cannot disappear inside the
       // permission's scope. Do not resume positive assertions on this basis.
-      if(tail&&scopeChange(part,tail[0],policy))tail=['restriction','author']
+      if(i&&tail&&scopeChange(part,tail[0],policy,afterSpeech(i)))tail=['restriction','author']
       const [certainty,who='author']=tail??classify(part,false)
       if(!['known','unknown','assumption'].includes(certainty))tail=[certainty,who]
       const split=certainty==='known'&&business(part)
