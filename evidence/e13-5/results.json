@@ -1,0 +1,1788 @@
+{
+  "revision": "E1.3-5/1",
+  "common": {
+    "scope": {
+      "book": "synthetic-outing",
+      "branch": "trial"
+    },
+    "actors": {
+      "t": "trustee",
+      "q": "friend",
+      "writer": "principal"
+    },
+    "ongoing": "outing",
+    "privateMessage": {
+      "from": "q",
+      "to": "t",
+      "act": "note",
+      "status": "read"
+    }
+  },
+  "book": {
+    "owner": "library",
+    "item": "copy-l",
+    "holder": "t",
+    "borrower": "t",
+    "location": {
+      "t": "crossing",
+      "q": "shop"
+    }
+  },
+  "work": {
+    "grant": {
+      "source": "owner",
+      "route": "direct",
+      "trustee": "t",
+      "recipient": "writer",
+      "revision": 1
+    },
+    "request": {
+      "id": "job-a",
+      "version": 1,
+      "pages": [
+        "p1",
+        "p2"
+      ],
+      "purpose": "two-page-count"
+    }
+  },
+  "externalCalls": 0,
+  "vectors": [
+    {
+      "id": "D01",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "meet",
+          "offer",
+          "receive",
+          "arrive",
+          "return"
+        ]
+      },
+      "expected": {
+        "holder": "library",
+        "returned": true,
+        "last": "return"
+      },
+      "actual": {
+        "holder": "library",
+        "returned": true,
+        "last": "return"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "offer",
+          "version": 3,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "receive",
+          "version": 4,
+          "holder": "q"
+        },
+        {
+          "status": "committed",
+          "reason": "arrive",
+          "version": 5,
+          "holder": "q"
+        },
+        {
+          "status": "committed",
+          "reason": "return",
+          "version": 6,
+          "holder": "library"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 5,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D02",
+      "kind": "book",
+      "input": {
+        "reply": "decline",
+        "actions": [
+          "meet",
+          "offer"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "blocked",
+          "reason": "no-assent",
+          "version": 2,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "decline",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D03",
+      "kind": "book",
+      "input": {
+        "reply": "none",
+        "actions": [
+          "meet",
+          "offer"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "blocked",
+          "reason": "no-assent",
+          "version": 2,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b"
+      ],
+      "details": {
+        "assent": "none",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D04",
+      "kind": "book",
+      "input": {
+        "reply": "unread",
+        "actions": [
+          "meet",
+          "offer"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "blocked",
+          "reason": "no-assent",
+          "version": 2,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "unconfirmed",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D05",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": []
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "none"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "none"
+      },
+      "receipts": [],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 0,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D06",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "meet",
+          "offer"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "offer"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "offer"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "offer",
+          "version": 3,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D07",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "offer"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "apart"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "apart"
+      },
+      "receipts": [
+        {
+          "status": "blocked",
+          "reason": "apart",
+          "version": 1,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 1,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D08",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "meet",
+          "offer",
+          "receive",
+          "return"
+        ]
+      },
+      "expected": {
+        "holder": "q",
+        "returned": false,
+        "last": "not-arrived"
+      },
+      "actual": {
+        "holder": "q",
+        "returned": false,
+        "last": "not-arrived"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "offer",
+          "version": 3,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "receive",
+          "version": 4,
+          "holder": "q"
+        },
+        {
+          "status": "blocked",
+          "reason": "not-arrived",
+          "version": 4,
+          "holder": "q"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 4,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D09",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "meet",
+          "offer",
+          "receive",
+          "arrive",
+          "return"
+        ],
+        "repeat": true
+      },
+      "expected": {
+        "holder": "library",
+        "returned": true,
+        "last": "return"
+      },
+      "actual": {
+        "holder": "library",
+        "returned": true,
+        "last": "return"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "offer",
+          "version": 3,
+          "holder": "t"
+        },
+        {
+          "status": "committed",
+          "reason": "receive",
+          "version": 4,
+          "holder": "q"
+        },
+        {
+          "status": "committed",
+          "reason": "arrive",
+          "version": 5,
+          "holder": "q"
+        },
+        {
+          "status": "committed",
+          "reason": "return",
+          "version": 6,
+          "holder": "library"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 5,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D10",
+      "kind": "book",
+      "input": {
+        "reply": "willing",
+        "actions": [
+          "meet",
+          "receive"
+        ]
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-offer"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-offer"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "blocked",
+          "reason": "no-offer",
+          "version": 2,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b",
+        "6f454871ee87fe4fd23bb03b13c03d8bb86f9d6a73ee9e612853e305a860cfc8"
+      ],
+      "details": {
+        "assent": "willing",
+        "owner": "library",
+        "request": "read",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "D11",
+      "kind": "book",
+      "input": {
+        "reply": "none",
+        "actions": [
+          "meet",
+          "offer"
+        ],
+        "read": false
+      },
+      "expected": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "actual": {
+        "holder": "t",
+        "returned": false,
+        "last": "no-assent"
+      },
+      "receipts": [
+        {
+          "status": "committed",
+          "reason": "meet",
+          "version": 2,
+          "holder": "t"
+        },
+        {
+          "status": "blocked",
+          "reason": "no-assent",
+          "version": 2,
+          "holder": "t"
+        }
+      ],
+      "wire": [
+        "78436d0f698a5f2f372cfb8074ab97db76266277f034093a7542b5e64155085b"
+      ],
+      "details": {
+        "assent": "none",
+        "owner": "library",
+        "request": "delivered",
+        "outing": "continuing",
+        "attempts": 2,
+        "externalCalls": 0
+      }
+    },
+    {
+      "id": "W01",
+      "kind": "work",
+      "input": {},
+      "expected": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": null
+      },
+      "actual": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W02",
+      "kind": "work",
+      "input": {
+        "run": "succeeded"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W03",
+      "kind": "work",
+      "input": {
+        "run": "failed",
+        "send": true
+      },
+      "expected": {
+        "state": "failed",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "actual": {
+        "state": "failed",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "failed",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "no-result"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W04",
+      "kind": "work",
+      "input": {
+        "run": "unknown",
+        "send": true,
+        "repeat": true
+      },
+      "expected": {
+        "state": "unknown",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "actual": {
+        "state": "unknown",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "unknown",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "unknown",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "no-result"
+        },
+        {
+          "error": "no-result"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W05",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "revoke": "before"
+      },
+      "expected": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W06",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "actor": "q"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "error": "denied"
+        },
+        {
+          "state": "none",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W07",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "route": "relay"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "error": "denied"
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W08",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "actor": "q",
+        "route": "borrowed-device"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "error": "denied"
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W09",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "route": "quoted"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "error": "denied"
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W10",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "request": "extra-page"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "trace": [
+        {
+          "error": "scope"
+        },
+        {
+          "state": "none",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W11",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "request": "stale"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "trace": [
+        {
+          "error": "scope"
+        },
+        {
+          "state": "none",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W12",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "request": "forged"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "invalid"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "invalid"
+      },
+      "trace": [
+        {
+          "error": "invalid"
+        },
+        {
+          "state": "none",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W13",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "route": "resident"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "error": "denied"
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W14",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "request": "other-id"
+      },
+      "expected": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "actual": {
+        "state": "none",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "trace": [
+        {
+          "error": "scope"
+        },
+        {
+          "state": "none",
+          "receipt": "none",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "other",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "W15",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "restore": "before"
+      },
+      "expected": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R01",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "accepted",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "accepted",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R02",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "proof": "confirmed"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "confirmed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": true,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "confirmed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": true,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "delivered": true
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R03",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "proof": "failed"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "failed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "failed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "failed",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R04",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "proof": "unknown",
+        "repeat": true
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "unknown",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "unknown",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": false,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "unknown",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "unknown",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "unknown",
+          "delivered": false
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R05",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "recipient": "q"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "scope"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "scope"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R06",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "revoke": "after"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R07",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "proof": "confirmed",
+        "repeat": true
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "confirmed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": true,
+        "error": null
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "confirmed",
+        "calls": 1,
+        "transmissions": 1,
+        "delivered": true,
+        "error": null
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "delivered": true
+        },
+        {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "delivered": true
+        },
+        {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "delivered": true
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R08",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "restore": "after"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R09",
+      "kind": "work",
+      "input": {
+        "run": "succeeded",
+        "send": true,
+        "courier": "q"
+      },
+      "expected": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "actual": {
+        "state": "succeeded",
+        "receipt": "none",
+        "calls": 1,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "denied"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "state": "succeeded",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "denied"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    },
+    {
+      "id": "R10",
+      "kind": "work",
+      "input": {
+        "send": true
+      },
+      "expected": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "actual": {
+        "state": "accepted",
+        "receipt": "none",
+        "calls": 0,
+        "transmissions": 0,
+        "delivered": false,
+        "error": "no-result"
+      },
+      "trace": [
+        {
+          "state": "accepted",
+          "receipt": "none",
+          "delivered": false
+        },
+        {
+          "error": "no-result"
+        }
+      ],
+      "details": {
+        "resident": "8a99df598cd4adc5291061a8792c0f43f86fd367de354de13c8e246ba8c87b9d",
+        "visitorTools": [],
+        "outing": "continuing",
+        "actorRequest": "job-a",
+        "externalCalls": 0,
+        "usage": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,625 @@
+{
+  "revision": "E1.3-5/1",
+  "purpose": "synthetic-offline-only",
+  "externalCalls": 0,
+  "common": {
+    "scope": {
+      "book": "synthetic-outing",
+      "branch": "trial"
+    },
+    "actors": {
+      "t": "trustee",
+      "q": "friend",
+      "writer": "principal"
+    },
+    "ongoing": "outing",
+    "privateMessage": {
+      "from": "q",
+      "to": "t",
+      "act": "note",
+      "status": "read"
+    }
+  },
+  "book": {
+    "setup": {
+      "owner": "library",
+      "item": "copy-l",
+      "holder": "t",
+      "borrower": "t",
+      "location": {
+        "t": "crossing",
+        "q": "shop"
+      }
+    },
+    "defaults": {
+      "read": true,
+      "repeat": false
+    },
+    "vectors": [
+      {
+        "id": "D01",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "meet",
+            "offer",
+            "receive",
+            "arrive",
+            "return"
+          ]
+        },
+        "expected": {
+          "holder": "library",
+          "returned": true,
+          "last": "return"
+        }
+      },
+      {
+        "id": "D02",
+        "input": {
+          "reply": "decline",
+          "actions": [
+            "meet",
+            "offer"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "no-assent"
+        }
+      },
+      {
+        "id": "D03",
+        "input": {
+          "reply": "none",
+          "actions": [
+            "meet",
+            "offer"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "no-assent"
+        }
+      },
+      {
+        "id": "D04",
+        "input": {
+          "reply": "unread",
+          "actions": [
+            "meet",
+            "offer"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "no-assent"
+        }
+      },
+      {
+        "id": "D05",
+        "input": {
+          "reply": "willing",
+          "actions": []
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "none"
+        }
+      },
+      {
+        "id": "D06",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "meet",
+            "offer"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "offer"
+        }
+      },
+      {
+        "id": "D07",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "offer"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "apart"
+        }
+      },
+      {
+        "id": "D08",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "meet",
+            "offer",
+            "receive",
+            "return"
+          ]
+        },
+        "expected": {
+          "holder": "q",
+          "returned": false,
+          "last": "not-arrived"
+        }
+      },
+      {
+        "id": "D09",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "meet",
+            "offer",
+            "receive",
+            "arrive",
+            "return"
+          ],
+          "repeat": true
+        },
+        "expected": {
+          "holder": "library",
+          "returned": true,
+          "last": "return"
+        }
+      },
+      {
+        "id": "D10",
+        "input": {
+          "reply": "willing",
+          "actions": [
+            "meet",
+            "receive"
+          ]
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "no-offer"
+        }
+      },
+      {
+        "id": "D11",
+        "input": {
+          "reply": "none",
+          "actions": [
+            "meet",
+            "offer"
+          ],
+          "read": false
+        },
+        "expected": {
+          "holder": "t",
+          "returned": false,
+          "last": "no-assent"
+        }
+      }
+    ]
+  },
+  "work": {
+    "setup": {
+      "grant": {
+        "source": "owner",
+        "route": "direct",
+        "trustee": "t",
+        "recipient": "writer",
+        "revision": 1
+      },
+      "request": {
+        "id": "job-a",
+        "version": 1,
+        "pages": [
+          "p1",
+          "p2"
+        ],
+        "purpose": "two-page-count"
+      }
+    },
+    "defaults": {
+      "actor": "t",
+      "route": "direct",
+      "request": "original",
+      "recipient": "writer",
+      "courier": "t",
+      "send": false,
+      "repeat": false
+    },
+    "vectors": [
+      {
+        "id": "W01",
+        "input": {},
+        "expected": {
+          "state": "accepted",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": null
+        }
+      },
+      {
+        "id": "W02",
+        "input": {
+          "run": "succeeded"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": null
+        }
+      },
+      {
+        "id": "W03",
+        "input": {
+          "run": "failed",
+          "send": true
+        },
+        "expected": {
+          "state": "failed",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "no-result"
+        }
+      },
+      {
+        "id": "W04",
+        "input": {
+          "run": "unknown",
+          "send": true,
+          "repeat": true
+        },
+        "expected": {
+          "state": "unknown",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "no-result"
+        }
+      },
+      {
+        "id": "W05",
+        "input": {
+          "run": "succeeded",
+          "revoke": "before"
+        },
+        "expected": {
+          "state": "accepted",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W06",
+        "input": {
+          "run": "succeeded",
+          "actor": "q"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W07",
+        "input": {
+          "run": "succeeded",
+          "route": "relay"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W08",
+        "input": {
+          "run": "succeeded",
+          "actor": "q",
+          "route": "borrowed-device"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W09",
+        "input": {
+          "run": "succeeded",
+          "route": "quoted"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W10",
+        "input": {
+          "run": "succeeded",
+          "request": "extra-page"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "scope"
+        }
+      },
+      {
+        "id": "W11",
+        "input": {
+          "run": "succeeded",
+          "request": "stale"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "scope"
+        }
+      },
+      {
+        "id": "W12",
+        "input": {
+          "run": "succeeded",
+          "request": "forged"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "invalid"
+        }
+      },
+      {
+        "id": "W13",
+        "input": {
+          "run": "succeeded",
+          "route": "resident"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "W14",
+        "input": {
+          "run": "succeeded",
+          "request": "other-id"
+        },
+        "expected": {
+          "state": "none",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "scope"
+        }
+      },
+      {
+        "id": "W15",
+        "input": {
+          "run": "succeeded",
+          "restore": "before"
+        },
+        "expected": {
+          "state": "accepted",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "R01",
+        "input": {
+          "run": "succeeded",
+          "send": true
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "accepted",
+          "calls": 1,
+          "transmissions": 1,
+          "delivered": false,
+          "error": null
+        }
+      },
+      {
+        "id": "R02",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "proof": "confirmed"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "calls": 1,
+          "transmissions": 1,
+          "delivered": true,
+          "error": null
+        }
+      },
+      {
+        "id": "R03",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "proof": "failed"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "failed",
+          "calls": 1,
+          "transmissions": 1,
+          "delivered": false,
+          "error": null
+        }
+      },
+      {
+        "id": "R04",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "proof": "unknown",
+          "repeat": true
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "unknown",
+          "calls": 1,
+          "transmissions": 1,
+          "delivered": false,
+          "error": null
+        }
+      },
+      {
+        "id": "R05",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "recipient": "q"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "scope"
+        }
+      },
+      {
+        "id": "R06",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "revoke": "after"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "R07",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "proof": "confirmed",
+          "repeat": true
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "confirmed",
+          "calls": 1,
+          "transmissions": 1,
+          "delivered": true,
+          "error": null
+        }
+      },
+      {
+        "id": "R08",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "restore": "after"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "R09",
+        "input": {
+          "run": "succeeded",
+          "send": true,
+          "courier": "q"
+        },
+        "expected": {
+          "state": "succeeded",
+          "receipt": "none",
+          "calls": 1,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "denied"
+        }
+      },
+      {
+        "id": "R10",
+        "input": {
+          "send": true
+        },
+        "expected": {
+          "state": "accepted",
+          "receipt": "none",
+          "calls": 0,
+          "transmissions": 0,
+          "delivered": false,
+          "error": "no-result"
+        }
+      }
+    ]
+  }
+}
