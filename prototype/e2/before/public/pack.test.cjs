@@ -1,0 +1,80 @@
+'use strict'
+// Recovery-only checks. The sole fixture is already public and excluded.
+// There is no path to the formal inbox, network, human review or new cases.
+const t=require('node:test'),a=require('node:assert/strict')
+const p=require('node:path'),fs=require('node:fs')
+const {compile,validateTranscription,compareTranscripts}=require('../compile.cjs')
+const {parameters}=require('../../../../tools/letters.cjs')
+const {production}=require('../trial/ports.cjs')
+const {admit}=require('../trial/input.cjs')
+const {limits,cost}=require('../trial/limits.cjs')
+const {isolationMap}=require('../trial/isolate.cjs')
+const policy=require('../frozen.json')
+const map=require('../worker-files.json')
+const hydro=fs.readFileSync(p.join(__dirname,'hydro.txt'),'utf8')
+const base=compile(hydro)
+const who=new Map(base.aliases.entities)
+const path='entity/r2/v/duration'
+const api=production()
+t('cold 预算、端口、封包依赖和匿名权限单独成立',()=>{
+  a.deepEqual(limits,policy.limits)
+  a.deepEqual(cost(limits.maxPrograms,limits.maxVariants),policy.maximum.language)
+  a.deepEqual(cost(1,1,true),policy.maximum.kernel)
+  a.equal(cost(24,12).attempts,144)
+  a.ok(cost(24,12).reservedBytes<limits.diskBytes)
+  a.deepEqual(isolationMap(map),map)
+  a.throws(()=>parameters('first-letter',['source','question']))
+  a.throws(()=>parameters('second-letter',['not-receipt','question']))
+  for(const role of ['execution','transcription']){
+    const m=structuredClone(map)
+    m[role].push('prototype/e2/before/trial/criteria.cjs')
+    a.throws(()=>isolationMap(m))
+  }
+  const s=structuredClone(base.variants[0].setup)
+  a.ok(admit(s))
+  s.entities[0].label='title'
+  a.throws(()=>admit(s))
+  a.throws(()=>api.execute({setup:s,seed:17}))
+})
+t('cold 三档域、两封记号、不同来源与转录篡改拒绝',()=>{
+  a.ok(validateTranscription(hydro,base))
+  a.equal(base.variants.length,3)
+  a.deepEqual(base.domains[0].values,[1,2,3])
+  a.equal(base.variants[0].values[path],1)
+  a.equal(base.coverage.supportedTerminals,base.coverage.terminals)
+  a.equal(base.coverage.unhandledClaims,0)
+  const d=compile(hydro,{choices:{[path]:1}})
+  const e=compile(hydro,{choices:{[path]:3}})
+  a.equal(compareTranscripts(d,e).differing,1)
+  a.deepEqual(d.variants,e.variants)
+  a.deepEqual(compile(hydro+'她肯定成功了吧？').variants,compile(hydro+'她肯定没有成功吧？').variants)
+  const broken=structuredClone(base)
+  broken.fields.find(x=>x.path===path).source='explicit'
+  a.throws(()=>validateTranscription(hydro,broken))
+  a.throws(()=>compile(hydro,{choices:{[path]:0}}))
+  a.throws(()=>compile(hydro,{answer:1}))
+  const silent=compile(hydro.replace(/^试验假设.+$/m,''))
+  a.equal(silent.fields.find(x=>x.path===path).source,'unknown')
+  a.equal(silent.variants[0].setup.entities.length,3)
+  a.ok(!silent.variants[0].setup.entities.some(x=>x.id===who.get('r3')))
+})
+t('cold 核验原始读写，拒绝改写观察、票号或种子，时点间不能穿越',()=>{
+  const {setup}=base.variants.find(v=>v.values[path]===3)
+  const r=api.execute({setup,seed:17})
+  a.equal(r.status,'complete')
+  const trace=r.reply.trace
+  a.ok(api.verify(setup,17,trace))
+  a.ok(api.known(setup))
+  a.ok(!api.compare(trace,trace).changed)
+  a.equal(api.observe(trace,{kind:'link',relation:'uses',from:who.get('r3'),to:who.get('s3'),at:4}).value,true)
+  a.ok(api.observe(trace,undefined,4).effects.length>0)
+  a.equal(api.observe(trace).effects.length,0)
+  a.throws(()=>api.observe(trace,undefined,13))
+  a.throws(()=>api.verify(setup,43,trace))
+  for(const alter of [x=>x.views.synthetic=[],x=>x.events.shift(),x=>x.book.entities.find(e=>e.v.ticket).v.ticket++,
+    x=>x.events[0].reads[0][1]++,x=>x.events[0].result.amount++]){
+    const x=structuredClone(trace)
+    alter(x)
+    a.throws(()=>api.verify(setup,17,x))
+  }
+})
