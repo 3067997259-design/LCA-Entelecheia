@@ -1,0 +1,38 @@
+{
+  "input": {
+    "branch": "occupied",
+    "arm": "11",
+    "advance": 10,
+    "notice": "answered"
+  },
+  "ledger": "8de23566ebef1c857c1265603c232eca22bca3e6c37356d44296cfdd1123a896",
+  "prior": "shop:copy(s.shop)",
+  "before": {
+    "debt": 2,
+    "occupied": true,
+    "work": "delayed",
+    "wet": [
+      0,
+      2
+    ],
+    "holdings": [
+      "supported",
+      "self",
+      "supported"
+    ]
+  },
+  "objective": {
+    "debt": 2,
+    "occupied": true,
+    "work": "delayed",
+    "wet": [
+      0,
+      2
+    ],
+    "holdings": [
+      "supported",
+      "self",
+      "supported"
+    ]
+  }
+}

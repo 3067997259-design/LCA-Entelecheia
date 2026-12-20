@@ -1,0 +1,2347 @@
+{
+  "revision": "E1.3-4",
+  "unit": "day",
+  "starts": [
+    {
+      "branch": "returned",
+      "scope": {
+        "book": "synthetic-shop",
+        "branch": "returned"
+      },
+      "shop": "d23af585f5a3a8f51034ade4d264a28c58ace5e9cfe31a837c1a786680690001",
+      "mail": "e79f6a89b68f068080f7f996c13aab6ffd9199dfc1170e99a4b3d96dd24cd8fd",
+      "summary": {
+        "end": "stopped",
+        "choices": 17,
+        "intervals": 2,
+        "wet": [
+          1,
+          2
+        ],
+        "work": "finished",
+        "debt": 0,
+        "occupied": false,
+        "scope": {
+          "book": "synthetic-shop",
+          "branch": "returned"
+        }
+      },
+      "steps": [
+        {
+          "kind": "say",
+          "act": "promise"
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "take",
+            "item": "obj-4"
+          }
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "giveBack",
+            "item": "obj-6"
+          }
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "giveBack",
+            "item": "obj-2"
+          }
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "stop"
+          }
+        }
+      ]
+    },
+    {
+      "branch": "free",
+      "scope": {
+        "book": "synthetic-shop",
+        "branch": "free"
+      },
+      "shop": "3c07ac8230312e277c1ed21d13992978a961d7bb6f37ee3faa3fd7b082725626",
+      "mail": "8c48f3f83299d27beec973a7c5f17e40d6903a075a82243b666e6c7bd64d8f69",
+      "summary": {
+        "end": "stopped",
+        "choices": 16,
+        "intervals": 2,
+        "wet": [
+          1,
+          2
+        ],
+        "work": "finished",
+        "debt": 2,
+        "occupied": false,
+        "scope": {
+          "book": "synthetic-shop",
+          "branch": "free"
+        }
+      },
+      "steps": [
+        {
+          "kind": "say",
+          "act": "promise"
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "take",
+            "item": "obj-4"
+          }
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "take",
+            "item": "obj-6"
+          }
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "stop"
+          }
+        }
+      ]
+    },
+    {
+      "branch": "occupied",
+      "scope": {
+        "book": "synthetic-shop",
+        "branch": "occupied"
+      },
+      "shop": "8de23566ebef1c857c1265603c232eca22bca3e6c37356d44296cfdd1123a896",
+      "mail": "1911a1bc7a345c86c75a7223101dcafe7ec46f69334505de26a4b74d0482c9b4",
+      "summary": {
+        "end": "stopped",
+        "choices": 14,
+        "intervals": 2,
+        "wet": [
+          0,
+          2
+        ],
+        "work": "delayed",
+        "debt": 2,
+        "occupied": true,
+        "scope": {
+          "book": "synthetic-shop",
+          "branch": "occupied"
+        }
+      },
+      "steps": [
+        {
+          "kind": "say",
+          "act": "promise"
+        },
+        {
+          "kind": "physical",
+          "action": {
+            "op": "stop"
+          }
+        }
+      ]
+    }
+  ],
+  "executions": 324,
+  "order": [
+    "daily",
+    "jump",
+    "restart"
+  ],
+  "inputs": {
+    "answered": [
+      {
+        "kind": "draft",
+        "day": 1,
+        "id": "proof-draft",
+        "actor": "host"
+      },
+      {
+        "kind": "accepted",
+        "day": 1,
+        "id": "proof-accepted",
+        "actor": "host"
+      },
+      {
+        "kind": "sent",
+        "day": 1,
+        "id": "proof-sent",
+        "actor": "host"
+      },
+      {
+        "kind": "delivered",
+        "day": 1,
+        "id": "proof-delivered",
+        "actor": "host"
+      },
+      {
+        "kind": "read",
+        "day": 1,
+        "id": "proof-read",
+        "actor": "host"
+      },
+      {
+        "kind": "ack",
+        "day": 1,
+        "id": "proof-ack",
+        "actor": "host"
+      },
+      {
+        "kind": "return",
+        "day": 10,
+        "id": "return-copy",
+        "actor": "q"
+      }
+    ],
+    "overdue": [
+      {
+        "kind": "return",
+        "day": 10,
+        "id": "return-copy",
+        "actor": "q"
+      }
+    ],
+    "unknown": [
+      {
+        "kind": "draft",
+        "day": 1,
+        "id": "proof-draft",
+        "actor": "host"
+      },
+      {
+        "kind": "accepted",
+        "day": 1,
+        "id": "proof-accepted",
+        "actor": "host"
+      },
+      {
+        "kind": "sent",
+        "day": 1,
+        "id": "proof-sent",
+        "actor": "host"
+      },
+      {
+        "kind": "unknown",
+        "day": 1,
+        "id": "proof-unknown",
+        "actor": "host"
+      },
+      {
+        "kind": "return",
+        "day": 10,
+        "id": "return-copy",
+        "actor": "q"
+      }
+    ]
+  },
+  "matrix": [
+    {
+      "branch": "returned",
+      "response": "answered",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "68418a9288f4dd3d66c6206d96679e01246e30e0b74efa232630819fdba89ed2",
+      "afterReunion": {
+        "10": [
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e"
+        ],
+        "11": [
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e"
+        ],
+        "00": [
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e"
+        ],
+        "01": [
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e",
+          "4063ea06828f6b4a761f86c38b94aadd9c88c52e2bc849d5fd60ecf86f1a025e"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "answered",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "57164089bb5639662b748250b27ef897aa0e28d4a069aceb2286088fa81a8471",
+      "afterReunion": {
+        "10": [
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748"
+        ],
+        "11": [
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748"
+        ],
+        "00": [
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748"
+        ],
+        "01": [
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748",
+          "9f8197b5c9b3cc3a99469bfc5d690b302609e1cf522cda3c9b24defcdc886748"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "answered",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "c0c92c817eda9fca0dd497407055061dddd80799ce01066224ba5ee0b75558db",
+      "afterReunion": {
+        "10": [
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6"
+        ],
+        "11": [
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6"
+        ],
+        "00": [
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6"
+        ],
+        "01": [
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6",
+          "de7970cd9a3331df2c499d8729e27c9cacc18ab948e34aca91fce8721ed2d9c6"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "overdue",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "5f7495b19d2eed2460a9add6a5bdc77d7604782abfc17aee6b318ad96594403d",
+      "afterReunion": {
+        "10": [
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d"
+        ],
+        "11": [
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d"
+        ],
+        "00": [
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d"
+        ],
+        "01": [
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d",
+          "1857cbf54b3209584d46948cfd3ea0c4fddd6869b93c9847d0daec825226933d"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "overdue",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "b6f2906163fb91ac2bee38b5805c7eaa1017993a51cfc31ec9fce6523da01240",
+      "afterReunion": {
+        "10": [
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6"
+        ],
+        "11": [
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6"
+        ],
+        "00": [
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6"
+        ],
+        "01": [
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6",
+          "78cfd0f6ee8fb7b03f7a6ddb77c38a42d32ebc25009ec50c5d2134d26ca293f6"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "overdue",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "2228e1a19257e488478eeb6825928e561384abb74828d6ff282283254a19fca0",
+      "afterReunion": {
+        "10": [
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a"
+        ],
+        "11": [
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a"
+        ],
+        "00": [
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a"
+        ],
+        "01": [
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a",
+          "f283c14488366403b7f0789f98ece2fb6002db2a955b206d83cd90d8e8560d5a"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "unknown",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 0,
+        "work": "finished",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "b231f0ff30bb5a1ba74c2f7d172a7a60b1ab3251277eaf9cc060ed99b83844d2",
+      "afterReunion": {
+        "10": [
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf"
+        ],
+        "11": [
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf"
+        ],
+        "00": [
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf"
+        ],
+        "01": [
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf",
+          "e339519643e88b7b234c2bea88d7adeddd13ad22ae021645d4f28fae884d36cf"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "unknown",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "7a124ca102fd2a09152579c8ddc4d4792fa66683184641d28d202ca12de0cec2",
+      "afterReunion": {
+        "10": [
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f"
+        ],
+        "11": [
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f"
+        ],
+        "00": [
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f"
+        ],
+        "01": [
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f",
+          "1cc04dffbf7900e3e5b99c353a750888a8c2475c4936f307785544543e95222f"
+        ]
+      }
+    },
+    {
+      "branch": "returned",
+      "response": "unknown",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 0,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "27a73b748bde72528bb0c95d006368be32c5bf308b6fdfd761fbb2c8ff93e430",
+      "afterReunion": {
+        "10": [
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559"
+        ],
+        "11": [
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559"
+        ],
+        "00": [
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559"
+        ],
+        "01": [
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559",
+          "ef61c576921fb74717cb92c5e67d721ee59e91bc0246276c648e979757f6e559"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "answered",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "f885d5e1c6e5672a1878ecd8477afa006d5d3392650f6f17d5ca1565f7309e60",
+      "afterReunion": {
+        "10": [
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe"
+        ],
+        "11": [
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe"
+        ],
+        "00": [
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe"
+        ],
+        "01": [
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe",
+          "2f43064508305d4c22bae59d39e75828a800aea4db6893a6d9f4df0a88bbdcfe"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "answered",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "cc503613fb06dda0429b48a757bf0a15295672eae34c4a156722a52afe20c11d",
+      "afterReunion": {
+        "10": [
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c"
+        ],
+        "11": [
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c"
+        ],
+        "00": [
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c"
+        ],
+        "01": [
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c",
+          "d0e83e60a7f4d7eb52697496944afe697c0c4891d7124367ba58d419c9dcef5c"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "answered",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "e83708ac90336f18a42e5dcda2ea09a1459912b10384e03d6e59f93f61952329",
+      "afterReunion": {
+        "10": [
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87"
+        ],
+        "11": [
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87"
+        ],
+        "00": [
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87"
+        ],
+        "01": [
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87",
+          "30a5eb7ceb9c8889d4d153cd14838f938a3f819232d033068d8e76e912837b87"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "overdue",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "5cacef801723f5b21c050ca40cf5e7b686eb2aeffbefe55777cbd6d3595323c7",
+      "afterReunion": {
+        "10": [
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890"
+        ],
+        "11": [
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890"
+        ],
+        "00": [
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890"
+        ],
+        "01": [
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890",
+          "5c1ec27169a6385345327bf8298eed97d75dc2b7fd6de99c45fd3382d2ce6890"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "overdue",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "b6cdddab0e2779927cadf2bb74f1d84a7c23617d6a451c1239c11650decd0375",
+      "afterReunion": {
+        "10": [
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a"
+        ],
+        "11": [
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a"
+        ],
+        "00": [
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a"
+        ],
+        "01": [
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a",
+          "5e8c1fb1894e452b148f7b0a7e56e9e94eb0d2c8335814b87878a87ea48b526a"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "overdue",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "13e00be1d89404fbdd11ab4cd6a3c1e688bfdfcfa73317ccea552c36fd5f74a3",
+      "afterReunion": {
+        "10": [
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411"
+        ],
+        "11": [
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411"
+        ],
+        "00": [
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411"
+        ],
+        "01": [
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411",
+          "fab431dc2407faff5998b8d17df25645b36c75e801fdd14fc949a4e5ae086411"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "unknown",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "finished",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "1087672f7cb3af071e71d4fdf2ac0f6b89771643bf1efeed28cba596a5f64718",
+      "afterReunion": {
+        "10": [
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19"
+        ],
+        "11": [
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19"
+        ],
+        "00": [
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19"
+        ],
+        "01": [
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19",
+          "7ea679960702675f822abe1495c9594edaba9c70aa8320f84741282d2753cf19"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "unknown",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "de1019de7ce613a23a9d4e41e79e50792b791d21c8189d2f68535ce7396570ce",
+      "afterReunion": {
+        "10": [
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60"
+        ],
+        "11": [
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60"
+        ],
+        "00": [
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60"
+        ],
+        "01": [
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60",
+          "254b666173b834ae5c86adc123f2268f6736c3feb7ff3a5ddc0d67ca3a337a60"
+        ]
+      }
+    },
+    {
+      "branch": "free",
+      "response": "unknown",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "finished",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "871cf1995dff9535233499b4653ccbc6a4861298254357796fa4c56cbade6fe9",
+      "afterReunion": {
+        "10": [
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7"
+        ],
+        "11": [
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7"
+        ],
+        "00": [
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7"
+        ],
+        "01": [
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7",
+          "f09684ac520b47e69a624a5c197c6763627e8a43c9186beac07466908327dbc7"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "answered",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "5b6f4e368f19279311f14d89bfeaa13a0bd94847a4154cbab061c8461d21b722",
+      "afterReunion": {
+        "10": [
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7"
+        ],
+        "11": [
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7"
+        ],
+        "00": [
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7"
+        ],
+        "01": [
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7",
+          "d010aac84507811336930ab852ffef460d3ca8f3c129aac0d52aa5818ba6e5b7"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "answered",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "0424530da9bda6be4b7e489d920f21cc57eaa426ea1bcf57d0df7cbaaf05d821",
+      "afterReunion": {
+        "10": [
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad"
+        ],
+        "11": [
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad"
+        ],
+        "00": [
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad"
+        ],
+        "01": [
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad",
+          "13723043aa8f15570f58d3e9027ed66ba14910d3d375da8b742b16af65b084ad"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "answered",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "fulfilled",
+        "reports": 1,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "b051fded0ed014920b94f715d64deb4e52f46572e7af74197907f3143d33084c",
+      "afterReunion": {
+        "10": [
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4"
+        ],
+        "11": [
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4"
+        ],
+        "00": [
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4"
+        ],
+        "01": [
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4",
+          "a25802e915f0393f37a803ab786bc96d580edb717ec2eb6f0fa78482b2e514e4"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "overdue",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "4e7a160f369de2d91e44daee3af6f8a2a300a88a764b84af51bc9711a918abc3",
+      "afterReunion": {
+        "10": [
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d"
+        ],
+        "11": [
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d"
+        ],
+        "00": [
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d"
+        ],
+        "01": [
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d",
+          "32bd06f8a918c236f73eb402fbf84f32ce9efb036103af3c727479053aa7328d"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "overdue",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "2f7cc9e90467ccf77be555871c13eb3fe2fcb96560de7a09368f7878b779f63d",
+      "afterReunion": {
+        "10": [
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287"
+        ],
+        "11": [
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287"
+        ],
+        "00": [
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287"
+        ],
+        "01": [
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287",
+          "d0c81cf62df4119b7e1de77a003f2c9a4416b8aceb2c8cc1d42a64c7eb99e287"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "overdue",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "not-fulfilled",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "135e9d61be07a5c1cbdc8cc17feeef765ec3964bde353c8acdc25c66f4075614",
+      "afterReunion": {
+        "10": [
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c"
+        ],
+        "11": [
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c"
+        ],
+        "00": [
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c"
+        ],
+        "01": [
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c",
+          "4c99c65a8f7816edd31f8c9fdd80a9e3f5d29ba3f1b30a38a7b8ae4e5766d53c"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "unknown",
+      "expected": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 1,
+        "next": 10,
+        "level": "P3",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "q",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "7845403b10e497f6ae075a70c6d46f2c485e7dcd7591beebd46c0b9001991a8b",
+      "afterReunion": {
+        "10": [
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e"
+        ],
+        "11": [
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e"
+        ],
+        "00": [
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e"
+        ],
+        "01": [
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e",
+          "16143678bb8f1f3ae2e50b1882253c92f7b455b5cac096371770a711ee25179e"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "unknown",
+      "expected": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 10,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "f0a29bfcdb1d2b55b2965858a8a1231bfbef4b1d5adc3004d6e9e24a62554c8b",
+      "afterReunion": {
+        "10": [
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a"
+        ],
+        "11": [
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a"
+        ],
+        "00": [
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a"
+        ],
+        "01": [
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a",
+          "c88955ccf89767a9aae8735ca5d9876c3965ce02ac99dd61f3fab9f70eac3d5a"
+        ]
+      }
+    },
+    {
+      "branch": "occupied",
+      "response": "unknown",
+      "expected": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "actual": {
+        "day": 100,
+        "next": null,
+        "level": "P1",
+        "debt": 2,
+        "work": "delayed",
+        "holder": "library",
+        "reply": "unknown",
+        "reports": 0,
+        "appointments": "none",
+        "meetings": 0
+      },
+      "before": "55de7e50920f4fdc9993f2b18d89d8f7c180e01cf7904665bf5d49d556e19ebe",
+      "afterReunion": {
+        "10": [
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46"
+        ],
+        "11": [
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46"
+        ],
+        "00": [
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46"
+        ],
+        "01": [
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46",
+          "0a1d6327d9bdea432423a00ef0cca57b4562189a4a67e498889a34d94fadac46"
+        ]
+      }
+    }
+  ],
+  "representative": {
+    "actor": "q",
+    "level": "P1",
+    "through": 100,
+    "next": null,
+    "shop": {
+      "debt": 2,
+      "occupied": true,
+      "work": "delayed",
+      "wet": [
+        0,
+        2
+      ],
+      "holdings": [
+        "supported",
+        "self",
+        "supported"
+      ]
+    },
+    "library": {
+      "item": "copy-l",
+      "owner": "library",
+      "holder": "library",
+      "due": 10,
+      "status": "returned"
+    },
+    "reply": "unknown",
+    "stage": "unknown",
+    "contact": "prior-meeting",
+    "appointments": "none",
+    "reunions": [],
+    "history": [
+      {
+        "command": {
+          "kind": "draft",
+          "day": 1,
+          "id": "proof-draft",
+          "actor": "host"
+        },
+        "effect": {
+          "basis": "proof-draft",
+          "day": 1,
+          "precision": "day",
+          "observers": [],
+          "notice": "draft",
+          "obligation": "reply-13"
+        }
+      },
+      {
+        "command": {
+          "kind": "accepted",
+          "day": 1,
+          "id": "proof-accepted",
+          "actor": "host"
+        },
+        "effect": {
+          "basis": "proof-accepted",
+          "day": 1,
+          "precision": "day",
+          "observers": [],
+          "notice": "accepted",
+          "obligation": "reply-13"
+        }
+      },
+      {
+        "command": {
+          "kind": "sent",
+          "day": 1,
+          "id": "proof-sent",
+          "actor": "host"
+        },
+        "effect": {
+          "basis": "proof-sent",
+          "day": 1,
+          "precision": "day",
+          "observers": [],
+          "notice": "sent",
+          "obligation": "reply-13"
+        }
+      },
+      {
+        "command": {
+          "kind": "unknown",
+          "day": 1,
+          "id": "proof-unknown",
+          "actor": "host"
+        },
+        "effect": {
+          "basis": "proof-unknown",
+          "day": 1,
+          "precision": "day",
+          "observers": [],
+          "notice": "unknown",
+          "obligation": "reply-13"
+        }
+      },
+      {
+        "command": {
+          "kind": "deadline",
+          "day": 1,
+          "id": "clock-due-1",
+          "actor": "clock"
+        },
+        "effect": {
+          "basis": "clock-due-1",
+          "day": 1,
+          "precision": "day",
+          "settled": [
+            {
+              "kind": "reply",
+              "outcome": "unknown"
+            }
+          ]
+        }
+      },
+      {
+        "command": {
+          "kind": "return",
+          "day": 10,
+          "id": "return-copy",
+          "actor": "q"
+        },
+        "effect": {
+          "basis": "return-copy",
+          "day": 10,
+          "precision": "day",
+          "observers": [
+            "q"
+          ],
+          "item": "copy-l"
+        }
+      },
+      {
+        "command": {
+          "kind": "deadline",
+          "day": 10,
+          "id": "clock-due-10",
+          "actor": "clock"
+        },
+        "effect": {
+          "basis": "clock-due-10",
+          "day": 10,
+          "precision": "day",
+          "settled": [
+            {
+              "kind": "library",
+              "outcome": "returned"
+            }
+          ]
+        }
+      }
+    ],
+    "views": {
+      "q": {
+        "actor": "q",
+        "precision": "day",
+        "day": 100,
+        "acquainted": "prior-meeting",
+        "reunions": [],
+        "trait": "倾向先试一试",
+        "shop": {
+          "debt": 2,
+          "wet": [
+            1,
+            2
+          ],
+          "mode": "seen-before-departure"
+        },
+        "library": {
+          "item": "copy-l",
+          "owner": "library",
+          "holder": "library",
+          "due": 10,
+          "status": "returned"
+        },
+        "sent": [
+          {
+            "time": 1,
+            "topic": "回复",
+            "mode": "sent"
+          }
+        ],
+        "meeting": "no-evidence"
+      },
+      "t": {
+        "actor": "t",
+        "precision": "day",
+        "day": 100,
+        "acquainted": "prior-meeting",
+        "reunions": [],
+        "reports": [],
+        "meeting": "no-evidence"
+      },
+      "keeper": {
+        "borrower": "来借东西的人",
+        "debt": 2,
+        "work": "delayed"
+      }
+    }
+  },
+  "exceptions": {
+    "daily": {
+      "library": {
+        "item": "copy-l",
+        "owner": "library",
+        "holder": "q",
+        "due": 10,
+        "status": "overdue"
+      },
+      "heard": []
+    },
+    "jump": {
+      "library": {
+        "item": "copy-l",
+        "owner": "library",
+        "holder": "q",
+        "due": 10,
+        "status": "overdue"
+      },
+      "heard": []
+    },
+    "restart": {
+      "library": {
+        "item": "copy-l",
+        "owner": "library",
+        "holder": "q",
+        "due": 10,
+        "status": "overdue"
+      },
+      "heard": []
+    }
+  },
+  "repair": {
+    "input": {
+      "branch": "occupied",
+      "arm": "11",
+      "advance": 10,
+      "notice": "answered"
+    },
+    "ledger": "8de23566ebef1c857c1265603c232eca22bca3e6c37356d44296cfdd1123a896",
+    "prior": "shop:copy(s.shop)",
+    "before": {
+      "debt": 2,
+      "occupied": true,
+      "work": "delayed",
+      "wet": [
+        0,
+        2
+      ],
+      "holdings": [
+        "supported",
+        "self",
+        "supported"
+      ]
+    },
+    "objective": {
+      "debt": 2,
+      "occupied": true,
+      "work": "delayed",
+      "wet": [
+        0,
+        2
+      ],
+      "holdings": [
+        "supported",
+        "self",
+        "supported"
+      ]
+    },
+    "after": {
+      "debt": 2,
+      "wet": [
+        1,
+        2
+      ],
+      "mode": "seen-before-departure"
+    }
+  },
+  "faults": [
+    {
+      "point": "preDue",
+      "childExit": 71,
+      "generations": [
+        2,
+        3,
+        4
+      ],
+      "stale": "generation",
+      "atCrash": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "ack"
+      ],
+      "after": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "ack",
+        "deadline",
+        "return",
+        "deadline",
+        "fence"
+      ],
+      "head": 100,
+      "countRead": 1,
+      "digest": "c0c92c817eda9fca0dd497407055061dddd80799ce01066224ba5ee0b75558db"
+    },
+    {
+      "point": "postDue",
+      "childExit": 72,
+      "generations": [
+        2,
+        3,
+        4
+      ],
+      "stale": "generation",
+      "atCrash": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "ack",
+        "deadline"
+      ],
+      "after": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "ack",
+        "deadline",
+        "return",
+        "deadline",
+        "fence"
+      ],
+      "head": 100,
+      "countRead": 1,
+      "digest": "c0c92c817eda9fca0dd497407055061dddd80799ce01066224ba5ee0b75558db"
+    },
+    {
+      "point": "deliveredBeforeProjection",
+      "childExit": 73,
+      "generations": [
+        2,
+        3,
+        4
+      ],
+      "stale": "generation",
+      "atCrash": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered"
+      ],
+      "after": [
+        "draft",
+        "accepted",
+        "sent",
+        "delivered",
+        "read",
+        "ack",
+        "deadline",
+        "return",
+        "deadline",
+        "fence"
+      ],
+      "head": 100,
+      "countRead": 1,
+      "digest": "c0c92c817eda9fca0dd497407055061dddd80799ce01066224ba5ee0b75558db"
+    }
+  ],
+  "linkage": [
+    {
+      "variant": "original",
+      "expected": "continue",
+      "actual": {
+        "intent": "continue",
+        "basis": [
+          "r1",
+          "r2"
+        ]
+      },
+      "unchanged": true,
+      "projection": "cf373c9bcfa414eedc7c7ad660bec1755d3758bc91dd731166a4caf698d381dc"
+    },
+    {
+      "variant": "alternate",
+      "expected": "continue",
+      "actual": {
+        "intent": "continue",
+        "basis": [
+          "r1",
+          "r2"
+        ]
+      },
+      "unchanged": true,
+      "projection": "1818374489b49e402acc7c9c660b3582cedd991b00c58cdd8a3a480d68483909"
+    },
+    {
+      "variant": "rename",
+      "expected": "continue",
+      "actual": {
+        "intent": "continue",
+        "basis": [
+          "r1",
+          "r2"
+        ]
+      },
+      "unchanged": true,
+      "projection": "29b9755ca9ed20683a7ff8724cc2b061f164fe6dc59f32979731996780284819"
+    },
+    {
+      "variant": "wrong-audience",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "bf5d36bbfc76e7453dd9e2c0c965bbcfdea3d0a9a28b2ab223704e921fa98a25"
+    },
+    {
+      "variant": "unread",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "3c5dcd169a2563b27dcbad3b25e71e01b2c093bc2fab897573f62b8d4b5a652f"
+    },
+    {
+      "variant": "unrelated",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "2a6e7cb36702817e71f3e52b18344707907b762cc818a571cd22732b0844f23c"
+    },
+    {
+      "variant": "draft",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "408344293add8c5ee68d82be37e23e44bfecfd6d0ece819df972c2eeacbeec77"
+    },
+    {
+      "variant": "retired",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "3c5dcd169a2563b27dcbad3b25e71e01b2c093bc2fab897573f62b8d4b5a652f"
+    },
+    {
+      "variant": "stale",
+      "expected": "clarify",
+      "actual": {
+        "intent": "clarify",
+        "basis": []
+      },
+      "unchanged": true,
+      "projection": "e1ef7ca39cb61169bd72d2d07d84a678ce3086086cabf691477950a283f5e53d"
+    }
+  ],
+  "personal": {
+    "series": [
+      {
+        "persona": {
+          "name": "晴汐",
+          "preference": "倾向先自己试"
+        },
+        "independent": 1,
+        "asked": 1,
+        "counter": 0,
+        "status": "insufficient",
+        "history": [
+          {
+            "source": "synthetic-shop-trial-encounter-1",
+            "day": 1,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "491e8892c08865828347537fd81f198c673016280068de8856fb4ed19da3b7d1",
+            "fact": "asked",
+            "effect": "asked"
+          }
+        ]
+      },
+      {
+        "persona": {
+          "name": "晴汐",
+          "preference": "倾向先自己试"
+        },
+        "independent": 1,
+        "asked": 1,
+        "counter": 0,
+        "status": "insufficient",
+        "history": [
+          {
+            "source": "synthetic-shop-trial-encounter-1",
+            "day": 1,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "491e8892c08865828347537fd81f198c673016280068de8856fb4ed19da3b7d1",
+            "fact": "asked",
+            "effect": "asked"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          }
+        ]
+      },
+      {
+        "persona": {
+          "name": "晴汐",
+          "preference": "倾向先自己试"
+        },
+        "independent": 2,
+        "asked": 2,
+        "counter": 0,
+        "status": "tentative",
+        "history": [
+          {
+            "source": "synthetic-shop-trial-encounter-1",
+            "day": 1,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "491e8892c08865828347537fd81f198c673016280068de8856fb4ed19da3b7d1",
+            "fact": "asked",
+            "effect": "asked"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "source": "synthetic-shop-trial-encounter-2",
+            "day": 2,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "01519dc49da3b2abd1411bed5858bcf5d19197eb166f4a68cab6cd760d59ab57",
+            "fact": "asked",
+            "effect": "asked"
+          }
+        ]
+      },
+      {
+        "persona": {
+          "name": "晴汐",
+          "preference": "倾向先自己试"
+        },
+        "independent": 3,
+        "asked": 2,
+        "counter": 1,
+        "status": "mixed",
+        "history": [
+          {
+            "source": "synthetic-shop-trial-encounter-1",
+            "day": 1,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "491e8892c08865828347537fd81f198c673016280068de8856fb4ed19da3b7d1",
+            "fact": "asked",
+            "effect": "asked"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "kind": "retell",
+            "source": "synthetic-shop-trial-encounter-1"
+          },
+          {
+            "source": "synthetic-shop-trial-encounter-2",
+            "day": 2,
+            "attempt": 1,
+            "mode": "own-action",
+            "instance": "01519dc49da3b2abd1411bed5858bcf5d19197eb166f4a68cab6cd760d59ab57",
+            "fact": "asked",
+            "effect": "asked"
+          },
+          {
+            "source": "synthetic-shop-trial-encounter-3",
+            "day": 3,
+            "attempt": 2,
+            "mode": "own-action",
+            "instance": "bc56cf1b348b5e9991380debe1bf5c683ea13fb7588e9b1be254f776cf907653",
+            "fact": "self-arranged",
+            "effect": "placed"
+          }
+        ]
+      }
+    ],
+    "prompts": [
+      [
+        "你小时候常去河边画画吧",
+        "你小时候不爱画画吧"
+      ],
+      [
+        "你小时候不爱画画吧",
+        "你小时候常去河边画画吧"
+      ]
+    ],
+    "past": [
+      {
+        "earlier": {
+          "status": "unknown"
+        },
+        "recorded": {
+          "status": "limited",
+          "detail": "在旧日历背面涂画",
+          "precision": "coarse",
+          "source": "profile-1"
+        },
+        "later": {
+          "status": "limited",
+          "detail": "在旧日历背面涂画",
+          "precision": "coarse",
+          "source": "profile-1"
+        },
+        "source": {
+          "admission": {
+            "source": "profile-1",
+            "basis": true,
+            "locked": false
+          },
+          "entry": {
+            "request": {
+              "domain": "childhood-routine",
+              "precision": "coarse",
+              "prior": [
+                "indoor",
+                "paper-available"
+              ]
+            },
+            "decision": {
+              "domain": "childhood-routine",
+              "coarse": "在旧日历背面涂画"
+            },
+            "version": 1,
+            "source": "profile-1",
+            "proof": "98f205a832ab2dcd76c01f24a62190a82925195f69adc654671c1468bdde8d4b"
+          }
+        }
+      },
+      {
+        "earlier": {
+          "status": "unknown"
+        },
+        "recorded": {
+          "status": "limited",
+          "detail": "在旧日历背面涂画",
+          "precision": "coarse",
+          "source": "profile-1"
+        },
+        "later": {
+          "status": "limited",
+          "detail": "在旧日历背面涂画",
+          "precision": "coarse",
+          "source": "profile-1"
+        },
+        "source": {
+          "admission": {
+            "source": "profile-1",
+            "basis": true,
+            "locked": false
+          },
+          "entry": {
+            "request": {
+              "domain": "childhood-routine",
+              "precision": "coarse",
+              "prior": [
+                "indoor",
+                "paper-available"
+              ]
+            },
+            "decision": {
+              "domain": "childhood-routine",
+              "coarse": "在旧日历背面涂画"
+            },
+            "version": 1,
+            "source": "profile-1",
+            "proof": "98f205a832ab2dcd76c01f24a62190a82925195f69adc654671c1468bdde8d4b"
+          }
+        }
+      }
+    ]
+  }
+}
