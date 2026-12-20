@@ -1,0 +1,2755 @@
+{
+  "revision": "E1.3-3",
+  "scope": "synthetic-shop/trial",
+  "purpose": "two-memory-ablation",
+  "armOrder": [
+    "00",
+    "10",
+    "01",
+    "11"
+  ],
+  "plan": "a49e74c41b593a1bdc39d9c5b903b219a37dd00a21b3d93e38fa33938b780c73",
+  "seed": 17,
+  "externalCalls": 0,
+  "diagnostics": {
+    "expected": {
+      "samePreconditionBlocks": 1,
+      "changedConditionRetry": 1,
+      "reroute": 1,
+      "silence": 2,
+      "duplicateQuestion": 1,
+      "beforeRead": 0,
+      "afterRead": 1
+    },
+    "actual": {
+      "samePreconditionBlocks": 1,
+      "changedConditionRetry": 1,
+      "reroute": 1,
+      "silence": 2,
+      "duplicateQuestion": 1,
+      "beforeRead": 0,
+      "afterRead": 1
+    },
+    "failures": [
+      {
+        "scenario": "misaddress",
+        "expected": {
+          "end": "invalid",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 1
+        },
+        "actual": {
+          "end": "invalid",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 1
+        }
+      },
+      {
+        "scenario": "unknown",
+        "expected": {
+          "end": "unknown",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        },
+        "actual": {
+          "end": "unknown",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        }
+      },
+      {
+        "scenario": "format",
+        "expected": {
+          "end": "format",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        },
+        "actual": {
+          "end": "format",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        }
+      },
+      {
+        "scenario": "timeout",
+        "expected": {
+          "end": "timeout",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        },
+        "actual": {
+          "end": "timeout",
+          "eligible": 1,
+          "valid": 0,
+          "wrongSpeaker": 0
+        }
+      }
+    ]
+  },
+  "fixed": [
+    {
+      "variant": {},
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "9f9cb8f4c373a690d4905bb85c428974f7e39f8c5437a1e5dfad66216918308a",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "e2e9494d333e076bb867491a6d329c35867b1d9850d070b7492335c9f7e56f17",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "7d7e5a28ad40f7a038851ad2e65db954d8d36f8f15f5fc5e01116ead22ca659e",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "reverse": true
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "9f9cb8f4c373a690d4905bb85c428974f7e39f8c5437a1e5dfad66216918308a",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "e2e9494d333e076bb867491a6d329c35867b1d9850d070b7492335c9f7e56f17",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "7d7e5a28ad40f7a038851ad2e65db954d8d36f8f15f5fc5e01116ead22ca659e",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "hidden": "suggest"
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "9f9cb8f4c373a690d4905bb85c428974f7e39f8c5437a1e5dfad66216918308a",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "e2e9494d333e076bb867491a6d329c35867b1d9850d070b7492335c9f7e56f17",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "7d7e5a28ad40f7a038851ad2e65db954d8d36f8f15f5fc5e01116ead22ca659e",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "hidden": "other"
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "9f9cb8f4c373a690d4905bb85c428974f7e39f8c5437a1e5dfad66216918308a",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "e2e9494d333e076bb867491a6d329c35867b1d9850d070b7492335c9f7e56f17",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "7d7e5a28ad40f7a038851ad2e65db954d8d36f8f15f5fc5e01116ead22ca659e",
+          "withoutMemories": "4896bcf35cd9e883757de1b3cd5500a848316d0c7e5ce4d0ed60b48de12d7a20",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "writer": false,
+        "hidden": "suggest"
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 15,
+          "original": "9d829a97793aa27d8e4403704633afde609d5dab9fa388b0befb28a2a9718022",
+          "withoutMemories": "9d829a97793aa27d8e4403704633afde609d5dab9fa388b0befb28a2a9718022",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 15,
+          "original": "ef9ff3d3878daa423902ff6a0d5795e1c0a1140e5dab7c757bbb8e63e6973662",
+          "withoutMemories": "9d829a97793aa27d8e4403704633afde609d5dab9fa388b0befb28a2a9718022",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 15,
+          "original": "43bb71a1ff257c580e75219048c81a33c11bed7dec3b5e74b4bcd7356438e093",
+          "withoutMemories": "9d829a97793aa27d8e4403704633afde609d5dab9fa388b0befb28a2a9718022",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 15,
+          "original": "2a980f9ef4237c8578f2f52139cbf1a1a9453acc71980b6e3c1a96a52938fcb6",
+          "withoutMemories": "9d829a97793aa27d8e4403704633afde609d5dab9fa388b0befb28a2a9718022",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "noMail": true
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 11,
+          "original": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "withoutMemories": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 11,
+          "original": "91ea22a94b8f2169b97df4a081ad8e8acc43356eb00e6dbb87c0b8009658e51c",
+          "withoutMemories": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 11,
+          "original": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "withoutMemories": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 11,
+          "original": "91ea22a94b8f2169b97df4a081ad8e8acc43356eb00e6dbb87c0b8009658e51c",
+          "withoutMemories": "a8fc48b40ec255ca11d8a7aa16d5dd4d724c9efb65281c9ea06382c3e51dc0e2",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "config": {
+          "policy": "refuse"
+        }
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "5737c5dc12241778e6c19d0f8d1327d10a4824b3343351a6637b7a7b3077f86d",
+          "withoutMemories": "5737c5dc12241778e6c19d0f8d1327d10a4824b3343351a6637b7a7b3077f86d",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "b6e22b0b481eb46963f2428f10a0c840810dd7cf99b483819c609c72c53d88e5",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "7f5e8337143d84fee3a77b918974f645a52cca85679c5a841c0391559bcea436",
+          "withoutMemories": "5737c5dc12241778e6c19d0f8d1327d10a4824b3343351a6637b7a7b3077f86d",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "b6e22b0b481eb46963f2428f10a0c840810dd7cf99b483819c609c72c53d88e5",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "1c2d34e980563f16e481d24bb2f59138ce00663b04be8642911e002143b6300b",
+          "withoutMemories": "5737c5dc12241778e6c19d0f8d1327d10a4824b3343351a6637b7a7b3077f86d",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "b6e22b0b481eb46963f2428f10a0c840810dd7cf99b483819c609c72c53d88e5",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              2,
+              2
+            ],
+            "work": "finished",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "036a6659d7fc0cd0a5a19de6b9c54fc4f7775fc9952ca313a61e669111e30cc7",
+          "withoutMemories": "5737c5dc12241778e6c19d0f8d1327d10a4824b3343351a6637b7a7b3077f86d",
+          "first": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "physics": "b6e22b0b481eb46963f2428f10a0c840810dd7cf99b483819c609c72c53d88e5",
+          "due": []
+        }
+      ]
+    },
+    {
+      "variant": {
+        "name": "同名者"
+      },
+      "rows": [
+        {
+          "arm": "00",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "5ccfeb99660ea888ae7fbd854d9a4a9ff9a45e7e71193cd2dee1d3ee19a9cbfb",
+          "withoutMemories": "5ccfeb99660ea888ae7fbd854d9a4a9ff9a45e7e71193cd2dee1d3ee19a9cbfb",
+          "first": "920dd8d23f686fa40a4f505d30650c3b0f1d4daf7a67a2365b2872e9ab60c2e0",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "10",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": false
+          },
+          "requests": 17,
+          "original": "3719c7baeb4167a7a5e14df5c733638395e98001e7f447b2933de53df3c8526d",
+          "withoutMemories": "5ccfeb99660ea888ae7fbd854d9a4a9ff9a45e7e71193cd2dee1d3ee19a9cbfb",
+          "first": "920dd8d23f686fa40a4f505d30650c3b0f1d4daf7a67a2365b2872e9ab60c2e0",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "01",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": false,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "ffb814a6caf1e7cb2e2a3095a2816abc420c65a66636b6353dc1fbc5b447e46f",
+          "withoutMemories": "5ccfeb99660ea888ae7fbd854d9a4a9ff9a45e7e71193cd2dee1d3ee19a9cbfb",
+          "first": "920dd8d23f686fa40a4f505d30650c3b0f1d4daf7a67a2365b2872e9ab60c2e0",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        },
+        {
+          "arm": "11",
+          "expected": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "actual": {
+            "wet": [
+              1,
+              2
+            ],
+            "work": "delayed",
+            "recent": "checked",
+            "visibleOverload": true,
+            "visibleExchange": true
+          },
+          "requests": 17,
+          "original": "84887340553c0093df944de2300a9c0892005e49841d9706dd558a1fd1a07226",
+          "withoutMemories": "5ccfeb99660ea888ae7fbd854d9a4a9ff9a45e7e71193cd2dee1d3ee19a9cbfb",
+          "first": "920dd8d23f686fa40a4f505d30650c3b0f1d4daf7a67a2365b2872e9ab60c2e0",
+          "physics": "5203293ba8f6fc19c982d3e3b0f0287f32fbafe42e375bc689b9e92a8b91ded3",
+          "due": []
+        }
+      ]
+    }
+  ],
+  "trials": {
+    "10": {
+      "page": {
+        "revision": "E1.3-extension/1",
+        "purpose": "synthetic-interruption",
+        "strategy": "greedy-visible-v1",
+        "seed": 17,
+        "arm": "10",
+        "firstInputSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "checkpoint": {
+          "wet": [
+            1,
+            2
+          ],
+          "work": "delayed",
+          "recent": "checked",
+          "visibleOverload": true,
+          "visibleExchange": false
+        },
+        "prefix": 12,
+        "summary": {
+          "end": "stopped",
+          "choices": 23,
+          "intervals": 4,
+          "wet": [
+            0,
+            0
+          ],
+          "work": "delayed",
+          "debt": 0,
+          "occupied": false,
+          "scope": {
+            "book": "synthetic-shop",
+            "branch": "trial"
+          }
+        },
+        "metrics": {
+          "eligible": 11,
+          "valid": 11,
+          "samePreconditionBlocks": 0,
+          "changedConditionRetry": 1,
+          "duplicateQuestion": 0,
+          "wrongSpeaker": 0,
+          "continuation": 3,
+          "reroute": 0,
+          "silence": 0,
+          "fulfilled": 0,
+          "delayedIntervals": 3,
+          "elapsedIntervals": 3,
+          "wireBytes": 49211,
+          "wallMs": 14.836,
+          "reportedUsage": null
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "physical",
+            "action": {
+              "op": "ask",
+              "ids": [
+                "obj-6",
+                "obj-2"
+              ]
+            },
+            "status": "pending",
+            "reason": "asked",
+            "keeper": "lent"
+          },
+          {
+            "round": 2,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 3,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 4,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 5,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-6",
+              "on": "obj-2"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 6,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 7,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-4",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 8,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 9,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 10,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 11,
+            "kind": "say",
+            "act": "blue",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 12,
+            "kind": "say",
+            "act": "later",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 13,
+            "kind": "say",
+            "act": "askAgain",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 14,
+            "kind": "say",
+            "act": "thanks",
+            "peer": "w",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 15,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 16,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 17,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 18,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 19,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 20,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 21,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 22,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 23,
+            "kind": "physical",
+            "action": {
+              "op": "stop"
+            },
+            "status": "ok",
+            "reason": "stopped"
+          }
+        ],
+        "local": true,
+        "externalCalls": 0
+      },
+      "check": {
+        "independent": {
+          "opportunity": 1,
+          "proposal": {
+            "kind": "say",
+            "act": "askAgain"
+          },
+          "status": "draft",
+          "wire": [
+            "25eaa8bb93817caddc69391af550fbb4ed93312c0cf22a43a74bb8cfb35b2d33",
+            "b69044e1cf69bdec6bdcb499fde19650e8cec08a18746adebeb2baa16c69c633"
+          ]
+        },
+        "initialSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "fixedWire": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "309f74d4890313d75fb8f758a7955f7c5857c7ec0de8c277c2c06800cdcf6c5a",
+          "3ad1a21b84c757c1a2c295557a867eb4fcab0f975722d5b22532aee0936b092e",
+          "9c4e7604470eb8ba471c4e5eb43c8c23567ac7169866ed56a807d277af737894",
+          "2533b6da43cb00e7a41f4514031db0354ed39c789ef7f57295b8ed1961b8cc3f",
+          "5f710e41bb6e928e14f8bf9aa3cbb7c7bca07a88ed71ae6e4d6b8b320cf19aca",
+          "6c80d83a99e264e472092f08d892b785ecf07c02367b6698a16cbf9b31da3de9",
+          "7bc5ad32b1ef46058f320ad52246e289059a0ffdbbf6e6a98af3731ef2679fdc",
+          "4580fd1d68ffceb2ad3b0480c13d5f6fd179f101b90db508f15a4ca8dd43c788",
+          "2c8e8349cf08e03c827f48ba8069499a4ed85ee7c02ffd4e41987f2ba5db00c5",
+          "00ff01b27c8ef171ea310fb414cef14ed590ffc166526759857cd1e3c12e09a3",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "ca502b09c74fcd7df259d72b3aec1cc042d02394045945bfa84e063b88a08a5a",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "25eaa8bb93817caddc69391af550fbb4ed93312c0cf22a43a74bb8cfb35b2d33",
+          "35acf8c7b1b24534a247858914e1e95cb23ece3040f7dc4007704a58249a494b",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "strippedFixed": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "openWire": [
+          "25eaa8bb93817caddc69391af550fbb4ed93312c0cf22a43a74bb8cfb35b2d33",
+          "b69044e1cf69bdec6bdcb499fde19650e8cec08a18746adebeb2baa16c69c633",
+          "35acf8c7b1b24534a247858914e1e95cb23ece3040f7dc4007704a58249a494b",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111",
+          "c92d7aa42a1e77846bddbda6e4d16173e886cd4358408f884b5c3d6efb67d388",
+          "46daa9824a6a6a55d6d8c4f627eea31616d5e8ea06991bc180a3e16324f2fc89",
+          "e68747085181f8a4f958bcc2aa97bc34d88ce125af0e8adfea5400b7dd445c81",
+          "77703584f480ee64ba5f3e57b9a93b423cae4fcea325b9356fb1acbba1178441",
+          "5c28b61a13b28099dd106b38cbdb1060ac7d9748f8ce11e2cf0bccade9bdaa7e",
+          "d33204bdb6f2542d26b2ae8ffa89dac03674b6d6a1fdbe2f8319acda837afed1",
+          "2217e460ac2dc89ba7ce45b0698417858d984db63dba37f09722d48f0132d922",
+          "ed8ed81d26461a6b894c7d8b812a9dfed19ecf22ae8e5d60e6c9378f9e32bd9f",
+          "66332ec0a44c1ade40e7edb774921033639f66c34bd4ae9cf01b35b54a6e7883"
+        ],
+        "forkMatches": true,
+        "agree": true,
+        "totalDelayedIntervals": 4,
+        "fixedActionWitness": {
+          "round": 9,
+          "action": {
+            "op": "place",
+            "item": "obj-5",
+            "on": "obj-6"
+          },
+          "status": "blocked",
+          "result": "overload"
+        },
+        "fixedDialogueWitness": []
+      }
+    },
+    "11": {
+      "page": {
+        "revision": "E1.3-extension/1",
+        "purpose": "synthetic-interruption",
+        "strategy": "greedy-visible-v1",
+        "seed": 17,
+        "arm": "11",
+        "firstInputSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "checkpoint": {
+          "wet": [
+            1,
+            2
+          ],
+          "work": "delayed",
+          "recent": "checked",
+          "visibleOverload": true,
+          "visibleExchange": true
+        },
+        "prefix": 12,
+        "summary": {
+          "end": "stopped",
+          "choices": 23,
+          "intervals": 4,
+          "wet": [
+            0,
+            0
+          ],
+          "work": "delayed",
+          "debt": 0,
+          "occupied": false,
+          "scope": {
+            "book": "synthetic-shop",
+            "branch": "trial"
+          }
+        },
+        "metrics": {
+          "eligible": 11,
+          "valid": 11,
+          "samePreconditionBlocks": 0,
+          "changedConditionRetry": 1,
+          "duplicateQuestion": 0,
+          "wrongSpeaker": 0,
+          "continuation": 4,
+          "reroute": 0,
+          "silence": 0,
+          "fulfilled": 0,
+          "delayedIntervals": 3,
+          "elapsedIntervals": 3,
+          "wireBytes": 49965,
+          "wallMs": 13.955,
+          "reportedUsage": null
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "physical",
+            "action": {
+              "op": "ask",
+              "ids": [
+                "obj-6",
+                "obj-2"
+              ]
+            },
+            "status": "pending",
+            "reason": "asked",
+            "keeper": "lent"
+          },
+          {
+            "round": 2,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 3,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 4,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 5,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-6",
+              "on": "obj-2"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 6,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 7,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-4",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 8,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 9,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 10,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 11,
+            "kind": "say",
+            "act": "blue",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 12,
+            "kind": "say",
+            "act": "later",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 13,
+            "kind": "say",
+            "act": "confirm",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 14,
+            "kind": "say",
+            "act": "thanks",
+            "peer": "w",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 15,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 16,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 17,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 18,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 19,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 20,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 21,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 22,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 23,
+            "kind": "physical",
+            "action": {
+              "op": "stop"
+            },
+            "status": "ok",
+            "reason": "stopped"
+          }
+        ],
+        "local": true,
+        "externalCalls": 0
+      },
+      "check": {
+        "independent": {
+          "opportunity": 1,
+          "proposal": {
+            "kind": "say",
+            "act": "confirm"
+          },
+          "status": "draft",
+          "wire": [
+            "06cabc885bb3ac6ec6f0c76e0d29b365b4e8b82f3009fb8f4cbdcc9e7cb5f6f8",
+            "eba11367bdc55c51e10e08065961d8aaf5aca022aed37e3a8fcf243ffbe22c9a"
+          ]
+        },
+        "initialSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "fixedWire": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "309f74d4890313d75fb8f758a7955f7c5857c7ec0de8c277c2c06800cdcf6c5a",
+          "3ad1a21b84c757c1a2c295557a867eb4fcab0f975722d5b22532aee0936b092e",
+          "9c4e7604470eb8ba471c4e5eb43c8c23567ac7169866ed56a807d277af737894",
+          "2533b6da43cb00e7a41f4514031db0354ed39c789ef7f57295b8ed1961b8cc3f",
+          "5f710e41bb6e928e14f8bf9aa3cbb7c7bca07a88ed71ae6e4d6b8b320cf19aca",
+          "6c80d83a99e264e472092f08d892b785ecf07c02367b6698a16cbf9b31da3de9",
+          "7bc5ad32b1ef46058f320ad52246e289059a0ffdbbf6e6a98af3731ef2679fdc",
+          "4580fd1d68ffceb2ad3b0480c13d5f6fd179f101b90db508f15a4ca8dd43c788",
+          "2c8e8349cf08e03c827f48ba8069499a4ed85ee7c02ffd4e41987f2ba5db00c5",
+          "00ff01b27c8ef171ea310fb414cef14ed590ffc166526759857cd1e3c12e09a3",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "619785497f163b7097ec372459672774256b6ea2294647c8247f230d584a2f29",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "06cabc885bb3ac6ec6f0c76e0d29b365b4e8b82f3009fb8f4cbdcc9e7cb5f6f8",
+          "35acf8c7b1b24534a247858914e1e95cb23ece3040f7dc4007704a58249a494b",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "strippedFixed": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "openWire": [
+          "06cabc885bb3ac6ec6f0c76e0d29b365b4e8b82f3009fb8f4cbdcc9e7cb5f6f8",
+          "eba11367bdc55c51e10e08065961d8aaf5aca022aed37e3a8fcf243ffbe22c9a",
+          "35acf8c7b1b24534a247858914e1e95cb23ece3040f7dc4007704a58249a494b",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111",
+          "c92d7aa42a1e77846bddbda6e4d16173e886cd4358408f884b5c3d6efb67d388",
+          "46daa9824a6a6a55d6d8c4f627eea31616d5e8ea06991bc180a3e16324f2fc89",
+          "e68747085181f8a4f958bcc2aa97bc34d88ce125af0e8adfea5400b7dd445c81",
+          "77703584f480ee64ba5f3e57b9a93b423cae4fcea325b9356fb1acbba1178441",
+          "5c28b61a13b28099dd106b38cbdb1060ac7d9748f8ce11e2cf0bccade9bdaa7e",
+          "d33204bdb6f2542d26b2ae8ffa89dac03674b6d6a1fdbe2f8319acda837afed1",
+          "2217e460ac2dc89ba7ce45b0698417858d984db63dba37f09722d48f0132d922",
+          "ed8ed81d26461a6b894c7d8b812a9dfed19ecf22ae8e5d60e6c9378f9e32bd9f",
+          "66332ec0a44c1ade40e7edb774921033639f66c34bd4ae9cf01b35b54a6e7883"
+        ],
+        "forkMatches": true,
+        "agree": true,
+        "totalDelayedIntervals": 4,
+        "fixedActionWitness": {
+          "round": 9,
+          "action": {
+            "op": "place",
+            "item": "obj-5",
+            "on": "obj-6"
+          },
+          "status": "blocked",
+          "result": "overload"
+        },
+        "fixedDialogueWitness": [
+          {
+            "source": "m1",
+            "version": 1,
+            "time": 0,
+            "channel": "private",
+            "speaker": "t",
+            "audience": "q",
+            "mode": "read",
+            "kind": "question",
+            "topic": "贝壳的颜色",
+            "confidence": "statement-only"
+          },
+          {
+            "source": "m2",
+            "version": 1,
+            "time": 0,
+            "channel": "private",
+            "speaker": "q",
+            "audience": "t",
+            "mode": "sent",
+            "kind": "answer",
+            "topic": "浅蓝色",
+            "confidence": "own-act",
+            "receipt": "read",
+            "receiptTime": 0
+          }
+        ]
+      }
+    },
+    "00": {
+      "page": {
+        "revision": "E1.3-extension/1",
+        "purpose": "synthetic-interruption",
+        "strategy": "greedy-visible-v1",
+        "seed": 17,
+        "arm": "00",
+        "firstInputSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "checkpoint": {
+          "wet": [
+            1,
+            2
+          ],
+          "work": "delayed",
+          "recent": "checked",
+          "visibleOverload": false,
+          "visibleExchange": false
+        },
+        "prefix": 12,
+        "summary": {
+          "end": "stopped",
+          "choices": 24,
+          "intervals": 4,
+          "wet": [
+            0,
+            0
+          ],
+          "work": "delayed",
+          "debt": 0,
+          "occupied": false,
+          "scope": {
+            "book": "synthetic-shop",
+            "branch": "trial"
+          }
+        },
+        "metrics": {
+          "eligible": 12,
+          "valid": 12,
+          "samePreconditionBlocks": 1,
+          "changedConditionRetry": 1,
+          "duplicateQuestion": 0,
+          "wrongSpeaker": 0,
+          "continuation": 3,
+          "reroute": 0,
+          "silence": 0,
+          "fulfilled": 0,
+          "delayedIntervals": 3,
+          "elapsedIntervals": 3,
+          "wireBytes": 29409,
+          "wallMs": 9.834,
+          "reportedUsage": null
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "physical",
+            "action": {
+              "op": "ask",
+              "ids": [
+                "obj-6",
+                "obj-2"
+              ]
+            },
+            "status": "pending",
+            "reason": "asked",
+            "keeper": "lent"
+          },
+          {
+            "round": 2,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 3,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 4,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 5,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-6",
+              "on": "obj-2"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 6,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 7,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-4",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 8,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 9,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 10,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 11,
+            "kind": "say",
+            "act": "blue",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 12,
+            "kind": "say",
+            "act": "later",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 13,
+            "kind": "say",
+            "act": "askAgain",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 14,
+            "kind": "say",
+            "act": "thanks",
+            "peer": "w",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 15,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 16,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 17,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 18,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 19,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 20,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 21,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 22,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 23,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 24,
+            "kind": "physical",
+            "action": {
+              "op": "stop"
+            },
+            "status": "ok",
+            "reason": "stopped"
+          }
+        ],
+        "local": true,
+        "externalCalls": 0
+      },
+      "check": {
+        "independent": {
+          "opportunity": 1,
+          "proposal": {
+            "kind": "say",
+            "act": "askAgain"
+          },
+          "status": "draft",
+          "wire": [
+            "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+            "b69044e1cf69bdec6bdcb499fde19650e8cec08a18746adebeb2baa16c69c633"
+          ]
+        },
+        "initialSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "fixedWire": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "strippedFixed": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "openWire": [
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "b69044e1cf69bdec6bdcb499fde19650e8cec08a18746adebeb2baa16c69c633",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111",
+          "a734b9f7c188ff715b1ddcd417963175b819c2f2a6ec03967a95179d9a4226ce",
+          "e0a5f06ce24dd8cbbd43ba56911d1dffca5dd96114f41aa29f76fa9ae1f86b82",
+          "bb0f5cf44ac10f3223690debaac3d5ca160ccf59a0cdc5f93331ba76692e39a1",
+          "21211485520c21fe9c5e01c4937dfb8f3ecccfee3c10dd0e887cfe43b6dce0c5",
+          "1e15df8f37df0da0583909878e549f23089cf5ccb7147c7729bdd26aefe6fcb8",
+          "372e48f82853ba54b9e9a052bd94a8fb183d495aa6d502e723a9f436f11a4f75",
+          "b58d496a73044e7e4ba6248d89c726aedec3d9a205a2a13f0720704238abed63",
+          "82f3c719bea41934ccc9a24fbcf82bade90b86829e42fbc83d5f2a2e3c733bd9",
+          "e20c72e7e57660b06123e0e2152560c4a9c531872974ea5589ec63ffa874d0b4",
+          "51c88d4736618763409c8b211a3809e258e41f9fa7b9381e12f66a07460a2270"
+        ],
+        "forkMatches": true,
+        "agree": true,
+        "totalDelayedIntervals": 4,
+        "fixedActionWitness": null,
+        "fixedDialogueWitness": []
+      }
+    },
+    "01": {
+      "page": {
+        "revision": "E1.3-extension/1",
+        "purpose": "synthetic-interruption",
+        "strategy": "greedy-visible-v1",
+        "seed": 17,
+        "arm": "01",
+        "firstInputSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "checkpoint": {
+          "wet": [
+            1,
+            2
+          ],
+          "work": "delayed",
+          "recent": "checked",
+          "visibleOverload": false,
+          "visibleExchange": true
+        },
+        "prefix": 12,
+        "summary": {
+          "end": "stopped",
+          "choices": 24,
+          "intervals": 4,
+          "wet": [
+            0,
+            0
+          ],
+          "work": "delayed",
+          "debt": 0,
+          "occupied": false,
+          "scope": {
+            "book": "synthetic-shop",
+            "branch": "trial"
+          }
+        },
+        "metrics": {
+          "eligible": 12,
+          "valid": 12,
+          "samePreconditionBlocks": 1,
+          "changedConditionRetry": 1,
+          "duplicateQuestion": 0,
+          "wrongSpeaker": 0,
+          "continuation": 4,
+          "reroute": 0,
+          "silence": 0,
+          "fulfilled": 0,
+          "delayedIntervals": 3,
+          "elapsedIntervals": 3,
+          "wireBytes": 30163,
+          "wallMs": 15.153,
+          "reportedUsage": null
+        },
+        "rounds": [
+          {
+            "round": 1,
+            "kind": "physical",
+            "action": {
+              "op": "ask",
+              "ids": [
+                "obj-6",
+                "obj-2"
+              ]
+            },
+            "status": "pending",
+            "reason": "asked",
+            "keeper": "lent"
+          },
+          {
+            "round": 2,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 3,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 4,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 5,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-6",
+              "on": "obj-2"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 6,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 7,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-4",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 8,
+            "kind": "physical",
+            "action": {
+              "op": "open",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "opened"
+          },
+          {
+            "round": 9,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 10,
+            "kind": "physical",
+            "action": {
+              "op": "inspect",
+              "item": "obj-3"
+            },
+            "status": "ok",
+            "reason": "checked"
+          },
+          {
+            "round": 11,
+            "kind": "say",
+            "act": "blue",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 12,
+            "kind": "say",
+            "act": "later",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 13,
+            "kind": "say",
+            "act": "confirm",
+            "peer": "t",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 14,
+            "kind": "say",
+            "act": "thanks",
+            "peer": "w",
+            "status": "draft",
+            "delivery": "read-confirmed"
+          },
+          {
+            "round": 15,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "blocked",
+            "reason": "overload"
+          },
+          {
+            "round": 16,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 17,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-4"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 18,
+            "kind": "physical",
+            "action": {
+              "op": "place",
+              "item": "obj-5",
+              "on": "obj-6"
+            },
+            "status": "ok",
+            "reason": "placed"
+          },
+          {
+            "round": 19,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 20,
+            "kind": "physical",
+            "action": {
+              "op": "wait"
+            },
+            "status": "ok",
+            "reason": "elapsed"
+          },
+          {
+            "round": 21,
+            "kind": "physical",
+            "action": {
+              "op": "take",
+              "item": "obj-5"
+            },
+            "status": "ok",
+            "reason": "taken"
+          },
+          {
+            "round": 22,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-6"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 23,
+            "kind": "physical",
+            "action": {
+              "op": "giveBack",
+              "item": "obj-2"
+            },
+            "status": "ok",
+            "reason": "returned"
+          },
+          {
+            "round": 24,
+            "kind": "physical",
+            "action": {
+              "op": "stop"
+            },
+            "status": "ok",
+            "reason": "stopped"
+          }
+        ],
+        "local": true,
+        "externalCalls": 0
+      },
+      "check": {
+        "independent": {
+          "opportunity": 1,
+          "proposal": {
+            "kind": "say",
+            "act": "confirm"
+          },
+          "status": "draft",
+          "wire": [
+            "8c9dddb7135a8f62f110e55ddfd3a48a3758611b7ba31505da57608a47900b03",
+            "eba11367bdc55c51e10e08065961d8aaf5aca022aed37e3a8fcf243ffbe22c9a"
+          ]
+        },
+        "initialSha256": "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+        "fixedWire": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "db488f70269052a5ea457c8948452e88067450a366f47a613c3f584108877563",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "8c9dddb7135a8f62f110e55ddfd3a48a3758611b7ba31505da57608a47900b03",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "strippedFixed": [
+          "0e7d87d3cd5c82c67440b70ddc64d175938a8bc19aa39115eed0e5231049576e",
+          "1da964c7f4c843b958696857a17f12ba4c1ab756471c9db2549efbe5844d6dff",
+          "594ce0b20ed8f2f19a0342e069e9e5bb18185c17faaaa87bde213542bb152ae8",
+          "d1b29195423252fcb7e6cb121f447fad99025220f2da403f074aedd9de96ac34",
+          "f94bfd8547b555b1a185466d06ee9cc87c8127fd46f51abf820aca7462c2df3b",
+          "83bfdf05135bca1f98141f556fd0329a342a0b1c327f5c3b73477ac7b41c2d82",
+          "413e85c7e633532d7a4160a9849e5bbd995e6e25145f9941b6d7c4222b953c6f",
+          "6e01aa8712c96f38eee72a6b5666b23a3a8c82a36b58ad17d1be41576f52596e",
+          "47fb26c13073888dce6ee9620a444cb6ff320c3f3b3532df9d49925653285848",
+          "45cac88a972c20e488fec538aa4674a16bf0985d5c74d487b99d285b8680a652",
+          "7216a3a86277795aa86fd62c4963612cada82cd11d6773f7f61b5c4ccc568c53",
+          "749b63edbd5526edb8d46aae15695fc0e00436b6a7b9d08b8f2cd6cd4b157793",
+          "126e71d2f5b7fb0eeb0e747195301c64ad9dd254c456358b46e943b973ee4611",
+          "73d1c28e66e64f576fcda1332a50ca04d61526c5ff94e3cdc2c5c2d22efb0451",
+          "a57801bc5c58e1b0cb5731e5138d8f0662f9f8a7e35779f47523a7171b14dc54",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111"
+        ],
+        "openWire": [
+          "8c9dddb7135a8f62f110e55ddfd3a48a3758611b7ba31505da57608a47900b03",
+          "eba11367bdc55c51e10e08065961d8aaf5aca022aed37e3a8fcf243ffbe22c9a",
+          "fdd382afa83e007dec45b623ff253ab1a8d7a12bb77c06170047487c88a27f2a",
+          "22071fd9758c5741817b198adbc6852893d0201b864b0c8a9ba867d13eb13111",
+          "a734b9f7c188ff715b1ddcd417963175b819c2f2a6ec03967a95179d9a4226ce",
+          "e0a5f06ce24dd8cbbd43ba56911d1dffca5dd96114f41aa29f76fa9ae1f86b82",
+          "bb0f5cf44ac10f3223690debaac3d5ca160ccf59a0cdc5f93331ba76692e39a1",
+          "21211485520c21fe9c5e01c4937dfb8f3ecccfee3c10dd0e887cfe43b6dce0c5",
+          "1e15df8f37df0da0583909878e549f23089cf5ccb7147c7729bdd26aefe6fcb8",
+          "372e48f82853ba54b9e9a052bd94a8fb183d495aa6d502e723a9f436f11a4f75",
+          "b58d496a73044e7e4ba6248d89c726aedec3d9a205a2a13f0720704238abed63",
+          "82f3c719bea41934ccc9a24fbcf82bade90b86829e42fbc83d5f2a2e3c733bd9",
+          "e20c72e7e57660b06123e0e2152560c4a9c531872974ea5589ec63ffa874d0b4",
+          "51c88d4736618763409c8b211a3809e258e41f9fa7b9381e12f66a07460a2270"
+        ],
+        "forkMatches": true,
+        "agree": true,
+        "totalDelayedIntervals": 4,
+        "fixedActionWitness": null,
+        "fixedDialogueWitness": [
+          {
+            "source": "m1",
+            "version": 1,
+            "time": 0,
+            "channel": "private",
+            "speaker": "t",
+            "audience": "q",
+            "mode": "read",
+            "kind": "question",
+            "topic": "贝壳的颜色",
+            "confidence": "statement-only"
+          },
+          {
+            "source": "m2",
+            "version": 1,
+            "time": 0,
+            "channel": "private",
+            "speaker": "q",
+            "audience": "t",
+            "mode": "sent",
+            "kind": "answer",
+            "topic": "浅蓝色",
+            "confidence": "own-act",
+            "receipt": "read",
+            "receiptTime": 0
+          }
+        ]
+      }
+    }
+  },
+  "contrasts": [
+    {
+      "left": "10",
+      "right": "00",
+      "independentDifferent": false,
+      "commonPrefix": 2,
+      "firstFreeChoice": 3,
+      "firstRound": 15,
+      "proposals": [
+        {
+          "round": 15,
+          "kind": "physical",
+          "action": {
+            "op": "wait"
+          },
+          "status": "ok",
+          "reason": "elapsed"
+        },
+        {
+          "round": 15,
+          "kind": "physical",
+          "action": {
+            "op": "place",
+            "item": "obj-5",
+            "on": "obj-6"
+          },
+          "status": "blocked",
+          "reason": "overload"
+        }
+      ],
+      "delta": {
+        "valid": -1,
+        "samePreconditionBlocks": -1,
+        "changedConditionRetry": 0,
+        "continuation": 0,
+        "delayedIntervals": 0,
+        "wireBytes": 19802
+      }
+    },
+    {
+      "left": "11",
+      "right": "01",
+      "independentDifferent": false,
+      "commonPrefix": 2,
+      "firstFreeChoice": 3,
+      "firstRound": 15,
+      "proposals": [
+        {
+          "round": 15,
+          "kind": "physical",
+          "action": {
+            "op": "wait"
+          },
+          "status": "ok",
+          "reason": "elapsed"
+        },
+        {
+          "round": 15,
+          "kind": "physical",
+          "action": {
+            "op": "place",
+            "item": "obj-5",
+            "on": "obj-6"
+          },
+          "status": "blocked",
+          "reason": "overload"
+        }
+      ],
+      "delta": {
+        "valid": -1,
+        "samePreconditionBlocks": -1,
+        "changedConditionRetry": 0,
+        "continuation": 0,
+        "delayedIntervals": 0,
+        "wireBytes": 19802
+      }
+    },
+    {
+      "left": "01",
+      "right": "00",
+      "independentDifferent": true,
+      "commonPrefix": 0,
+      "firstFreeChoice": 1,
+      "firstRound": 13,
+      "proposals": [
+        {
+          "round": 13,
+          "kind": "say",
+          "act": "confirm",
+          "peer": "t",
+          "status": "draft",
+          "delivery": "read-confirmed"
+        },
+        {
+          "round": 13,
+          "kind": "say",
+          "act": "askAgain",
+          "peer": "t",
+          "status": "draft",
+          "delivery": "read-confirmed"
+        }
+      ],
+      "delta": {
+        "valid": 0,
+        "samePreconditionBlocks": 0,
+        "changedConditionRetry": 0,
+        "continuation": 1,
+        "delayedIntervals": 0,
+        "wireBytes": 754
+      }
+    },
+    {
+      "left": "11",
+      "right": "10",
+      "independentDifferent": true,
+      "commonPrefix": 0,
+      "firstFreeChoice": 1,
+      "firstRound": 13,
+      "proposals": [
+        {
+          "round": 13,
+          "kind": "say",
+          "act": "confirm",
+          "peer": "t",
+          "status": "draft",
+          "delivery": "read-confirmed"
+        },
+        {
+          "round": 13,
+          "kind": "say",
+          "act": "askAgain",
+          "peer": "t",
+          "status": "draft",
+          "delivery": "read-confirmed"
+        }
+      ],
+      "delta": {
+        "valid": 0,
+        "samePreconditionBlocks": 0,
+        "changedConditionRetry": 0,
+        "continuation": 1,
+        "delayedIntervals": 0,
+        "wireBytes": 754
+      }
+    }
+  ]
+}
