@@ -1,0 +1,301 @@
+{
+  "hydro": [],
+  "restated": [],
+  "scarcity": [],
+  "trading": [],
+  "mixed": [
+    {
+      "path": "link/caresFor/老板/猫",
+      "reason": "descriptive-only",
+      "blocks": [
+        "instantiate-relation"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [
+        "q123"
+      ],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/窗台/support",
+      "reason": "needs-evidence",
+      "blocks": [
+        "support"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/窗台/access",
+      "reason": "needs-evidence",
+      "blocks": [
+        "access"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/capacity",
+      "reason": "unquantified",
+      "blocks": [
+        "capacity"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/services",
+      "reason": "unquantified",
+      "blocks": [
+        "use"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/active",
+      "reason": "unquantified",
+      "blocks": [
+        "use"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/economy",
+      "reason": "missing-law",
+      "blocks": [
+        "account-balance",
+        "closure",
+        "trade"
+      ],
+      "when": "separate-validated-rule-release",
+      "claims": [],
+      "layer": "domain-law",
+      "request": "business-outcome"
+    },
+    {
+      "path": "entity/河边/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/猫/activity",
+      "reason": "missing-law",
+      "blocks": [
+        "animal-perception",
+        "animal-action",
+        "rest"
+      ],
+      "when": "separate-validated-rule-release",
+      "claims": [],
+      "layer": "domain-law",
+      "request": "animal-activity"
+    },
+    {
+      "path": "entity/窗台/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/老板/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    }
+  ],
+  "cafe": [
+    {
+      "path": "time/start",
+      "reason": "not-specified",
+      "blocks": [
+        "clock"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "time/until",
+      "reason": "not-specified",
+      "blocks": [
+        "clock"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "link/caresFor/老板/猫",
+      "reason": "descriptive-only",
+      "blocks": [
+        "instantiate-relation"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [
+        "q005"
+      ],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/窗台/support",
+      "reason": "needs-evidence",
+      "blocks": [
+        "support"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/窗台/access",
+      "reason": "needs-evidence",
+      "blocks": [
+        "access"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/capacity",
+      "reason": "unquantified",
+      "blocks": [
+        "capacity"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/services",
+      "reason": "unquantified",
+      "blocks": [
+        "use"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/v/active",
+      "reason": "unquantified",
+      "blocks": [
+        "use"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/咖啡馆/economy",
+      "reason": "missing-law",
+      "blocks": [
+        "account-balance",
+        "closure",
+        "trade"
+      ],
+      "when": "separate-validated-rule-release",
+      "claims": [],
+      "layer": "domain-law",
+      "request": "business-outcome"
+    },
+    {
+      "path": "entity/河边/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/猫/activity",
+      "reason": "missing-law",
+      "blocks": [
+        "animal-perception",
+        "animal-action",
+        "rest"
+      ],
+      "when": "separate-validated-rule-release",
+      "claims": [],
+      "layer": "domain-law",
+      "request": "animal-activity"
+    },
+    {
+      "path": "entity/窗台/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "entity/老板/role",
+      "reason": "not-specified",
+      "blocks": [
+        "type-selection"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [],
+      "layer": "instance"
+    },
+    {
+      "path": "projection/v001/ordinary",
+      "reason": "no-executable-component",
+      "blocks": [
+        "execute"
+      ],
+      "when": "resolve-before-world-lock",
+      "claims": []
+    }
+  ],
+  "positive": [],
+  "negative": [],
+  "unbounded": [
+    {
+      "path": "entity/r2/v/duration",
+      "reason": "unspecified",
+      "blocks": [
+        "materialize:entity/r2/v/duration"
+      ],
+      "when": "author-clarifies-before-world-lock",
+      "claims": [
+        "q053",
+        "q054"
+      ]
+    },
+    {
+      "path": "projection/v001/deleted",
+      "reason": "unavailable-delete",
+      "blocks": [
+        "execute"
+      ],
+      "when": "resolve-before-world-lock",
+      "claims": []
+    }
+  ],
+  "activity": []
+}

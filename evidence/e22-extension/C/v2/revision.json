@@ -1,0 +1,169 @@
+{
+  "version": "C/2",
+  "source": "81709d0",
+  "previous": "8a88fa7",
+  "access": "public-only",
+  "checks": "byte comparison plus exact report field delta",
+  "unchanged": [
+    "sources.json",
+    "registrations.json",
+    "trace.jsonl.gz",
+    "transcriptions.jsonl.gz",
+    "capability-plan.json",
+    "gaps.json",
+    "vocabulary.json",
+    "comparisons.json"
+  ],
+  "deltas": [
+    {
+      "ordinal": 25,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "ordinary",
+      "seed": 17,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 26,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "ordinary",
+      "seed": 43,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 27,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "ordinary",
+      "seed": 107,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 28,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "deleted",
+      "seed": 17,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    },
+    {
+      "ordinal": 29,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "deleted",
+      "seed": 43,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    },
+    {
+      "ordinal": 30,
+      "name": "activity",
+      "kind": "kernel",
+      "arm": "deleted",
+      "seed": 107,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    },
+    {
+      "ordinal": 130,
+      "name": "unbounded",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 17,
+      "field": "public",
+      "was": false,
+      "now": true
+    },
+    {
+      "ordinal": 131,
+      "name": "unbounded",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 43,
+      "field": "public",
+      "was": false,
+      "now": true
+    },
+    {
+      "ordinal": 132,
+      "name": "unbounded",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 107,
+      "field": "public",
+      "was": false,
+      "now": true
+    },
+    {
+      "ordinal": 136,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 17,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 137,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 43,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 138,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "ordinary",
+      "seed": 107,
+      "field": "view",
+      "was": "a16477b610d64786ebf0493bbd0b63d8a3326a46adc1036de43ae06975a7de5c",
+      "now": "099891ca73d9593da95f8272d1c9119c9f286f10e96e4192990b8deeac4984b7"
+    },
+    {
+      "ordinal": 139,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "deleted",
+      "seed": 17,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    },
+    {
+      "ordinal": 140,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "deleted",
+      "seed": 43,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    },
+    {
+      "ordinal": 141,
+      "name": "activity",
+      "kind": "transcribed",
+      "arm": "deleted",
+      "seed": 107,
+      "field": "view",
+      "was": "9fa15a8932d42a62e90605de2383459fc649285e6a34310baba8c5a71a4ce61b",
+      "now": "9461d42bd528fdc464037ac3e4423c705cb25f9d1381f6af067d23cf9d813e05"
+    }
+  ]
+}

@@ -1,0 +1,723 @@
+{
+  "positive": {
+    "format": "comparison/2",
+    "basis": "stable first-letter keys and normalized units",
+    "total": 216,
+    "comparable": 216,
+    "differing": 0,
+    "delta": [],
+    "equivalent": [],
+    "unmatched": [],
+    "sharedDefaults": [
+      "entity/basin/absence/controls",
+      "entity/basin/absence/permit",
+      "entity/basin/absence/sight",
+      "entity/basin/alias",
+      "entity/basin/caps",
+      "entity/channel/absence/controls",
+      "entity/channel/absence/permit",
+      "entity/channel/absence/sight",
+      "entity/channel/alias",
+      "entity/channel/caps",
+      "entity/cistern/absence/controls",
+      "entity/cistern/absence/permit",
+      "entity/cistern/absence/sight",
+      "entity/cistern/alias",
+      "entity/cistern/caps",
+      "entity/north/absence/controls",
+      "entity/north/absence/permit",
+      "entity/north/absence/sight",
+      "entity/north/alias",
+      "entity/north/caps",
+      "entity/r1/absence/controls",
+      "entity/r1/absence/permit",
+      "entity/r1/absence/sight",
+      "entity/r1/absent/onChange",
+      "entity/r1/alias",
+      "entity/r1/caps",
+      "entity/r2/absence/controls",
+      "entity/r2/absence/permit",
+      "entity/r2/absence/sight",
+      "entity/r2/absent/onChange",
+      "entity/r2/alias",
+      "entity/r2/caps",
+      "entity/r3/absence/controls",
+      "entity/r3/absence/permit",
+      "entity/r3/absence/sight",
+      "entity/r3/absent/onChange",
+      "entity/r3/alias",
+      "entity/r3/caps",
+      "entity/r4/absence/controls",
+      "entity/r4/absence/permit",
+      "entity/r4/absence/sight",
+      "entity/r4/absent/onChange",
+      "entity/r4/alias",
+      "entity/r4/caps",
+      "entity/r8/absence/controls",
+      "entity/r8/absence/permit",
+      "entity/r8/absence/sight",
+      "entity/r8/absent/onChange",
+      "entity/r8/alias",
+      "entity/r8/caps",
+      "entity/s1/absence/controls",
+      "entity/s1/absence/permit",
+      "entity/s1/absence/sight",
+      "entity/s1/absent/advertised",
+      "entity/s1/alias",
+      "entity/s1/caps",
+      "entity/s1/role",
+      "entity/s2/absence/controls",
+      "entity/s2/absence/permit",
+      "entity/s2/absence/sight",
+      "entity/s2/absent/advertised",
+      "entity/s2/alias",
+      "entity/s2/caps",
+      "entity/s2/role",
+      "entity/s3/absence/controls",
+      "entity/s3/absence/permit",
+      "entity/s3/absence/sight",
+      "entity/s3/absent/advertised",
+      "entity/s3/alias",
+      "entity/s3/caps",
+      "entity/s3/role",
+      "entity/s8/absence/controls",
+      "entity/s8/absence/permit",
+      "entity/s8/absence/sight",
+      "entity/s8/absent/advertised",
+      "entity/s8/alias",
+      "entity/s8/caps",
+      "entity/s8/role",
+      "entity/yard/absence/controls",
+      "entity/yard/absence/permit",
+      "entity/yard/absence/sight",
+      "entity/yard/alias",
+      "entity/yard/caps",
+      "rule/empty/cells",
+      "rule/empty/entities",
+      "rule/empty/inputs",
+      "rule/empty/links",
+      "rule/horizon",
+      "rule/order",
+      "rule/policy",
+      "rule/seeds"
+    ],
+    "sharedUnresolved": [],
+    "commonCandidates": [
+      "entity/r2/v/duration"
+    ],
+    "missing": {
+      "A": [],
+      "B": []
+    },
+    "displayOnly": [
+      [],
+      []
+    ],
+    "compilerShared": true,
+    "independentUnderstanding": "pending",
+    "unverifiedAgreement": true
+  },
+  "negative": {
+    "format": "comparison/2",
+    "basis": "stable first-letter keys and normalized units",
+    "total": 216,
+    "comparable": 216,
+    "differing": 0,
+    "delta": [],
+    "equivalent": [],
+    "unmatched": [],
+    "sharedDefaults": [
+      "entity/basin/absence/controls",
+      "entity/basin/absence/permit",
+      "entity/basin/absence/sight",
+      "entity/basin/alias",
+      "entity/basin/caps",
+      "entity/channel/absence/controls",
+      "entity/channel/absence/permit",
+      "entity/channel/absence/sight",
+      "entity/channel/alias",
+      "entity/channel/caps",
+      "entity/cistern/absence/controls",
+      "entity/cistern/absence/permit",
+      "entity/cistern/absence/sight",
+      "entity/cistern/alias",
+      "entity/cistern/caps",
+      "entity/north/absence/controls",
+      "entity/north/absence/permit",
+      "entity/north/absence/sight",
+      "entity/north/alias",
+      "entity/north/caps",
+      "entity/r1/absence/controls",
+      "entity/r1/absence/permit",
+      "entity/r1/absence/sight",
+      "entity/r1/absent/onChange",
+      "entity/r1/alias",
+      "entity/r1/caps",
+      "entity/r2/absence/controls",
+      "entity/r2/absence/permit",
+      "entity/r2/absence/sight",
+      "entity/r2/absent/onChange",
+      "entity/r2/alias",
+      "entity/r2/caps",
+      "entity/r3/absence/controls",
+      "entity/r3/absence/permit",
+      "entity/r3/absence/sight",
+      "entity/r3/absent/onChange",
+      "entity/r3/alias",
+      "entity/r3/caps",
+      "entity/r4/absence/controls",
+      "entity/r4/absence/permit",
+      "entity/r4/absence/sight",
+      "entity/r4/absent/onChange",
+      "entity/r4/alias",
+      "entity/r4/caps",
+      "entity/r8/absence/controls",
+      "entity/r8/absence/permit",
+      "entity/r8/absence/sight",
+      "entity/r8/absent/onChange",
+      "entity/r8/alias",
+      "entity/r8/caps",
+      "entity/s1/absence/controls",
+      "entity/s1/absence/permit",
+      "entity/s1/absence/sight",
+      "entity/s1/absent/advertised",
+      "entity/s1/alias",
+      "entity/s1/caps",
+      "entity/s1/role",
+      "entity/s2/absence/controls",
+      "entity/s2/absence/permit",
+      "entity/s2/absence/sight",
+      "entity/s2/absent/advertised",
+      "entity/s2/alias",
+      "entity/s2/caps",
+      "entity/s2/role",
+      "entity/s3/absence/controls",
+      "entity/s3/absence/permit",
+      "entity/s3/absence/sight",
+      "entity/s3/absent/advertised",
+      "entity/s3/alias",
+      "entity/s3/caps",
+      "entity/s3/role",
+      "entity/s8/absence/controls",
+      "entity/s8/absence/permit",
+      "entity/s8/absence/sight",
+      "entity/s8/absent/advertised",
+      "entity/s8/alias",
+      "entity/s8/caps",
+      "entity/s8/role",
+      "entity/yard/absence/controls",
+      "entity/yard/absence/permit",
+      "entity/yard/absence/sight",
+      "entity/yard/alias",
+      "entity/yard/caps",
+      "rule/empty/cells",
+      "rule/empty/entities",
+      "rule/empty/inputs",
+      "rule/empty/links",
+      "rule/horizon",
+      "rule/order",
+      "rule/policy",
+      "rule/seeds"
+    ],
+    "sharedUnresolved": [],
+    "commonCandidates": [
+      "entity/r2/v/duration"
+    ],
+    "missing": {
+      "A": [],
+      "B": []
+    },
+    "displayOnly": [
+      [],
+      []
+    ],
+    "compilerShared": true,
+    "independentUnderstanding": "pending",
+    "unverifiedAgreement": true
+  },
+  "restated": {
+    "format": "comparison/2",
+    "basis": "stable first-letter keys and normalized units",
+    "total": 216,
+    "comparable": 216,
+    "differing": 0,
+    "delta": [],
+    "equivalent": [
+      {
+        "path": "entity/basin/v/water",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/cistern/v/water",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r1/role",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r1/v/attention",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r1/v/walk",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r2/role",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r2/v/attention",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r2/v/walk",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r3/role",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r3/v/attention",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r3/v/walk",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r4/role",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r4/v/attention",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r4/v/walk",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r8/role",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r8/v/attention",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/r8/v/walk",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s1/v/capacity",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s1/v/services",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s1/v/water",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s2/v/capacity",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s2/v/services",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s2/v/water",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s3/v/capacity",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s3/v/services",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s3/v/water",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s8/v/capacity",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s8/v/services",
+        "how": "synonym-or-equivalent"
+      },
+      {
+        "path": "entity/s8/v/water",
+        "how": "synonym-or-equivalent"
+      }
+    ],
+    "unmatched": [],
+    "sharedDefaults": [
+      "entity/basin/absence/controls",
+      "entity/basin/absence/permit",
+      "entity/basin/absence/sight",
+      "entity/basin/alias",
+      "entity/basin/caps",
+      "entity/channel/absence/controls",
+      "entity/channel/absence/permit",
+      "entity/channel/absence/sight",
+      "entity/channel/alias",
+      "entity/channel/caps",
+      "entity/cistern/absence/controls",
+      "entity/cistern/absence/permit",
+      "entity/cistern/absence/sight",
+      "entity/cistern/alias",
+      "entity/cistern/caps",
+      "entity/north/absence/controls",
+      "entity/north/absence/permit",
+      "entity/north/absence/sight",
+      "entity/north/alias",
+      "entity/north/caps",
+      "entity/r1/absence/controls",
+      "entity/r1/absence/permit",
+      "entity/r1/absence/sight",
+      "entity/r1/absent/onChange",
+      "entity/r1/alias",
+      "entity/r1/caps",
+      "entity/r2/absence/controls",
+      "entity/r2/absence/permit",
+      "entity/r2/absence/sight",
+      "entity/r2/absent/onChange",
+      "entity/r2/alias",
+      "entity/r2/caps",
+      "entity/r3/absence/controls",
+      "entity/r3/absence/permit",
+      "entity/r3/absence/sight",
+      "entity/r3/absent/onChange",
+      "entity/r3/alias",
+      "entity/r3/caps",
+      "entity/r4/absence/controls",
+      "entity/r4/absence/permit",
+      "entity/r4/absence/sight",
+      "entity/r4/absent/onChange",
+      "entity/r4/alias",
+      "entity/r4/caps",
+      "entity/r8/absence/controls",
+      "entity/r8/absence/permit",
+      "entity/r8/absence/sight",
+      "entity/r8/absent/onChange",
+      "entity/r8/alias",
+      "entity/r8/caps",
+      "entity/s1/absence/controls",
+      "entity/s1/absence/permit",
+      "entity/s1/absence/sight",
+      "entity/s1/absent/advertised",
+      "entity/s1/alias",
+      "entity/s1/caps",
+      "entity/s1/role",
+      "entity/s2/absence/controls",
+      "entity/s2/absence/permit",
+      "entity/s2/absence/sight",
+      "entity/s2/absent/advertised",
+      "entity/s2/alias",
+      "entity/s2/caps",
+      "entity/s2/role",
+      "entity/s3/absence/controls",
+      "entity/s3/absence/permit",
+      "entity/s3/absence/sight",
+      "entity/s3/absent/advertised",
+      "entity/s3/alias",
+      "entity/s3/caps",
+      "entity/s3/role",
+      "entity/s8/absence/controls",
+      "entity/s8/absence/permit",
+      "entity/s8/absence/sight",
+      "entity/s8/absent/advertised",
+      "entity/s8/alias",
+      "entity/s8/caps",
+      "entity/s8/role",
+      "entity/yard/absence/controls",
+      "entity/yard/absence/permit",
+      "entity/yard/absence/sight",
+      "entity/yard/alias",
+      "entity/yard/caps",
+      "rule/empty/cells",
+      "rule/empty/entities",
+      "rule/empty/inputs",
+      "rule/empty/links",
+      "rule/horizon",
+      "rule/order",
+      "rule/policy",
+      "rule/seeds"
+    ],
+    "sharedUnresolved": [],
+    "commonCandidates": [
+      "entity/r2/v/duration"
+    ],
+    "missing": {
+      "A": [],
+      "B": []
+    },
+    "displayOnly": [
+      [],
+      [
+        "display/r1"
+      ]
+    ],
+    "compilerShared": true,
+    "independentUnderstanding": "pending",
+    "unverifiedAgreement": true
+  },
+  "mixed": {
+    "format": "comparison/2",
+    "basis": "stable first-letter keys and normalized units",
+    "total": 236,
+    "comparable": 216,
+    "differing": 0,
+    "delta": [],
+    "equivalent": [],
+    "unmatched": [
+      {
+        "path": "entity/咖啡馆/condition",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/咖啡馆/identity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/咖啡馆/openedRecently",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/咖啡馆/quantity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/咖啡馆/role",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/咖啡馆/v/active",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "entity/咖啡馆/v/capacity",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "entity/咖啡馆/v/services",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "entity/河边/identity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/河边/role",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "entity/猫/identity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/猫/quantity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/猫/role",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/窗台/identity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/窗台/role",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "entity/老板/identity",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "entity/老板/role",
+        "side": "B",
+        "category": "gap",
+        "source": "unknown"
+      },
+      {
+        "path": "link/at/咖啡馆/河边",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "link/caresFor/老板/猫",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      },
+      {
+        "path": "preference/猫/restAt",
+        "side": "B",
+        "category": "one-sided",
+        "source": "explicit"
+      }
+    ],
+    "sharedDefaults": [
+      "entity/basin/absence/controls",
+      "entity/basin/absence/permit",
+      "entity/basin/absence/sight",
+      "entity/basin/alias",
+      "entity/basin/caps",
+      "entity/channel/absence/controls",
+      "entity/channel/absence/permit",
+      "entity/channel/absence/sight",
+      "entity/channel/alias",
+      "entity/channel/caps",
+      "entity/cistern/absence/controls",
+      "entity/cistern/absence/permit",
+      "entity/cistern/absence/sight",
+      "entity/cistern/alias",
+      "entity/cistern/caps",
+      "entity/north/absence/controls",
+      "entity/north/absence/permit",
+      "entity/north/absence/sight",
+      "entity/north/alias",
+      "entity/north/caps",
+      "entity/r1/absence/controls",
+      "entity/r1/absence/permit",
+      "entity/r1/absence/sight",
+      "entity/r1/absent/onChange",
+      "entity/r1/alias",
+      "entity/r1/caps",
+      "entity/r2/absence/controls",
+      "entity/r2/absence/permit",
+      "entity/r2/absence/sight",
+      "entity/r2/absent/onChange",
+      "entity/r2/alias",
+      "entity/r2/caps",
+      "entity/r3/absence/controls",
+      "entity/r3/absence/permit",
+      "entity/r3/absence/sight",
+      "entity/r3/absent/onChange",
+      "entity/r3/alias",
+      "entity/r3/caps",
+      "entity/r4/absence/controls",
+      "entity/r4/absence/permit",
+      "entity/r4/absence/sight",
+      "entity/r4/absent/onChange",
+      "entity/r4/alias",
+      "entity/r4/caps",
+      "entity/r8/absence/controls",
+      "entity/r8/absence/permit",
+      "entity/r8/absence/sight",
+      "entity/r8/absent/onChange",
+      "entity/r8/alias",
+      "entity/r8/caps",
+      "entity/s1/absence/controls",
+      "entity/s1/absence/permit",
+      "entity/s1/absence/sight",
+      "entity/s1/absent/advertised",
+      "entity/s1/alias",
+      "entity/s1/caps",
+      "entity/s1/role",
+      "entity/s2/absence/controls",
+      "entity/s2/absence/permit",
+      "entity/s2/absence/sight",
+      "entity/s2/absent/advertised",
+      "entity/s2/alias",
+      "entity/s2/caps",
+      "entity/s2/role",
+      "entity/s3/absence/controls",
+      "entity/s3/absence/permit",
+      "entity/s3/absence/sight",
+      "entity/s3/absent/advertised",
+      "entity/s3/alias",
+      "entity/s3/caps",
+      "entity/s3/role",
+      "entity/s8/absence/controls",
+      "entity/s8/absence/permit",
+      "entity/s8/absence/sight",
+      "entity/s8/absent/advertised",
+      "entity/s8/alias",
+      "entity/s8/caps",
+      "entity/s8/role",
+      "entity/yard/absence/controls",
+      "entity/yard/absence/permit",
+      "entity/yard/absence/sight",
+      "entity/yard/alias",
+      "entity/yard/caps",
+      "rule/empty/cells",
+      "rule/empty/entities",
+      "rule/empty/inputs",
+      "rule/empty/links",
+      "rule/horizon",
+      "rule/order",
+      "rule/policy",
+      "rule/seeds"
+    ],
+    "sharedUnresolved": [],
+    "commonCandidates": [
+      "entity/r2/v/duration"
+    ],
+    "missing": {
+      "A": [],
+      "B": [
+        {
+          "path": "entity/咖啡馆/economy",
+          "reason": "missing-law"
+        },
+        {
+          "path": "entity/猫/activity",
+          "reason": "missing-law"
+        }
+      ]
+    },
+    "displayOnly": [
+      [],
+      []
+    ],
+    "compilerShared": true,
+    "independentUnderstanding": "pending",
+    "unverifiedAgreement": true
+  }
+}

@@ -1,0 +1,21 @@
+node:fs:560
+  return binding.open(
+                 ^
+
+Error: Access to this API has been restricted. Use --allow-fs-write to manage permissions.
+    at Object.openSync (node:fs:560:18)
+    at Object.writeFileSync (node:fs:2427:35)
+    at io (D:\LCA-Entelecheia\prototype\e2\before\public\study-C.cjs:148:19)
+    at main (D:\LCA-Entelecheia\prototype\e2\before\public\study-C.cjs:153:43)
+    at Object.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\public\study-C.cjs:166:26)
+    at Module._compile (node:internal/modules/cjs/loader:1812:14)
+    at Object..js (node:internal/modules/cjs/loader:1943:10)
+    at Module.load (node:internal/modules/cjs/loader:1533:32)
+    at Module._load (node:internal/modules/cjs/loader:1335:12)
+    at wrapModuleLoad (node:internal/modules/cjs/loader:255:19) {
+  code: 'ERR_ACCESS_DENIED',
+  permission: 'FileSystemWrite',
+  resource: '\\\\?\\D:\\LCA-Entelecheia\\runs\\29-core\\c02\\sources.json'
+}
+
+Node.js v24.14.0
