@@ -1,0 +1,38 @@
+{
+  "scope": "public mechanisms only, draft consistency check only, no author attestation",
+  "commit": "defa214d5b98889a1245e6df49aedd97da4c4778",
+  "score": {
+    "coverage": {
+      "items": 6,
+      "exact": true
+    },
+    "review": {
+      "items": 5,
+      "exact": true
+    },
+    "semantics": {
+      "items": 8,
+      "exact": true
+    },
+    "delay": {
+      "items": 1,
+      "exact": true
+    }
+  },
+  "manifestSet": true,
+  "shaMatch": true,
+  "sizes": [
+    [
+      "node.exe",
+      true
+    ],
+    [
+      "source.pack",
+      true
+    ],
+    [
+      "recover.cjs",
+      true
+    ]
+  ]
+}
