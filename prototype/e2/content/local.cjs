@@ -25,7 +25,7 @@ function variant(e,to){
 function crossing({route=true}={}){
   const b=book([entity('bank','place'),entity('islet','place'),entity('path','place'),
     entity('slope','place'),person('builder'),person('visitor'),
-    station('seat',12,['rest']),resident('walker',31,'rest',{walk:4,delay:2})],
+    station('seat',12,['rest'],{advertised:true}),resident('walker',31,'rest',{walk:4,delay:2})],
     [...at('bank','builder','visitor','walker'),...at('islet','seat')])
   connect(b,'east','bank','path',4)
   connect(b,'west','path','islet',3)

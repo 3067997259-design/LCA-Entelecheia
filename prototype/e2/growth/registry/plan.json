@@ -1,0 +1,52 @@
+{
+  "version": "open/1",
+  "criteria": "protocol.md",
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "domains": [
+    [
+      "hydrology",
+      "channel"
+    ],
+    [
+      "trading",
+      "m1"
+    ],
+    [
+      "scarcity",
+      "r1"
+    ]
+  ],
+  "initial": [
+    "ordinary",
+    "quiet",
+    "delete",
+    "restore"
+  ],
+  "changes": [
+    "none",
+    "visitor",
+    "reader",
+    "presentation",
+    "focus",
+    "wish",
+    "all"
+  ],
+  "repeats": 1,
+  "freeruns": 252,
+  "horizon": 12,
+  "limits": {
+    "events": 96,
+    "opportunities": 128,
+    "bytes": 1048576,
+    "ms": 30000,
+    "modelCalls": 0,
+    "retries": 0
+  },
+  "measurement": "from World construction through first full trajectory serialization; raw bytes UTF-8 before evidence compression",
+  "replay": "one fixed transfer of ordinary proposals per deleted initial; alone original cause with physical surroundings. One all-fixed original, one segmented restart, one inverse-order rename for each base pack.",
+  "grading": "failed, timed-out, pending, quiet, interaction-only or following effect. Author review pending."
+}

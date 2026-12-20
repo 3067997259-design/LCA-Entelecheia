@@ -1,0 +1,64 @@
+{
+  "entities": [
+    {
+      "id": "south",
+      "caps": [
+        "place"
+      ],
+      "v": {}
+    },
+    {
+      "id": "s9",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 39,
+        "services": [
+          "work"
+        ],
+        "active": true,
+        "capacity": 1,
+        "quality": 2,
+        "water": 0
+      },
+      "limits": {
+        "water": 4
+      }
+    },
+    {
+      "id": "r9",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "ticket": 82,
+        "need": "work",
+        "attention": true,
+        "interest": 3,
+        "walk": 0,
+        "low": 0,
+        "high": 4,
+        "fatigue": 0,
+        "delay": 2,
+        "period": 3,
+        "duration": 2,
+        "cycles": 1
+      },
+      "label": "桃子"
+    }
+  ],
+  "links": [
+    {
+      "kind": "at",
+      "from": "s9",
+      "to": "south"
+    },
+    {
+      "kind": "at",
+      "from": "r9",
+      "to": "south"
+    }
+  ]
+}

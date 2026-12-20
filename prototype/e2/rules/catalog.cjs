@@ -12,7 +12,7 @@ const profiles={
 }
 const fields={distance:'steps',quality:'points',ticket:'unique',services:'services',walk:'steps',
   low:'water',high:'water',need:services,duration:'ticks',interest:'points',
-  fatigue:'points',consent:'boolean',onChange:'boolean'}
+  fatigue:'points',consent:'boolean',onChange:'boolean',advertised:'boolean'}
 const relations={endA:['connector','place'],endB:['connector','place']}
 function validate(e){
   const kinds=e.caps.filter(c=>Object.hasOwn(profiles,c))
@@ -22,7 +22,7 @@ function validate(e){
   }
   const v=e.v,k=kinds[0]
   demand(kinds.length===1&&(k==='routine'?e.caps.length===2&&e.caps.includes('person'):e.caps.length===1),'profile')
-  keys(v,profiles[k],k==='routine'?['attention','onChange']:[])
+  keys(v,profiles[k],k==='routine'?['attention','onChange']:k==='station'?['advertised']:[])
   if(k==='connector')return demand(v.distance>=1&&v.distance<=64,'distance')
   demand(v.ticket>0&&v.ticket<=1e6,'ticket')
   if(k==='station'){
@@ -52,7 +52,7 @@ function index(t,e){
   demand(!t.read('ticket:'+v.ticket),'duplicate-ticket')
   t.write('ticket:'+v.ticket,{id})
   if(has('station')){
-    t.write('station:'+id,{id,at,services:v.services})
+    t.write('station:'+id,{id,at,services:v.services,advertised:!!v.advertised})
   }else{
     t.schedule('p:window:'+id,t.at+v.delay,[],{kind:'window',subject:id,ordinal:1,remaining:v.cycles})
   }

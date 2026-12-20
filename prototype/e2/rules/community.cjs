@@ -17,8 +17,9 @@ function propose(t,key,seed,control){
   if(attentive){
     const dist=roads(t,start,personal?v.walk:0)
     for(const [place,distance] of dist){
-      const section='sites:'+place
-      watching.add(section)
+      const section=(place===start?'sites:':'listed:')+place
+      watching.add(section+':'+v.need)
+      if(personal&&v.walk>distance)watching.add('routes:'+place)
       for(const {id} of t.entries(section)){
         const s=t.entity(id)
         // Only a current, public station can reach the observer. No user

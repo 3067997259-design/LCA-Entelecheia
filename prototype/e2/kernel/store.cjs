@@ -21,7 +21,8 @@ function members(key,value){
   }
   if(key.startsWith('e:'))return value.caps.map(c=>'cap:'+c)
   if(key.startsWith('route:'))return ['routes:'+value.from]
-  if(key.startsWith('station:'))return ['sites:'+value.at,...value.services.map(k=>'sites:'+value.at+':'+k)]
+  if(key.startsWith('station:'))return ['sites:'+value.at,...value.services.map(k=>'sites:'+value.at+':'+k),
+    ...(value.advertised?['listed:'+value.at,...value.services.map(k=>'listed:'+value.at+':'+k)]:[])]
   if(key.startsWith('o:'))return ['eyes:'+value.who]
   return []
 }

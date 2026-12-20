@@ -1,0 +1,258 @@
+{
+  "format": "book/1",
+  "book": "town",
+  "branch": "main",
+  "start": 0,
+  "entities": [
+    {
+      "id": "yard",
+      "caps": [
+        "place"
+      ],
+      "v": {}
+    },
+    {
+      "id": "north",
+      "caps": [
+        "place"
+      ],
+      "v": {}
+    },
+    {
+      "id": "s1",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 4,
+        "services": [
+          "display",
+          "reading",
+          "rest"
+        ],
+        "active": true,
+        "capacity": 5,
+        "quality": 5,
+        "water": 0
+      },
+      "limits": {
+        "water": 4
+      }
+    },
+    {
+      "id": "s2",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 7,
+        "services": [
+          "reading",
+          "work"
+        ],
+        "active": true,
+        "capacity": 5,
+        "quality": 3,
+        "water": 0
+      },
+      "limits": {
+        "water": 4
+      }
+    },
+    {
+      "id": "s3",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 9,
+        "services": [
+          "display",
+          "reading",
+          "work",
+          "rest"
+        ],
+        "active": true,
+        "capacity": 5,
+        "quality": 2,
+        "water": 0
+      },
+      "limits": {
+        "water": 4
+      }
+    },
+    {
+      "id": "m1",
+      "caps": [
+        "market"
+      ],
+      "v": {
+        "ticket": 24,
+        "need": "display",
+        "consent": true,
+        "interest": 3,
+        "units": 4,
+        "low": 0,
+        "high": 4,
+        "delay": 1,
+        "period": 7,
+        "duration": 4,
+        "cycles": 2
+      },
+      "limits": {
+        "units": 4
+      }
+    },
+    {
+      "id": "r1",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "ticket": 33,
+        "need": "reading",
+        "attention": true,
+        "interest": 3,
+        "walk": 0,
+        "low": 0,
+        "high": 4,
+        "fatigue": 0,
+        "delay": 2,
+        "period": 6,
+        "duration": 3,
+        "cycles": 2
+      }
+    },
+    {
+      "id": "r2",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "ticket": 31,
+        "need": "work",
+        "attention": true,
+        "interest": 3,
+        "walk": 0,
+        "low": 0,
+        "high": 4,
+        "fatigue": 0,
+        "delay": 3,
+        "period": 3,
+        "duration": 2,
+        "cycles": 1
+      }
+    },
+    {
+      "id": "r3",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "ticket": 35,
+        "need": "rest",
+        "attention": true,
+        "interest": 3,
+        "walk": 0,
+        "low": 0,
+        "high": 4,
+        "fatigue": 0,
+        "delay": 6,
+        "period": 3,
+        "duration": 1,
+        "cycles": 1
+      }
+    },
+    {
+      "id": "s8",
+      "caps": [
+        "station"
+      ],
+      "v": {
+        "ticket": 89,
+        "services": [
+          "reading",
+          "rest"
+        ],
+        "active": true,
+        "capacity": 5,
+        "quality": 2,
+        "water": 0
+      },
+      "limits": {
+        "water": 4
+      }
+    },
+    {
+      "id": "r8",
+      "caps": [
+        "person",
+        "routine"
+      ],
+      "v": {
+        "ticket": 81,
+        "need": "reading",
+        "attention": true,
+        "interest": 3,
+        "walk": 0,
+        "low": 0,
+        "high": 4,
+        "fatigue": 1,
+        "delay": 2,
+        "period": 5,
+        "duration": 2,
+        "cycles": 2
+      }
+    }
+  ],
+  "links": [
+    {
+      "kind": "at",
+      "from": "s1",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "s2",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "s3",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "m1",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "r1",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "r2",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "r3",
+      "to": "yard"
+    },
+    {
+      "kind": "at",
+      "from": "s8",
+      "to": "north"
+    },
+    {
+      "kind": "at",
+      "from": "r8",
+      "to": "north"
+    }
+  ]
+}
