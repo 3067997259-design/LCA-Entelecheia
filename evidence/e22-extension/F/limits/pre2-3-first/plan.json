@@ -1,0 +1,476 @@
+{
+  "rounds": [
+    {
+      "head": "7e64d028d6bafc5a542eca1b51c205d3bd554e8a8188a9b3fba20891ea330eb9",
+      "A": {
+        "head": "7e64d028d6bafc5a542eca1b51c205d3bd554e8a8188a9b3fba20891ea330eb9",
+        "lane": "A",
+        "seal": "97065d7c212e561c596798de956f78d0d28b12f681e94fb89f1668c284bd9f05",
+        "status": "complete"
+      },
+      "B": {
+        "head": "7e64d028d6bafc5a542eca1b51c205d3bd554e8a8188a9b3fba20891ea330eb9",
+        "lane": "B",
+        "seal": "2a6ebe92b754b078663dda60ec7fb0f50c65e1d951471df09c5ea6996e2befbd",
+        "status": "complete"
+      },
+      "comparison": "f8aa163532217b03f5bbd8d2518e2c964e2e9249ca840a9b6aefa1e51d6b7a1a",
+      "issues": {}
+    },
+    {
+      "head": "47cd22abe063fb3418f7fa20a42f7d1f0be71023b2d3963ccda31f79605653b3",
+      "A": {
+        "head": "47cd22abe063fb3418f7fa20a42f7d1f0be71023b2d3963ccda31f79605653b3",
+        "lane": "A",
+        "seal": "9c2dce995970eb81df07c7f9df326460e479a3f9e5021d858e694516f9d36398",
+        "status": "complete"
+      },
+      "B": {
+        "head": "47cd22abe063fb3418f7fa20a42f7d1f0be71023b2d3963ccda31f79605653b3",
+        "lane": "B",
+        "seal": "2e34da3fd8667ec7a4b12f1b84e6a7d381f08cc8571a38161cc3e9267aaf06cf",
+        "status": "complete"
+      },
+      "comparison": "5f590545931a67fcf93902f494662ca9acf6f3d9950fa254a52f3c1f91fa591b",
+      "issues": {}
+    },
+    {
+      "head": "404b4079f91fe941fbbb4a7f3bf968a07151250a545af60581b22eec9e22b084",
+      "A": {
+        "head": "404b4079f91fe941fbbb4a7f3bf968a07151250a545af60581b22eec9e22b084",
+        "lane": "A",
+        "seal": "484272e858cbedbb241e7d9fe0fd734acaa5f9bf0df90c637a4445b7d6ad0545",
+        "status": "complete"
+      },
+      "B": {
+        "head": "404b4079f91fe941fbbb4a7f3bf968a07151250a545af60581b22eec9e22b084",
+        "lane": "B",
+        "seal": "039f7399e9d8148b9ddc3c3b1fad610d732ef89687185727f2c21a0f916c162d",
+        "status": "complete"
+      },
+      "comparison": "8e1cdd1c32e8a31a45c96b726d6774eed24ff18754e559890510cf1660dbda9f",
+      "issues": {}
+    },
+    {
+      "head": "96fa76657f2a608781fe717d39df634afb1cda5b672c56c6998874df42f8b737",
+      "A": {
+        "head": "96fa76657f2a608781fe717d39df634afb1cda5b672c56c6998874df42f8b737",
+        "lane": "A",
+        "seal": "7b44cfd5ed6ee688672d32c72650ec05bd9f5676b21745331255d5dd70072ac5",
+        "status": "complete"
+      },
+      "B": {
+        "head": "96fa76657f2a608781fe717d39df634afb1cda5b672c56c6998874df42f8b737",
+        "lane": "B",
+        "seal": "aea03ced9ad11d1d92eb27dd77ddfe7b7ef81064edc601a86a26b997dfb331de",
+        "status": "complete"
+      },
+      "comparison": "8914c9b128a2498268da7d86e85d778e43909a56439872f5ce10148e3dec029b",
+      "issues": {}
+    },
+    {
+      "head": "d6c93339f402e34696c7cfdd6d5048a2ac5756b8ad4c10bd610128dd3433b3b7",
+      "A": {
+        "head": "d6c93339f402e34696c7cfdd6d5048a2ac5756b8ad4c10bd610128dd3433b3b7",
+        "lane": "A",
+        "seal": "36f67d712b35b6d4c4b109b84a506656fe59e55960d64cd847d39ac3b062fc11",
+        "status": "complete"
+      },
+      "B": {
+        "head": "d6c93339f402e34696c7cfdd6d5048a2ac5756b8ad4c10bd610128dd3433b3b7",
+        "lane": "B",
+        "seal": "14fbbc29299b46809002ca9a5fe7ecec15fc5e4062c4a399d940afa0f94f1ad3",
+        "status": "complete"
+      },
+      "comparison": "a6eec5224c17c08b0cdedb8fc42f3aea3e1e19396678dd77e0b87282d8a473ad",
+      "issues": {}
+    }
+  ],
+  "world": "65ae69361ca73b425c4ecec3ec8dbb13fa1eecddf360c688a2fe6d8e7ce844bd",
+  "executionDigest": "e7c8fa89ea0319626f7723b65aaef4ae567c09aea294aa4b88aa78ec534dc7d3",
+  "coverage": {
+    "claims": 123,
+    "unhandledClaims": 0,
+    "mapped": 123,
+    "excluded": 0,
+    "pending": 0,
+    "fields": 216,
+    "supported": 216,
+    "semantics": "independent-review-pending",
+    "sourceFields": 125,
+    "distribution": {
+      "explicit": 123,
+      "rule": 91,
+      "candidate": 2
+    },
+    "terminals": 4200,
+    "supportedTerminals": 4200,
+    "unresolved": [],
+    "allocation": {
+      "method": "boundary-pairwise/1",
+      "limit": 12,
+      "enumeration": 4096,
+      "total": 18,
+      "excluded": [],
+      "uncovered": 6,
+      "uncoveredSet": [
+        10,
+        11,
+        14,
+        15,
+        16,
+        17
+      ],
+      "exhaustive": false
+    },
+    "exhaustive": false,
+    "uncovered": 6,
+    "registered": 12,
+    "scheduled": [
+      {
+        "key": "v001",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v001",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v002",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v002",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v003",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v003",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v004",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v004",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v005",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v005",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v006",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v006",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v007",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v007",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v008",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v008",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v009",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v009",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v010",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v010",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v011",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v011",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v012",
+        "arm": "ordinary",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      },
+      {
+        "key": "v012",
+        "arm": "deleted",
+        "windows": 7,
+        "events": 192,
+        "inputs": 0,
+        "expansions": 0
+      }
+    ],
+    "stage": "pre-execution",
+    "policy": "daily-2",
+    "modelCalls": 0,
+    "simulatedWindows": 0,
+    "independentSemantics": "pending"
+  },
+  "cost": {
+    "variants": 12,
+    "programs": 24,
+    "slots": 72,
+    "attempts": 144,
+    "wallMsPerPhase": 1080000,
+    "transcriptionProcesses": 15,
+    "transcriptionWallMs": 225000,
+    "workerWallMs": 2385000,
+    "storage": {
+      "outcomes": 905969664,
+      "observations": 603979776,
+      "drafts": 94371840,
+      "comparisons": 83886080,
+      "world": 16777216,
+      "criteria": 8388608,
+      "report": 25165824,
+      "metadata": 67108864
+    },
+    "reservedBytes": 1805647872,
+    "maximumEventsPerPhase": 13824,
+    "maximumOpportunitiesPerPhase": 9216,
+    "bytesPerSlot": 6291456,
+    "bytesPerReview": 8388608,
+    "dataRootLimit": 2147483648,
+    "controllerMsPerPhase": 1800000,
+    "heapMiBPerWorker": 192,
+    "external": 0
+  },
+  "selection": {
+    "A": [
+      "v001"
+    ],
+    "B": [
+      "v009"
+    ]
+  },
+  "variants": [
+    {
+      "key": "v001",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 1
+      },
+      "ordinary": "P001",
+      "deleted": "P002"
+    },
+    {
+      "key": "v002",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 6
+      },
+      "ordinary": "P003",
+      "deleted": "P004"
+    },
+    {
+      "key": "v003",
+      "values": {
+        "entity/r2/v/duration": 3,
+        "entity/s2/v/capacity": 1
+      },
+      "ordinary": "P005",
+      "deleted": "P006"
+    },
+    {
+      "key": "v004",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 2
+      },
+      "ordinary": "P007",
+      "deleted": "P008"
+    },
+    {
+      "key": "v005",
+      "values": {
+        "entity/r2/v/duration": 2,
+        "entity/s2/v/capacity": 1
+      },
+      "ordinary": "P009",
+      "deleted": "P010"
+    },
+    {
+      "key": "v006",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 5
+      },
+      "ordinary": "P011",
+      "deleted": "P012"
+    },
+    {
+      "key": "v007",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 3
+      },
+      "ordinary": "P013",
+      "deleted": "P014"
+    },
+    {
+      "key": "v008",
+      "values": {
+        "entity/r2/v/duration": 1,
+        "entity/s2/v/capacity": 4
+      },
+      "ordinary": "P015",
+      "deleted": "P016"
+    },
+    {
+      "key": "v009",
+      "values": {
+        "entity/r2/v/duration": 3,
+        "entity/s2/v/capacity": 6
+      },
+      "ordinary": "P017",
+      "deleted": "P018"
+    },
+    {
+      "key": "v010",
+      "values": {
+        "entity/r2/v/duration": 3,
+        "entity/s2/v/capacity": 2
+      },
+      "ordinary": "P019",
+      "deleted": "P020"
+    },
+    {
+      "key": "v011",
+      "values": {
+        "entity/r2/v/duration": 2,
+        "entity/s2/v/capacity": 6
+      },
+      "ordinary": "P021",
+      "deleted": "P022"
+    },
+    {
+      "key": "v012",
+      "values": {
+        "entity/r2/v/duration": 3,
+        "entity/s2/v/capacity": 5
+      },
+      "ordinary": "P023",
+      "deleted": "P024"
+    }
+  ]
+}

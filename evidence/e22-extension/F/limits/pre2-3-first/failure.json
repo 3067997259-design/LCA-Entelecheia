@@ -1,0 +1,41 @@
+{
+  "calibration": "hydro-wide",
+  "mode": "public",
+  "edition": "e23-pre2.3",
+  "pin": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+  "source": "616666d1b249a979a76d428efb40bc3b7d4974bef0646b936025bba48ab259b8",
+  "start": "2026-12-20T20:48:30.717Z",
+  "script": "6738c94fc3b6166990e3fb5ca328a4c78e09b0776ad802eeffc73909ef3a3f9c",
+  "material": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "wide": "66c5e0513c83c9152bef5defb8ee0b696209896d85c8d67db8a26cc1b0367253",
+  "step": "expectations",
+  "marks": [
+    {
+      "stage": "transcribed",
+      "ms": 31003.994
+    },
+    {
+      "stage": "world",
+      "ms": 35600.336
+    },
+    {
+      "stage": "criteria",
+      "ms": 50198.275
+    },
+    {
+      "stage": "first",
+      "ms": 93381.464
+    },
+    {
+      "stage": "cold",
+      "ms": 137403.931
+    },
+    {
+      "stage": "score",
+      "ms": 147994.888
+    }
+  ],
+  "code": "ERR_ASSERTION",
+  "message": "Values have same structure but are not reference-equal:\n\n... Skipped lines\n[\n  'deletion-place0',\n  'deletion-place1',\n  'deletion-place10',\n  'deletion-place11',\n  'deletion-place12',\n  'deletion-place13',\n  'deletion-place14',\n  'deletion-place15',\n  'deletion-place16',\n  'deletion-place17',\n  'deletion-place18',\n  'deletion-place19',\n  'deletion-place2',\n  'deletion-place20',\n  'deletion-place21',\n  'deletion-place22',\n  'deletion-place23',\n  'deletion-place24',\n  'deletion-place25',\n  'deletion-place26',\n  'deletion-place27',\n  'deletion-place28',\n  'deletion-place29',\n  'deletion-place3',\n  'deletion-place30',\n  'deletion-place31',\n  'deletion-place32',\n  'deletion-place33',\n  'deletion-place34',\n  'deletion-place35',\n  'deletion-place36',\n  'deletion-place37',\n  'deletion-place38',\n  'deletion-place39',\n  'deletion-place4',\n  'deletion-place40',\n  'deletion-place41',\n  'deletion-place42',\n  'deletion-place43',\n  'deletion-place44',\n  'deletion-place45',\n  'deletion-place46',\n  'deletion-place5',\n  'deletion-place6',\n  'deletion-place7',\n  'deletion-place8',\n  'deletion-place9',\n  'deletion-scan',\n  'deletionChanged',\n...}\n",
+  "elapsedMs": 148424.0594
+}

@@ -131,7 +131,7 @@ try{
   a.ok(deps.length>0)
   for(const row of deps){
     a.ok(row.results.length>0)
-    a.equal(row.undetermined,row.checks)
+    a.deepEqual(row.undetermined,row.checks)
     a.ok(row.results.every(([,domain,sampled])=>domain==='undetermined'&&typeof sampled==='string'))
   }
   if(current){

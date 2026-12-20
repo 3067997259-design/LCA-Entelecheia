@@ -91,12 +91,29 @@ function verifyLoad(stage,capsule){
   }
   const projection={primary:classification(obs.dependence),deleted:classification(obs.deleted)}
   a.deepEqual(projection,{primary:{stable:83,conditional:14},deleted:{stable:45,conditional:2}})
+  // The first high-branch trial completed both executions before the
+  // external reference-identity assertion failed. Preserve every reading.
+  const stopped=json(data+'pre2-3-first/observed.json')
+  const failure=json(data+'pre2-3-first/failure.json')
+  a.equal(failure.step,'expectations')
+  a.match(failure.message,/same structure but are not reference-equal/)
+  a.equal(failure.pin,stopped.pin)
+  a.equal(failure.source,obs.source)
+  for(const k of ['source','material','wide','executionDigest','checks','index','counts','gates','limits','coverage',
+    'omitted','dependence','deleted','qualification','scope','firstDifference'])a.deepEqual(obs[k],stopped[k],k)
   if(stage==='final'){
     const prior=json(data+'pre2-3/observed.json')
     for(const k of ['source','material','wide','executionDigest','checks','index','counts','gates','limits','coverage',
       'omitted','dependence','deleted','qualification','scope','firstDifference'])a.deepEqual(obs[k],prior[k],k)
   }
-  return {stage,pin:obs.pin,observed:pass.observed,index:pass.index,measured,bytes:obs.storageBytes,projection,
+  const proofs={}
+  for(const sub of ['pre2-2','pre2-3-first',stage]){
+    for(const file of ['registration','plan','observed',sub==='pre2-3-first'?'failure':'pass']){
+      const rel=sub+'/'+file+'.json'
+      proofs[rel]=sha(read(data+rel))
+    }
+  }
+  return {stage,pin:obs.pin,observed:pass.observed,index:pass.index,measured,bytes:obs.storageBytes,projection,proofs,
     omitted:obs.omitted,events:obs.counts.events,opportunities:obs.counts.opportunities,external:0}
 }
 if(require.main===module){

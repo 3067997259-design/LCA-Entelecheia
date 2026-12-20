@@ -1,0 +1,11 @@
+✔ cold 预算、端口、封包依赖和匿名权限单独成立 (152.2016ms)
+✔ cold 三档域、两封记号、不同来源与转录篡改拒绝 (426.0689ms)
+✔ cold 核验原始读写，拒绝改写观察、票号或种子，时点间不能穿越 (760.9811ms)
+ℹ tests 3
+ℹ suites 0
+ℹ pass 3
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1740.7312

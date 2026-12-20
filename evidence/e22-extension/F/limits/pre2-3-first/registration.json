@@ -1,0 +1,11 @@
+{
+  "calibration": "hydro-wide",
+  "mode": "public",
+  "edition": "e23-pre2.3",
+  "pin": "ce2b35b23164d71b4ec152f0606bd4ac0f6427f40cbdcfc4bef37c25273ed017",
+  "source": "616666d1b249a979a76d428efb40bc3b7d4974bef0646b936025bba48ab259b8",
+  "start": "2026-12-20T20:48:30.717Z",
+  "script": "6738c94fc3b6166990e3fb5ca328a4c78e09b0776ad802eeffc73909ef3a3f9c",
+  "material": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+  "wide": "66c5e0513c83c9152bef5defb8ee0b696209896d85c8d67db8a26cc1b0367253"
+}
