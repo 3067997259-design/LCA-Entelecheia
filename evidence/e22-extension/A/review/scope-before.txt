@@ -1,0 +1,143 @@
+✖ 意愿、情态和礼貌动词不能变成另一个主体的名字 (33.1273ms)
+✖ 时间状语和复合谓语不能编造成位置，语法外原句按原文标疑 (11.4333ms)
+✖ 已不和不再仍有否定，不能把否定前缀拼成新名字 (3.4435ms)
+✖ 无效许可不被肯定，明确否定不能变成另一个授权人 (25.6835ms)
+✖ 明示的姓名、现时归属与许可必须同时保留，未将来时降格成初态 (6.8386ms)
+ℹ tests 5
+ℹ suites 0
+ℹ pass 0
+ℹ fail 5
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 428.5576
+
+✖ failing tests:
+
+test at prototype\e2\before\source\scope.test.cjs:5:1
+✖ 意愿、情态和礼貌动词不能变成另一个主体的名字 (33.1273ms)
+  AssertionError [ERR_ASSERTION]: r1想
+  + actual - expected
+
+  + [
+  +   [
+  +     'link/at/r1想/yard',
+  +     true
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\scope.test.cjs:8:9)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.start (node:internal/test_runner/test:1015:17)
+      at startSubtestAfterBootstrap (node:internal/test_runner/harness:358:17) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'link/at/r1想/yard', true ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\scope.test.cjs:14:1
+✖ 时间状语和复合谓语不能编造成位置，语法外原句按原文标疑 (11.4333ms)
+  AssertionError [ERR_ASSERTION]: s1在yard时开放
+  + actual - expected
+
+  + [
+  +   [
+  +     'link/at/s1/yard时开放',
+  +     true
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\scope.test.cjs:17:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async startSubtestAfterBootstrap (node:internal/test_runner/harness:358:3) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'link/at/s1/yard时开放', true ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\scope.test.cjs:23:1
+✖ 已不和不再仍有否定，不能把否定前缀拼成新名字 (3.4435ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+    [
+      [
+  +     'link/at/r1已/yard',
+  -     'link/at/r1/yard',
+        false
+      ]
+    ]
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\scope.test.cjs:26:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'link/at/r1已/yard', false ] ],
+    expected: [ [ 'link/at/r1/yard', false ] ],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\scope.test.cjs:31:1
+✖ 无效许可不被肯定，明确否定不能变成另一个授权人 (25.6835ms)
+  AssertionError [ERR_ASSERTION]: 店主从未许可晴汐使用画架
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\scope.test.cjs:36:7)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: false,
+    code: 'ERR_ASSERTION',
+    actual: false,
+    expected: true,
+    operator: '==',
+    diff: 'simple'
+  }
+
+test at prototype\e2\before\source\scope.test.cjs:39:1
+✖ 明示的姓名、现时归属与许可必须同时保留，未将来时降格成初态 (6.8386ms)
+  AssertionError [ERR_ASSERTION]: Expected values to be strictly deep-equal:
+  + actual - expected
+
+  + [
+  +   [
+  +     'entity/未来晴汐/role',
+  +     'resident'
+  +   ]
+  + ]
+  - []
+
+      at TestContext.<anonymous> (D:\LCA-Entelecheia\prototype\e2\before\source\scope.test.cjs:44:42)
+      at Test.runInAsyncScope (node:async_hooks:228:14)
+      at Test.run (node:internal/test_runner/test:1118:25)
+      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)
+      at Test.postRun (node:internal/test_runner/test:1247:19)
+      at Test.run (node:internal/test_runner/test:1175:12)
+      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {
+    generatedMessage: true,
+    code: 'ERR_ASSERTION',
+    actual: [ [ 'entity/未来晴汐/role', 'resident' ] ],
+    expected: [],
+    operator: 'deepStrictEqual',
+    diff: 'simple'
+  }
