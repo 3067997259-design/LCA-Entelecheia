@@ -134,7 +134,10 @@ test('仅校准证据链 · 两个可追溯来源与净改变仍须人审，跨�
   const s=score()
   a.equal(s.gates.measurableCandidates,3)
   a.equal(s.transfer,'unproved')
-  a.equal(s.awaitingAuthorReview,true)
+  a.equal(s.gates.witnessedPrograms,1)
+  a.equal(s.gates.unmatchedPrograms,0)
+  a.equal(s.cases[0].known,true)
+  a.equal(s.awaitingAuthorReview,false)
   c.checks[0].expected={perSeed:['ended','ice','ended']}
   const f=score()
   a.equal(f.gates.failed,1)

@@ -1,0 +1,28 @@
+{
+  "S1-delay": {
+    "events": [
+      [
+        "@1:p:work:e009",
+        {
+          "status": "ok",
+          "code": "delayed"
+        },
+        [
+          "e:e009",
+          "p:work:e009"
+        ]
+      ]
+    ],
+    "gates": {
+      "integrityAndReplay": true,
+      "mandatory": 3,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 0,
+      "witnessedChecks": 0,
+      "witnessedPrograms": 0,
+      "unmatchedPrograms": 0
+    },
+    "ready": false
+  }
+}

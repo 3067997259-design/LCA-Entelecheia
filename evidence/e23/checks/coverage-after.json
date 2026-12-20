@@ -1,0 +1,141 @@
+{
+  "S1-S5-omission": {
+    "error": "uncovered-line"
+  },
+  "S5-all-cases-pending": {
+    "counts": {
+      "cases": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 1,
+        "error": 0
+      },
+      "slots": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 3,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 6,
+        "blocked": 0,
+        "pending": 3,
+        "error": 0
+      },
+      "distinctSetups": 1,
+      "executed": 3,
+      "verifiedExecutions": 3
+    },
+    "case": {
+      "id": "S5",
+      "program": "49d2f0e33e3d7811367ec73ff31aeb5f399fb3b066d92ca744dbb3b363bf847e",
+      "mechanism": "90d537f72b917dea371bc4e309d08abf35ddaaa789df7058fe879f2f200be240",
+      "known": true,
+      "duplicateOf": null,
+      "category": "pending",
+      "bySeed": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 3,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 6,
+        "blocked": 0,
+        "pending": 3,
+        "error": 0
+      },
+      "firstDifference": null
+    },
+    "gates": {
+      "integrityAndReplay": true,
+      "mandatory": 6,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 0,
+      "witnessedChecks": 0,
+      "witnessedPrograms": 0,
+      "unmatchedPrograms": 0
+    },
+    "preAuthor": false
+  },
+  "S3-all-inputs-pending": {
+    "rows": [
+      [
+        "@batch:1:p:flow:e005",
+        {
+          "status": "pending",
+          "code": "unknown-stock"
+        }
+      ]
+    ],
+    "score": {
+      "id": "S3",
+      "seed": 17,
+      "executed": true,
+      "verified": true,
+      "problem": null,
+      "metrics": {
+        "scope": "facts/2.2",
+        "through": 1,
+        "events": 1,
+        "observations": 0,
+        "pending": 1,
+        "people": 1,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 2,
+        "next": null,
+        "unknown": [
+          "e003:water"
+        ],
+        "attempts": 0,
+        "interventions": 0,
+        "claimed": 0,
+        "narrated": 0,
+        "external": 0,
+        "terminalPending": 2,
+        "posted": 0
+      },
+      "candidates": [],
+      "checks": [
+        {
+          "id": "unknown",
+          "type": "unknown",
+          "mandatory": false,
+          "query": {
+            "kind": "state",
+            "entity": "e003",
+            "field": "water",
+            "at": 1
+          },
+          "expected": null,
+          "actual": null,
+          "seq": [],
+          "effect": false,
+          "status": "pending",
+          "category": "pending",
+          "passed": false,
+          "reason": "declared-unknown"
+        }
+      ],
+      "counts": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 1,
+        "error": 0
+      },
+      "category": "pending",
+      "firstDifference": null
+    }
+  },
+  "H01-same-label-negative": {
+    "error": "taken-id"
+  },
+  "S1-unmeasured-assertion": {
+    "error": "check-property"
+  },
+  "S1-untyped-negatives": {
+    "error": "check-ends"
+  }
+}

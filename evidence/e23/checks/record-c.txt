@@ -1,0 +1,101 @@
+✔ 同构改名和题号变化不影响可执行字节，自动身份、窗口预期与来源映射一致 (441.5281ms)
+✔ S1 同刻外界取用一次共同裁决，不能拆成两次先后取用或让一人重复申请 (1741.1738ms)
+✔ 原话及评语逐字留存，标注不得漏项、引入答案、改变时点或替换题号 (305.6993ms)
+✔ 按能力预登记，空值、错误目标、只靠回执、同源两次和缺失种子不能冒充可核验新组合 (242.9292ms)
+✔ 先验指定的受阻可过，对同一受阻作成功判定或改阻碍理由必败，首差异和其余测项都在 (793.0747ms)
+✔ 独立核验拦截篡改原始号、错投、越权补动作、错种子、删见闻或改执行时间 (685.6403ms)
+✔ 量测不能凭已知题的受阻、待定、范围外和不存在的效果宣称迁移 (2262.2464ms)
+✔ 未知库存保留为未知，问不到的事件在同一原账上逐项定位，其他量仍可核 (621.8898ms)
+✔ 仅校准证据链 · 两个可追溯来源与净改变仍须人审，跨种子有一项差异即不合格 (1816.4701ms)
+✔ R1 S5 non-simultaneous second melt stops at the first phase exit (8.527ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":true,"seq":[2],"effect":true}],"tasks":[]}
+✔ R2 S5 a sleeping stream cannot survive its inlet (5.9137ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ice","seq":[],"effect":false},{"value":"ended","seq":[3],"effect":true},{"value":null,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through outlet (7.395ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through bypass (7.6454ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R4 moving giver loses the outstanding offer without retroactive erasure (16.3785ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R4 moving recipient loses the outstanding offer without retroactive erasure (10.0256ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R5 crossing together keeps an offer until its recipient actually takes it (14.8242ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[],"effect":false},{"value":true,"seq":[],"effect":false}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+ℹ {"revision":"offline/2.2","actual":[{"value":false,"seq":[4],"effect":true},{"value":true,"seq":[4],"effect":true}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+✔ R6 a due withdrawal precedes an emergence check even over a cold restart (13.9368ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":0,"seq":[2,3],"effect":false},{"value":"wait","seq":[5],"effect":false},{"value":[],"seq":[5],"effect":false}],"tasks":["p:emerge:waterfront"]}
+✔ sealed query vocabulary and time, separate unknown values from absent or misspelled fields (23.1935ms)
+✔ S1–S5, C1, W and H public replays, exact original decisions and chronological proofs (89.1401ms)
+✔ H01/H05 and unread arrival, later withdrawal also hides the historical cut (74.4284ms)
+✔ library E02 and E03 — reach, offer, receipt and crease are different facts; retries add nothing (42.5614ms)
+✔ A10 real installed route, distinct detached endpoint, remote posting and on-site use (53.6957ms)
+✔ A04, A06. Materialized identity, released use, no false equivalence between unknown and wait (30.8736ms)
+✔ public registered control packs with all declared seeds, complete windows and no shared array state (397.5473ms)
+✔ R7 net rather than per-stream exit, invariant under source order (12.1928ms)
+✔ R8 the public moving-party controls reject forged retention and unrelated withdrawal (43.1282ms)
+✔ Read module graph contains only the reader, its private helpers and pure ledger (0.7382ms)
+✔ A14 interrupted steeping rejects the incomplete slice and exactly recovers across stops (22.2322ms)
+✔ A08 original timeout is technical, with neither a decision of refusal nor another opportunity (10.096ms)
+✔ A02/A04 public search reuses its fixed instance and a checked-empty cell has no birth (12.2588ms)
+✔ A12 post-adoption history and the public counterfactual retain the old prefix (25.6511ms)
+✔ P1 coherent false witness in both library ledger and final view (10.2043ms)
+ℹ review/witness-source at seq 2
+✔ P2 coherent false aggregate observation in H01 after dispersal (25.61ms)
+ℹ review/observation-topic at seq 13
+✔ P3 impossible type for a scored library change (8.9116ms)
+ℹ review/scalar-type at seq 6
+✔ P4 A10 derived endpoint conflicts with the committed variant (7.8393ms)
+ℹ review/new-endpoints at seq 2
+✔ P5 a positive delivery receipt cannot stand in for a lost handoff (8.7455ms)
+ℹ review/read-version at seq 6
+✔ P6 time advanced without its scheduled event (23.4905ms)
+ℹ review/final-tasks
+✔ 逐项锁词表和时间，拒绝隐藏叙事、模型、动态规则、坏单位及重键 (42.5238ms)
+✔ 仅给可执行语义，拒绝把已登记但不匹配的字段写入实例 (2.0256ms)
+✔ 原机制公开初态与种子通过同一入口，编译不改变源，不读文件名和额外参数 (219.4259ms)
+✔ 封闭子进程仅装载执行依赖，没有提问、评分、内容包或历史证据 (303.5853ms)
+✔ 公开机制故障保留首段，超事件上限不会补跑或当作平静 (374.6984ms)
+✔ H01 · 同名的未展开单元不能偷换收起的那一瓣，正向和反向断言都拦下 (584.9761ms)
+✔ S3 · 并流两员都能查到同一裁决，倒排与匿名化不改变结果，路人不能冒充成员 (1071.0027ms)
+✔ H01 · 投递证明不能跳级或在撤下后复活，重复送达与未知后补证照旧 (1248.4998ms)
+✔ S1 与木桥 · 错类型的否定题、错观察、未授权字段和换序重复检查都不能拿分 (103.8163ms)
+✔ 逐字节核对原稿，明示修订使旧审阅失效，只收一批且不开放覆盖 (640.8446ms)
+✔ 不能漏录原稿整段、重复排除或把旧预览当成最新版提交，锁定后核对完整审阅链 (949.4961ms)
+✔ 同一摘要的题面或人读版审签文件被改均先停，禁止重放不同版本 (1806.7838ms)
+✔ 真子进程在第二次占位落盘后退出，重开保留第一局，第二局未知，第三局未运行 (2071.3808ms)
+✔ 两个独立进程同时申请首跑，恰一个建册，其余拒绝，复演不能改变原始文件 (3580.6511ms)
+✔ 超量、无规律和未覆盖保留全部分母，其他完整的局仍有原始轨迹和单独复核 (5236.9562ms)
+✔ S1 同组共读不算机械参与，负载、活动的物质传输、前一笔放置可追溯，单一延误不计新后果 (755.2978ms)
+✔ 木桥 · 实际展开来源和输入应能支持新路径。使用一方与地点不能被旁观者冒充 (598.0065ms)
+✔ S5 全部待定不能进作者确认，重复初态及各个种子仅视为一个设置，所有原始局保留 (3058.9542ms)
+✔ prior public mechanism logs · base (723.2936ms)
+✔ prior public mechanism logs · rename (757.9314ms)
+✔ prior public mechanism logs · renumber (722.3228ms)
+✔ prior public mechanism logs · permute (695.1285ms)
+✔ prior public mechanism logs · restart (1494.0221ms)
+✔ prior public mechanism logs · split (676.6541ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (40.9816ms)
+✔ S4 · individual extraction is a material index with one physical origin (13.9476ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (48.6784ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (16.6381ms)
+✔ S5 · one location and actual grounding, including the attached variant (7.7212ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (39.2498ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (24.1023ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (25.7468ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (13.5058ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (5.5024ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (25.8965ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (33.052ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (9.4624ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (47.4761ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (12.9213ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (42.8612ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (56.5326ms)
+ℹ tests 78
+ℹ suites 0
+ℹ pass 78
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 38642.6536

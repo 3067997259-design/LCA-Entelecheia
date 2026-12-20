@@ -1,0 +1,159 @@
+{
+  "S1-S5-revised-mapping": {
+    "error": "uncovered-line"
+  },
+  "S5-same-run-twice": [
+    {
+      "case": "S5",
+      "keys": [
+        "05b9836f430a1bb18e2828604ead69b574ec7c4d6aadefa0b45846c6b31da193",
+        "94693742f8edcc3ac8d7cedddcaec713d3989a3550227239ddd72ac9d04b8819",
+        "d810f91806452bb59c05ee1a7e79a0c7644290a87902c4bc447e0ed6444f9da0"
+      ]
+    },
+    {
+      "case": "S5repeat",
+      "keys": [
+        "05b9836f430a1bb18e2828604ead69b574ec7c4d6aadefa0b45846c6b31da193",
+        "94693742f8edcc3ac8d7cedddcaec713d3989a3550227239ddd72ac9d04b8819",
+        "d810f91806452bb59c05ee1a7e79a0c7644290a87902c4bc447e0ed6444f9da0"
+      ]
+    }
+  ],
+  "S1-silent-observer": {
+    "components": [
+      "entity/2",
+      "link/1"
+    ],
+    "person": {
+      "id": "owner",
+      "caps": [
+        "person"
+      ],
+      "v": {
+        "attention": true
+      }
+    },
+    "presence": {
+      "kind": "at",
+      "from": "owner",
+      "to": "studio"
+    },
+    "original": {
+      "id": "seat",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "link",
+        "relation": "on",
+        "from": "e007",
+        "to": "e006",
+        "at": 0
+      },
+      "expected": true,
+      "actual": true,
+      "seq": [
+        4
+      ],
+      "effect": true,
+      "status": "ok",
+      "category": "simulated",
+      "passed": true
+    },
+    "candidate": {
+      "id": "S1",
+      "seed": 17,
+      "claim": "seat",
+      "facts": [
+        {
+          "ref": "entity/2",
+          "key": "e:e003",
+          "read": false,
+          "direct": false
+        },
+        {
+          "ref": "link/1",
+          "key": "r:at:e003:e001",
+          "read": false,
+          "direct": false
+        }
+      ],
+      "events": [
+        2,
+        3,
+        4
+      ],
+      "effectAt": 4,
+      "traceable": false,
+      "limitation": "mechanical-participation-only"
+    },
+    "absent": {
+      "id": "seat",
+      "type": "exact",
+      "mandatory": true,
+      "query": {
+        "kind": "link",
+        "relation": "on",
+        "from": "e007",
+        "to": "e006",
+        "at": 0
+      },
+      "expected": true,
+      "actual": true,
+      "seq": [
+        4
+      ],
+      "effect": true,
+      "status": "ok",
+      "category": "simulated",
+      "passed": true
+    }
+  },
+  "S5-with-outside": {
+    "counts": {
+      "cases": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 0,
+        "error": 1
+      },
+      "slots": {
+        "simulated": 0,
+        "blocked": 0,
+        "pending": 0,
+        "error": 3
+      },
+      "checks": {
+        "simulated": 6,
+        "blocked": 0,
+        "pending": 0,
+        "error": 3
+      },
+      "distinctSetups": 1,
+      "executed": 3,
+      "verifiedExecutions": 3
+    },
+    "preAuthor": false,
+    "gates": {
+      "integrityAndReplay": true,
+      "mandatory": 6,
+      "failed": 0,
+      "noErrors": false,
+      "measurableCandidates": 0,
+      "witnessedChecks": 0,
+      "witnessedPrograms": 0,
+      "unmatchedPrograms": 0
+    }
+  },
+  "S5-gap-error-propagation": {
+    "first": "complete",
+    "case": "error",
+    "problem": "replay-missing",
+    "checks": {
+      "simulated": 0,
+      "blocked": 0,
+      "pending": 1,
+      "error": 0
+    }
+  }
+}

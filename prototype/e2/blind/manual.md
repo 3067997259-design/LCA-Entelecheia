@@ -58,7 +58,7 @@ node tools/afterrain.cjs status
 
 转录目录必须恰含以下三个 UTF-8、无 BOM、可精确往返的 JSON 文件。禁止重键、可执行代码、回调、隐式规则和额外字段。每个文件上限 1 MiB。只允许原有能力及有原文依据的参数。判据、执行数据、原文行号三者独立，评语和题号不能进入执行器。
 
-- **worlds.json** 形如 `{format:"cases/1",cases:[{id,setup}]}`。最多 12 题。setup 为 `{start,until,entities,links,cells,inputs}` 或确实没有可执行部分时的 null。开始时点 0–100,000,000，最多推进 256 格。每题 64 个初始实体、192 条关系、8 个展开单元、24 次干预。匿名程序上限 65,536 字节。编号以英文字母开头，之后限英数、短横和下划线，至多 40 位，不可与原型属性或系统编号混用。实体按原文初见顺序，系统另编 e001 等中性编号。展开单元、动作、消息分别用 u、i、m 前缀重新映射，保留对照。不可重排候选或票号择取结果。
+- **worlds.json** 形如 `{format:"cases/1",cases:[{id,setup}]}`。最多 12 题。setup 为 `{start,until,entities,links,cells,inputs}` 或确实没有可执行部分时的 null。开始时点 0–100,000,000，最多推进 256 格。每题 64 个初始实体、192 条关系、8 个展开单元、24 次干预。匿名程序上限 65,536 字节。编号以英文字母开头，之后限英数、短横和下划线，至多 40 位，不可与原型属性或系统编号混用。实体按原文初见顺序，系统另编 e001 等中性编号。展开单元、动作、消息分别用 u、i、m 前缀重新映射，保留对照。展开单元名、派生身份、原有实体与收集产生的新身份不能相互重名。不可重排候选或票号择取结果。
 - **criteria.json** 形如 `{format:"criteria/1",cases:[{id,checks,newEffects}]}`，与 worlds 顺序和题号完全相同。每题 1–48 个检查。检查必须覆盖题面的全部必测问题。审阅原稿中的未引用行，不得利用省略信息挑选可通过的子题。
 - **mapping.json** 形如 `{format:"map/1",rows:[{path,source,from,to,because}]}`。source 为 original、clarification-1 等，notes 只可引用到检查与新组合说明。from 与 to 为首尾均含的原稿行号，从 1 起。总引文行数最多 65,536。理由限 1–400 字符。path 为题号加斜线，再接 time，或 entity/0、link/0、cell/0、input/0、check/0、novel/0 等，数组从 0 起。空程序用 gap。每一行数据均需依据，多个依据可分行。原题和澄清的非空行全部按行号核对。标题等非语义行只可另列可选数组 `ignored`，每项含 source、from、to、because，必须公开排除理由且不得与引文重叠。备注不要求用完。检查会拒收漏行，仍需人工确认引用是否恰当。预览顺序由带前序摘要的独占记录固定，只可锁定最新完整预览。不能证明的参数不能靠一条无关引文合法化。
 
@@ -80,9 +80,13 @@ action 含 op、item。无附加字段的 op 有 reach、take、receive、crease
 
 ### 判据和判定
 
-检查一律有 id 和 type。exact 与 barrier 还需 query 和 expected。可用一个严格值，或对象 perSeed 指定按种子顺序的三个严格值。barrier 只允许 action，且原账必须确实为 blocked、原因与事先要求一致。unknown 只有 query，要求有实际的未知依据。gap 只另填 reason，限 missing-law、unknown-parameter、ambiguous、no-evidence。outside 对应 unsupported、uncovered、over-limit。查询字段、时间截面和序号见[只读量测](measure/boundary.md)。不能以成功码或表面相似的台词代替净变化。
+检查一律有 id 和 type。exact 与 barrier 还需 query 和 expected。可用一个严格值，或对象 perSeed 指定按种子顺序的三个严格值。barrier 只允许 action，且原账必须确实为 blocked、原因与事先要求一致。unknown 只有 query，要求有实际的未知依据。gap 只另填 reason，限 missing-law、unknown-parameter、ambiguous、no-evidence。outside 对应 unsupported、uncovered、over-limit。查询字段、时间截面和序号见[只读量测](measure/boundary.md)。不能以成功码或表面相似的台词代替净变化。同一类型的同一查询不可换检查号或键序重复列入。state 必须存在该字段的合法来源。link 先查端点类型与方向。窗口序号不得超过已登记周期次数，未发生的合法机会不能靠预计值通过。`@batch:时点:p:flow:成员号` 依据实际并流成员读取整笔裁决。
 
-newEffects 每项填 claim 指向一条 exact 检查，components 给出 2–8 个不同来源路径，省略题号，限 entity、link、cell、input。只查 state、link、exists 或 distance。表达借用意向的 requested 边除外。各种子都必须通过所指的检查，至少一次有非空证据支持的净改变并能从最后的变化沿读版本追溯至所列源。共同读到是核对线索，不能代替人对新颖性、真实因果联系和忠实转录的判断。
+newEffects 每项填 claim 指向一条 exact 检查，components 给出 2–8 个不同来源路径，省略题号，限 entity、link、cell、input。只查 state、link、exists 或 distance。表达借用意向的 requested 边除外。各种子都必须通过所指的检查，至少一次有非空证据支持的净改变并能从最后的变化沿读版本追溯至所列源。从最后一次有效变化查实际参与者及其读过的版本。多支并流只取相关介质上有实际改变量的支路。共同窗口只取目标相关的实际使用者和场地。旁观者、索引、无流量支路、撤下关系的旧版、只写入 delayed 的延误不作新后果凭据。每项来源都须可追溯，至少一项直接在最后一笔上。有些间接作用可能无法取得此证明，保留实测与证据缺口。它不能代替人对新颖性、真实因果联系和忠实转录的判断。
+
+只将所有种子复核完整、该题没有待定或错误且至少一局有实际变化的检查标作可复核的效果。measurableCandidates 按种子计，witnessedChecks 按题号和检查号计，witnessedPrograms 按匿名组合去重。执行失败和超限都留在登记内，executed 计有子进程启动证据的首跑，verifiedExecutions 计有独立完整核验的首跑。中断造成的未知保留原号，不能凭没有回执推断未启动。distinctSetups 含观测终点，重复的初态和干预标注 duplicateOf。
+
+[已公开摘要](published.json)只在评分侧使用。核对匿名化后的初态和干预，忽略对象键、能力集合和服务集合的顺序、截止时点、外部题号、断言与预期。实体和候选先后仍有语义，不能重排。known 为真时永久只作回归。unmatchedPrograms 只说明未与这份有限索引重复。遗漏的历史变体和其他已知材料也没有陌生题资格，仍须人工排除。
 
 单局上限 192 笔事件、128 次自主机会、4 MiB 输出、15 秒墙钟、192 MiB V8 老生代。内存峰值单列，老生代限制不等于进程总内存。无重试。每个完整首跑仅有一次隔离复核。核对拒绝、失败、空白和预算用尽的分母。逐检查、逐种子、逐题分别列 simulated、blocked、pending、error。汇总先看错误，再看待定，全部为受阻时才归受阻，其他有实测值的归模拟。诚实待定不会贡献成功。尚未出题、超出能力、全部受阻或未见新后果都不能证明迁移。
 

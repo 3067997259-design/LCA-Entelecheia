@@ -30,7 +30,7 @@ function checkInput(d,row){
 function verifyResult(program,r){
   const {stats,data}=r,planned=Buffer.from(JSON.stringify(program))
   must(r.status==='complete'&&r.code==='settled'&&data.status==='complete'&&data.code==='settled','not-complete')
-  must(stats.exit===0&&stats.signal===null&&!stats.stderr&&stats.elapsedMs>=0&&
+  must(stats.launched===true&&stats.exit===0&&stats.signal===null&&!stats.stderr&&stats.elapsedMs>=0&&
     stats.elapsedMs<=limits.timeoutMs,'resources')
   must(stats.inputBytes===planned.length&&planned.length<=limits.inputBytes&&stats.program===sha(planned)&&
     data.program===stats.program,'changed-program')
@@ -53,40 +53,7 @@ function verifyResult(program,r){
     terminalPending:trace.tasks.filter(([,j])=>j.due===null).length,
     posted:trace.events.reduce((sum,r)=>sum+r.changes.filter(([k,,o])=>k.startsWith('o:')&&o?.mode==='posted').length,0)}
 }
-// Use versioned prior reads to give an inspectable chain back to the two or
-// more declared components. This is a necessary witness of contact with the
-// evidence. Co-reading and ordering alone do not prove a new causal law.
-function support(trace,inputs,reading,components){
-  const keys=new Set(),commands=new Set(),visited=new Set(),todo=[reading.seq.at(-1)]
-  while(todo.length){
-    const seq=todo.pop()
-    if(visited.has(seq))continue
-    visited.add(seq)
-    const row=trace.events[seq-2]
-    must(row?.seq===seq,'support')
-    commands.add(row.id)
-    for(const [key,rev] of row.reads){
-      if(rev===1)keys.add(key)
-      if(rev>1){
-        must(rev<seq,'forward-read')
-        todo.push(rev)
-      }
-    }
-  }
-  const book=trace.book
-  const facts=components.map(ref=>{
-    const [kind,i]=ref.split('/')
-    if(kind==='input'){
-      const id=inputs[i].id
-      return {ref,key:id,read:commands.has(id)}
-    }
-    const key=kind==='entity'?'e:'+book.entities[i].id:
-      kind==='cell'?'x:'+book.cells[i].unit:
-        'r:'+['kind','from','to'].map(k=>book.links[i][k]).join(':')
-    return {ref,key,read:keys.has(key)}
-  })
-  return {facts,events:[...visited].sort((a,b)=>a-b),traceable:facts.every(x=>x.read)}
-}
+const {support}=require('./support.cjs')
 function compare(program,one,two){
   const a=verifyResult(program,one),b=verifyResult(program,two)
   must(equal(one.data.trace,two.data.trace)&&equal(one.data.receipts,two.data.receipts)&&equal(a,b),'replay-mismatch')

@@ -45,6 +45,7 @@ function assessAuthor(report,source,decision){
       lines.slice(r.from-1,r.to).join('').trim(),'author-evidence')
     list(r.claims,limits.checksPerCase);unique(r.claims)
     for(const claim of r.claims){
+      must(!report.cases[i].known,'already-disclosed')
       must(report.candidates.some(x=>x.id===r.id&&x.claim===claim),'unwitnessed-claim')
       confirmed++
     }

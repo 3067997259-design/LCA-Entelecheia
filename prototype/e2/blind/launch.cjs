@@ -19,7 +19,7 @@ function launch(program){
   const elapsedMs=+(performance.now()-initial).toFixed(3)
   const {stdout,stderr,status:exit,signal,error}=result
   const output=stdout??Buffer.alloc(0),diagnostics=stderr??Buffer.alloc(0)
-  const stats={started,elapsedMs,exit,signal,outputBytes:output.length,outputSha256:sha(output),
+  const stats={started,launched:Number.isInteger(result.pid)&&result.pid>0,elapsedMs,exit,signal,outputBytes:output.length,outputSha256:sha(output),
     inputBytes:input.length,program:sha(input),stderr:diagnostics.toString('utf8').slice(0,512)}
   const failed=code=>({status:'error',code,stats,partial:output.toString('base64')})
   if(error)return failed(error.code==='ETIMEDOUT'?'timeout':error.code==='ENOBUFS'?'output-budget':'launch-'+error.code)

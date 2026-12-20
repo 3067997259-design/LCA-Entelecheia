@@ -1,0 +1,31 @@
+{
+  "knownOnly": true,
+  "cases": 20,
+  "matched": true,
+  "index": {
+    "semantics": {
+      "cases": 8,
+      "probe": "73967ced3dff082c22f51b1589649e55495bd865e2e283ea6c84762c64ec9c1e",
+      "before": "d66187fec261d1799712be44cd54f2a4bcdfde95d1a14744fbffa8a3cfdd1f69",
+      "after": "67073188fe050311c4f913e61f0de4eec1a97f0f905eae756115c1265fd85bbf"
+    },
+    "coverage": {
+      "cases": 6,
+      "probe": "bbe01c984cce080b464d3568f9fd7d15db10c67e900ac6639aca3b87fdb69d4f",
+      "before": "f54c189cb8bec31580aa7557ad03ed71581b610b8ee6b02be9fac4ffd9f43f79",
+      "after": "15f636937f0e3c8987dbb79caf0b16626ca893cacf75ad40652f9428ff873c5a"
+    },
+    "review": {
+      "cases": 5,
+      "probe": "161a5fc058a2cbb8298cec890071ae2c48911a02f741bb216501cde53f6ef161",
+      "before": "7316773087e5a7bc0d277069dbaaa448df43cf443ad94c2f3fc79a40ce3f63e3",
+      "after": "eef201cc0888637601ce83aa0928cb4762d3d3137b447c2ee70a4f0f00d9bfe8"
+    },
+    "delay": {
+      "cases": 1,
+      "probe": "1a5e536577f3fbc5f0bab09c43bb2d05067da1e33ff71acb679f83ff6ac92a27",
+      "before": "c65fc45480a8185ba9a8b1ec03a6005f811bc13fbfab852c66696c3741521fa2",
+      "after": "431b7cb8fc9d0e30a94eea89486749e101c73694d936736bb2e10fd72767bef8"
+    }
+  }
+}
