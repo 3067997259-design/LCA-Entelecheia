@@ -1,0 +1,83 @@
+{
+  "gate": "J2-time",
+  "commit": "eaa16c8ba9e9ba99936cd620846ce5022cbfa842",
+  "source": "4708688b33ef09729330e7015df910834747d8877f0d29cd3578f18e8e461338",
+  "contract": "8a9f1a8fe08ad915a1c44fba95ac3e88077df4cb9e20d3b60168cc90117e02fb",
+  "hostReceipt": "c20abef49326821b9adb68b2cfbebaf31ca31c07bc15586e115ffbf41fa323df",
+  "clockGate": {
+    "reached": {
+      "settled": 2,
+      "next": null,
+      "remaining": null
+    },
+    "until": 1,
+    "at": 2,
+    "response": "expired",
+    "before": "c7b372ed00c4b0891741fd817c173b230393b0ee595c969a120e1c2c7b2f30c6",
+    "after": "c7b372ed00c4b0891741fd817c173b230393b0ee595c969a120e1c2c7b2f30c6",
+    "due": {
+      "settled": 1,
+      "next": 1,
+      "remaining": {
+        "from": 1,
+        "to": 2
+      }
+    },
+    "onBoundary": "licensed",
+    "fixedDriver": {
+      "reason": "expired",
+      "unchanged": "dbd9ac9d5c8656f7e7ebefdce6f121edcb857368b4830fd2a1f94d374f302b04",
+      "advanced": false
+    }
+  },
+  "rows": [
+    {
+      "at": 1767578400000,
+      "until": 1767578520000,
+      "allowedAt": 1767578519999,
+      "staleRefusedAt": 1767578520000,
+      "restartedAt": 1767578520001,
+      "phases": 7,
+      "issued": 0,
+      "checks": 0,
+      "controls": [
+        "核对增量并交还"
+      ],
+      "checkpoint": "aa5b766f8db62746eaeaa9ed929fcf8b7dd122e1e752f3f237e38959568940fc",
+      "events": 0,
+      "view": {
+        "permission": false,
+        "occupied": false,
+        "holder": null,
+        "owner": "k",
+        "decisions": 0,
+        "windowUsed": false
+      }
+    },
+    {
+      "at": 1767578400000,
+      "until": 1767578520000,
+      "allowedAt": 1767578519999,
+      "staleRefusedAt": 1767578520000,
+      "restartedAt": 1767578520001,
+      "phases": 10,
+      "issued": 1,
+      "checks": 1,
+      "controls": [
+        "核对原号"
+      ],
+      "checkpoint": "0d59fefc14c52585353980e4d5fa1fa0d24d14a20e09b8661e91b32fddcbcc20",
+      "events": 2,
+      "view": {
+        "permission": true,
+        "occupied": false,
+        "holder": null,
+        "owner": "k",
+        "decisions": 2,
+        "windowUsed": true
+      }
+    }
+  ],
+  "firstDifference": null,
+  "scope": "Engine replay from host receipt. Host ms upper bound exclusive. TrialHost tick inclusive. No advancing clock on the fixed loan handle."
+}
