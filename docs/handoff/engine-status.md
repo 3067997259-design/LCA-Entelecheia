@@ -2,7 +2,7 @@
 
 ## 当前入口
 
-**E2.3 已封版，等 AfterRain 出题。** 对外版本 `e23-1`，源提交 `defa214`，清单 SHA-256 为 `de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c`。[发布回执](../../evidence/e23/release.json)与[空目录复验](../../evidence/e23/cold.json)均已就位。可在引擎根执行 `node tools/afterrain.cjs verify`。本机独立恢复只用 Windows x64 的四文件包。维护者的公开校准入口为 `node tools/afterrain.cjs self-test`。这次仅跑公开题，首跑通道未启用，没有迁移结论。宿主继续用 open-2 公开档，勿取题稿或调用正式收题、首跑及评阅入口。
+**2026-12-21 · E2.3 暂缓收题。** 依[第 29 篇](../29-before-blind-trial.md)先推进 E2.2A–F，新版重新封存后再分两次收题。既有公开交接不变。首代基线 `e23-1`，源提交 `defa214`，清单 SHA-256 为 `de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c`。[发布回执](../../evidence/e23/release.json)与[空目录复验](../../evidence/e23/cold.json)均已就位。可在引擎根执行 `node tools/afterrain.cjs verify`。本机独立恢复只用 Windows x64 的四文件包。维护者的公开校准入口为 `node tools/afterrain.cjs self-test`。这次仅跑公开题，首跑通道未启用，没有迁移结论。宿主继续用 open-2 公开档，勿取题稿或调用正式收题、首跑及评阅入口。
 
 合同固定 1.0.0。J0 六项、J1 只读与 J2 合成画架分别按下文的双端回执核对。J1/J2 用 eaa16c8，不跟随工作树。独立人物线最新回归为 8ab243f。自主生长开发版是 offline/2.2，公开样本用 open-2。后文按时间顺序保存原交接。相同版本有后来复核时，以最近一次有依据的记录为准。
 
