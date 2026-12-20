@@ -1,0 +1,75 @@
+{
+  "format": "before/register/1",
+  "phase": "C",
+  "source": "d395cbb",
+  "publicOnly": true,
+  "models": [],
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "maxProgramsPerText": 24,
+  "domainBudget": 12,
+  "enumerationBudget": 4096,
+  "maximumDimensions": 16,
+  "selection": "small grids exhaustive; baseline, marginal levels alternating min/max, then pairwise uncovered levels, ties by canonical ordinal; invalid combinations listed separately; no executions above enumeration limit",
+  "horizon": [
+    12,
+    18
+  ],
+  "tracks": [
+    "transcription",
+    "kernel"
+  ],
+  "references": [
+    "growth/registry/hydrology.json",
+    "growth/registry/scarcity.json",
+    "growth/registry/trading.json",
+    "life/public/E.json"
+  ],
+  "samples": [
+    "hydro",
+    "restated+alias",
+    "scarcity",
+    "trading",
+    "hydro+cafe",
+    "cafe",
+    "hydro+opposed-review",
+    "hydro-no-domain",
+    "activity"
+  ],
+  "equality": "same setup after declared alias alignment, tickets fixed, same seeds -> identical full deterministic trace; separate reports for input, translation, execution, observation",
+  "negative": [
+    "silent-duration",
+    "zero-when-missing",
+    "wish-as-intervention",
+    "review-question",
+    "ownership",
+    "unit",
+    "support",
+    "invalid-combination",
+    "assumption-not-requested",
+    "permission",
+    "stale-candidate",
+    "duplicate-ticket",
+    "answer-as-key",
+    "binding-erasure",
+    "ambiguous-scope",
+    "unauthorized-time",
+    "hidden-note",
+    "premature-expansion"
+  ],
+  "acceptance": {
+    "missingClaims": 0,
+    "unsupportedLeaves": 0,
+    "fabricatedLaws": 0,
+    "unreportedGaps": 0,
+    "traceDifferences": 0,
+    "scopeCreep": 0,
+    "assumptionOverrides": 0
+  },
+  "cold": "E2.2F",
+  "semanticReview": "pending",
+  "externalCalls": 0
+}

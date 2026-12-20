@@ -3,7 +3,9 @@ const fs=require('node:fs'),p=__dirname+'/../',{compile}=require(p+'compile.cjs'
 const hydro=fs.readFileSync(p+'public/hydro.txt','utf8'), wide=hydro.replace('s2在yard，可供工作、阅读，开放，可容纳1人','s2在yard，可供工作、阅读，开放，容量未明')+'试验假设s2的容量取1、2、3、4、5、6人。'
 
 const path=require('node:path'),zlib=require('node:zlib'),crypto=require('node:crypto'),assert=require('node:assert/strict')
-const root=path.resolve(__dirname,'../../../..'),arch=path.join(root,'evidence/e22-extension/C/v2')
+const [edition='v3',...extras]=process.argv.slice(2)
+assert.ok(['v2','v3'].includes(edition)&&!extras.length)
+const root=path.resolve(__dirname,'../../../..'),arch=path.join(root,'evidence/e22-extension/C',edition)
 
 const read=f=>fs.readFileSync(path.join(arch,f))
 const readJson=f=>JSON.parse(read(f+'.json'))
@@ -13,7 +15,7 @@ const sha=x=>crypto.createHash('sha256').update(x).digest('hex')
 const sig=x=>sha(JSON.stringify(canonical(x)))
 const summaries=readJson('reports'),rows=readRows('trace'),forms=readRows('transcriptions'),texts=readJson('sources')
 const receipts={publicOnly:true,version:process.version,inputs:Object.fromEntries(['reports.json','trace.jsonl.gz','transcriptions.jsonl.gz','sources.json'].map(f=>[f,sha(read(f))])),
-  programRevisions:Object.fromEntries(['compile.cjs','capacity/domains.cjs','capacity/prepare.cjs','capacity/graph.cjs','review.cjs','review/open.cjs'].map(f=>[f,sha(fs.readFileSync(p+f))])),
+  programRevisions:Object.fromEntries(['compile.cjs','capacity/domains.cjs','capacity/prepare.cjs','capacity/graph.cjs','capacity/preflight.cjs','source/index.cjs','source/read.cjs','review.cjs','review/open.cjs','review/witness.cjs','public-seen.json'].map(f=>[f,sha(fs.readFileSync(p+f))])),
   original:{rows:0,eligible:0,kernel:0,transcribed:0,unavailable:0,ref:0,noRef:0,events:0,windows:0,currentTrace:0,known:0},aliases:{},grids:{},counterfactuals:[]}
 const a=receipts.original
 const compilation=new Map()

@@ -1,0 +1,375 @@
+{
+  "format": "public-C/1",
+  "tracks": {
+    "kernel": {
+      "registered": 30,
+      "complete": 30,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 324,
+      "events": 573,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "transcribed": {
+      "registered": 111,
+      "complete": 105,
+      "pending": 6,
+      "failed": 0,
+      "opportunities": 834,
+      "events": 1449,
+      "matched": 102,
+      "withoutReference": 3
+    }
+  },
+  "groups": {
+    "kernel/hydro": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "kernel/scarcity": {
+      "registered": 3,
+      "complete": 3,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 18,
+      "events": 27,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "kernel/trading": {
+      "registered": 3,
+      "complete": 3,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 24,
+      "events": 39,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "kernel/activity": {
+      "registered": 6,
+      "complete": 6,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 156,
+      "events": 291,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "transcribed/hydro": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 18,
+      "withoutReference": 0
+    },
+    "transcribed/restated": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 18,
+      "withoutReference": 0
+    },
+    "transcribed/scarcity": {
+      "registered": 3,
+      "complete": 3,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 18,
+      "events": 27,
+      "matched": 3,
+      "withoutReference": 0
+    },
+    "transcribed/trading": {
+      "registered": 3,
+      "complete": 3,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 24,
+      "events": 39,
+      "matched": 3,
+      "withoutReference": 0
+    },
+    "transcribed/mixed": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 18,
+      "withoutReference": 0
+    },
+    "transcribed/cafe": {
+      "registered": 3,
+      "complete": 0,
+      "pending": 3,
+      "failed": 0,
+      "opportunities": 0,
+      "events": 0,
+      "matched": 0,
+      "withoutReference": 0
+    },
+    "transcribed/positive": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 18,
+      "withoutReference": 0
+    },
+    "transcribed/negative": {
+      "registered": 18,
+      "complete": 18,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 126,
+      "events": 216,
+      "matched": 18,
+      "withoutReference": 0
+    },
+    "transcribed/unbounded": {
+      "registered": 6,
+      "complete": 3,
+      "pending": 3,
+      "failed": 0,
+      "opportunities": 6,
+      "events": 12,
+      "matched": 0,
+      "withoutReference": 3
+    },
+    "transcribed/activity": {
+      "registered": 6,
+      "complete": 6,
+      "pending": 0,
+      "failed": 0,
+      "opportunities": 156,
+      "events": 291,
+      "matched": 6,
+      "withoutReference": 0
+    }
+  },
+  "coverage": {
+    "hydro": {
+      "claims": 118,
+      "fields": 216,
+      "distribution": {
+        "explicit": 124,
+        "rule": 91,
+        "candidate": 1
+      },
+      "terminals": 1050,
+      "supportedTerminals": 1050,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 3,
+      "proposals": 0,
+      "bytes": 233978,
+      "inputSha": "b51436c38e3ceeab5f3b585face90ae3b461d1d55be94b80b71ca1cdd1fdf68e",
+      "semantics": "human review pending"
+    },
+    "restated": {
+      "claims": 119,
+      "fields": 217,
+      "distribution": {
+        "explicit": 125,
+        "rule": 91,
+        "candidate": 1
+      },
+      "terminals": 1050,
+      "supportedTerminals": 1050,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 3,
+      "proposals": 0,
+      "bytes": 234565,
+      "inputSha": "6ebab4185b43b589a6ffd3324b4276cde3e7c5dbc567d59acf5fd30a75711713",
+      "semantics": "human review pending"
+    },
+    "scarcity": {
+      "claims": 101,
+      "fields": 183,
+      "distribution": {
+        "rule": 76,
+        "explicit": 107
+      },
+      "terminals": 154,
+      "supportedTerminals": 154,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 1,
+      "proposals": 0,
+      "bytes": 111526,
+      "inputSha": "a211e0564cfc2393abc9821d1efddb788dd15ee8b79d45038d78b0e1e3093578",
+      "semantics": "human review pending"
+    },
+    "trading": {
+      "claims": 101,
+      "fields": 182,
+      "distribution": {
+        "rule": 75,
+        "explicit": 107
+      },
+      "terminals": 154,
+      "supportedTerminals": 154,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 1,
+      "proposals": 0,
+      "bytes": 111145,
+      "inputSha": "d1b254b5facb7b3eb4e79b93155cfabbb28523b3556eb7e2ea7a7c9c4dbf5cc9",
+      "semantics": "human review pending"
+    },
+    "mixed": {
+      "claims": 124,
+      "fields": 236,
+      "distribution": {
+        "explicit": 138,
+        "rule": 91,
+        "candidate": 1,
+        "unknown": 6
+      },
+      "terminals": 1050,
+      "supportedTerminals": 1050,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 11,
+      "variants": 3,
+      "proposals": 0,
+      "bytes": 244882,
+      "inputSha": "a79972265408c4b12b73704fca93f72c466bc2455a5b488b72db5ed80878de86",
+      "semantics": "human review pending"
+    },
+    "cafe": {
+      "claims": 6,
+      "fields": 30,
+      "distribution": {
+        "explicit": 14,
+        "unknown": 8,
+        "rule": 8
+      },
+      "terminals": 0,
+      "supportedTerminals": 0,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 14,
+      "variants": 1,
+      "proposals": 0,
+      "bytes": 15998,
+      "inputSha": "4fe7ff8ab27b64b2472f768965a29f8f9a5051322e5672d6f0fdcdfec8e3a3d0",
+      "semantics": "human review pending"
+    },
+    "positive": {
+      "claims": 119,
+      "fields": 216,
+      "distribution": {
+        "explicit": 124,
+        "rule": 91,
+        "candidate": 1
+      },
+      "terminals": 1050,
+      "supportedTerminals": 1050,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 3,
+      "proposals": 0,
+      "bytes": 234245,
+      "inputSha": "e86627a619b038f1e759619be2bd5c3c884503206eae18d6ec36791a97dbc43d",
+      "semantics": "human review pending"
+    },
+    "negative": {
+      "claims": 119,
+      "fields": 216,
+      "distribution": {
+        "explicit": 124,
+        "rule": 91,
+        "candidate": 1
+      },
+      "terminals": 1050,
+      "supportedTerminals": 1050,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 3,
+      "proposals": 0,
+      "bytes": 234248,
+      "inputSha": "e38a215208c88b82717953ea0771a93c1e3a002e3da7dcac648bcc5e26f645a5",
+      "semantics": "human review pending"
+    },
+    "unbounded": {
+      "claims": 117,
+      "fields": 216,
+      "distribution": {
+        "explicit": 124,
+        "rule": 91,
+        "unknown": 1
+      },
+      "terminals": 38,
+      "supportedTerminals": 38,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 2,
+      "variants": 1,
+      "proposals": 0,
+      "bytes": 115867,
+      "inputSha": "022b3ae25de935bd183488806e8a5850355566f5115839250a9ddffba226a746",
+      "semantics": "human review pending"
+    },
+    "activity": {
+      "claims": 119,
+      "fields": 223,
+      "distribution": {
+        "rule": 89,
+        "explicit": 134
+      },
+      "terminals": 380,
+      "supportedTerminals": 380,
+      "unhandledClaims": 0,
+      "exhaustive": true,
+      "gaps": 0,
+      "variants": 1,
+      "proposals": 0,
+      "bytes": 156476,
+      "inputSha": "9b6c39047ee20e6e1a6b48a35ab34526b6778bd35a521df34f2cb97be0175a1b",
+      "semantics": "human review pending"
+    }
+  },
+  "rawBytes": 5104288,
+  "externalCalls": 0,
+  "files": {
+    "sources.json": "1c1d3d1a8f5ce33fca80d427c40abcc98127a02514c392fa0b707e8bb5cca06d",
+    "registrations.json": "c76d7c742af8531f250225466f63b65c06b7bac01c1f12bdcced259ba62eb090",
+    "reports.json": "3f269623f67367db1a9f89a8b9fbd24f49a79b77249e033516b8890aab902fa3",
+    "trace.jsonl.gz": "23b43288e1b596a91b98aedd06706171589f5a93791a043ba6069e160351f162",
+    "transcriptions.jsonl.gz": "2c6c1cb2d702c94d30dd89aa106664c7720ea6272c442f321017d3ee05eac294",
+    "capability-plan.json": "491d4bf11c1aad3226b50deb8f501c126f241db3ef08b4f500a5fe88a71f5d90",
+    "gaps.json": "3cbfbef9dfa2ef465a6624f69ca1f153618d4e22a8c80438e0279d4bb50ee83c",
+    "vocabulary.json": "3876c8eb338bc34409492bf749ce31ed6d029efeacdb4eae0a2bb616e6715d28",
+    "comparisons.json": "1ca2b1461db39304d2ae012e6462da0e7e305e357dcb2a4dde5988e48378b1de"
+  },
+  "cost": {
+    "ms": 6532.9481000000005,
+    "peakKiB": 206920,
+    "sourceCount": 10
+  }
+}

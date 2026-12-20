@@ -102,10 +102,31 @@ function extension(){
     a.ok(fs.readFileSync(p.join(root,dest,file)).equals(fs.readFileSync(p.join(root,src,file))))
   for(const [entry,op] of [['lock','verify '],['campaign','verify '],['audit','']])
     run('B-'+entry,ro+'pairs/'+entry+'.cjs '+op+'v1')
-  run('C',ro+'public/study-C.cjs --verify evidence/e22-extension/C/v2')
-  run('cross-C',ro+'public/cross-check.cjs',{equals:'evidence/e22-extension/C/review/cross-C.json'})
-  run('perception',ro+'public/pair-audit.cjs',{equals:'evidence/e22-extension/C/review/compare-current.json'})
-  run('restrictions',ro+'public/interventions.cjs',{equals:'evidence/e22-extension/C/review/interventions-current.json'})
+  const ext='evidence/e22-extension/'
+  run('C',ro+'public/study-C.cjs --verify '+ext+'C/v3')
+  for(const [key,command,expected] of [
+    ['cross-C','cross-check','C/review-3/cross'],
+    ['perception','pair-audit','C/review-3/paired'],
+    ['restrictions','interventions','C/permissions/interventions-after'],
+    ['permissions','permissions','C/permissions/after'],
+    ['authority','tone-audit','A/authority/after'],
+    ['admission','admission-audit','C/admission/after'],
+    ['known-variants','derivative-check','F/disclosures/after'],
+    ['cuts','effects','F/effect/after'],
+    ['fixed-origin','origins','F/effect/controls-after'],
+    ['net-ledger','effect-ledger','F/effect/ledger']
+  ])run(key,ro+'public/'+command+'.cjs',{equals:ext+expected+'.json'})
+  run('C-versions','--permission --allow-fs-read=. tools/check-extension29.cjs',{equals:ext+'C/v3/revision.json'})
+  const scan=JSON.parse(run('first-dispatch',prefix+'public/dispatch-audit.cjs'))
+  const recorded=JSON.parse(fs.readFileSync(p.join(root,ext+'A/authority/dispatch-after.json')))
+  const project=report=>({...report,rows:report.rows.map(({seal,stats,...r})=>{
+    a.match(seal,/^[0-9a-f]{64}$/)
+    const {started,elapsedMs,...rest}=stats
+    a.ok(Date.parse(started)&&elapsedMs>0)
+    return {...r,stats:rest}
+  })})
+  a.deepEqual(project(scan),project(recorded))
+  for(const file of ['paired-archive','paired-load'])run(file,ro+'public/'+file+'.cjs --verify')
   run('DE',ro+'life/review-de.cjs --verify')
 }
 try{
