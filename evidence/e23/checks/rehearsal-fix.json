@@ -1,0 +1,48 @@
+{
+  "scope": "rehearsal metadata only; versioned historical receipts unmodified",
+  "before": {
+    "dir": "runs/e21-rehearse-1797781234779",
+    "digest": "66cdde05dd15ed139ed62da4932c08f0d009fee8798a6946c3714d4d8a678a67",
+    "version": "E2.1",
+    "rules": "offline/1",
+    "replay": "node tools/capture21.cjs --verify",
+    "recordedRules": [
+      "offline/2.2"
+    ],
+    "rows": 146,
+    "driver": "31f01e9e036de2969c130fdb7b75973737b1bba376249f32484950f94b03cfdd",
+    "evidence": {
+      "cases/inputs.json": "d49a4c9eb5c87a222a8296affc8bf2c18eccd906b1a2bd0c459a2b4984e7e47c",
+      "decisions.jsonl": "a1e0880a30051f96a1fd6c7bfd881b3979f28fcd721d0cba8eb95b74ae12fd15",
+      "views/people.json": "82b201f2371157f06ab97f3e7244929622e3015749826bb7c34f8ac2011cfe6f",
+      "comparisons.json": "54e1e4b9602f803bce9a527bd00659df65e68f4bab5023ed11836574ef5320fc",
+      "cases/library.json": "bf95b0dd2200415cc421d8d548742d24d83ac1f3babde31b7c91bdba06087f17",
+      "views/read.json": "43eb829f6640330c0f83a4af4d8d186dffb443050895951571457e95f343ac76",
+      "cases/loan.json": "68b39645b4973c86aa890fcf375c25a17056d0a443017081cc51b355e2ceb187",
+      "metrics.json": "acd21507748c165a4c6aa4e955608f7ae3466f91e93e61dda2c782c73b03cd4d"
+    }
+  },
+  "after": {
+    "dir": "runs/e21-rehearse-1797781497156",
+    "digest": "50b0abf4a7658ab4c2ac13d32fd03f0ac8333d247cebf29d6873edb3ed44d447",
+    "version": "E2.1/rehearsal",
+    "rules": "offline/2.2",
+    "replay": "node tools/capture21.cjs --rehearse",
+    "recordedRules": [
+      "offline/2.2"
+    ],
+    "rows": 146,
+    "driver": "a26400c71d26412fe79658507da4228110643bd6a63c7f7ea28b1521df3a7736",
+    "evidence": {
+      "cases/inputs.json": "d49a4c9eb5c87a222a8296affc8bf2c18eccd906b1a2bd0c459a2b4984e7e47c",
+      "decisions.jsonl": "a1e0880a30051f96a1fd6c7bfd881b3979f28fcd721d0cba8eb95b74ae12fd15",
+      "views/people.json": "82b201f2371157f06ab97f3e7244929622e3015749826bb7c34f8ac2011cfe6f",
+      "comparisons.json": "54e1e4b9602f803bce9a527bd00659df65e68f4bab5023ed11836574ef5320fc",
+      "cases/library.json": "bf95b0dd2200415cc421d8d548742d24d83ac1f3babde31b7c91bdba06087f17",
+      "views/read.json": "43eb829f6640330c0f83a4af4d8d186dffb443050895951571457e95f343ac76",
+      "cases/loan.json": "68b39645b4973c86aa890fcf375c25a17056d0a443017081cc51b355e2ceb187",
+      "metrics.json": "acd21507748c165a4c6aa4e955608f7ae3466f91e93e61dda2c782c73b03cd4d"
+    }
+  },
+  "unchangedOutputs": 8
+}
