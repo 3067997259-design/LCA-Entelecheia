@@ -1,0 +1,59 @@
+{
+  "node": "v24.14.0",
+  "build": {
+    "source": "open-1",
+    "indexSha256": "f5b5cbf1874f42625469ca0bb83b7fc213f2e0c84b016c06625f53bb3458e637",
+    "archiveObjects": 444,
+    "executions": 1809,
+    "projectedPages": 94,
+    "projectedReviews": 81,
+    "registrations": 252,
+    "opportunities": 1773,
+    "effect": 98,
+    "registered": 84,
+    "fixed": 56,
+    "bytes": 363722,
+    "sha256": "7fc61a38a54c25c5a021ed4e1fc323f5f67295fb966508ff86cc406c1e2a0ad0"
+  },
+  "tests": {
+    "pass": 7,
+    "fail": 0,
+    "skipped": 0
+  },
+  "python": "3.13.5",
+  "playwright": "1.62.0",
+  "browser": {
+    "browser": "159.0.8154.112",
+    "offline": true,
+    "sha256": "7fc61a38a54c25c5a021ed4e1fc323f5f67295fb966508ff86cc406c1e2a0ad0",
+    "widths": [
+      320,
+      390,
+      768,
+      1024,
+      1440
+    ],
+    "pageErrors": 0,
+    "externalRequests": 0,
+    "registrations": 252,
+    "projectedPages": 94,
+    "events": 787,
+    "opportunities": 459,
+    "windows": 1222,
+    "proofs": 525,
+    "switches": 1575,
+    "comparisons": 3111
+  },
+  "screenshots": {
+    "cover-1024.png": "deff0f1e49fb06e41a8312b51c7ca0cab1d9d00079ff48fc238484d3136f96ee",
+    "cover-1440.png": "b758fb3fcb8ed4702b832ae09417014eb01a6a62b06d29c5fac4c78b0b79a552",
+    "cover-320.png": "5bb49e63a5357803b0d4b612815b19943b46a055fc95e1c747639716d384645b",
+    "cover-390.png": "0cd01630000d3c73a1de87b588c75c1f6a6ef91ddc6787d561f0468c724610cf",
+    "cover-768.png": "cb4217957fe47fe1604ecebeae9a81196cd59f885e9f7754649c342c2e579a09",
+    "event-1024.png": "1c67b8185415957c5fc087e1b5de3461b32ebb6a497a84935c1c0f90b1ca2b7f",
+    "event-1440.png": "c1dce4c7c5aec45aa908d08ceae3a6482456cacf3599829b973c76108cb79886",
+    "event-320.png": "aa0cd49d2777d382b318d6f189d858aaa3422e023fad5c02b14d1d3277f4c696",
+    "event-390.png": "574e22cd5178c7d65deb94c1cb3f9f9462847caa78affb2956bff5c6dbda8488",
+    "event-768.png": "64246f6cefdbc7fe292b657701ef5da827ea2d08e7e06fe08eb5c8a7e0818a8a"
+  }
+}

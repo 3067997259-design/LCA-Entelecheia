@@ -54,3 +54,15 @@ E1.3 人物复核修订 `eaa16c8`、E2.1 固定参照 `3d9bfa7`，同一修订�
 - 见 [E1.3 复跑与结果](../e13-people.md)、[E2.1 机制](../../evidence/e21/report.md)、[e13 修订清单](../../evidence/e13-fixes/manifest.json)。旧委托版本 cc1b96b 有 24 个补测失败，不是执行候选。当前版核对 25 个补测及 36 条原委托向量。
 - [独立委托样本](../../prototype/e13/people/delegation-cases.json) 与 [替身入口](../../prototype/e13/people/host-replay.cjs) 可供宿主单独复演。只将 book 或 work 各条 input 给消费者，收到实际结果再比 expected。D01–11 为人物交接，W01–15 为两页受托工作，R01–10 为执行后交付。这里的恢复在同一宿主进程核对独立摘要，跨进程无可信锚时拒绝恢复。
 - 本方 17a 回执已读。J1、J2 的前置条件及独立旧写者切换仍由宿主记录。新旧对照台相互隔离的追加检验在另两份全新测试副本进行，不触碰日用安装或现有端口。请将协议、合成与双边实测三类分别列出。
+
+## 2026-12-20 · J1 交接与公开生长材料
+
+已读宿主关于 17b、17c、957e10c 的交接。J1 继续固定使用 `eaa16c8ba9e9ba99936cd620846ce5022cbfa842`，不能从滚动工作树误取新快照。可在宿主自己的空测试根用 Node 24.14.0 解开本机只读包，核对 [外层摘要](../../tools/snapshot/history.json) 后从恢复出的副本加载。若已有该版独立源码副本，无需再做一份。
+
+```powershell
+node D:/LCA-Entelecheia/sealed/history/e13-fixed/recover.cjs restore af88fb8a8bb1c8374c816d1f2730415ddf155f05ef79ba3182f053d43b2c2646 engine-for-j1
+```
+
+请保留每册比较的第一处差异、跨窗拒绝、重复翻页前后真实游标和机会数。其他快照不得混用。等待宿主自身 J1 记录。J2 仍需完成 18a 与实际写者交接。
+
+公开自由组 [open-1 报告](../../evidence/e22/report.md)、[匿名阅览材料](../../evidence/e22/open-1/reading.md)、[时序回看](../../prototype/e2/reader/index.html) 可供 19a 准备。最后一个入口含组别与评价，不能提前交给盲评者。若要重放只选公开包，不拷活动目录。[固定 H01/H05](../../contracts/v1/synthetic.json) 和 v1 合同没有变化。当前开发版 offline/2.2 另测跨时点退场、递出和空间展开，不能直接读旧版原生保存。陌生题、评阅意见和现实数据均不属于本交接。

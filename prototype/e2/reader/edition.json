@@ -1,0 +1,54 @@
+{
+  "version": "open-1",
+  "indexSha256": "f5b5cbf1874f42625469ca0bb83b7fc213f2e0c84b016c06625f53bb3458e637",
+  "domains": {
+    "hydrology": "channel",
+    "trading": "m1",
+    "scarcity": "r1"
+  },
+  "seeds": [
+    17,
+    43,
+    107
+  ],
+  "changes": [
+    "none",
+    "visitor",
+    "reader",
+    "presentation",
+    "focus",
+    "wish",
+    "all"
+  ],
+  "initial": [
+    "ordinary",
+    "quiet",
+    "delete",
+    "restore"
+  ],
+  "outcomes": [
+    "used",
+    "contested",
+    "blocked",
+    "wait"
+  ],
+  "reasons": [
+    "same-process",
+    "no-constraint-change",
+    "co-location-only",
+    "not-this-deletion",
+    "not-reproduced-at-crossing",
+    "missing-solo-witness",
+    "no-later-mediated-change",
+    "spare-capacity"
+  ],
+  "time": 12,
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "maxPageBytes": 2097152
+}

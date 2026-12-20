@@ -1,0 +1,90 @@
+✔ R1 S5 non-simultaneous second melt stops at the first phase exit (7.6805ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":true,"seq":[2],"effect":true}],"tasks":[]}
+✔ R2 S5 a sleeping stream cannot survive its inlet (1.6788ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ice","seq":[],"effect":false},{"value":"ended","seq":[3],"effect":true},{"value":null,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through outlet (2.7925ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R3 S5 no refilling a retired body through bypass (2.2944ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":"ended","seq":[2],"effect":true},{"value":0,"seq":[2],"effect":true},{"value":1,"seq":[],"effect":false}],"tasks":[]}
+✔ R4 moving giver loses the outstanding offer without retroactive erasure (7.6145ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R4 moving recipient loses the outstanding offer without retroactive erasure (4.3273ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[2],"effect":true},{"value":false,"seq":[2,4],"effect":false},{"value":true,"seq":[],"effect":false},{"value":true,"seq":[2],"effect":false},{"value":false,"seq":[6],"effect":true}],"tasks":["p:release:walker","p:window:walker"]}
+✔ R5 crossing together keeps an offer until its recipient actually takes it (6.5811ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":true,"seq":[],"effect":false},{"value":true,"seq":[],"effect":false}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+ℹ {"revision":"offline/2.2","actual":[{"value":false,"seq":[4],"effect":true},{"value":true,"seq":[4],"effect":true}],"tasks":["p:release:second","p:release:walker","p:window:second","p:window:walker"]}
+✔ R6 a due withdrawal precedes an emergence check even over a cold restart (4.7606ms)
+ℹ {"revision":"offline/2.2","actual":[{"value":0,"seq":[2,3],"effect":false},{"value":"wait","seq":[5],"effect":false},{"value":[],"seq":[5],"effect":false}],"tasks":["p:emerge:waterfront"]}
+✔ sealed query vocabulary and time, separate unknown values from absent or misspelled fields (7.4603ms)
+✔ S1–S5, C1, W and H public replays, exact original decisions and chronological proofs (25.26ms)
+✔ H01/H05 and unread arrival, later withdrawal also hides the historical cut (23.1308ms)
+✔ library E02 and E03 — reach, offer, receipt and crease are different facts; retries add nothing (15.345ms)
+✔ A10 real installed route, distinct detached endpoint, remote posting and on-site use (18.7209ms)
+✔ A04, A06. Materialized identity, released use, no false equivalence between unknown and wait (8.4937ms)
+✔ public registered control packs with all declared seeds, complete windows and no shared array state (117.7343ms)
+✔ R7 net rather than per-stream exit, invariant under source order (3.8447ms)
+✔ R8 the public moving-party controls reject forged retention and unrelated withdrawal (18.1255ms)
+✔ Read module graph contains only the reader, its private helpers and pure ledger (1.1704ms)
+✔ A14 interrupted steeping rejects the incomplete slice and exactly recovers across stops (14.6764ms)
+✔ A08 original timeout is technical, with neither a decision of refusal nor another opportunity (4.1777ms)
+✔ A02/A04 public search reuses its fixed instance and a checked-empty cell has no birth (6.9105ms)
+✔ A12 post-adoption history and the public counterfactual retain the old prefix (9.8454ms)
+✔ P1 coherent false witness in both library ledger and final view (4.024ms)
+ℹ review/witness-source at seq 2
+✔ P2 coherent false aggregate observation in H01 after dispersal (8.1926ms)
+ℹ review/observation-topic at seq 13
+✔ P3 impossible type for a scored library change (3.2846ms)
+ℹ review/scalar-type at seq 6
+✔ P4 A10 derived endpoint conflicts with the committed variant (4.4342ms)
+ℹ review/new-endpoints at seq 2
+✔ P5 a positive delivery receipt cannot stand in for a lost handoff (2.8769ms)
+ℹ review/read-version at seq 6
+✔ P6 time advanced without its scheduled event (8.9393ms)
+ℹ review/final-tasks
+✔ 逐项锁词表和时间，拒绝隐藏叙事、模型、动态规则、坏单位及重键 (4.3993ms)
+✔ 仅给可执行语义，拒绝把已登记但不匹配的字段写入实例 (0.8814ms)
+✔ 原机制公开初态与种子通过同一入口，编译不改变源，不读文件名和额外参数 (68.1863ms)
+✔ 封闭子进程仅装载执行依赖，没有提问、评分、内容包或历史证据 (174.5331ms)
+✔ 公开机制故障保留首段，超事件上限不会补跑或当作平静 (220.1518ms)
+✔ A06 · one cell cannot turn spelling, default flags or ticket aliases into extra chances (2.394ms)
+✔ A13 · a load-specific receipt never proves another instance of the same nominal snapshot (4.2396ms)
+✔ A04 · posting from another site is not an eyewitness account (1.4403ms)
+✔ S5 · no travel by incompatible initial anchors, support or unconnected landing (3.0183ms)
+✔ S4 · transfer cannot separate the last counted unit from its individually tracked origin (0.4444ms)
+✔ A04 · ambiguous opportunity is preserved as indeterminate and never counted as a personal refusal (1.674ms)
+✔ Exercise the grader with independent hand calibration, never a registered run (387.8549ms)
+✔ Trace with an unauthorized replacement or lost opportunity cannot pass (2.4539ms)
+✔ A04 · a public crossing alone does not grant a live view into private destinations (3.7377ms)
+✔ T · a sleeping need responds to the right route, never to unrelated furniture or reading (5.539ms)
+✔ A08 · a technical failure has no made-up refusal or extra opportunity (4.2697ms)
+✔ A06 · twenty labels give no extra chance; hidden outcomes never enter selection (0.2614ms)
+✔ A12 · adopting a different effort rule is forward only; unsupported proposals stay out (5.3594ms)
+✔ No fake execution for unknown stock, unsupported unit or an unapproved expansion (2.3654ms)
+✔ A01 · stable competition and no global effect from renaming or permuting identities (2.0269ms)
+✔ S5 · 同一相变只退出一次，其他时点或休眠中的入流、出流和支流随介质退出 (6.9716ms)
+✔ S5/S3 · 同刻补入与融化的净余量未归零，不得提前宣告退出或吞掉下一次融化 (11.1754ms)
+✔ 木桥与递出 · 双方一旦分隔，保持所有和持有，撤下这一次仍未完成的递出 (22.0241ms)
+✔ 钓客与流量 · 边界先结上一段流量，重验阈值后才能产生地点，不能靠任务键排序抢跑 (29.4047ms)
+✔ S1×S2×S5 · 晾干取本区间支撑，失效后不再降温或触发依赖展开 (17.3758ms)
+✔ S2×S5 · 同刻物质先把各自的账算清，再共同退出。同义改名、换序、分段、重开一致 (50.0035ms)
+✔ A10 · the same suggestion, a real grant, a stale scope and expired approval (10.0727ms)
+✔ A02, A04, A16 · visit after a real search, one objective expansion with no search purpose (6.5926ms)
+✔ A05 · a public business can open to an empty yard, subject to consent and supply (4.424ms)
+✔ Physical dependence opens a place, fatigue changes the decision to return, history survives (5.7078ms)
+✔ Reject malformed or unlicensed change, including private objective and zero-length loops (3.2764ms)
+✔ A06 · the public filter is bounded and a legal personal choice can go beyond it (1.8932ms)
+✔ the shipped offline page is byte-for-byte reproducible, bounded and self-contained (323.4277ms)
+✔ only typed public fields reach the page, no private notes, source audits, prompts or reading keys (5.3353ms)
+✔ all assigned groups, overlays and exceptions survive projection (1.8014ms)
+✔ the prespecified competition deletion never scores, 107 has a supplementary effect only (0.3477ms)
+✔ same proposal with different choices is visible and distinguished from changed actions (0.2017ms)
+✔ negative controls reject missing, reordered or relabeled registrations and changed totals (165.2636ms)
+✔ independent seat, water, option and fixed-intent checks catch mutated traces (3.3327ms)
+ℹ tests 67
+ℹ suites 0
+ℹ pass 67
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2707.7625

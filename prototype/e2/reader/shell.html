@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'sha256-__SCRIPT_SHA__'; style-src 'unsafe-inline'; connect-src 'none'; base-uri 'none'; form-action 'none'">
+<title>一处空位，影响了谁？ · 隐德来希</title>
+<style>__STYLE__</style>
+</head>
+<body>
+<a class="skip" href="#choose">跳至局次选择</a>
+<header>
+  <div class="frame flex">
+    <div class="brand">
+      <svg width="36" height="36" viewBox="0 0 36 36" aria-hidden="true">
+        <rect x="1" y="1" width="34" height="34" rx="9" fill="#21594f"/>
+        <path d="M7 11l11 3 11-3v13l-11 3-11-3Z M18 14v13 M11 8l7 2 7-2" fill="none" stroke="#fff9ee" stroke-linejoin="round" stroke-width="1.6"/>
+      </svg>
+      <strong>隐德来希</strong><span>公开实验簿</span>
+    </div>
+    <div class="review-link">
+      <span>本页含分组和结论</span>
+      <a href="../../../evidence/e22/open-1/reading.md" rel="noreferrer" aria-label="打开无组别评阅稿，Markdown 文件">无组别评阅稿 ↗</a>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <section class="hero">
+    <div class="intro">
+      <div class="eyebrow">E2.2　/　OPEN-1　·　离线回看</div>
+      <h1>一处空位，影响了谁？</h1>
+      <p>同一处场地，有人先用了，后来的人还能怎么选？沿着十二个时段往回看，再去掉一个前因，比较他们手里的选择。</p>
+      <div id="split" aria-label="全部登记的结果"></div>
+    </div>
+    <div class="overview">
+      <div class="flex"><h2>普通初态</h2><span class="note">无干扰 · 每类 3 个种子</span></div>
+      <table id="domains">
+        <thead><tr><th>起因</th><th>预指定后效</th><th>仅补充有后效</th></tr></thead>
+        <tbody></tbody>
+      </table>
+      <p class="note"><span id="caution"></span> <button id="inspect" hidden>查看这次对照 ↓</button></p>
+    </div>
+  </section>
+  <details class="scope">
+    <summary>怎样计算后效与分母</summary>
+    <div id="scopes"></div>
+    <p>每局只计一次有无后效。仅有候选也包括交汇成立但未见后效的登记。两个过程先在同一处资源上相互影响，还要在更晚的一次独立决定里发现由此传下来的变化。只在同地、只被看见或同一个过程重复出现都不足以证明。</p>
+    <p>预指定删因只考查普通初态与还原组。对其他起因逐一删去是补充检查。还原组重建相同输入，干扰组用于隔离检查，均不能当成新的独立世界。固定复演和单因对照不增加登记局数。</p>
+    <p id="errors"></p>
+  </details>
+  <section id="choose" tabindex="-1" class="chooser" aria-label="选择登记局">
+    <div class="picker">
+      <button id="prev" aria-label="上一局">‹</button>
+      <select id="cases" aria-label="已登记的局次"></select>
+      <button id="next" aria-label="下一局">›</button>
+      <button id="filter" aria-expanded="false" aria-controls="facets">筛选条件</button>
+      <span id="position" class="mono"></span>
+    </div>
+    <div id="facets" hidden>
+      <div id="filters"></div>
+      <button id="reset">清除筛选</button>
+    </div>
+  </section>
+  <p class="sr-only" role="status" id="notice"></p>
+  <section id="nothing" class="panel" hidden>
+    <h2>这些条件下没有登记</h2><p>请更改筛选条件，或清除筛选回到全部登记。</p>
+    <button id="show-all">显示全部</button>
+  </section>
+  <div id="record">
+    <section class="title" tabindex="-1">
+      <div class="case-heading"><h2 id="name"></h2><span id="outcome" class="badge"></span></div>
+      <p id="identity" class="mono"></p>
+      <p id="description"></p>
+      <div id="counts"></div>
+    </section>
+    <div class="workspace">
+      <article class="panel clock-panel" id="timeline">
+        <div class="flex"><h2>谁在使用场地</h2><span class="note" id="clock-note"></span></div>
+        <nav class="tabs" aria-label="选择轨迹" id="variants"></nav>
+        <p id="mode" class="note"></p>
+        <div id="chart"></div>
+        <p class="note" id="at-note"></p>
+        <details class="box" id="site-details">
+          <summary>查看各处用途、占用与水量</summary>
+          <div id="sites"></div>
+        </details>
+        <div class="transport">
+          <button id="back" aria-label="上一时段">‹</button>
+          <h3 id="moment"></h3>
+          <button id="forward" aria-label="下一时段">›</button>
+        </div>
+        <div id="current"></div>
+        <details class="box">
+          <summary id="whole-caption">全程事件</summary><div id="whole"></div>
+        </details>
+      </article>
+      <article class="panel causal">
+        <div class="flex"><h2>去掉一个前因</h2><span class="note" id="power"></span></div>
+        <select id="remove" aria-label="选择删去的前因"></select>
+        <div id="causes"></div>
+        <details class="box" id="edges">
+          <summary id="edge-title"></summary>
+          <div id="cross"></div>
+        </details>
+        <details class="box">
+          <summary id="except-title"></summary>
+          <div id="exclusions"></div>
+        </details>
+      </article>
+    </div>
+    <section class="panel compare" id="comparison">
+      <div class="flex"><h2>同一次机会，三种走法</h2><label><input id="show-same" type="checkbox"> 包括相同选择</label></div>
+      <p class="note" id="compare-note"></p>
+      <div id="matrix"></div>
+    </section>
+    <details class="scope">
+      <summary>怎么看时间、场地与决定</summary>
+      <p>R 是居民，M 是经营方，S 是场地。代号只在这一局和它的对照中使用。各方看见的场地受所在区域限制，能否使用还取决于用途、水量、开放与剩余位置。场地编号不代表优先级。</p>
+      <p>同一段先结算变化和离场，再从共同的现场条件取得可行选项，最后一起判定申请。想使用同一处的人可能有人没有得到位置。占用到第 6 段表示第 6 段开始时归还。选中时段显示该段所有事件结束后的占用。</p>
+      <p>删因自由允许其余人重新选择。删因固定保留其余人原先的尝试，失去条件时仍会被挡住。单因对照仅保留起因及其物理环境，用来核对起因本身能否发生。三种对照都不会修改原局。</p>
+    </details>
+  </div>
+</main>
+<footer class="frame">公开合成材料 · 确定性离线策略 · 无模型调用和外部服务<br>可读性待独立评阅。本页仅回看已记录的事件，不向人物提供审计材料。</footer>
+<noscript>此离线查看器需要启用 JavaScript。</noscript>
+<script type="application/json" id="records">__DATA__</script>
+<script>__SCRIPT__</script>
+</body>
+</html>
