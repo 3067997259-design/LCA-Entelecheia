@@ -70,31 +70,80 @@ function process(t,key,p){
   else later(period,[],{remaining:p.remaining-1})
   return ok(exhausted?'phase-ended':'flow',{amount:n,alternate:routed,medium})
 }
-// Reserve from a single prestate. Concurrent flows may share an ample stock,
-// but a name, insertion order or process ID is not permission to take the last unit.
-function conflicts(t,keys,Draft){
-  const loads=new Map(), contested=new Set()
+// Simultaneous physical transfers use the contents and spare room at the
+// beginning of the interval. Incoming stock cannot leave on another path yet.
+// Partition by stock so an unrelated pipeline is never counted as a cause.
+function partitions(t,keys){
+  const prev=new Map(),parent=new Map(keys.map(k=>[k,k]))
+  function root(k){
+    while(parent.get(k)!==k)k=parent.get(k)
+    return k
+  }
+  for(const k of keys){
+    const task=t.read(k)
+    if(task.kind!=='flow')continue
+    for(const link of ['inlet','outlet','bypass']){
+      const id=t.first(link,task.subject)
+      if(!id)continue
+      const cell=id+':'+t.entity(task.subject).v.medium
+      if(prev.has(cell))parent.set(root(k),root(prev.get(cell)))
+      else prev.set(cell,k)
+    }
+  }
+  const groups=new Map()
+  for(const k of keys){
+    const r=root(k)
+    if(!groups.has(r))groups.set(r,[])
+    groups.get(r).push(k)
+  }
+  return [...groups.values()]
+}
+function simultaneous(t,keys,Draft){
+  const loads=new Map(),contested=new Set(),plans=[]
   for(const key of keys){
-    const p=t.read(key)
-    if(p.kind!=='flow')continue
-    const trial=new Draft(t.tables,t.at,t.id)
-    process(trial,key,p)
+    const p=t.read(key),trial=new Draft(t.tables,t.at,t.id)
+    const result=process(trial,key,p)
     const medium=trial.entity(p.subject).v.medium
-    for(const [k,before,after] of trial.changes()){
-      if(!k.startsWith('e:')||!before||!after||before.v[medium]===after.v[medium])continue
+    const changes=[]
+    for(const [k,b,a] of trial.changes()){
+      if(!k.startsWith('e:')||!b||!a||b.v[medium]===a.v[medium])continue
       const stock=k+':'+medium
-      if(!loads.has(stock))loads.set(stock,{v:before.v[medium],max:before.limits[medium],changes:[]})
-      loads.get(stock).changes.push([key,after.v[medium]-before.v[medium]])
+      if(!loads.has(stock))loads.set(stock,{v:b.v[medium],max:b.limits[medium],changes:[]})
+      const d=a.v[medium]-b.v[medium]
+      loads.get(stock).changes.push([key,d])
+      changes.push([k.slice(2),medium,d])
     }
     for(const k of trial.reads.keys())t.read(k)
+    plans.push({key,p,changes,trial,result})
   }
   for(const {v,max,changes} of loads.values()){
-    const amounts=changes.map(([,n])=>n)
-    const next=v+amounts.reduce((a,b)=>a+b,0)
-    if(next<0||next>max||Math.min(...amounts)<0&&Math.max(...amounts)>0)
-      for(const [k] of changes)contested.add(k)
+    const total=sign=>changes.reduce((s,[,n])=>s+Math.max(sign*n,0),0)
+    for(const [key,n] of changes){
+      if(n<0&&total(-1)>v||n>0&&total(1)>max-v)contested.add(key)
+    }
   }
-  for(const k of contested)t.schedule(k,null,[],{...t.read(k),reason:'simultaneous-stock'})
-  return [...contested]
+  const streams=[],melts=new Set()
+  for(const {key,p,changes,trial,result} of plans){
+    if(contested.has(key)){
+      const watch=changes.map(([id,medium])=>'v:'+id+':'+medium)
+      watch.push('v:'+p.subject+':open')
+      t.schedule(key,null,watch,{...p,reason:'simultaneous-stock'})
+      streams.push({key,subject:p.subject,changes:[],result:pending('simultaneous-stock')})
+      continue
+    }
+    for(const [id,medium,n] of changes)t.alter(id,{[medium]:t.entity(id).v[medium]+n})
+    t.write(key,trial.read(key))
+    if(t.entity(p.subject).v.condition==='melt')melts.add(t.first('inlet',p.subject))
+    streams.push({key,subject:p.subject,changes,result})
+  }
+  for(const id of melts){
+    if(t.entity(id).v.water!==0)continue
+    t.alter(id,{phase:'ended'})
+    retireSupport(t,id)
+    for(const {p,key} of plans)if(t.first('inlet',p.subject)===id)t.write(key,null)
+  }
+  const result=contested.size?pending('simultaneous-stock'):
+    streams.some(x=>x.result.status==='pending')?pending('unknown-stock'):ok('simultaneous')
+  return {result,streams}
 }
-module.exports={start,process,conflicts}
+module.exports={start,process,partitions,simultaneous}

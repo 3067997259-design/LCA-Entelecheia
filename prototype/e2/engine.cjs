@@ -39,10 +39,12 @@ class World {
   get now(){return this.#now}
   get scope(){return copy(this.#scope)}
   get next(){return this.#tables.next()}
+  get settled(){return this.next===this.now?this.now-1:this.now}
   get head(){return this.#events.length}
   events(){return copy(this.#events)}
   #snapshot(at){
     demand(nat(at,1e9)&&at>=this.#book.start&&at<=this.now,'time')
+    demand(at<=this.settled,'unsettled')
     return new Draft(at===this.now?this.#tables:replay(this.#book,this.#events,at),at,'query')
   }
   entity(id,at=this.now){return copy(this.#snapshot(at).entity(id))}
@@ -73,6 +75,7 @@ class World {
     return copy(result)
   }
   #old(id,actor,action){
+    if(this.#tables.records.has('window:'+id))return reject('window')
     const old=this.#decisions.get(id)
     if(!old)return null
     if(old.actor!==actor||!equal(old.action,action))return reject('id-conflict')
@@ -85,6 +88,7 @@ class World {
     return copy(old.result)
   }
   bind(actor,action,id,until=this.now){
+    demand(this.now===this.settled,'unsettled')
     demand(token(actor)&&allowedId(id)&&nat(until,1e9),'binding')
     actionShape(action)
     const t=new Draft(this.#tables,this.now,id)
@@ -100,19 +104,66 @@ class World {
     if(!equal(scope,this.#scope))return reject('scope')
     if(!allowedId(id)||!token(actor)||!nat(from,1e9)||!nat(until,1e9))return reject('binding')
     const old=this.#old(id,actor,action)
-    if(old)return old
+    if(old){
+      const binding=this.#decisions.get(id)?.audit?.binding
+      if(binding&&!equal(binding,{from,until,pre}))return reject('id-conflict')
+      return old
+    }
+    if(this.now!==this.settled)return reject('unsettled')
     if(from>this.now||until<this.now)return reject('expired')
     const t=new Draft(this.#tables,this.now,id)
     const result=perform(t,actor,action)
     if(!equal(pre,[...t.reads]))return reject('stale')
-    return this.#store(t,actor,action,result)
+    return this.#store(t,actor,action,result,{binding:{from,until,pre}})
   }
   do(actor,action,id){
     if(!allowedId(id)||!token(actor))return reject('binding')
     const old=this.#old(id,actor,action)
     if(old)return old
+    if(this.now!==this.settled)return reject('unsettled')
     try{actionShape(action)}catch{return reject('shape')}
     return this.dispatch(this.bind(actor,action,id))
+  }
+  // Terminal may send proposals in either order. A simultaneous first touch
+  // with no established priority grants nobody sole possession of the item.
+  compete(requests,id){
+    if(!allowedId(id)||!Array.isArray(requests)||!requests.length||requests.length>256)return reject('shape')
+    try{
+      for(const r of requests){
+        keys(r,['scope','id','actor','action','from','until','pre'])
+        if(!equal(r.scope,this.scope))return reject('scope')
+        actionShape(r.action)
+        if(r.action.op!=='take'||r.action.item!==requests[0].action.item||
+          !allowedId(r.id)||r.id===id||!token(r.actor)||!nat(r.from,1e9)||!nat(r.until,1e9))return reject('shape')
+      }
+    }catch{return reject('shape')}
+    const attempts=requests.map(({scope,...x})=>x).sort((a,b)=>a.actor<b.actor?-1:1)
+    const action={op:'compete',attempts}
+    const prev=this.#old(id,'@joint',action)
+    if(prev)return prev
+    if(attempts.length<2||['actor','id'].some(k=>new Set(attempts.map(r=>r[k])).size!==attempts.length))return reject('shape')
+    if(this.now!==this.settled)return reject('unsettled')
+    const t=new Draft(this.#tables,this.now,id),valid=[],receipts=[]
+    for(const r of attempts){
+      if(this.#decisions.has(r.id)||t.read('window:'+r.id))return reject('window')
+      if(r.from>this.now||r.until<this.now)return reject('expired')
+      const trial=new Draft(this.#tables,this.now,r.id)
+      const result=perform(trial,r.actor,r.action)
+      if(!equal(r.pre,[...trial.reads]))return reject('stale')
+      for(const k of trial.reads.keys())t.read(k)
+      if(result.status==='ok')valid.push(r)
+      else receipts.push({actor:r.actor,result})
+      t.write('window:'+r.id,{id,at:this.now,actor:r.actor})
+    }
+    const joint=valid.length>1
+    for(const r of valid){
+      const result=joint?{status:'ok',code:'contact'}:perform(t,r.actor,r.action)
+      if(joint)t.notice(r.actor,'seen','contact',r.action.item)
+      receipts.push({actor:r.actor,result})
+    }
+    const result=joint?{status:'ok',code:'shared-contact',touches:valid.length}:valid.length===1?
+      {status:'ok',code:'taken'}:{status:'blocked',code:'unavailable'}
+    return this.#store(t,'@joint',action,result,{receipts})
   }
   confirm(boundScope,proof,id){
     if(!equal(boundScope,this.#scope))return reject('scope')
@@ -123,6 +174,7 @@ class World {
     const old=this.#old(id,'@host',action)
     if(old)return old
     const t=new Draft(this.#tables,this.now,id)
+    if(this.now!==this.settled)return reject('unsettled')
     const result=receipt(t,proof)
     if(result.status==='blocked')return reject(result.code)
     return this.#store(t,'@host',action,result)
@@ -134,14 +186,17 @@ class World {
       const at=this.next
       demand(at>=this.now,'clock-regression')
       const due=[...this.#tables.due.get(at)].sort()
-      if(this.head-start>=limit)return {settled:this.now,pending:at,target,code:'budget'}
-      if(due.filter(k=>k.startsWith('p:flow:')).length>1){
-        const t=new Draft(this.#tables,at,'@conflict:'+at)
-        const conflict=physical.conflicts(t,due,Draft)
-        if(conflict.length)this.#store(t,'@nature',{op:'resolve',subjects:conflict},{status:'pending',code:'simultaneous-stock'})
-      }
-      for(const key of due){
-        if(this.head-start>=limit)return {settled:this.now,pending:at,target,code:'budget'}
+      if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}
+      const plan=physical.partitions(new Draft(this.#tables,at,'plan'),due)
+      for(const group of plan){
+        if(this.head-start>=limit)return {settled:this.settled,pending:at,target,code:'budget'}
+        if(group.length>1){
+          const t=new Draft(this.#tables,at,'@batch:'+at+':'+group[0])
+          const {result,streams}=physical.simultaneous(t,group,Draft)
+          this.#store(t,'@nature',{op:'resolve',subjects:group},result,{streams})
+          continue
+        }
+        const key=group[0]
         const t=new Draft(this.#tables,at,'@'+at+':'+key)
         const task=t.read(key)
         if(task?.due!==at)continue
