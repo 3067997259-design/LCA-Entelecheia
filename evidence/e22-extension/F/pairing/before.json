@@ -1,0 +1,990 @@
+{
+  "format": "paired-projection/1",
+  "runtime": "v24.14.0",
+  "hash": "7e7f6d34298e8395d7d2dab289dc44a873b634d8da1e733b126d7cd6f05795a4",
+  "source": "5f3553ec23603a28ae019c0f82e18a9ec0a1f1b8",
+  "adapter": "f9bd0a9f403f509e68674cd574c9ada10e75f4efda8e36ab335e9fe07cf8b3bb",
+  "traces": 24,
+  "checks": {
+    "overlap": false,
+    "reversed": true,
+    "same": true,
+    "opposed": true,
+    "allCorners": false,
+    "nominal": false,
+    "deletedOnly": false,
+    "unresolved": false,
+    "cutFailure": false,
+    "allFailed": false,
+    "interrupted": true,
+    "coldInterrupted": false
+  },
+  "failed": [
+    "overlap",
+    "allCorners",
+    "nominal",
+    "deletedOnly",
+    "unresolved",
+    "cutFailure",
+    "allFailed",
+    "coldInterrupted"
+  ],
+  "results": {
+    "overlap": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "request": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 12,
+        "different": 3,
+        "undecided": 0
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "swapped": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "request": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 12,
+        "different": 3,
+        "undecided": 0
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v002",
+          "v004"
+        ]
+      ],
+      "primary": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "same": {
+      "ordinary": {
+        "total": 12,
+        "comparable": 12,
+        "different": 0,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 12,
+        "comparable": 12,
+        "different": 0,
+        "undecided": 0
+      },
+      "request": {
+        "total": 12,
+        "comparable": 12,
+        "different": 0,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 12,
+        "different": 3,
+        "undecided": 0
+      },
+      "pairs": [
+        [
+          "v001",
+          "v001"
+        ],
+        [
+          "v002",
+          "v002"
+        ],
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v004"
+        ]
+      ],
+      "primary": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "opposite": {
+      "ordinary": {
+        "total": 3,
+        "comparable": 3,
+        "different": 3,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 3,
+        "comparable": 3,
+        "different": 0,
+        "undecided": 0
+      },
+      "request": {
+        "total": 3,
+        "comparable": 3,
+        "different": 3,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 12,
+        "different": 3,
+        "undecided": 0
+      },
+      "pairs": [
+        [
+          "v001",
+          "v003"
+        ]
+      ],
+      "primary": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "cutOnly": {
+      "ordinary": {
+        "total": 0,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "request": {
+        "total": 0,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 12
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": null,
+      "ask": null,
+      "cut": null,
+      "deletion": null,
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "missing": {
+      "ordinary": {
+        "total": 3,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 3
+      },
+      "deleted": {
+        "total": 3,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 3
+      },
+      "request": {
+        "total": 3,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 3
+      },
+      "own": {
+        "total": 9,
+        "comparable": 9,
+        "different": 0,
+        "undecided": 0
+      },
+      "pairs": [
+        [
+          "v001",
+          null
+        ]
+      ],
+      "primary": {
+        "classification": "undetermined",
+        "inSample": "stable",
+        "statuses": {
+          "ok": 9
+        },
+        "tested": 9,
+        "unknown": 0,
+        "within": {
+          "different": 0,
+          "comparable": 9,
+          "unknown": 0,
+          "total": 9
+        },
+        "between": {
+          "different": 0,
+          "comparable": 9,
+          "unknown": 0,
+          "total": 9
+        },
+        "minimal": [],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "undetermined",
+        "inSample": "stable",
+        "statuses": {
+          "ok": 9
+        },
+        "tested": 9,
+        "unknown": 0,
+        "within": {
+          "different": 0,
+          "comparable": 9,
+          "unknown": 0,
+          "total": 9
+        },
+        "between": {
+          "different": 0,
+          "comparable": 9,
+          "unknown": 0,
+          "total": 9
+        },
+        "minimal": [],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 3,
+        "uncovered": 1,
+        "exhaustive": false,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "allFailures": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 6
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 6
+      },
+      "request": {
+        "total": 6,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 6
+      },
+      "own": {
+        "total": 12,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 12
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": null,
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "budget": 12
+        },
+        "tested": 0,
+        "unknown": 12,
+        "within": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 18,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "budget": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 6
+      },
+      "request": {
+        "total": 6,
+        "comparable": 6,
+        "different": 0,
+        "undecided": 0
+      },
+      "own": {
+        "total": 12,
+        "comparable": 0,
+        "different": 0,
+        "undecided": 12
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": {
+        "classification": "conditional",
+        "inSample": null,
+        "statuses": {
+          "ok": 12
+        },
+        "tested": 12,
+        "unknown": 0,
+        "within": {
+          "different": 9,
+          "comparable": 18,
+          "unknown": 0,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 12,
+          "unknown": 0,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "pending": 12
+        },
+        "tested": 0,
+        "unknown": 12,
+        "within": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 18,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "interruption": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "request": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "own": {
+        "total": 12,
+        "comparable": 4,
+        "different": 1,
+        "undecided": 8
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "ok": 4,
+          "interrupted": 8
+        },
+        "tested": 4,
+        "unknown": 8,
+        "within": {
+          "different": 3,
+          "comparable": 6,
+          "unknown": 12,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "ok": 4,
+          "interrupted": 8
+        },
+        "tested": 4,
+        "unknown": 8,
+        "within": {
+          "different": 3,
+          "comparable": 6,
+          "unknown": 12,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    },
+    "cold": {
+      "ordinary": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "deleted": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "request": {
+        "total": 6,
+        "comparable": 2,
+        "different": 0,
+        "undecided": 4
+      },
+      "own": {
+        "total": 12,
+        "comparable": 4,
+        "different": 1,
+        "undecided": 8
+      },
+      "pairs": [
+        [
+          "v003",
+          "v003"
+        ],
+        [
+          "v004",
+          "v002"
+        ]
+      ],
+      "primary": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "ok": 4,
+          "error": 8
+        },
+        "tested": 4,
+        "unknown": 8,
+        "within": {
+          "different": 3,
+          "comparable": 6,
+          "unknown": 12,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "ask": null,
+      "cut": null,
+      "deletion": {
+        "classification": "undetermined",
+        "inSample": null,
+        "statuses": {
+          "ok": 4,
+          "error": 8
+        },
+        "tested": 4,
+        "unknown": 8,
+        "within": {
+          "different": 3,
+          "comparable": 6,
+          "unknown": 12,
+          "total": 18
+        },
+        "between": {
+          "different": 0,
+          "comparable": 0,
+          "unknown": 12,
+          "total": 12
+        },
+        "minimal": [
+          [
+            "entity/r2/v/duration"
+          ],
+          [
+            "entity/s2/v/capacity"
+          ]
+        ],
+        "fromBaseline": [],
+        "joint": []
+      },
+      "coverage": {
+        "registered": 4,
+        "uncovered": 0,
+        "exhaustive": true,
+        "pending": 0
+      },
+      "denominator": null
+    }
+  }
+}
