@@ -1,0 +1,62 @@
+{
+  "revision": "E1.3-desk/1",
+  "arms": [
+    "00",
+    "10",
+    "01",
+    "11"
+  ],
+  "visible": {
+    "10": [
+      true,
+      false
+    ],
+    "11": [
+      true,
+      true
+    ],
+    "00": [
+      false,
+      false
+    ],
+    "01": [
+      false,
+      true
+    ]
+  },
+  "fixed": {
+    "wet": [
+      1,
+      2
+    ],
+    "work": "delayed",
+    "recent": "checked",
+    "prefix": 12,
+    "seed": 17
+  },
+  "controls": [
+    "same-origin only",
+    "no extra body",
+    "worker isolation",
+    "discard late response after cancel",
+    "retain previous completed result on cancellation",
+    "clear current page",
+    "fresh tab has nothing",
+    "exports contain page projection only",
+    "no real trials"
+  ],
+  "widths": [
+    320,
+    390,
+    768,
+    1024,
+    1440
+  ],
+  "boundary": "RunArm page only. Unknown metadata and unknown codes must never reach the response. Raw worker errors never become actor decisions or appear on screen. Active requests cancelled on unload.",
+  "excluded": [
+    "literary judgement",
+    "real model",
+    "live host",
+    "long-term usage"
+  ]
+}

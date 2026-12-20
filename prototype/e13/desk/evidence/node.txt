@@ -1,0 +1,14 @@
+✔ Projection only accepts page. Unknown values or nested metadata cannot propagate (137.0499ms)
+✔ Worker output matches pristine in-process projection for all arms and repeat (1753.2797ms)
+✔ Static allowlist, same origin, exact arm and no body; no fallback execution (33.0785ms)
+✔ Cancellation ends only the in-flight worker; later runs use a new worker (115.7072ms)
+✔ No worker diagnostic or unapproved message is projected (12.2888ms)
+✔ Two ephemeral servers can be restarted separately without sharing origins or results (446.9288ms)
+ℹ tests 6
+ℹ suites 0
+ℹ pass 6
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 2548.6432

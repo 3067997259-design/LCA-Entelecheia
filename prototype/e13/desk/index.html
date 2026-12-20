@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>两本湿书 · 晴汐的记忆对照</title>
+  <link rel="stylesheet" href="/desk.css">
+  <script defer src="/desk.js"></script>
+</head>
+<body>
+<header>
+  <div class="frame bar">
+    <div class="brand">
+      <svg viewBox="0 0 36 36" aria-hidden="true" width="34" height="34">
+        <rect x="1" y="1" width="34" height="34" rx="9" fill="#25565b"/>
+        <path d="M7 11l11 3 11-3v13l-11 3-11-3Z M18 14v13 M11 8l7 2 7-2" fill="none" stroke="#fbf5e8" stroke-linejoin="round" stroke-width="1.7"/>
+      </svg>
+      <strong>隐德来希</strong><span>人物实验室</span>
+    </div>
+    <div class="tools">
+      <button id="export" disabled>
+        <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M10 2v10M6 8l4 4 4-4M3 13v4h14v-4"/></svg>
+        导出记录
+      </button>
+      <button id="clear" disabled>清空</button>
+    </div>
+  </div>
+</header>
+<main class="frame">
+  <section class="intro">
+    <div class="heading">
+      <p class="eyebrow">E1.3　/　画材店　<span>扩展题面</span></p>
+      <h1>两本湿书，晴汐的下一步</h1>
+      <p>画板上已有一本书，第二本放上去会超载。两封来信打断了她。等她回到手边的事，过去的尝试和问答还能帮她吗？</p>
+      <div class="actions">
+        <button class="primary" id="all"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M6 4l10 6-10 6Z" fill="currentColor"/></svg>运行四组</button>
+        <button id="one">单跑 00 组</button>
+        <button id="cancel" class="warn" hidden>取消运行</button>
+      </div>
+      <p class="feedback" id="feedback" role="status">本机离线策略 · 种子 17 · 外部调用关闭</p>
+    </div>
+    <figure aria-label="画材店场景示意，窗边的画架托住一块板和一本摊开的书。">
+      <svg viewBox="0 0 440 226" aria-hidden="true">
+        <defs>
+          <pattern id="mist" patternUnits="userSpaceOnUse" width="43" height="31">
+            <path d="M8 4l-5 9m22 3-6 10m20-19-3 5" stroke="#438b95" stroke-width="1.5" stroke-linecap="round" opacity=".5"/>
+          </pattern>
+          <clipPath id="pane"><path d="M127 162V70A68 62 0 0 1 263 70v92Z"/></clipPath>
+        </defs>
+        <g fill="none" stroke="#426463" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+          <g clip-path="url(#pane)">
+            <path d="M110 0h170v165H110z" fill="#cbe3df" stroke="none"/>
+            <circle cx="232" cy="42" r="28" fill="#f8e3b2" stroke="none"/>
+            <path d="M110 80l38-24 26 22 44-10 61 37v66H110Z" fill="#abcbc4" stroke="none"/>
+            <path d="M110 90h38V71h21v21h10V63l15-9 12 9v27h18V74h32v20h20v70H110Z" fill="#78a7a4" stroke="none"/>
+            <path d="M127 8h136v154H127z" fill="url(#mist)" stroke="none"/>
+            <path d="M195 6v152M126 78h137" stroke="#fffdf2" stroke-width="5"/>
+          </g>
+          <path d="M127 162V70A68 62 0 0 1 263 70v92Z" stroke="#678986"/>
+          <path d="M119 164V70A76 70 0 0 1 271 70v94M112 161h165v7H112Z" stroke="#78908b"/>
+          <path d="M25 207h388" stroke="#a09981"/>
+          <path d="M74 207h230l59 6H165Z" fill="#e2dfce" stroke="none"/>
+          <path d="M175 205l31-159 12 3-32 157Z M287 205L253 48l11-3 33 160Z" fill="#d49c66"/>
+          <path d="M212 154h58v9h-58Z M230 30h11v103h-11Z" fill="#eed0a1"/>
+          <path d="M193 121h83l11-5v16h-94Z" fill="#b47a50"/>
+          <path d="M141 99l147-4 28 21-151 6Z" fill="#e2bb89"/>
+          <path d="M141 99v8l24 23v-8Zm24 23v8l151-6v-8Z" fill="#c49160"/>
+          <path d="M158 86l60-2 57-2 23 24-119 5Z" fill="#d88152"/>
+          <path d="M159 81q33-9 59 2 18-13 56-9l19 26-57 6-59-1Z" fill="#fcf4da"/>
+          <path d="M159 81l18 24 59 1 57-6v5l-57 4-59 1-18-24Z" fill="#e6cfab"/>
+          <path d="M159 78q32-12 59 2 24-13 56-9l19 25q-31-4-57 8-25-10-59-3Z" fill="#fffdf4"/>
+          <path d="M218 80l18 24m-64-21q22-5 41 3m-37 3q22-4 41 3m17-10q16-6 34-6m-30 11q20-5 33-5m-30 10q16-4 33-4" stroke="#a39d86" stroke-width="1.4"/>
+          <path d="M243 101l7 13 5-5 6 2-6-14" fill="#cf7041" stroke="#9a573a"/>
+          <path d="M76 187h72l12 8-73 2Z" fill="#4f888d"/>
+          <path d="M87 197h73v9H87Zm-11-10 11 10v9l-11-9Z" fill="#f7e3c4"/>
+          <path d="M77 184h71l11 9H87Z" fill="#658e87"/>
+          <path d="M83 182v-32H54v32q12 9 29 0Z" fill="#dfb571"/>
+          <path d="M55 151l27 1m-25 7 22 1" stroke="#936443"/>
+          <path d="M60 150l-6-31M65 149l4-37m2 38 10-32m-5 32 19-22" stroke-width="3.4"/>
+          <path d="M52 122q-5-8 1-15l4 15Zm14-9q-3-10 5-17l1 17Zm12 4q0-9 9-12l-3 14Z" fill="#707d63"/>
+          <g transform="rotate(-9 349 168)">
+            <path d="M320 145h72v48h-72Z" fill="#e6b78a"/>
+            <path d="M320 193l32-28h10l30 28" fill="#f8d4ae"/>
+            <path d="M320 145l36 27 36-27Z" fill="#fce8c9"/>
+            <circle cx="356" cy="171" r="6" fill="#c66242" stroke="#a55335"/>
+          </g>
+          <path d="M335 72l-5 18m17-9-3 10m-19 12-2 8" stroke="#6eabae" stroke-width="2.7"/>
+          <path d="M350 54q10 0 10-11 0 11 10 11-10 0-10 11 0-11-10-11Z" fill="#d89750" stroke="#d89750"/>
+        </g>
+      </svg>
+      <figcaption>画材店示意图　/　画架承重 4 份，板和两册共 5 份</figcaption>
+    </figure>
+  </section>
+  <section aria-label="四组记忆对照" id="selectors"></section>
+  <section class="workspace">
+    <div class="column">
+      <section class="card">
+        <div class="section-title"><h2>回到手边</h2><span id="c4-arm">C4 · 00 组</span></div>
+        <div id="checkpoint"></div>
+      </section>
+      <section class="card" id="metrics"></section>
+    </div>
+    <section class="card timeline">
+      <div class="section-title"><h2>逐轮回看</h2>
+        <div class="segments" role="group" aria-label="切换轨迹阶段">
+          <button id="fixed" aria-pressed="false">固定轨迹</button><button id="open" aria-pressed="true">开放选择</button>
+        </div>
+      </div>
+      <p class="caption" id="round-note"></p>
+      <ol id="rounds"></ol>
+    </section>
+  </section>
+  <section class="card">
+    <div class="section-title"><h2>首次分歧</h2><span>同一固定轨迹后的选择</span></div>
+    <div id="pairs"></div>
+    <p class="caption">每对只改一个记忆开关，按完整轨迹找到首次不同的提案。缺测或取消的组不沿用前局比较。</p>
+    <details id="tally"><summary>四组计量并排查看</summary>
+      <table aria-label="四组开放阶段计量"><thead><tr><th scope="col">开放阶段</th><th scope="col">00</th><th scope="col">10</th><th scope="col">01</th><th scope="col">11</th></tr></thead><tbody id="tally-data"></tbody></table>
+      <p>等待中与无回执的组留空。耗时只计本机开放阶段。无真实模型用量报告。</p>
+    </details>
+  </section>
+  <footer>合成书 · 固定投递与时钟 · 确定性策略。离线结果只检验信息和行动机制，尚无真实模型、人工盲评或宿主联调结论。</footer>
+</main>
+</body>
+</html>

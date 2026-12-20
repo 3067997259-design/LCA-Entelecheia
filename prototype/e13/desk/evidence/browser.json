@@ -1,0 +1,174 @@
+{
+  "plan": "E1.3-desk/1",
+  "widths": [
+    {
+      "phase": "empty",
+      "requested": 320,
+      "width": 320,
+      "clipped": []
+    },
+    {
+      "phase": "empty",
+      "requested": 390,
+      "width": 390,
+      "clipped": []
+    },
+    {
+      "phase": "empty",
+      "requested": 768,
+      "width": 768,
+      "clipped": []
+    },
+    {
+      "phase": "empty",
+      "requested": 1024,
+      "width": 1024,
+      "clipped": []
+    },
+    {
+      "phase": "empty",
+      "requested": 1440,
+      "width": 1440,
+      "clipped": []
+    },
+    {
+      "phase": "full",
+      "requested": 320,
+      "width": 320,
+      "clipped": []
+    },
+    {
+      "phase": "full",
+      "requested": 390,
+      "width": 390,
+      "clipped": []
+    },
+    {
+      "phase": "full",
+      "requested": 768,
+      "width": 768,
+      "clipped": []
+    },
+    {
+      "phase": "full",
+      "requested": 1024,
+      "width": 1024,
+      "clipped": []
+    },
+    {
+      "phase": "full",
+      "requested": 1440,
+      "width": 1440,
+      "clipped": []
+    },
+    {
+      "phase": "expanded",
+      "requested": 320,
+      "width": 320,
+      "clipped": []
+    },
+    {
+      "phase": "expanded",
+      "requested": 390,
+      "width": 390,
+      "clipped": []
+    },
+    {
+      "phase": "expanded",
+      "requested": 768,
+      "width": 768,
+      "clipped": []
+    },
+    {
+      "phase": "expanded",
+      "requested": 1024,
+      "width": 1024,
+      "clipped": []
+    },
+    {
+      "phase": "expanded",
+      "requested": 1440,
+      "width": 1440,
+      "clipped": []
+    }
+  ],
+  "steps": [
+    "single-11",
+    "cancel-retain",
+    "four-results-two-phases-four-pairs",
+    "metric-table-matches-download",
+    "fresh-tab-isolation",
+    "redact-and-stop-on-failure-no-stale-comparison",
+    "cancel-clear-new-arm",
+    "reload-empty"
+  ],
+  "pageRequests": {
+    "/": 3,
+    "/desk.css": 3,
+    "/desk.js": 3,
+    "/run/11": 2,
+    "/run/00": 4,
+    "/run/10": 2,
+    "/run/01": 2
+  },
+  "errors": [],
+  "chromium": "159.0.8154.112",
+  "results": [
+    {
+      "arm": "00",
+      "flags": [
+        "未提供",
+        "未提供"
+      ],
+      "eligible": 12,
+      "valid": 12,
+      "end": "stopped"
+    },
+    {
+      "arm": "10",
+      "flags": [
+        "可定位",
+        "未提供"
+      ],
+      "eligible": 11,
+      "valid": 11,
+      "end": "stopped"
+    },
+    {
+      "arm": "01",
+      "flags": [
+        "未提供",
+        "可定位"
+      ],
+      "eligible": 12,
+      "valid": 12,
+      "end": "stopped"
+    },
+    {
+      "arm": "11",
+      "flags": [
+        "可定位",
+        "可定位"
+      ],
+      "eligible": 11,
+      "valid": 11,
+      "end": "stopped"
+    }
+  ],
+  "externalPageRequests": 0,
+  "sha256": {
+    "index.html": "7a0ebeac4f016e133cf7312b6a4bf62f0d26d2d4fd91e5ae30f9c71223afed0f",
+    "desk.css": "fd3f021f7400ebd2bc648ff3727580407a1d6ae1edadf66653d38177ff911224",
+    "desk.js": "77d6daef600c93d40ab8b7d043d881595d20e85fc39603b9d6d5d4124f0e4c5f",
+    "server.cjs": "f95989414d12f77ccfe8424a54f05644d52f6ed6a2bcf46e10e36d8aea2a89aa",
+    "runner.cjs": "8d43fdeaf43cd7080f9d68437d90217707f0706416409f166d7f5b109ab75d82",
+    "projection.cjs": "7378d1025d25210523c47b3d9127808bedd22c3241af7de579d99a2e7a30038d",
+    "expectations.json": "7b8f787ad7a9061cfde73a3e1f2ea8f459fd9968057f021c46482319a11acad3",
+    "browser-check.py": "0e7da000f61ac57797a2dafdf92b9a60d43ec531e7d83d088f8fe87eb13769ed",
+    "desk.test.cjs": "6d5bed615dd30a036ea4f92dedd3d2ba47de98808dcf6da6b6c002ade85ab5bf",
+    "../people/experiment.cjs": "5de55a3b59a741738c59c9bfcf53bfd260728fdc4ea99a968063b5c79d7df940",
+    "../people/plan.json": "b7035bdf78d081c6069fdb8d17520c0458c6dbf7a30ba489a818f3554e3ae1c7",
+    "../people/actor-policy.cjs": "cac3cb073292957c8b0f5fe72fac4667b8b3ca45ee55797fcac7233dbe924277"
+  },
+  "success": true
+}
