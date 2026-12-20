@@ -1,0 +1,2019 @@
+{
+  "melt 0/1/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@batch:1:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 0/1/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@batch:1:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 0/2/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@1:p:flow:thaw"
+      }
+    ],
+    "stable": true
+  },
+  "melt 0/2/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@1:p:flow:thaw"
+      }
+    ],
+    "stable": true
+  },
+  "melt null/1/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "unknown-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": null
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "unknown-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt null/1/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "unknown-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": null
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "unknown-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt null/2/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": null
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 2,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ],
+        [
+          2,
+          "flow",
+          "unknown-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt null/2/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": null
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 2,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          null
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ],
+        [
+          2,
+          "flow",
+          "unknown-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt 1/1/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          "simultaneous-stock"
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          "simultaneous-stock"
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          "simultaneous-stock"
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          "simultaneous-stock"
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt 1/1/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          "simultaneous-stock"
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          "simultaneous-stock"
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous-stock"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 1,
+        "next": null
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          null,
+          "simultaneous-stock"
+        ],
+        [
+          "p:flow:thaw",
+          null,
+          "simultaneous-stock"
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous-stock"
+        ]
+      ]
+    },
+    "phase": "ice",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "form",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "stable": true
+  },
+  "melt 1/2/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@1:p:flow:thaw"
+      }
+    ],
+    "stable": true
+  },
+  "melt 1/2/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@1:p:flow:thaw"
+      }
+    ],
+    "stable": true
+  },
+  "melt 2/1/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@batch:1:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 2/1/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ended",
+      "water": 0
+    },
+    "late": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 1,
+        "via": "@batch:1:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 2/2/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 2,
+        "via": "@2:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 2/2/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 2,
+        "via": "@2:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 3/1/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 2,
+        "via": "@2:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 3/1/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "phase": "ice",
+      "water": 1
+    },
+    "late": {
+      "status": {
+        "events": 2,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 2,
+        "via": "@2:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 3/2/puddle": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ]
+      ],
+      "phase": "ice",
+      "water": 2
+    },
+    "late": {
+      "status": {
+        "events": 3,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "flow",
+          "flow"
+        ],
+        [
+          4,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 4,
+        "via": "@4:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "melt 3/2/other": {
+    "early": {
+      "status": {
+        "events": 1,
+        "pending": 0,
+        "next": 2
+      },
+      "jobs": [
+        [
+          "p:flow:second",
+          2,
+          null
+        ]
+      ],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ]
+      ],
+      "phase": "ice",
+      "water": 2
+    },
+    "late": {
+      "status": {
+        "events": 3,
+        "pending": 0,
+        "next": null
+      },
+      "jobs": [],
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "flow",
+          "flow"
+        ],
+        [
+          4,
+          "flow",
+          "phase-ended"
+        ]
+      ]
+    },
+    "phase": "ended",
+    "scarf": [
+      {
+        "kind": "on",
+        "from": "scarf-1",
+        "to": "ground",
+        "since": 4,
+        "via": "@4:p:flow:second"
+      }
+    ],
+    "stable": true
+  },
+  "mobile holder true": {
+    "offer": {
+      "status": "ok",
+      "code": "offered"
+    },
+    "accept": {
+      "status": "blocked",
+      "code": "unavailable"
+    },
+    "open": {
+      "status": "ok",
+      "code": "changed"
+    },
+    "positions": [
+      "islet",
+      "bank"
+    ],
+    "retained": [],
+    "holder": [
+      {
+        "kind": "held",
+        "from": "parcel",
+        "to": "walker",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "status": {
+      "events": 5,
+      "pending": 0,
+      "next": 4
+    },
+    "jobs": [
+      [
+        "p:release:walker",
+        4,
+        null
+      ],
+      [
+        "p:window:walker",
+        5,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        0,
+        "offer",
+        "offered"
+      ],
+      [
+        0,
+        "install",
+        "installed"
+      ],
+      [
+        2,
+        "window",
+        "adjudicated"
+      ],
+      [
+        2,
+        "receive",
+        "unavailable"
+      ],
+      [
+        2,
+        "open",
+        "changed"
+      ]
+    ]
+  },
+  "mobile holder false": {
+    "offer": {
+      "status": "ok",
+      "code": "offered"
+    },
+    "accept": {
+      "status": "blocked",
+      "code": "unavailable"
+    },
+    "open": {
+      "status": "ok",
+      "code": "changed"
+    },
+    "positions": [
+      "bank",
+      "islet"
+    ],
+    "retained": [],
+    "holder": [
+      {
+        "kind": "held",
+        "from": "parcel",
+        "to": "builder",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "status": {
+      "events": 5,
+      "pending": 0,
+      "next": 4
+    },
+    "jobs": [
+      [
+        "p:release:walker",
+        4,
+        null
+      ],
+      [
+        "p:window:walker",
+        5,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        0,
+        "offer",
+        "offered"
+      ],
+      [
+        0,
+        "install",
+        "installed"
+      ],
+      [
+        2,
+        "window",
+        "adjudicated"
+      ],
+      [
+        2,
+        "receive",
+        "unavailable"
+      ],
+      [
+        2,
+        "open",
+        "changed"
+      ]
+    ]
+  },
+  "threshold 0/1": {
+    "status": {
+      "events": 5,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous"
+      ],
+      [
+        2,
+        "emerge",
+        "found"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        5,
+        "release",
+        "released"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": 1,
+    "prior": [
+      {
+        "status": "ok",
+        "code": "found",
+        "instance": "x-f9a5d1ea2438338190481b60"
+      }
+    ],
+    "uses": [
+      [
+        3,
+        "used"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "threshold 0/2": {
+    "status": {
+      "events": 5,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:emerge:waterfront",
+        null,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "flow",
+        "flow"
+      ],
+      [
+        2,
+        "flow",
+        "flow"
+      ],
+      [
+        2,
+        "emerge",
+        "threshold"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": 0,
+    "prior": [
+      {
+        "status": "blocked",
+        "code": "threshold"
+      }
+    ],
+    "uses": [
+      [
+        3,
+        "wait"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "threshold 1/1": {
+    "status": {
+      "events": 4,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:emerge:waterfront",
+        null,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous"
+      ],
+      [
+        1,
+        "emerge",
+        "threshold"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": 0,
+    "prior": [
+      {
+        "status": "blocked",
+        "code": "threshold"
+      }
+    ],
+    "uses": [
+      [
+        3,
+        "wait"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "threshold 1/2": {
+    "status": {
+      "events": 6,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "flow",
+        "flow"
+      ],
+      [
+        1,
+        "emerge",
+        "found"
+      ],
+      [
+        2,
+        "flow",
+        "flow"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        5,
+        "release",
+        "released"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": 0,
+    "prior": [
+      {
+        "status": "ok",
+        "code": "found",
+        "instance": "x-f9a5d1ea2438338190481b60"
+      }
+    ],
+    "uses": [
+      [
+        3,
+        "used"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "threshold null/1": {
+    "status": {
+      "events": 3,
+      "pending": 1,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:emerge:waterfront",
+        null,
+        null
+      ],
+      [
+        "p:flow:drain",
+        null,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "unknown-stock"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": null,
+    "prior": [],
+    "uses": [
+      [
+        3,
+        "wait"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "threshold null/2": {
+    "status": {
+      "events": 4,
+      "pending": 1,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:emerge:waterfront",
+        null,
+        null
+      ],
+      [
+        "p:flow:drain",
+        null,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "flow",
+        "flow"
+      ],
+      [
+        2,
+        "flow",
+        "unknown-stock"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ]
+    ],
+    "water": null,
+    "prior": [],
+    "uses": [
+      [
+        3,
+        "wait"
+      ],
+      [
+        6,
+        "wait"
+      ]
+    ]
+  },
+  "capacity 0": {
+    "status": {
+      "events": 2,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous"
+      ],
+      [
+        2,
+        "resolve",
+        "simultaneous"
+      ]
+    ],
+    "stock": [
+      0,
+      0,
+      4
+    ]
+  },
+  "capacity 1": {
+    "status": {
+      "events": 1,
+      "pending": 1,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:flow:a",
+        null,
+        "simultaneous-stock"
+      ],
+      [
+        "p:flow:b",
+        null,
+        "simultaneous-stock"
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous-stock"
+      ]
+    ],
+    "stock": [
+      4,
+      0,
+      0
+    ]
+  },
+  "capacity 2": {
+    "status": {
+      "events": 2,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous"
+      ],
+      [
+        2,
+        "resolve",
+        "simultaneous"
+      ]
+    ],
+    "stock": [
+      0,
+      2,
+      2
+    ]
+  },
+  "capacity 3": {
+    "status": {
+      "events": 2,
+      "pending": 1,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:flow:a",
+        null,
+        "simultaneous-stock"
+      ],
+      [
+        "p:flow:b",
+        null,
+        "simultaneous-stock"
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "resolve",
+        "simultaneous"
+      ],
+      [
+        2,
+        "resolve",
+        "simultaneous-stock"
+      ]
+    ],
+    "stock": [
+      2,
+      2,
+      0
+    ]
+  },
+  "occupation expire": {
+    "status": {
+      "events": 7,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "window",
+        "adjudicated"
+      ],
+      [
+        3,
+        "release",
+        "released"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        5,
+        "release",
+        "released"
+      ],
+      [
+        5,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ],
+      [
+        7,
+        "release",
+        "released"
+      ]
+    ],
+    "uses": [
+      [
+        1,
+        "vendor",
+        "used"
+      ],
+      [
+        3,
+        "worker",
+        "used"
+      ],
+      [
+        5,
+        "vendor",
+        "used"
+      ],
+      [
+        6,
+        "worker",
+        "wait"
+      ]
+    ]
+  },
+  "occupation refresh": {
+    "status": {
+      "events": 6,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "window",
+        "adjudicated"
+      ],
+      [
+        3,
+        "release",
+        "released"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        5,
+        "release",
+        "released"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ],
+      [
+        8,
+        "release",
+        "released"
+      ]
+    ],
+    "uses": [
+      [
+        1,
+        "vendor",
+        "used"
+      ],
+      [
+        3,
+        "vendor",
+        "contested"
+      ],
+      [
+        3,
+        "worker",
+        "used"
+      ],
+      [
+        6,
+        "worker",
+        "used"
+      ]
+    ]
+  },
+  "occupation occupied": {
+    "status": {
+      "events": 6,
+      "pending": 0,
+      "next": null
+    },
+    "jobs": [],
+    "decisions": [
+      [
+        1,
+        "window",
+        "adjudicated"
+      ],
+      [
+        3,
+        "window",
+        "adjudicated"
+      ],
+      [
+        4,
+        "release",
+        "released"
+      ],
+      [
+        5,
+        "window",
+        "adjudicated"
+      ],
+      [
+        6,
+        "window",
+        "adjudicated"
+      ],
+      [
+        8,
+        "release",
+        "released"
+      ]
+    ],
+    "uses": [
+      [
+        1,
+        "vendor",
+        "used"
+      ],
+      [
+        3,
+        "worker",
+        "wait"
+      ],
+      [
+        5,
+        "vendor",
+        "used"
+      ],
+      [
+        6,
+        "worker",
+        "wait"
+      ]
+    ]
+  },
+  "occupation full-unknown": {
+    "status": {
+      "events": 3,
+      "pending": 3,
+      "next": null
+    },
+    "jobs": [
+      [
+        "p:window:worker",
+        null,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        1,
+        "window",
+        "unknown-stock"
+      ],
+      [
+        3,
+        "window",
+        "unknown-stock"
+      ],
+      [
+        5,
+        "window",
+        "unknown-stock"
+      ]
+    ],
+    "uses": [
+      [
+        1,
+        "vendor",
+        "unresolved"
+      ],
+      [
+        3,
+        "worker",
+        "unresolved"
+      ],
+      [
+        5,
+        "vendor",
+        "unresolved"
+      ]
+    ]
+  },
+  "retired receipt alias": {
+    "status": {
+      "events": 8,
+      "pending": 0,
+      "next": 800
+    },
+    "jobs": [
+      [
+        "p:arrive:pilot",
+        800,
+        null
+      ],
+      [
+        "p:arrive:t",
+        805,
+        null
+      ]
+    ],
+    "decisions": [
+      [
+        790,
+        "flow",
+        "flow"
+      ],
+      [
+        792,
+        "arrive",
+        "arrived"
+      ],
+      [
+        792,
+        "observe",
+        "gathered"
+      ],
+      [
+        792,
+        "report",
+        "accepted"
+      ],
+      [
+        792,
+        "receipt",
+        "sent"
+      ],
+      [
+        792,
+        "receipt",
+        "delivered"
+      ],
+      [
+        792,
+        "receipt",
+        "read"
+      ],
+      [
+        792,
+        "receipt",
+        "withdrawn"
+      ]
+    ],
+    "prior": {
+      "observations": []
+    },
+    "old": {
+      "status": "rejected",
+      "code": "source"
+    },
+    "wrong": {
+      "status": "rejected",
+      "code": "scope"
+    },
+    "again": {
+      "status": "rejected",
+      "code": "stage"
+    }
+  }
+}

@@ -1,0 +1,31 @@
+✔ prior public mechanism logs · base (294.6412ms)
+✔ prior public mechanism logs · rename (251.888ms)
+✔ prior public mechanism logs · renumber (182.5534ms)
+✔ prior public mechanism logs · permute (182.8867ms)
+✔ prior public mechanism logs · restart (376.6795ms)
+✔ prior public mechanism logs · split (195.9473ms)
+✔ S4 · distinguish receipt, retirement, attention and independent observation (15.6998ms)
+✔ S4 · individual extraction is a material index with one physical origin (4.6188ms)
+✔ S1 · ownership, negative action, contested possession, and versioned evidence (16.4324ms)
+✔ S3 · pending simultaneous stocks, exact flow sizes and remaining deadlines (4.8176ms)
+✔ S5 · one location and actual grounding, including the attached variant (2.2067ms)
+✔ Public span · observer and advertisement are different; compare a walk and a route-only discovery (18.0601ms)
+✔ Public span · actual inquiry, a stable empty result and sleeping watch groups (9.3098ms)
+✔ Public angler · effort changes and task ancestry; adoption cannot license a third rule (8.828ms)
+✔ Public flower stall · unknown stock stays pending; a technical failure remains technical (6.3954ms)
+✔ Public angler · duplicate cell options are checked without name or ticket preference (1.7846ms)
+✔ S1/S2 · independently reject a substituted refusal and a fabricated pending quantity (12.1838ms)
+✔ S5 · simultaneous replacement of meltwater keeps the surviving clock, later replenishment is withdrawn (9.6113ms)
+✔ S5 · cancellation includes suspended and future tasks tied to the same ice source (2.6077ms)
+✔ Public span · separate the offer from ownership after a move, preserve it after a shared trip (16.1224ms)
+✔ Public angler · same-tick withdrawal precedes discovery and choice even across a restart (4.4038ms)
+✔ S2 × S5 · linked retirement is shared but different stock dimensions are not interchangeable (13.454ms)
+✔ S1 × S2 × S5 · exposure is measured before support loss, retired stock loses only its own clocks (21.721ms)
+ℹ tests 23
+ℹ suites 0
+ℹ pass 23
+ℹ fail 0
+ℹ cancelled 0
+ℹ skipped 0
+ℹ todo 0
+ℹ duration_ms 1698.5639

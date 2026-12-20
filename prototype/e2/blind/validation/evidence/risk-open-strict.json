@@ -1,0 +1,97 @@
+{
+  "variant-services-reordered": {
+    "error": "duplicate-option"
+  },
+  "variant-advertised-default": {
+    "error": "duplicate-option"
+  },
+  "variant-ticket-only": {
+    "error": "duplicate-option"
+  },
+  "explicit-null-policy": {
+    "error": "policy"
+  },
+  "explicit-null-seed": {
+    "error": "policy"
+  },
+  "remote-advertised": {
+    "where": "bank",
+    "station": "islet",
+    "observations": [
+      {
+        "at": 2,
+        "mode": "posted",
+        "topic": "station",
+        "subject": "seat",
+        "ref": "@window:2"
+      }
+    ],
+    "repost": {
+      "status": "rejected",
+      "code": "shape"
+    }
+  },
+  "remote-anchors": {
+    "error": "inconsistent-location"
+  },
+  "remote-landing": {
+    "error": "inconsistent-location"
+  },
+  "attention": {
+    "attention": false,
+    "ordinary": {
+      "status": "blocked",
+      "code": "not-observed"
+    },
+    "inspect": {
+      "status": "ok",
+      "code": "checked"
+    },
+    "seen": [
+      {
+        "at": 800,
+        "mode": "seen",
+        "topic": "inspected",
+        "subject": "bend",
+        "ref": "look"
+      }
+    ],
+    "report": {
+      "status": "ok",
+      "code": "accepted"
+    }
+  },
+  "stale-receipt": {
+    "sameScope": true,
+    "claims": [
+      {
+        "status": "rejected",
+        "code": "scope"
+      },
+      {
+        "status": "rejected",
+        "code": "scope"
+      },
+      {
+        "status": "rejected",
+        "code": "scope"
+      }
+    ],
+    "read": []
+  },
+  "recipient-no-position": {
+    "error": "review/terminal-views"
+  },
+  "missing-birth": {
+    "error": "review/missing-read at seq 2"
+  },
+  "spoofed-receipt": {
+    "error": "review/missing-read at seq 4"
+  },
+  "spoofed-observer": {
+    "error": "review/missing-read at seq 4"
+  },
+  "spoofed-law": {
+    "error": "review/unsupported-value-law at seq 2"
+  }
+}

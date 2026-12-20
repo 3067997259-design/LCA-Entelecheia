@@ -1,0 +1,206 @@
+{
+  "scope": "public fixtures, corrupted logs only",
+  "runtime": "v24.14.0 win32 x64",
+  "command": "node --test --test-isolation=none prototype/e2/blind/measure/tamper.test.cjs",
+  "output": "Selected test summaries and exact unexpected values from the two runs, measured wall time subject to machine workload",
+  "before": {
+    "sha256": {
+      "query.cjs": "fe34db477e6fbc1312ff46ef452bbb89fe97295c825661d912c92c9fea17368c",
+      "read.cjs": "49fa4a8a8da23c51fa0b36604ee1b82d404597daff7691c8af05ba0bade1ac1b",
+      "read.test.cjs": "29b5ac383d6ade8ef70badb17fe0e051a5ed31805b23178be26bbbbfbdb8c6f7",
+      "tamper.test.cjs": "98072b00c8f59929364db04f4a102caf7c3ad5b83d3e99e184da936339bf1340",
+      "timeline.cjs": "6c70e276cf8381fbba655838739ee2a2dde1e8538eba6a399d5b3c65de12dc51",
+      "window.cjs": "61b828426e43e7d802495822455a32ea7d337933a65d31b4b9c5c121cf3b0063"
+    },
+    "exit": 1,
+    "lines": [
+      "✖ P1 coherent false witness in both library ledger and final view (15.6734ms)",
+      "✖ P2 coherent false aggregate observation in H01 after dispersal (19.5795ms)",
+      "✖ P3 impossible type for a scored library change (5.1333ms)",
+      "✖ P4 A10 derived endpoint conflicts with the committed variant (7.332ms)",
+      "✔ P5 a positive delivery receipt cannot stand in for a lost handoff (5.1534ms)",
+      "✔ P6 time advanced without its scheduled event (13.6985ms)",
+      "ℹ pass 2",
+      "ℹ fail 4"
+    ],
+    "unexpected": [
+      {
+        "value": true,
+        "seq": [
+          2
+        ],
+        "effect": false
+      },
+      {
+        "value": true,
+        "seq": [
+          13
+        ],
+        "effect": false
+      },
+      {
+        "value": "true",
+        "seq": [
+          6
+        ],
+        "effect": true
+      },
+      {
+        "value": 2,
+        "seq": [
+          2
+        ],
+        "effect": true
+      }
+    ]
+  },
+  "delta": {
+    "source.cjs": "added independent checks for topic provenance, scalar types, and registered endpoints",
+    "timeline.cjs": {
+      "addedLines": [
+        "const {types,provenance}=require('./source.cjs')",
+        "  for(const e of book.entities)types(e)",
+        "  provenance(f,row)"
+      ]
+    }
+  },
+  "after": {
+    "sha256": {
+      "query.cjs": "fe34db477e6fbc1312ff46ef452bbb89fe97295c825661d912c92c9fea17368c",
+      "read.cjs": "49fa4a8a8da23c51fa0b36604ee1b82d404597daff7691c8af05ba0bade1ac1b",
+      "read.test.cjs": "29b5ac383d6ade8ef70badb17fe0e051a5ed31805b23178be26bbbbfbdb8c6f7",
+      "source.cjs": "48c34ae21fb2204b393a1145c52643d75145a24d9294db08750ca10910b0238f",
+      "tamper.test.cjs": "98072b00c8f59929364db04f4a102caf7c3ad5b83d3e99e184da936339bf1340",
+      "timeline.cjs": "68ba61aac913aa4d9a2b455fc4c2a4b2328118dcc7ed6eff94de14c51ae523c7",
+      "window.cjs": "61b828426e43e7d802495822455a32ea7d337933a65d31b4b9c5c121cf3b0063"
+    },
+    "exit": 0,
+    "lines": [
+      "✔ P1 coherent false witness in both library ledger and final view (29.0745ms)",
+      "✔ P2 coherent false aggregate observation in H01 after dispersal (36.8366ms)",
+      "✔ P3 impossible type for a scored library change (14.865ms)",
+      "✔ P4 A10 derived endpoint conflicts with the committed variant (11.1464ms)",
+      "✔ P5 a positive delivery receipt cannot stand in for a lost handoff (13.2664ms)",
+      "✔ P6 time advanced without its scheduled event (43.0957ms)",
+      "ℹ pass 6",
+      "ℹ fail 0"
+    ]
+  },
+  "instrumented": {
+    "sha256": {
+      "query.cjs": "fe34db477e6fbc1312ff46ef452bbb89fe97295c825661d912c92c9fea17368c",
+      "read.cjs": "49fa4a8a8da23c51fa0b36604ee1b82d404597daff7691c8af05ba0bade1ac1b",
+      "read.test.cjs": "29b5ac383d6ade8ef70badb17fe0e051a5ed31805b23178be26bbbbfbdb8c6f7",
+      "source.cjs": "48c34ae21fb2204b393a1145c52643d75145a24d9294db08750ca10910b0238f",
+      "supplement.test.cjs": "f7784d7589bdcfafcfb76ed0612d6c64f8f5a49517c8f05f0c95bbdb323b649e",
+      "tamper.test.cjs": "2c980797120808be345a67925f17c70a241a5e3a5d61c5fb12348ad76b2ed7e1",
+      "timeline.cjs": "68ba61aac913aa4d9a2b455fc4c2a4b2328118dcc7ed6eff94de14c51ae523c7",
+      "window.cjs": "61b828426e43e7d802495822455a32ea7d337933a65d31b4b9c5c121cf3b0063"
+    },
+    "delta": {
+      "tamper.test.cjs": {
+        "replaced": [
+          "  test(label,()=>{",
+          "  test(label,t=>{"
+        ],
+        "added": "    t.diagnostic(failure.message)"
+      },
+      "supplement.test.cjs": "added separate regression only"
+    },
+    "exit": 0,
+    "lines": [
+      "✔ P1 coherent false witness in both library ledger and final view (15.0082ms)",
+      "ℹ review/witness-source at seq 2",
+      "✔ P2 coherent false aggregate observation in H01 after dispersal (15.4041ms)",
+      "ℹ review/observation-topic at seq 13",
+      "✔ P3 impossible type for a scored library change (4.3855ms)",
+      "ℹ review/scalar-type at seq 6",
+      "✔ P4 A10 derived endpoint conflicts with the committed variant (4.4218ms)",
+      "ℹ review/new-endpoints at seq 2",
+      "✔ P5 a positive delivery receipt cannot stand in for a lost handoff (3.9077ms)",
+      "ℹ review/read-version at seq 6",
+      "✔ P6 time advanced without its scheduled event (10.3943ms)",
+      "ℹ review/final-tasks",
+      "ℹ tests 6",
+      "ℹ suites 0",
+      "ℹ pass 6",
+      "ℹ fail 0",
+      "ℹ cancelled 0",
+      "ℹ skipped 0",
+      "ℹ todo 0",
+      "ℹ duration_ms 95.7827"
+    ]
+  },
+  "offline22": {
+    "command": "node --test --test-isolation=none prototype/e2/blind/measure/order.test.cjs",
+    "note": "same offline/2.2 public replay in both measurements. Old measurement routines rejected the new legitimate withdrawals",
+    "delta": {
+      "timeline.cjs": {
+        "addedLines": [
+          "const {chronology}=require('./order.cjs')",
+          "  chronology(f,row)",
+          "      if(op==='window'&&row.rule==='offline/2.2'&&old?.kind==='offered'&&value===null)continue"
+        ]
+      },
+      "order.cjs": "added",
+      "order.test.cjs": "same R1-R6 probes in both runs",
+      "same-time.test.cjs": "supplementary R7-R8 only"
+    },
+    "before": {
+      "exit": 1,
+      "lines": [
+        "✖ R4 moving giver loses the outstanding offer without retroactive erasure (7.0437ms)",
+        "✖ R4 moving recipient loses the outstanding offer without retroactive erasure (4.6067ms)",
+        "ℹ pass 6",
+        "ℹ fail 2",
+        "✖ R4 moving giver loses the outstanding offer without retroactive erasure (7.0437ms)",
+        "  Error: review/relation-source at seq 4",
+        "✖ R4 moving recipient loses the outstanding offer without retroactive erasure (4.6067ms)",
+        "  Error: review/relation-source at seq 4"
+      ]
+    },
+    "after": {
+      "exit": 0,
+      "lines": [
+        "✔ R1 S5 non-simultaneous second melt stops at the first phase exit (10.9941ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":\"ended\",\"seq\":[2],\"effect\":true},{\"value\":true,\"seq\":[2],\"effect\":true}],\"tasks\":[]}",
+        "✔ R2 S5 a sleeping stream cannot survive its inlet (9.7802ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":\"ice\",\"seq\":[],\"effect\":false},{\"value\":\"ended\",\"seq\":[3],\"effect\":true},{\"value\":null,\"seq\":[],\"effect\":false}],\"tasks\":[]}",
+        "✔ R3 S5 no refilling a retired body through outlet (3.4075ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":\"ended\",\"seq\":[2],\"effect\":true},{\"value\":0,\"seq\":[2],\"effect\":true},{\"value\":1,\"seq\":[],\"effect\":false}],\"tasks\":[]}",
+        "✔ R3 S5 no refilling a retired body through bypass (3.2315ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":\"ended\",\"seq\":[2],\"effect\":true},{\"value\":0,\"seq\":[2],\"effect\":true},{\"value\":1,\"seq\":[],\"effect\":false}],\"tasks\":[]}",
+        "✔ R4 moving giver loses the outstanding offer without retroactive erasure (8.209ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":true,\"seq\":[2],\"effect\":true},{\"value\":false,\"seq\":[2,4],\"effect\":false},{\"value\":true,\"seq\":[],\"effect\":false},{\"value\":true,\"seq\":[2],\"effect\":false},{\"value\":false,\"seq\":[6],\"effect\":true}],\"tasks\":[\"p:release:walker\",\"p:window:walker\"]}",
+        "✔ R4 moving recipient loses the outstanding offer without retroactive erasure (4.6422ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":true,\"seq\":[2],\"effect\":true},{\"value\":false,\"seq\":[2,4],\"effect\":false},{\"value\":true,\"seq\":[],\"effect\":false},{\"value\":true,\"seq\":[2],\"effect\":false},{\"value\":false,\"seq\":[6],\"effect\":true}],\"tasks\":[\"p:release:walker\",\"p:window:walker\"]}",
+        "✔ R5 crossing together keeps an offer until its recipient actually takes it (5.2587ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":true,\"seq\":[],\"effect\":false},{\"value\":true,\"seq\":[],\"effect\":false}],\"tasks\":[\"p:release:second\",\"p:release:walker\",\"p:window:second\",\"p:window:walker\"]}",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":false,\"seq\":[4],\"effect\":true},{\"value\":true,\"seq\":[4],\"effect\":true}],\"tasks\":[\"p:release:second\",\"p:release:walker\",\"p:window:second\",\"p:window:walker\"]}",
+        "✔ R6 a due withdrawal precedes an emergence check even over a cold restart (4.5768ms)",
+        "ℹ {\"revision\":\"offline/2.2\",\"actual\":[{\"value\":0,\"seq\":[2,3],\"effect\":false},{\"value\":\"wait\",\"seq\":[5],\"effect\":false},{\"value\":[],\"seq\":[5],\"effect\":false}],\"tasks\":[\"p:emerge:waterfront\"]}",
+        "ℹ tests 8",
+        "ℹ suites 0",
+        "ℹ pass 8",
+        "ℹ fail 0",
+        "ℹ cancelled 0",
+        "ℹ skipped 0",
+        "ℹ todo 0",
+        "ℹ duration_ms 83.353"
+      ]
+    },
+    "sha256": {
+      "order.cjs": "7947ee03367c5c36f366f65c5a48962cc75ccfb82ae51f70983f0d1b66ddb47c",
+      "order.test.cjs": "6e1fb9945f748d4e444760a91df4d7401a3f13127390a063103f75020719e58f",
+      "query.cjs": "fe34db477e6fbc1312ff46ef452bbb89fe97295c825661d912c92c9fea17368c",
+      "read.cjs": "49fa4a8a8da23c51fa0b36604ee1b82d404597daff7691c8af05ba0bade1ac1b",
+      "read.test.cjs": "29b5ac383d6ade8ef70badb17fe0e051a5ed31805b23178be26bbbbfbdb8c6f7",
+      "same-time.test.cjs": "037c139bdef96c33242b3ebdfdb86547fc2f5be1af6489eb0d564df012670ad7",
+      "source.cjs": "48c34ae21fb2204b393a1145c52643d75145a24d9294db08750ca10910b0238f",
+      "supplement.test.cjs": "f7784d7589bdcfafcfb76ed0612d6c64f8f5a49517c8f05f0c95bbdb323b649e",
+      "tamper.test.cjs": "2c980797120808be345a67925f17c70a241a5e3a5d61c5fb12348ad76b2ed7e1",
+      "timeline.cjs": "62b6ee4a68db5544e1893ec43bbc7b7cbf88eeaabe7ab850931bdd1aac9f10ff",
+      "window.cjs": "61b828426e43e7d802495822455a32ea7d337933a65d31b4b9c5c121cf3b0063"
+    }
+  }
+}

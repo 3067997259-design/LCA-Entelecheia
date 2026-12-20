@@ -1,0 +1,441 @@
+{
+  "version": "offline/2.2",
+  "supply-outlet-1": {
+    "first": {
+      "at": 1,
+      "next": 2,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "tasks": [
+        [
+          "p:flow:thaw",
+          2,
+          2
+        ]
+      ],
+      "phase": "ice",
+      "ice": 1,
+      "puddle": 1,
+      "streamResults": [
+        [
+          "feed-ice",
+          "flow"
+        ],
+        [
+          "thaw",
+          "flow"
+        ]
+      ],
+      "grounded": [
+        "form"
+      ]
+    },
+    "last": {
+      "at": 6,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 2,
+      "streamResults": [
+        [
+          "feed-ice",
+          "flow"
+        ],
+        [
+          "thaw",
+          "flow"
+        ]
+      ],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "matching": true
+  },
+  "supply-bypass-1": {
+    "first": {
+      "at": 1,
+      "next": 2,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ]
+      ],
+      "tasks": [
+        [
+          "p:flow:thaw",
+          2,
+          2
+        ]
+      ],
+      "phase": "ice",
+      "ice": 1,
+      "puddle": 1,
+      "streamResults": [
+        [
+          "feed-ice",
+          "flow"
+        ],
+        [
+          "thaw",
+          "flow"
+        ]
+      ],
+      "grounded": [
+        "form"
+      ]
+    },
+    "last": {
+      "at": 6,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "resolve",
+          "simultaneous"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 2,
+      "streamResults": [
+        [
+          "feed-ice",
+          "flow"
+        ],
+        [
+          "thaw",
+          "flow"
+        ]
+      ],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "matching": true
+  },
+  "supply-outlet-2": {
+    "first": {
+      "at": 1,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 1,
+      "streamResults": [],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "last": {
+      "at": 6,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 1,
+      "streamResults": [],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "matching": true
+  },
+  "supply-bypass-2": {
+    "first": {
+      "at": 1,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 1,
+      "streamResults": [],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "last": {
+      "at": 6,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 1,
+      "streamResults": [],
+      "grounded": [
+        "ground"
+      ]
+    },
+    "matching": true
+  },
+  "sleeping-inlet": {
+    "first": {
+      "at": 1,
+      "next": 2,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ]
+      ],
+      "tasks": [
+        [
+          "p:flow:thaw",
+          2,
+          1
+        ],
+        [
+          "p:flow:waiting",
+          null,
+          1
+        ]
+      ],
+      "phase": "ice",
+      "ice": 1,
+      "puddle": 0,
+      "streamResults": [],
+      "grounded": [
+        "form"
+      ]
+    },
+    "last": {
+      "at": 6,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "unknown-stock"
+        ],
+        [
+          2,
+          "flow",
+          "phase-ended"
+        ]
+      ],
+      "tasks": [],
+      "phase": "ended",
+      "ice": 0,
+      "puddle": 1,
+      "streamResults": [],
+      "grounded": [
+        "ground"
+      ]
+    }
+  },
+  "split-same-move": {
+    "offered": [
+      {
+        "kind": "offered",
+        "from": "parcel",
+        "to": "second",
+        "since": 0,
+        "via": "origin"
+      }
+    ],
+    "receive": {
+      "status": "ok",
+      "code": "received"
+    },
+    "positions": [
+      "islet",
+      "islet"
+    ],
+    "status": {
+      "at": 2,
+      "next": 4,
+      "checked": true,
+      "decisions": [
+        [
+          0,
+          "install",
+          "installed"
+        ],
+        [
+          2,
+          "window",
+          "adjudicated"
+        ],
+        [
+          2,
+          "receive",
+          "received"
+        ]
+      ],
+      "tasks": [
+        [
+          "p:release:second",
+          4,
+          null
+        ],
+        [
+          "p:release:walker",
+          4,
+          null
+        ],
+        [
+          "p:window:second",
+          5,
+          1
+        ],
+        [
+          "p:window:walker",
+          5,
+          1
+        ]
+      ],
+      "streamResults": [],
+      "grounded": []
+    }
+  },
+  "same-time-recheck": {
+    "before": [
+      [
+        "p:emerge:waterfront",
+        {
+          "kind": "emerge",
+          "subject": "waterfront",
+          "depends": "inlet",
+          "due": 2,
+          "watch": [
+            "v:inlet:water"
+          ]
+        }
+      ],
+      [
+        "p:flow:drain",
+        {
+          "kind": "flow",
+          "subject": "drain",
+          "remaining": 1,
+          "due": 2,
+          "watch": []
+        }
+      ],
+      [
+        "p:window:angler",
+        {
+          "kind": "window",
+          "subject": "angler",
+          "ordinal": 1,
+          "remaining": 2,
+          "due": 2,
+          "watch": []
+        }
+      ]
+    ],
+    "partial": {
+      "settled": 1,
+      "pending": 2,
+      "target": 2,
+      "code": "budget"
+    },
+    "after": {
+      "at": 8,
+      "next": null,
+      "checked": true,
+      "decisions": [
+        [
+          1,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "flow",
+          "flow"
+        ],
+        [
+          2,
+          "emerge",
+          "threshold"
+        ],
+        [
+          2,
+          "window",
+          "adjudicated"
+        ],
+        [
+          5,
+          "window",
+          "adjudicated"
+        ]
+      ],
+      "tasks": [
+        [
+          "p:emerge:waterfront",
+          null,
+          null
+        ]
+      ],
+      "streamResults": [],
+      "grounded": []
+    },
+    "matching": true
+  }
+}

@@ -1,0 +1,9 @@
+{
+  "scope": "known, distinct trajectory objects only",
+  "traces": 363,
+  "events": 3221,
+  "opportunities": 1877,
+  "observations": 5656,
+  "queries": 5631,
+  "failures": []
+}

@@ -1,0 +1,102 @@
+{
+  "version": "offline/2.2",
+  "runs": [
+    {
+      "prefix": "a",
+      "mode": "single",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:aa",
+            "p:flow:ab"
+          ]
+        },
+        {
+          "op": "flow",
+          "subject": "thaw"
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 2,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "prefix": "a",
+      "mode": "split",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:aa",
+            "p:flow:ab"
+          ]
+        },
+        {
+          "op": "flow",
+          "subject": "thaw"
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 2,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "prefix": "z",
+      "mode": "single",
+      "error": "Cannot destructure property 'kind' of 'p' as it is null.",
+      "stack": "TypeError: Cannot destructure property 'kind' of 'p' as it is null.\n    at process (D:\\LCA-Entelecheia\\prototype\\e2\\rules\\processes.cjs:29:10)\n    at Object.simultaneous (D:\\LCA-Entelecheia\\prototype\\e2\\rules\\processes.cjs:111:18)\n    at World.advance (D:\\LCA-Entelecheia\\prototype\\e2\\engine.cjs:266:43)\n    at test (D:\\LCA-Entelecheia\\runs\\e22-review\\risk-medium.cjs:22:7)\n    at D:\\LCA-Entelecheia\\runs\\e22-review\\risk-medium.cjs:28:97\n    at Array.map (<anonymous>)\n    at D:\\LCA-Entelecheia\\runs\\e22-review\\risk-medium.cjs:28:90\n    at Array.flatMap (<anonymous>)\n    at Object.<anonymous> (D:\\LCA-Entelecheia\\runs\\e22-review\\risk-medium.cjs:28:60)\n    at Module._compile (node:internal/modules/cjs/loader:1812:14)",
+      "head": 1,
+      "next": null
+    },
+    {
+      "prefix": "z",
+      "mode": "split",
+      "solute": 2,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "flow",
+          "subject": "thaw"
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 1,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    }
+  ]
+}

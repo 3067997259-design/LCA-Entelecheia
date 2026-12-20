@@ -1,0 +1,273 @@
+{
+  "version": "offline/2.2",
+  "trials": [
+    {
+      "id": "dry",
+      "split": false,
+      "atOne": {
+        "tasks": [
+          [
+            "p:cooling:form",
+            {
+              "kind": "cooling",
+              "subject": "form",
+              "remaining": null,
+              "due": 2,
+              "watch": []
+            }
+          ]
+        ],
+        "water": 0,
+        "phase": "ended"
+      },
+      "steps": [
+        [
+          1,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          1,
+          "flow",
+          "dry",
+          "flow"
+        ],
+        [
+          1,
+          "flow",
+          "thaw",
+          "phase-ended"
+        ],
+        [
+          2,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          3,
+          "cooling",
+          "form",
+          "cooled"
+        ]
+      ],
+      "warmth": 0,
+      "air": 1,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 5,
+        "events": 5,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "id": "dry",
+      "split": true,
+      "atOne": {
+        "tasks": [
+          [
+            "p:cooling:form",
+            {
+              "kind": "cooling",
+              "subject": "form",
+              "remaining": null,
+              "due": 2,
+              "watch": []
+            }
+          ]
+        ],
+        "water": 0,
+        "phase": "ended"
+      },
+      "steps": [
+        [
+          1,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          1,
+          "flow",
+          "dry",
+          "flow"
+        ],
+        [
+          1,
+          "flow",
+          "thaw",
+          "phase-ended"
+        ],
+        [
+          2,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          3,
+          "cooling",
+          "form",
+          "cooled"
+        ]
+      ],
+      "warmth": 0,
+      "air": 1,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 5,
+        "events": 5,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "id": "z-dry",
+      "split": false,
+      "atOne": {
+        "tasks": [
+          [
+            "p:cooling:form",
+            {
+              "kind": "cooling",
+              "subject": "form",
+              "remaining": null,
+              "due": 2,
+              "watch": []
+            }
+          ]
+        ],
+        "water": 1,
+        "phase": "ended"
+      },
+      "steps": [
+        [
+          1,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          1,
+          "flow",
+          "thaw",
+          "phase-ended"
+        ],
+        [
+          1,
+          "flow",
+          "z-dry",
+          "flow"
+        ],
+        [
+          2,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          3,
+          "cooling",
+          "form",
+          "cooled"
+        ]
+      ],
+      "warmth": 0,
+      "air": 0,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 5,
+        "events": 5,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "id": "z-dry",
+      "split": true,
+      "atOne": {
+        "tasks": [
+          [
+            "p:cooling:form",
+            {
+              "kind": "cooling",
+              "subject": "form",
+              "remaining": null,
+              "due": 2,
+              "watch": []
+            }
+          ]
+        ],
+        "water": 1,
+        "phase": "ended"
+      },
+      "steps": [
+        [
+          1,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          1,
+          "flow",
+          "thaw",
+          "phase-ended"
+        ],
+        [
+          1,
+          "flow",
+          "z-dry",
+          "flow"
+        ],
+        [
+          2,
+          "cooling",
+          "form",
+          "cooled"
+        ],
+        [
+          3,
+          "cooling",
+          "form",
+          "cooled"
+        ]
+      ],
+      "warmth": 0,
+      "air": 0,
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 5,
+        "events": 5,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    }
+  ]
+}

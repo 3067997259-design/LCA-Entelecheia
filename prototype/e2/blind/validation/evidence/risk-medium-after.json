@@ -1,0 +1,121 @@
+{
+  "version": "offline/2.2",
+  "runs": [
+    {
+      "prefix": "a",
+      "mode": "single",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:aa",
+            "p:flow:ab",
+            "p:flow:thaw"
+          ]
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 1,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "prefix": "a",
+      "mode": "split",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:aa",
+            "p:flow:ab",
+            "p:flow:thaw"
+          ]
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 1,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "prefix": "z",
+      "mode": "single",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:thaw",
+            "p:flow:za",
+            "p:flow:zb"
+          ]
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 1,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    },
+    {
+      "prefix": "z",
+      "mode": "split",
+      "solute": 0,
+      "phase": "ended",
+      "decisions": [
+        {
+          "op": "resolve",
+          "subjects": [
+            "p:flow:thaw",
+            "p:flow:za",
+            "p:flow:zb"
+          ]
+        }
+      ],
+      "proof": {
+        "scope": "facts/2.2",
+        "through": 2,
+        "events": 1,
+        "observations": 0,
+        "pending": 0,
+        "people": 0,
+        "opportunities": 0,
+        "uses": 0,
+        "tasks": 0,
+        "next": null,
+        "unknown": []
+      }
+    }
+  ]
+}
