@@ -108,6 +108,39 @@ function screen(value){
   return {text:masked.join(''),excluded}
 }
 
+// Revisions keep their own proposal seal. Compare identities on both
+// lanes across the full chain, without transferring them to either worker.
+function lineage(session,round,current,origin,issues){
+  const entries={A:[],B:[]},incomplete=[],unassisted=[]
+  for(let i=1;i<=round;i++){
+    const earlier=i===round?null:transcriptRecord(session,'joint',i).value
+    const problems=earlier?.issues??issues
+    if(Object.keys(problems).length)incomplete.push({round:i,issues:problems})
+    for(const lane of ['A','B']){
+      let {actor,draft}=current[lane]
+      if(earlier){
+        const row=transcriptRecord(session,lane,i)
+        pin(row.pin,earlier.seals[lane],'prior-seal')
+        actor=descriptor(parse(unpack(row.value.proposal,limits.descriptorBytes)))
+        draft=row.value.receipt.reply?.draft
+      }
+      const assisted=actor.method==='assisted'&&draft?.mode==='assisted'&&Object.keys(actor.choices).length>0
+      if(!assisted)unassisted.push({round:i,lane})
+      entries[lane].push({round:i,writer:actor.writer,session:actor.session,method:actor.method})
+    }
+  }
+  const collisions=[]
+  for(const left of entries.A)for(const right of entries.B){
+    const writer=left.writer===right.writer,session=left.session===right.session
+    if(writer||session)collisions.push({A:left.round,B:right.round,writer,session})
+  }
+  const assisted=[...entries.A,...entries.B].some(x=>x.method==='assisted')
+  const history={rounds:round,collisions,unassisted,incomplete,assisted}
+  const repeat=collisions.length||unassisted.length||incomplete.length
+  const level=repeat&&origin.level!=='practice-only'?'repeatability-only':origin.level
+  return {...origin,level,history}
+}
+
 class Letters{
   constructor({base,edition,mode,guard,ports}){
     must(['author','public'].includes(mode)&&validDigest(edition)&&typeof guard==='function','edition')
@@ -296,7 +329,8 @@ class Letters{
       }
     }
     const disclosed=this.disclosures()
-    const origin=independence(A.actor,B.actor,disclosed.seenBy,A.draft,B.draft)
+    const latest=independence(A.actor,B.actor,disclosed.seenBy,A.draft,B.draft)
+    const origin=lineage(this,n,{A,B},latest,issues)
     const data=stamp(this,{head,seals,ticket,joint,difference,revisions,
       disclosed:disclosed.head,independence:origin,complete,issues})
     this.guard()

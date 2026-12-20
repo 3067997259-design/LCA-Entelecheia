@@ -108,8 +108,8 @@ function extension(){
     ['cross-C','cross-check','C/review-3/cross'],
     ['perception','pair-audit','C/review-3/paired'],
     ['restrictions','interventions','C/permissions/interventions-after'],
-    ['permissions','permissions','C/permissions/after'],
-    ['authority','tone-audit','A/authority/after'],
+    ['permissions','permissions','F/lineage/permissions'],
+    ['authority','tone-audit','F/lineage/tone'],
     ['admission','admission-audit','C/admission/after'],
     ['known-variants','derivative-check','F/disclosures/after'],
     ['cuts','effects','F/effect/after'],
@@ -120,6 +120,9 @@ function extension(){
   const intake=require('./check-intake29.cjs')
   const checked=JSON.parse(run('receipt-history','--permission --allow-fs-read=. tools/check-intake29.cjs',
     {equals:ext+'A/authority/dispatch-verified.json'}))
+  run('receipt-current','--permission --allow-fs-read=. tools/check-intake29.cjs chain',
+    {equals:ext+'F/lineage/checked.json'})
+  run('cross-round',prefix+'public/round-scope.cjs',{equals:ext+'F/lineage/after.json'})
   const base=p.join(root,'runs/29-trial')
   const before=new Set(fs.existsSync(base)?fs.readdirSync(base):[])
   const scan=JSON.parse(run('first-dispatch',prefix+'public/dispatch-audit.cjs'))

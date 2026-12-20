@@ -25,6 +25,7 @@ function resources(batch){
 }
 function transcriptionCost(session,world){
   const results=[],rounds=[]
+  let firstFailure=null
   for(const [i,head] of (world.sources.rounds??[]).entries()){
     const number=i+1
     const cmp=transcriptRecord(session,'joint',number)
@@ -38,12 +39,14 @@ function transcriptionCost(session,world){
       const summary={status:receipt.status,code:receipt.code,launched:stats.launched===true,
         inputBytes:stats.inputBytes??null,outputBytes:stats.outputBytes??null,
         elapsedMs:stats.elapsedMs??null,usage:receipt.reply?.usage??null}
+      if(receipt.status!=='complete'&&!firstFailure)
+        firstFailure={phase:'transcription',round:number,lane,reason:receipt.code}
       results.push(summary)
       resourcesByLane[lane]={pin:row.pin,...summary}
     }
     rounds.push({number,head,proposals:resourcesByLane})
   }
-  return {...resources({results}),rounds}
+  return {...resources({results}),rounds,firstFailure}
 }
 function details(session,ctx,first,replay){
   const d=ensure(session.dir,'observations')
@@ -89,7 +92,7 @@ function scorecard(session,ctx,first,replay){
     })
     if(eligible.length)candidates.push({...x,checks:eligible})
   }
-  const integrity=!transcription.unknown&&!first.interrupted&&!replay.interrupted&&!pairing.technical&&
+  const integrity=!transcription.firstFailure&&!transcription.unknown&&!first.interrupted&&!replay.interrupted&&!pairing.technical&&
     slots.every(x=>!x.problem&&(x.verified||x.first.status==='gap'&&x.replay.status==='gap'))
   const failed=required.filter(x=>!x.passed).length
   const noErrors=slots.every(x=>x.category!=='error')
@@ -99,14 +102,14 @@ function scorecard(session,ctx,first,replay){
     measurableCandidates:candidates.length,notIndexed:notIndexed.length,independentTranscription:direct?null:false,
     kernelEvidence,readyForAuthor:qualification==='eligible-for-review'&&kernelEvidence}
   const divergence=slots.find(s=>s.firstDifference)
-  const firstDifference=transcription.unknown?{phase:'transcription',reason:'unknown-result'}:
-    divergence?{slot:divergence.slot,seed:divergence.seed,...divergence.firstDifference}:
-    pairing.technical?{reason:'pair-review'}:!integrity?{reason:'interrupted'}:null
+  const firstDifference=transcription.firstFailure??(divergence?
+    {slot:divergence.slot,seed:divergence.seed,...divergence.firstDifference}:
+    pairing.technical?{reason:'pair-review'}:!integrity?{reason:'interrupted'}:null)
   const original=resources(first),cold=resources(replay)
   const meta=ctx.world.provenance
   const methods=direct?{automation:'not-applicable',independence:null,scope:'kernel-only',
     sameDefaults:null,semanticAccuracy:'not-applicable',automaticUnderstanding:'not-applicable'}:{...ctx.world.paths,
-    automation:Object.values(ctx.world.paths).every(p=>p==='program')?'program':'assisted',
+    automation:!ctx.world.independence.history.assisted&&Object.values(ctx.world.paths).every(p=>p==='program')?'program':'assisted',
     independence:ctx.world.independence,scope:repeated?'repeatability-only':'not-independently-verified',
     sameDefaults:true,semanticAccuracy:'unreviewed',automaticUnderstanding:'unproved'}
   const sourceCounts={}

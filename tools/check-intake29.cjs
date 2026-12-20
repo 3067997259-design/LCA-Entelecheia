@@ -90,6 +90,60 @@ function registered(){
   a.equal(held.steps.at(-1).log,sha(read('dispatch-again.json')))
   return {...result,differences}
 }
+function revised(scan,materials){
+  const ref=controls(report('dispatch-after'),opened('reference'))
+  const revised=controls(scan,materials)
+  const latest='7d7042fbc614a759652e847276a55d13d0d0b3a81cef9fd5b1fc7d60bc77c130'
+  a.equal(scan.edition,latest)
+  // Preserve each edition's own pins. Across editions compare all other
+  // data explicitly; do not discard any entitlement or proposal fields.
+  const matchEdition=value=>{
+    a.equal(value.edition,latest)
+    return {...value,edition:ref.context.edition}
+  }
+  const aligned={context:matchEdition(revised.context),rows:revised.rows.map(row=>({...row,
+    input:matchEdition(row.input),registration:matchEdition(row.registration),
+    transcription:matchEdition(row.transcription)}))}
+  a.deepEqual(aligned,ref)
+  a.ok(bytes(aligned).equals(bytes(ref)))
+  return {edition:latest,prior:ref.context.edition,actual:sha(bytes(revised)),whole:sha(bytes(aligned)),
+    content:aligned.rows.map(x=>sha(bytes(x)))}
+}
+function lineage(){
+  const folder=p.resolve(area,'../../F/lineage')
+  const get=name=>JSON.parse(fs.readFileSync(p.join(folder,name+'.json')))
+  const raw=gunzipSync(fs.readFileSync(p.join(folder,'first-run.json.gz')))
+  const compared=revised(get('dispatch'),JSON.parse(raw))
+  for(const [file,earlier] of [['tone','after'],['permissions','../../C/permissions/after']]){
+    const prior=report(earlier),next=get(file),key='trial/letters.cjs'
+    a.equal(prior.version[key],'095e0598a5f0acf146da8c8e713ffde8a66154153ed078a421535a46a3475db9')
+    const {digest}=require('../prototype/e2/before/source/index.cjs')
+    a.equal(next.version[key],digest(fs.readFileSync(p.resolve(__dirname,'../prototype/e2/before',key),'utf8')))
+    a.notEqual(prior.version[key],next.version[key])
+    a.deepEqual({...prior,version:{...prior.version,[key]:next.version[key]}},next)
+  }
+  const first=get('before'),after=get('after')
+  a.equal(first.failed,10)
+  a.equal(after.failed,0)
+  a.equal(after.rows.length,14)
+  a.equal(first.rows.length,14)
+  for(const [i,b] of first.rows.entries()){
+    const r=after.rows[i]
+    for(const k of ['test','live','requirement','issues','fingerprint'])a.deepEqual(r[k],b[k])
+    // The first comparison must also withhold the stronger designation
+    // when its common compilation fails, even if both proposals succeeded.
+    if(b.issues.joint){
+      a.equal(b.r1,'distinct-proposals-unverified')
+      a.equal(r.r1,'repeatability-only')
+    }else a.equal(r.r1,b.r1)
+    a.equal(r.qualified,false)
+    a.equal(r.summary.rounds,2)
+    if(!b.actual)a.equal(r.actual,null)
+    else for(const k of ['errors','registered','verified','events','opportunities','traces','replays'])
+      a.deepEqual(r.actual[k],b.actual[k])
+  }
+  return {compared,before:first.failed,after:after.failed,checks:after.rows.length}
+}
 function live(scan,folder){
   const parent=p.resolve(__dirname,'../runs/29-trial')
   a.equal(p.dirname(folder),parent)
@@ -97,7 +151,7 @@ function live(scan,folder){
   a.equal(fs.realpathSync(folder),folder)
   const raw=Array.from({length:6},(_,i)=>['source','ticket-A','A'].map(k=>
     fs.readFileSync(p.join(folder,String(i+1),k+'-001.json'),'utf8')))
-  return compare(scan,raw)
+  return revised(scan,raw)
 }
-if(require.main===module)console.log(JSON.stringify(registered(),null,2))
+if(require.main===module)console.log(JSON.stringify(process.argv[2]==='chain'?lineage():registered(),null,2))
 module.exports={registered,live}
