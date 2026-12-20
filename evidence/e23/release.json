@@ -1,0 +1,43 @@
+{
+  "format": "sealed-heldout/1",
+  "state": "published",
+  "name": "e23-1",
+  "commit": "defa214d5b98889a1245e6df49aedd97da4c4778",
+  "files": 59,
+  "bytes": 324374,
+  "manifestSha256": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+  "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+  "node": {
+    "version": "v24.14.0",
+    "arch": "x64",
+    "platform": "win32",
+    "file": {
+      "bytes": 91380224,
+      "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+    }
+  },
+  "publishedUTC": "2026-12-20T15:47:07.505Z",
+  "path": "sealed/history/e23-1",
+  "sourceSha256": "463c3769b1e20022d6c6541bc4867b196b1c49e3c3ef8ab94d5fe2f533f1ed0e",
+  "closedMembers": [
+    "manifest.json",
+    "node.exe",
+    "recover.cjs",
+    "source.pack"
+  ],
+  "proofs": {
+    "manifest.json": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+    "cold.json": "fa4a2d9ce274b8a62d21062fdf8af91ecaf0a202034ba044df927f9aeac1535d",
+    "cold-tests.txt": "185f8d05ed054c387d4779952974a84507d8bb9159f1f348601b5c16805998a4",
+    "checked.json": "b29e87631c707766120df844e5e2408f44dc0e41bfdabfbca371c5de4e2db191"
+  },
+  "publicRegression": "open-2",
+  "intakeAtPublication": "absent",
+  "unknownTransfer": "unproved",
+  "reviewer": "AfterRain",
+  "externalCalls": 0,
+  "commands": [
+    "node tools/afterrain.cjs verify",
+    "node tools/afterrain.cjs self-test"
+  ]
+}

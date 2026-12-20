@@ -1,0 +1,159 @@
+{
+  "at": "2026-12-20T15:46:45.551Z",
+  "release": {
+    "name": "e23-1",
+    "commit": "defa214d5b98889a1245e6df49aedd97da4c4778",
+    "files": 59,
+    "bytes": 324374,
+    "manifestSha256": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "files": [
+    "manifest.json",
+    "node.exe",
+    "recover.cjs",
+    "source.pack"
+  ],
+  "startedEmpty": true,
+  "suppliedEnvironment": [
+    "SystemRoot",
+    "TZ"
+  ],
+  "actualRuntime": "package/node.exe",
+  "independentTestFiles": [
+    "prototype/e2/blind/aliases.test.cjs",
+    "prototype/e2/blind/grading.test.cjs",
+    "prototype/e2/blind/program.test.cjs",
+    "prototype/e2/blind/reference.test.cjs",
+    "prototype/e2/blind/session.test.cjs",
+    "prototype/e2/blind/support.test.cjs"
+  ],
+  "tests": {
+    "tests": 27,
+    "pass": 27,
+    "fail": 0,
+    "skipped": 0,
+    "cancelled": 0,
+    "todo": 0
+  },
+  "calibration": {
+    "mode": "known-public-only",
+    "edition": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+    "sourceHead": "3f369059ae51725356e50b94c9a7d80d0e7b2fc9fc5aa4d58207b49116d8643c",
+    "calibration": [
+      "S1",
+      "S5",
+      "H01",
+      "H05",
+      "crossing"
+    ],
+    "transcript": "0eb586151d985624e704437a378d04098f3eadadd5d31476ed14d90bacb45ead",
+    "lock": "4fd86bcfb3bd45b204b0ccd6557506c3a1b61b35f715520bd53048ba729ba8b0",
+    "first": "1f40f664ef22b38331ba2f2a282cc3887d4b7832378576dee22bb58ebc796f04",
+    "audit": "bb435466a430707d64347c8e3e622a7f82b9e26955f345f58b3ca536dd84b6cd",
+    "score": "1cb40f8ba2af567cb157844e443b3b5e2e3e7a3f00592c598596dcfa33ae6b7e",
+    "counts": {
+      "cases": {
+        "simulated": 5,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "slots": {
+        "simulated": 15,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 48,
+        "blocked": 3,
+        "pending": 0,
+        "error": 0
+      },
+      "distinctSetups": 5,
+      "executed": 15,
+      "verifiedExecutions": 15
+    },
+    "verification": {
+      "integrityAndReplay": true,
+      "mandatory": 51,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 0,
+      "witnessedChecks": 0,
+      "witnessedPrograms": 0,
+      "unmatchedPrograms": 0
+    },
+    "transfer": "unproved",
+    "spawned": 30,
+    "peakKiB": 47828,
+    "longestMs": 227.993,
+    "maxBytes": 15937,
+    "blockedDuplicateFirst": true,
+    "blockedDuplicateAudit": true,
+    "external": 0
+  },
+  "known": [
+    "S1",
+    "S5",
+    "H01",
+    "H05",
+    "crossing"
+  ],
+  "unchanged": true,
+  "authorRootCreated": false,
+  "operations": [
+    {
+      "name": "recover",
+      "status": 0,
+      "signal": null,
+      "stdout": "bc07b60d63d7851f2f275a9b3eff52992c8e935981918360bbd47a9fe52c8d05",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "nonempty",
+      "status": 1,
+      "signal": null,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "e83a68d66cf6fa1fb293a64571368bcd81184a4f16a5d529fe64580312c8fc3f"
+    },
+    {
+      "name": "wrong-pin",
+      "status": 1,
+      "signal": null,
+      "stdout": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "stderr": "b8da5bd8cabf76a9a4daca4a328829f007f9434271176fda749beaee61993984"
+    },
+    {
+      "name": "verify",
+      "status": 0,
+      "signal": null,
+      "stdout": "90a354f2a5717d987b041d89aba408678bf5bd0c39391380e0ee8e7a41b22781",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "calibrate",
+      "status": 0,
+      "signal": null,
+      "stdout": "5d504204ecd0589ded915852046de1969c51820187881fc99dd837166bc1eb6b",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    {
+      "name": "tests",
+      "status": 0,
+      "signal": null,
+      "stdout": "185f8d05ed054c387d4779952974a84507d8bb9159f1f348601b5c16805998a4",
+      "stderr": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    }
+  ]
+}

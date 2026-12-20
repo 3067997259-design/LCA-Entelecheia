@@ -1,0 +1,79 @@
+{
+  "verified": {
+    "name": "e23-1",
+    "commit": "defa214d5b98889a1245e6df49aedd97da4c4778",
+    "files": 59,
+    "bytes": 324374,
+    "manifestSha256": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+    "recoverSha256": "99520b9eb04bc6ddfacec9fda7196c8e58022d4f105bd821a794cfb960eb5468",
+    "node": {
+      "version": "v24.14.0",
+      "arch": "x64",
+      "platform": "win32",
+      "file": {
+        "bytes": 91380224,
+        "sha256": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088"
+      }
+    }
+  },
+  "result": {
+    "mode": "known-public-only",
+    "edition": "de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+    "sourceHead": "acf80497e9ee0a0e1a1679349a20ebafa79e9d9799c6a8d7dcba1854bb174601",
+    "calibration": [
+      "S1",
+      "S5",
+      "H01",
+      "H05",
+      "crossing"
+    ],
+    "transcript": "0eb586151d985624e704437a378d04098f3eadadd5d31476ed14d90bacb45ead",
+    "lock": "b0e722133d3e10f8c4a06b348cf56d1bfac089e44e9a4098ea3e601af44e9a00",
+    "first": "457b557d5d5f1929f7836bce633bf91c886c70ad027ec5f0308c5188cce59874",
+    "audit": "be0d7f3021fa9c425b9677a0a62fd07cd53c8195f4896b309c980932aa93e44d",
+    "score": "647a72a053fa2a7099bd0a19dc959b42dcb39b0b9324b65c3c8f4962a9f9101d",
+    "counts": {
+      "cases": {
+        "simulated": 5,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "slots": {
+        "simulated": 15,
+        "blocked": 0,
+        "pending": 0,
+        "error": 0
+      },
+      "checks": {
+        "simulated": 48,
+        "blocked": 3,
+        "pending": 0,
+        "error": 0
+      },
+      "distinctSetups": 5,
+      "executed": 15,
+      "verifiedExecutions": 15
+    },
+    "verification": {
+      "integrityAndReplay": true,
+      "mandatory": 51,
+      "failed": 0,
+      "noErrors": true,
+      "measurableCandidates": 0,
+      "witnessedChecks": 0,
+      "witnessedPrograms": 0,
+      "unmatchedPrograms": 0
+    },
+    "transfer": "unproved",
+    "spawned": 30,
+    "peakKiB": 47860,
+    "longestMs": 144.237,
+    "maxBytes": 15938,
+    "knownRoot": "D:\\LCA-Entelecheia\\runs\\e23-known\\1797781639993-ffbe31bebb",
+    "blockedDuplicateFirst": true,
+    "blockedDuplicateAudit": true,
+    "external": 0
+  },
+  "verifiedAfter": true
+}
