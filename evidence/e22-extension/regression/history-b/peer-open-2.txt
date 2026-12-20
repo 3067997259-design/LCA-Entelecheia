@@ -1,0 +1,59 @@
+{
+  "version": "open-2",
+  "hostReceipt": "7242db808cde5939707118cfa0e5f459ca8c04221cd4d8d1bd1165aa498a7ceb",
+  "ids": {
+    "evidence.json.gz": "6c2972e0934299a28e370833ec5ab7f76749d6a790ca909628662a9144adb303",
+    "cases.json": "f2b6384b6cfaa5d2bb3f6ca2bcadd1ced98156efe09c1fc5b2db3a903510a8e9"
+  },
+  "counters": {
+    "cases": 252,
+    "base": 36,
+    "eyes": 165,
+    "facts": 750,
+    "actions": 243,
+    "releases": 225,
+    "overlay": 216,
+    "restart": 36
+  },
+  "attempts": 237,
+  "used": 225,
+  "selections": [
+    {
+      "id": "hydrology-17-none-ordinary",
+      "input": "ca4243e1094427a8fd11df280a1fd80b40eecfa6d89c6c3ef136b776352f8a4c",
+      "trace": "337ef3315b7dd9088e369c7dcd1a51b864aafe25eeec715ba2a36b408da7a21d",
+      "witness": "r3",
+      "at": 4,
+      "mode": "seen",
+      "topic": "using",
+      "subject": "s3",
+      "ref": "@window:4",
+      "available": [
+        "s3"
+      ],
+      "proof": [
+        6
+      ]
+    },
+    {
+      "id": "hydrology-17-none-delete",
+      "input": "2b04a835db5abfae1f29fa5ee485d13c3279ed47f0d546ce48d72cb3ec59e6fa",
+      "trace": "6ac79fc4357d2a563c654e96c2032d212e92a978ba79012525382435ab41f6ac",
+      "witness": "r3",
+      "at": 4,
+      "mode": "seen",
+      "topic": "using",
+      "subject": "s2",
+      "ref": "@window:4",
+      "available": [
+        "s2",
+        "s3"
+      ],
+      "proof": [
+        5
+      ]
+    }
+  ],
+  "firstDifference": null,
+  "scope": "Synthetic archive and handoff only. actions counts opportunities. No live host run or J3."
+}

@@ -1,0 +1,798 @@
+[
+  {
+    "id": "advance-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "advance",
+      "status": "ok",
+      "code": "settled",
+      "data": {
+        "settled": 798,
+        "next": 800,
+        "remaining": null
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "advance-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "advance",
+      "status": "rejected",
+      "code": "clock",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "advance-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "advance",
+      "status": "ok",
+      "code": "settled",
+      "data": {
+        "settled": 798,
+        "next": 800,
+        "remaining": null
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "input-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "ok",
+      "code": "accepted",
+      "data": {
+        "delivery": "d1",
+        "stage": "accepted"
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 0,
+      "used": 0,
+      "mail": 1
+    }
+  },
+  {
+    "id": "input-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "binding",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "input-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "ok",
+      "code": "accepted",
+      "data": {
+        "delivery": "d1",
+        "stage": "accepted"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "context-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [
+          {
+            "at": 796,
+            "phase": "read",
+            "mode": "heard",
+            "topic": "gathered",
+            "ref": "s1",
+            "precision": "minute"
+          }
+        ],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "context-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "rejected",
+      "code": "binding",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "context-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [
+          {
+            "at": 796,
+            "phase": "read",
+            "mode": "heard",
+            "topic": "gathered",
+            "ref": "s1",
+            "precision": "minute"
+          }
+        ],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "attempt-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "ok",
+      "code": "licensed",
+      "data": {
+        "object": "u1",
+        "licensedTo": "q",
+        "revision": 2
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 0,
+      "used": 1,
+      "mail": 0
+    }
+  },
+  {
+    "id": "attempt-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "precondition",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "attempt-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "ok",
+      "code": "licensed",
+      "data": {
+        "object": "u1",
+        "licensedTo": "q",
+        "revision": 2
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "ok",
+      "code": "recorded",
+      "data": {
+        "delivery": "d1",
+        "stage": "read"
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 1,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "rejected",
+      "code": "stage",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "ok",
+      "code": "recorded",
+      "data": {
+        "delivery": "d1",
+        "stage": "read"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "page-ok",
+    "actual": {
+      "version": "1.0.0",
+      "op": "page",
+      "status": "ok",
+      "code": "slice",
+      "data": {
+        "at": 792,
+        "phase": "observe",
+        "observer": "q",
+        "facts": [
+          {
+            "at": 792,
+            "phase": "observe",
+            "mode": "seen",
+            "topic": "gathered",
+            "ref": "o1",
+            "precision": "minute"
+          }
+        ],
+        "relations": [],
+        "missing": []
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "page-reject",
+    "actual": {
+      "version": "1.0.0",
+      "op": "page",
+      "status": "rejected",
+      "code": "permit",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "page-repeat",
+    "actual": {
+      "version": "1.0.0",
+      "op": "page",
+      "status": "ok",
+      "code": "slice",
+      "data": {
+        "at": 792,
+        "phase": "observe",
+        "observer": "q",
+        "facts": [
+          {
+            "at": 792,
+            "phase": "observe",
+            "mode": "seen",
+            "topic": "gathered",
+            "ref": "o1",
+            "precision": "minute"
+          }
+        ],
+        "relations": [],
+        "missing": []
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "id-conflict",
+    "actual": {
+      "version": "1.0.0",
+      "op": "advance",
+      "status": "rejected",
+      "code": "id-conflict",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "stale-epoch",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "scope",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "recipient-changed",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "binding",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "source-retired",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-unknown",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "pending",
+      "code": "unconfirmed",
+      "data": {
+        "delivery": "d1",
+        "stage": "unknown"
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "index-lag",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "unavailable",
+      "code": "index",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "version-incompatible",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "version",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "wrong-book",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "scope",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "wrong-branch",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "scope",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "expired",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "expired",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-unread",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "replay-revoked",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "source",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "query-by-guess",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "rejected",
+      "code": "binding",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "replay-current",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "ok",
+      "code": "accepted",
+      "data": {
+        "delivery": "d1",
+        "stage": "read"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "refusal",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "blocked",
+      "code": "refused",
+      "data": {
+        "object": "u1",
+        "licensedTo": null,
+        "revision": 1
+      }
+    },
+    "delta": {
+      "events": 1,
+      "observations": 0,
+      "used": 1,
+      "mail": 0
+    }
+  },
+  {
+    "id": "new-id-same-window",
+    "actual": {
+      "version": "1.0.0",
+      "op": "attempt",
+      "status": "rejected",
+      "code": "window",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "old-page-late",
+    "actual": {
+      "version": "1.0.0",
+      "op": "page",
+      "status": "ok",
+      "code": "slice",
+      "data": {
+        "at": 792,
+        "phase": "observe",
+        "observer": "q",
+        "facts": [
+          {
+            "at": 792,
+            "phase": "observe",
+            "mode": "seen",
+            "topic": "gathered",
+            "ref": "o1",
+            "precision": "minute"
+          }
+        ],
+        "relations": [],
+        "missing": []
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "unknown-is-not-read",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "delivery-duplicate-stage",
+    "actual": {
+      "version": "1.0.0",
+      "op": "delivery",
+      "status": "ok",
+      "code": "recorded",
+      "data": {
+        "delivery": "d1",
+        "stage": "read"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "draft",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "ok",
+      "code": "draft",
+      "data": {
+        "delivery": null,
+        "stage": "draft"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "draft-unseen",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "ok",
+      "code": "view",
+      "data": {
+        "subject": "t",
+        "observations": [],
+        "options": [],
+        "rules": "ordinary-1"
+      }
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "no-material",
+    "actual": {
+      "version": "1.0.0",
+      "op": "context",
+      "status": "rejected",
+      "code": "permit",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  },
+  {
+    "id": "expired-source",
+    "actual": {
+      "version": "1.0.0",
+      "op": "input",
+      "status": "rejected",
+      "code": "source",
+      "data": null
+    },
+    "delta": {
+      "events": 0,
+      "observations": 0,
+      "used": 0,
+      "mail": 0
+    }
+  }
+]

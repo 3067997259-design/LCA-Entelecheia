@@ -1,0 +1,38 @@
+{
+  "version": "E1.3-2..5/offline-3",
+  "externalCalls": 0,
+  "runtime": "v24.14.0",
+  "verified": 63,
+  "changed": [
+    "prototype/e13/people/person.cjs",
+    "prototype/e13/people/study.cjs"
+  ],
+  "expected": 5,
+  "failedBefore": 4,
+  "failedNow": 0,
+  "stages": [
+    {
+      "stage": 2,
+      "registered": "4bb710373b6f13f6f7925015093f8ddcd95965b12ea273a65278ee9284521606",
+      "replayed": "4bb710373b6f13f6f7925015093f8ddcd95965b12ea273a65278ee9284521606"
+    },
+    {
+      "stage": 3,
+      "registered": "009d5cfe5cc5741a63ff90911f263d146fd6e36c84d4814af8f18dcc7e8ac821",
+      "replayed": "009d5cfe5cc5741a63ff90911f263d146fd6e36c84d4814af8f18dcc7e8ac821"
+    },
+    {
+      "stage": 4,
+      "registered": "af006ac172a8a59c6b3b640605323055e8c427d3147ec15af9cdd0fd9308973a",
+      "replayed": "af006ac172a8a59c6b3b640605323055e8c427d3147ec15af9cdd0fd9308973a"
+    },
+    {
+      "stage": 5,
+      "registered": "d7711ab97610e958a67a67843da21c5a07e2b574473f83ba14ad93478405f86b",
+      "replayed": "d7711ab97610e958a67a67843da21c5a07e2b574473f83ba14ad93478405f86b"
+    }
+  ],
+  "stableDigest": "cf8c450ecf703128029e7b3805577bc64e5dbaa377ff5953b8b1b46823cc24f1",
+  "earlierRegressions": 25,
+  "remaining": 0
+}

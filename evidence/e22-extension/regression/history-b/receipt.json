@@ -1,0 +1,247 @@
+{
+  "format": "repo-checks/2",
+  "mode": "legacy",
+  "start": "2026-12-20T20:42:33.046Z",
+  "node": "v24.14.0",
+  "executable": "63c259c81e5d472b5f11c8d506070130cb04a1ecf84b80377a34ed6ec9048088",
+  "steps": [
+    {
+      "key": "python",
+      "command": "python -I -B -X utf8 --version",
+      "status": 0,
+      "signal": null,
+      "ms": 88,
+      "log": "0fc277c607f29dba0321a8267cd42a095f85069b63c31f1401b6c66b9a30dd16",
+      "bytes": 15,
+      "diagnostics": null
+    },
+    {
+      "key": "fixed",
+      "command": "node tools/snapshot/history.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 134940,
+      "log": "350aa7b55d22e8ec50c211e344bcec8e5df7e9748b2c81ef227b48365d5951be",
+      "bytes": 617,
+      "diagnostics": null
+    },
+    {
+      "key": "e13-current",
+      "command": "node tools/check13-current.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 38717,
+      "log": "0f63258ef64fbeffcc539929241328ecad3e24d770cf0ad618b4179e95b3202f",
+      "bytes": 1222,
+      "diagnostics": "2a3e037ad80dc0cd6f22f61335b2690bfbb6e3c7c29c1fc20c31a5eece3dfe58",
+      "reconstructed": "evidence/e13-revocation/recheck.json"
+    },
+    {
+      "key": "e21",
+      "command": "node tools/capture21.cjs --rehearse",
+      "status": 0,
+      "signal": null,
+      "ms": 5074,
+      "log": "474f4213e43b533af80fb93c6d555fd1cbf3c41e941cbf07c8dc26aac1d0ed9f",
+      "bytes": 298,
+      "diagnostics": null
+    },
+    {
+      "key": "e21-independent",
+      "command": "python -I -B -X utf8 prototype/e2/compare/diff.py",
+      "status": 0,
+      "signal": null,
+      "ms": 5891,
+      "log": "586161d7bc23dd0bb4923e92fe8226e06a488318704d746f6e5a055897e72c0b",
+      "bytes": 678,
+      "diagnostics": null
+    },
+    {
+      "key": "contracts",
+      "command": "python -I -B -X utf8 tools/check-contract.py",
+      "status": 0,
+      "signal": null,
+      "ms": 1549,
+      "log": "c9479ad3445d145435975c7a28a8898d5c224dc142ee570a7940a62f4782112e",
+      "bytes": 63,
+      "diagnostics": null
+    },
+    {
+      "key": "open-2",
+      "command": "node tools/run22.cjs open-2 --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 29548,
+      "log": "c98f46152d4549b07d1ed271e8abe6918926b788c0fd7aa2429adabe59a7f107",
+      "bytes": 1200,
+      "diagnostics": null
+    },
+    {
+      "key": "cross",
+      "command": "node tools/compare22.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 1981,
+      "log": "f8c44d6805767b19e78adaf444a91dad3cc7772442f545c9e1f0d22a283517d4",
+      "bytes": 1388,
+      "diagnostics": null
+    },
+    {
+      "key": "ledger",
+      "command": "node tools/postaudit/verify-open.cjs --dir evidence/e22/open-2",
+      "status": 0,
+      "signal": null,
+      "ms": 1197,
+      "log": "3cd11e439946476449bfc4b190b6db57148c24c91d3ec691b2dcbee03cfa36c1",
+      "bytes": 5338,
+      "diagnostics": null
+    },
+    {
+      "key": "strict",
+      "command": "node tools/strict22.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 2120,
+      "log": "6af190a2b05c3cd51f786c5333843b92c52109b9e52a955c5086d297c932e850",
+      "bytes": 178,
+      "diagnostics": null
+    },
+    {
+      "key": "reader",
+      "command": "node prototype/e2/reader/build.cjs --verify",
+      "status": 0,
+      "signal": null,
+      "ms": 1065,
+      "log": "d0e49e716cd00c6363720e2fbe73bf17eda3d5c651ec2d4bfb50156c2bd1a8d2",
+      "bytes": 406,
+      "diagnostics": null
+    },
+    {
+      "key": "paired",
+      "command": "node tools/postaudit/paired.cjs --verify evidence/e22/checks/paired.json",
+      "status": 0,
+      "signal": null,
+      "ms": 3366,
+      "log": "a82c8c529414a302848ab289301cad35b7c406febdc24aede14f2f5f45f83703",
+      "bytes": 1279,
+      "diagnostics": null
+    },
+    {
+      "key": "j0",
+      "command": "node tools/j0.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 326,
+      "log": "4bcb2cc5d7c3cedfbe64eb49b1e1f9908f4590b17b7aeab41f98653bd507a036",
+      "bytes": 14194,
+      "diagnostics": "9fd3cb89840bd7c6f27f7f0ec85f0059fe3457c4e4ef83ced883b1a9925a2884"
+    },
+    {
+      "key": "peer-j1",
+      "command": "node tools/peer-read.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 5527,
+      "log": "ece1dd01109c74599d61759fbcdbb632c64cc93eec00372698e2de96a12e9de0",
+      "bytes": 17909,
+      "diagnostics": null,
+      "reconstructed": "docs/handoff/engine-j1.json"
+    },
+    {
+      "key": "peer-j2",
+      "command": "node tools/peer-write.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 2549,
+      "log": "9b72ee699688b1dc5e48555be07cde750571d699674baebda3e01fa1dd86e999",
+      "bytes": 9467,
+      "diagnostics": null,
+      "reconstructed": "docs/handoff/engine-j2.json"
+    },
+    {
+      "key": "peer-j2-time",
+      "command": "node tools/peer-time.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 2519,
+      "log": "0414905ff7c6e819b308a91cca596aa2a17b4a01ac8350090ee58791d1d0cede",
+      "bytes": 2318,
+      "diagnostics": null,
+      "reconstructed": "docs/handoff/engine-j2-time.json"
+    },
+    {
+      "key": "peer-open-2",
+      "command": "node tools/peer-open.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 982,
+      "log": "cf678d15fe4fdb8ac572bb5f9405d7a92f4ad1ffd479b7b2221524a9b44ae8cd",
+      "bytes": 1536,
+      "diagnostics": null,
+      "reconstructed": "docs/handoff/engine-open-2.json"
+    },
+    {
+      "key": "known",
+      "command": "node tools/known23.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 797,
+      "log": "d0109b200e8a41ffcbb02d32e4f6da8e1f8f6bc1a43f6868deef65417c428e67",
+      "bytes": 69,
+      "diagnostics": null
+    },
+    {
+      "key": "graph",
+      "command": "node tools/prepare23.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 446,
+      "log": "5fbbc35f7dc458cd5620d01083a61a74e9b2a924860f285e585b4750398fec69",
+      "bytes": 8379,
+      "diagnostics": null
+    },
+    {
+      "key": "previous-controls",
+      "command": "node tools/postaudit/check23.cjs",
+      "status": 0,
+      "signal": null,
+      "ms": 20520,
+      "log": "8fc6127f82cb52259d0ede78f04b8568d54d9ece4714e6fe4732088a57ab5b19",
+      "bytes": 1239,
+      "diagnostics": null
+    },
+    {
+      "key": "baseline",
+      "command": "node tools/snapshot/final-check.cjs edition de5a86536e22c94e98c56d7303082362ecd9bf85eda9806c2f3a41e0cf76f04c",
+      "status": 0,
+      "signal": null,
+      "ms": 2439,
+      "log": "1ed09c7624a6ea07452dc8f169cc16a3abeaee2c21247c0d18f870c929efb0be",
+      "bytes": 1188,
+      "diagnostics": null
+    },
+    {
+      "key": "frozen",
+      "command": "node tools/afterrain.cjs verify",
+      "status": 0,
+      "signal": null,
+      "ms": 447,
+      "log": "90a354f2a5717d987b041d89aba408678bf5bd0c39391380e0ee8e7a41b22781",
+      "bytes": 553,
+      "diagnostics": null
+    },
+    {
+      "key": "public-only",
+      "command": "node tools/afterrain.cjs self-test",
+      "status": 0,
+      "signal": null,
+      "ms": 36651,
+      "log": "7e9629e5c44bda4b4dd8d51a6ac6c65954a7a9e01d66309870f54e6f3500b6de",
+      "bytes": 2285,
+      "diagnostics": null
+    }
+  ],
+  "externalCalls": 0,
+  "completed": true,
+  "end": "2026-12-20T20:47:32.063Z"
+}

@@ -1,0 +1,7 @@
+Output runs\e21-compare\20261220T204532525097Z
+Reference 39 paired scalar or composite checks
+Destinations [{"early": false, "bypass": false, "A_B_room_rain": [0, 1, 1, 0]}, {"early": false, "bypass": true, "A_B_room_rain": [0, 0, 2, 0]}, {"early": true, "bypass": false, "A_B_room_rain": [1, 1, 0, 0]}, {"early": true, "bypass": true, "A_B_room_rain": [1, 0, 1, 0]}]
+winter 72 configurations 6 boundaries 5b860b0f22d0e971d4b83127fb50d4f2d610a168e82e6c0bfe1d628f547a3955
+spring 288 configurations 9 boundaries 939e3c8e77a173dbacf2c752c649ffa01473598b6cf1ca6d0d8bda5a7d9038f3
+Mutation controls 5 caught
+Fixed-input differential complete. No claim about autonomous growth.

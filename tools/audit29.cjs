@@ -133,6 +133,10 @@ function trials(){
     a.equal(proof.totals[key],amount,key)
     a.equal(proof.rows.reduce((n,r)=>n+r[key],0),amount,key)
   }
+  a.deepEqual(proof.rows.filter(v=>v.verified!==v.slots).map(v=>[v.title,v.slots,v.first,v.replay,v.verified]),[
+    ['Cafe-unresolved',3,0,0,0],['interruption-run',3,1,1,1],
+    ['interruption-replay',3,3,1,1],['interruption-budget',9,9,6,6]
+  ])
   const effect=get('F/effect/ledger'),controls=get('F/effect/controls-after'),auth=get('F/lineage/checked')
   a.ok(controls.ok)
   a.deepEqual(effect.classified,{effects:1578,counteracting:63,controlled:54})
