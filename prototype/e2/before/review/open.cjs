@@ -3,7 +3,7 @@
 // which fields to report by looking at the directions of the changes.
 const {replay,must,equal}=require('../../review/ledger.cjs')
 const {startTasks,tasks}=require('../../blind/validation/state.cjs')
-const {candidate,transfers}=require('./witness.cjs')
+const {prefix,review}=require('./witness.cjs')
 const {windowResult}=require('./exact.cjs')
 function open(trace,at=trace.now){
   must(Number.isSafeInteger(at)&&at>=trace.book.start&&at<=trace.now,'observation-cut')
@@ -16,23 +16,23 @@ function open(trace,at=trace.now){
     table.get(path).push(x)
     changes.push(x)
   }
-  const cut={book:trace.book,events:trace.events.filter(e=>e.at<=at),now:at,next:null}
+  const cut=prefix(trace,at)
   const t=replay(cut,{
     start(f){startTasks(f,trace.book)},
     after(f,r){
       if(!['ok'].includes(r.result.status))failures.push({at:r.at,seq:r.seq,id:r.id,action:r.action.op,...r.result})
       if(r.action.op==='window'){
         for(const w of r.audit.windows){
-          const user=trace.choices?.find(c=>c.subject===w.subject&&c.ordinal===w.ordinal)
+          const user=cut.choices?.find(c=>c.subject===w.subject&&c.ordinal===w.ordinal)
           decisions.push({at:r.at,seq:r.seq,subject:w.subject,ordinal:w.ordinal,available:w.available,
-            ...windowResult(trace,r,w)})
+            ...windowResult(cut,r,w)})
           for(const notice of user?.observations??[])observations.push({who:w.subject,seq:r.seq,...notice})
           for(const perceived of w.input.perceived??[])observations.push({who:w.subject,seq:r.seq,at:r.at,
             mode:'perceived',topic:'station',subject:perceived.slot,value:perceived})
         }
       }else if(!['@nature','@community'].includes(r.actor))decisions.push({at:r.at,seq:r.seq,subject:r.actor,
         id:r.id,operation:r.action,outcome:r.result.status,resolution:r.result.code,
-        kind:trace.choices?.some(x=>x.kind==='physical'&&x.outcomeSeq===r.seq)?'actual-attempt':'intervention'})
+        kind:cut.choices?.some(x=>x.kind==='physical'&&x.outcomeSeq===r.seq)?'actual-attempt':'intervention'})
       for(const [k,b,a] of r.changes){
         if(k.startsWith('e:')){
           const id=(a??b).id,prefix='entity/'+id
@@ -62,8 +62,9 @@ function open(trace,at=trace.now){
     item.retiredAt=row.at
     item.retiredSeq=seq
   }
-  const net=[],returned=[],effects=[]
-  const moves=transfers(trace,at)
+  const net=[],returned=[],effects=[],counteracting=[],controlled=[]
+  const buckets={effects,counteracting,controlled}
+  const {moves,certificate}=review(cut)
   for(const [path,entries] of table){
     const latest=entries.at(-1)
     const item={path,before:entries[0].before,after:latest.after,at:latest.at,seq:entries.map(x=>x.seq[0])}
@@ -71,8 +72,8 @@ function open(trace,at=trace.now){
     else{
       net.push(item)
       if(item.before===null||item.after===null)continue
-      const e=candidate(trace,item,table,moves)
-      if(e)effects.push({...item,...e})
+      const e=certificate(item,latest)
+      if(e)buckets[e.disposition].push(e.value)
     }
   }
   const unfinished=tasks(t).map(([key,r])=>({key,due:r.due,state:r.due===null?'sleeping':'scheduled'}))
@@ -82,6 +83,7 @@ function open(trace,at=trace.now){
     occupied:x.occupied.filter(r=>r.seq<=through),released:x.released.filter(r=>r.seq<=through)}))??[]
   return structuredClone({format:'open-observation/2',at,changes,net,returned,effects,observations,decisions,unfinished,
     administrative,transfers:moves,failures,outstanding,
+    ...(counteracting.length?{counteracting}:{}),...(controlled.length?{controlled}:{}),
     scope:'all committed deltas through the cut; local causal certificates are candidates requiring independent review'})
 }
 module.exports={open}

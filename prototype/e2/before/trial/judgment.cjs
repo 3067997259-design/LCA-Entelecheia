@@ -3,6 +3,7 @@
 // World or has authority to turn a question into a new action.
 const {must,equal,digest,object,integer,json,summaryError}=require('./data.cjs')
 const {limits}=require('./limits.cjs')
+const {prefix,review}=require('../review/witness.cjs')
 const {checkReceipt}=require('./world.cjs')
 const {expected}=require('./criteria.cjs')
 const categories=['simulated','blocked','pending','error']
@@ -94,10 +95,46 @@ function judge(ports,c,target,trace,all,seed,problem){
   if(c.kind!=='barrier'&&status==='ok')return result('simulated',true)
   return result('error',false,'wrong-status')
 }
+// Reconstruct each path independently of the observation's claimed net.
+// A terminal write on a different path, an unrelated revision of an entity,
+// and merely overlapping cause sequences cannot satisfy a measured query.
+function verifyEffects(trace,all,through){
+  must(all.at===through&&integer(through,trace.book.start,trace.now),'effect-witness')
+  const cut=prefix(trace,through),local=review(cut)
+  const seen=new Set()
+  for(const group of ['effects','counteracting','controlled'])for(const e of all[group]??[]){
+    must(typeof e.path==='string'&&!seen.has(e.path)&&Array.isArray(e.sources)&&
+      new Set(e.sources).size>=2&&Array.isArray(e.seq)&&new Set(e.seq).size>=2&&
+      Array.isArray(e.netSeq)&&!equal(e.before,e.after),'effect-witness')
+    seen.add(e.path)
+    const parts=e.path.split('/'),[kind,id,v,field]=parts
+    const relation=kind==='link'&&parts.length===4
+    const scalar=kind==='entity'&&parts.length===4&&v==='v'&&field==='water'
+    must(relation||scalar||kind==='entity'&&parts.length===2,'effect-witness')
+    const key=relation?'r:'+parts.slice(1).join(':'):'e:'+id
+    const value=x=>scalar?x?.v[field]??null:!!x
+    const writes=[]
+    for(const r of cut.events){
+      const change=r.changes.find(([k])=>k===key)
+      if(!change)continue
+      const before=value(change[1]),after=value(change[2])
+      if(equal(before,after))continue
+      writes.push({before,after,at:r.at,seq:[r.seq]})
+    }
+    const last=writes.at(-1)
+    must(last&&(!scalar||Number.isSafeInteger(writes[0].before)&&Number.isSafeInteger(last.after)),'no-net-effect')
+    const net={path:e.path,before:writes[0].before,after:last.after,at:last.at,seq:writes.map(x=>x.seq[0])}
+    must(!equal(net.before,net.after)&&equal(net.seq,e.netSeq)&&
+      equal(all.net.filter(x=>x.path===e.path),[net]),'no-net-effect')
+    const rebuilt=local.certificate(net,last)
+    must(rebuilt?.disposition===group&&equal(e,rebuilt.value),'effect-witness')
+  }
+  return all.effects
+}
 function matches(read,effect){
   if(!read.passed)return false
   if(read.kind==='open')return true
-  if(!read.effect||!read.seq?.some(n=>effect.seq.includes(n)))return false
+  if(!read.effect||!equal(read.seq,effect.netSeq)||!equal(read.actual,effect.after))return false
   const q=read.query
   const p=q.kind==='state'?'entity/'+q.entity+'/v/'+q.field:
     q.kind==='exists'?'entity/'+q.entity:
@@ -106,21 +143,16 @@ function matches(read,effect){
 }
 function candidates(summary,trace,all,claimed,published,through){
   const findings=[]
-  const seen=new Set(),seq=new Set(trace.events.filter(e=>e.at<=through).map(e=>e.seq))
-  for(const [index,e] of all.effects.entries()){
-    must(typeof e.path==='string'&&Array.isArray(e.sources)&&e.sources.length>=2&&
-      new Set(e.sources.map(digest)).size>=2&&Array.isArray(e.seq)&&e.seq.length>0&&
-      e.seq.every(x=>seq.has(x))&&!equal(e.before,e.after),'effect-witness')
-    must(all.net.some(n=>n.path===e.path&&equal(n.before,e.before)&&equal(n.after,e.after)),'no-net-effect')
+  for(const [index,e] of verifyEffects(trace,all,through).entries()){
     const checks=summary.checks.filter(c=>c.arm==='ordinary'&&
       (c.query?.at??trace.now)===through&&matches(c,e))
-    if(!checks.length||seen.has(e.path))continue
-    seen.add(e.path)
+    if(!checks.length)continue
     const parts=e.path.split('/')
     const entities=parts[0]==='entity'?[parts[1]]:parts[0]==='link'?parts.slice(2,4):[]
     const publicEntities=entities.filter(id=>published.has(id))
     findings.push({id:'s'+summary.slot+'t'+through+'e'+(index+1),slot:summary.slot,through,program:summary.id,
       seed:summary.seed,path:e.path,known:claimed||publicEntities.length>0,publicEntities,ref:digest(e),eventSeq:e.seq,
+      netSeq:e.netSeq,local:e.local,net:{before:e.before,after:e.after},
       checks:checks.map(c=>({variant:c.key,check:c.id}))})
   }
   return findings
@@ -168,6 +200,13 @@ function gradeSlot(ports,ctx,first,replay,i){
       const supported=candidates(slot,recorded,part,slot.known,published,through)
       slot.candidates.push(...supported)
       cuts[through]={digest:digest(part),effects:part.effects.filter(e=>supported.some(s=>s.ref===digest(e)))}
+      // Keep the explanation for a requested intermediate reading even
+      // when later activity clears that path. Never put these into findings.
+      for(const name of ['counteracting','controlled']){
+        const evidence=part[name]?.filter(e=>slot.checks.some(c=>c.arm==='ordinary'&&
+          c.query?.at===through&&matches(c,e)))
+        if(evidence?.length)cuts[through][name]=evidence
+      }
     }
     if(times.size)all={...all,cuts}
     must(digest(recorded)===one.trace,'mutation')
@@ -188,4 +227,4 @@ function gradeSlot(ports,ctx,first,replay,i){
   slot.observation=all?digest(all):null
   return {slot,all}
 }
-module.exports={gradeSlot,tally,combine}
+module.exports={gradeSlot,tally,combine,verifyEffects}

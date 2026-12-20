@@ -1,0 +1,34 @@
+{
+  "note": "An early test tried to overwrite the second upstream stock with its own id. A second run added a diagnostic naming this unchanged assignment. The correction copies the first branch and requires all negative copies to differ before expecting rejection.",
+  "original": "(x,z)=>{reason(z,'multiple-pivotal-inflows').checks.independent[1].stocks=['m1']}",
+  "correction": "roots[1].stocks=[...roots[0].stocks]",
+  "tests": [
+    {
+      "cmd": "node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/public/effects.test.cjs",
+      "status": 1,
+      "output": "✔ E 原册第七格初态零存量，末行减少一份，累计增加一份，保留逆向凭据并排除正向归因 (166.6295ms)\n✔ E 已公开同时来路，单流一份、合并行两份、累计三份分别核对，不能由一个合并行猜第二条来路 (204.9506ms)\n✔ 公开补充边界的两种删因及初态已有份量，不把单个必要来源写成双来路 (495.8958ms)\n✔ 只取事前切片，核对本人看见、持有、许可、已释放和再次使用的每一笔真实写入 (794.3714ms)\n✖ 审计副本里替换版本、流量、时点、来源、完整净写入或重复申报均不能作为候选 (57.2122ms)\n✔ 元数据错绑时，旧读数、错人许可、过期放置和未自由选择都不能作当前原因 (79.53ms)\n✔ 固定放置的公开重放仍有物理汇合，不能删去干预出处后申报成自由后效 (192.9169ms)\n✔ 公开架桥的外部安装及原有路线不会单独取得交汇证书，公共水位与拥挤的真实选择可以 (90.6246ms)\nℹ tests 8\nℹ suites 0\nℹ pass 7\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2528.8379\n\n✖ failing tests:\n\ntest at prototype\\e2\\before\\public\\effects.test.cjs:89:1\n✖ 审计副本里替换版本、流量、时点、来源、完整净写入或重复申报均不能作为候选 (57.2122ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception.\n      at TestContext.<anonymous> (D:\\LCA-Entelecheia\\prototype\\e2\\before\\public\\effects.test.cjs:110:7)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /effect-witness|no-net-effect/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "cmd": "node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/public/effects.test.cjs",
+      "status": 1,
+      "output": "✔ E 原册第七格初态零存量，末行减少一份，累计增加一份，保留逆向凭据并排除正向归因 (179.3218ms)\n✔ E 已公开同时来路，单流一份、合并行两份、累计三份分别核对，不能由一个合并行猜第二条来路 (169.5911ms)\n✔ 公开补充边界的两种删因及初态已有份量，不把单个必要来源写成双来路 (381.9341ms)\n✔ 只取事前切片，核对本人看见、持有、许可、已释放和再次使用的每一笔真实写入 (720.2324ms)\n✖ 审计副本里替换版本、流量、时点、来源、完整净写入或重复申报均不能作为候选 (67.4707ms)\n✔ 元数据错绑时，旧读数、错人许可、过期放置和未自由选择都不能作当前原因 (74.2123ms)\n✔ 固定放置的公开重放仍有物理汇合，不能删去干预出处后申报成自由后效 (200.0333ms)\n✔ 公开架桥的外部安装及原有路线不会单独取得交汇证书，公共水位与拥挤的真实选择可以 (81.7317ms)\nℹ tests 8\nℹ suites 0\nℹ pass 7\nℹ fail 1\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2324.6913\n\n✖ failing tests:\n\ntest at prototype\\e2\\before\\public\\effects.test.cjs:89:1\n✖ 审计副本里替换版本、流量、时点、来源、完整净写入或重复申报均不能作为候选 (67.4707ms)\n  AssertionError [ERR_ASSERTION]: Missing expected exception: (x,z)=>{reason(z,'multiple-pivotal-inflows').checks.independent[1].stocks=['m1']}\n      at TestContext.<anonymous> (D:\\LCA-Entelecheia\\prototype\\e2\\before\\public\\effects.test.cjs:110:7)\n      at Test.runInAsyncScope (node:async_hooks:228:14)\n      at Test.run (node:internal/test_runner/test:1118:25)\n      at Test.processPendingSubtests (node:internal/test_runner/test:787:18)\n      at Test.postRun (node:internal/test_runner/test:1247:19)\n      at Test.run (node:internal/test_runner/test:1175:12)\n      at async Test.processPendingSubtests (node:internal/test_runner/test:787:7) {\n    generatedMessage: false,\n    code: 'ERR_ASSERTION',\n    actual: undefined,\n    expected: /effect-witness|no-net-effect/,\n    operator: 'throws',\n    diff: 'simple'\n  }\n"
+    },
+    {
+      "cmd": "node --permission --allow-fs-read=. --max-old-space-size=192 --test --test-isolation=none --test-reporter=spec prototype/e2/before/public/effects.test.cjs",
+      "status": 0,
+      "output": "✔ E 原册第七格初态零存量，末行减少一份，累计增加一份，保留逆向凭据并排除正向归因 (180.9602ms)\n✔ E 已公开同时来路，单流一份、合并行两份、累计三份分别核对，不能由一个合并行猜第二条来路 (188.7354ms)\n✔ 公开补充边界的两种删因及初态已有份量，不把单个必要来源写成双来路 (387.3324ms)\n✔ 只取事前切片，核对本人看见、持有、许可、已释放和再次使用的每一笔真实写入 (723.9091ms)\n✔ 审计副本里替换版本、流量、时点、来源、完整净写入或重复申报均不能作为候选 (71.719ms)\n✔ 元数据错绑时，旧读数、错人许可、过期放置和未自由选择都不能作当前原因 (64.1198ms)\n✔ 固定放置的公开重放仍有物理汇合，不能删去干预出处后申报成自由后效 (184.4173ms)\n✔ 公开架桥的外部安装及原有路线不会单独取得交汇证书，公共水位与拥挤的真实选择可以 (80.8146ms)\nℹ tests 8\nℹ suites 0\nℹ pass 8\nℹ fail 0\nℹ cancelled 0\nℹ skipped 0\nℹ todo 0\nℹ duration_ms 2284.2708\n"
+    }
+  ],
+  "fixedCounting": {
+    "initialExpectation": 21,
+    "actual": 27,
+    "negative": 21,
+    "positive": 6,
+    "correctedBeforeChange": true,
+    "sameOutput": true,
+    "beforeExit": [
+      1,
+      1
+    ]
+  }
+}
