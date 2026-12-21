@@ -327,7 +327,7 @@ export function issueOmen(draft: Draft, omenInput: IssueOmenInput): OmenRecord {
     omenInput.windowClosesAt ?? draft.at + Math.max(1, Math.round(omenInput.windowTicks ?? 60));
   demand(windowClosesAt > draft.at, 'omen-window-must-be-future');
 
-  const seq = draft.allocateCreationSeq();
+  const seq = draft.allocateOmenSeq();
   const id = omenInput.id ?? `omen_${omenInput.target}_${seq}`;
   demand(isValidEntityId(id), `invalid-omen-id:${id}`);
 

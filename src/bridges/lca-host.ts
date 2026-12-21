@@ -14,6 +14,7 @@ import type {
   MessageRecord,
   ObservationRecord,
   PromiseRecord,
+  Rc1TargetSpec,
   RelationEdge,
   Tick,
   TimeGranularity,
@@ -41,6 +42,7 @@ import {
   compileToRc1Scene,
   exportVisualSnapshot,
 } from './atelier-snapshot.ts';
+import { saveDraftMessage } from '../epistemic/index.ts';
 
 export type PomodoroPhase = 'focus' | 'break' | 'idle';
 export type NotificationUrgency = 'normal' | 'urgent' | 'approval_required';
@@ -122,7 +124,18 @@ export class WallClockMapper {
     const dd = String(shifted.getUTCDate()).padStart(2, '0');
     const hh = String(shifted.getUTCHours()).padStart(2, '0');
     const mi = String(shifted.getUTCMinutes()).padStart(2, '0');
-    return `${yyyy}-${mm}-${dd} ${hh}:${mi} UTC+8`;
+    let tz = 'UTC';
+    if (this.utcOffsetMinutes !== 0) {
+      const sign = this.utcOffsetMinutes > 0 ? '+' : '-';
+      const absMin = Math.abs(this.utcOffsetMinutes);
+      const offH = Math.floor(absMin / 60);
+      const offM = absMin % 60;
+      tz =
+        offM === 0
+          ? `UTC${sign}${offH}`
+          : `UTC${sign}${offH}:${String(offM).padStart(2, '0')}`;
+    }
+    return `${yyyy}-${mm}-${dd} ${hh}:${mi} ${tz}`;
   }
 
   setLightsOut(enabled: boolean, atWallMs: number): Tick {
@@ -473,8 +486,15 @@ export class LcaHostBridge {
     draft.invalidate();
     const seq = this.store.getLatestSeq() + 1;
     const row = draft.toJournalRow(seq, domain, actor, summary);
+    const cpInterval = this.store.checkpointInterval ?? 200;
+    let checkpointSnap;
+    if (seq % cpInterval === 0) {
+      const snapTables = this.tables.clone();
+      snapTables.apply(row);
+      checkpointSnap = snapTables.toSnapshot();
+    }
+    this.store.appendRow(row, checkpointSnap);
     this.tables.apply(row);
-    this.store.appendRow(row, this.tables.toSnapshot());
   }
 
   private idemKey(reqId: string): string {
@@ -1036,13 +1056,17 @@ export class LcaHostBridge {
     const draft = new Draft(this.tables, req.at, req.id);
 
     if (inputType === 'draft') {
-      // Draft records personal intention only; never enters delivery queue (`m:*`)
-      draft.write(`draft-intent:${req.id}`, {
-        id: req.id,
-        actor: grant.actor,
-        recipient,
-        source: sourceRef,
-        at: req.at,
+      // Unified draft storage via L3 `saveDraftMessage`: never enters delivery queue (`m:*`)
+      saveDraftMessage(draft, {
+        id: `draft-${req.id}`,
+        book: this.scope.world,
+        branch: this.scope.branch,
+        channel: grant.channel as MessageChannel,
+        from: String(grant.actor),
+        to: recipient,
+        body: typeof payload.body === 'string' ? payload.body : (registeredSource?.body ?? ''),
+        citedRefs: [sourceRef],
+        addressVersion: currentAddressVer,
       });
       const result: HostResultV2 = {
         version: '2.0.0',
@@ -1574,7 +1598,7 @@ export class LcaHostBridge {
       const destId = (typeof args.toPlaceId === 'string' ? args.toPlaceId : objectId)!;
       const dest = draft.entity(destId);
       const actorEnt = draft.entity(actor);
-      if (!capable(actorEnt, 'person') || !capable(dest, 'place')) {
+      if (!actorEnt || !dest || !capable(actorEnt, 'person') || !capable(dest, 'place')) {
         builtinOutcome = blocked('invalid-move-target');
       } else {
         draft.unlink('at', actor, null);
@@ -1798,9 +1822,16 @@ export class LcaHostBridge {
 
     // `lca.scene/1`
     const compiled = compileToRc1Scene(snapshot, {
-      workflow: typeof payload.workflow === 'string' ? payload.workflow : undefined,
-      pageId: typeof payload.pageId === 'string' ? payload.pageId : undefined,
-      intentId: typeof payload.intentId === 'string' ? payload.intentId : undefined,
+      target: isPlainObject(payload.target)
+        ? (payload.target as unknown as Rc1TargetSpec)
+        : undefined,
+      encounter: typeof payload.encounter === 'number' ? payload.encounter : undefined,
+      characterActions: isPlainObject(payload.characterActions)
+        ? (payload.characterActions as Record<EntityId, string>)
+        : undefined,
+      characterOutfits: isPlainObject(payload.characterOutfits)
+        ? (payload.characterOutfits as Record<EntityId, string>)
+        : undefined,
     });
 
     if (compiled.status === 'refused_local_only') {

@@ -68,6 +68,8 @@ function buildProcessWatches(spec: ProcessSpec, subjectId: EntityId): string[] {
   if (spec.quantity) watches.add(`v:${subjectId}:${spec.quantity}`);
   if (spec.watchQuantity) watches.add(`v:${subjectId}:${spec.watchQuantity}`);
   if (spec.gate?.field) watches.add(`v:${subjectId}:${spec.gate.field}`);
+  if (spec.shieldField) watches.add(`v:${subjectId}:${spec.shieldField}`);
+  if (spec.blockedByField?.field) watches.add(`v:${subjectId}:${spec.blockedByField.field}`);
   if (spec.kind === 'flow') {
     const via = spec.viaRelation ?? 'path';
     watches.add(range(via, subjectId, null));
@@ -657,12 +659,29 @@ function isEntityShelteredFromRain(draft: Draft, entityId: EntityId): boolean {
   );
 }
 
+function matchesAmbientCondition(
+  draft: Draft,
+  subjectId: EntityId,
+  spec: ProcessSpec,
+  ambient: AmbientField
+): boolean {
+  const cond = spec.ambientCondition;
+  if (!cond) return true;
+  if (cond.minTempC !== undefined && ambient.temperatureC < cond.minTempC) return false;
+  if (cond.maxTempC !== undefined && ambient.temperatureC > cond.maxTempC) return false;
+  if (cond.weatherIn && !cond.weatherIn.includes(ambient.weather)) return false;
+  if (cond.weatherNotIn && cond.weatherNotIn.includes(ambient.weather)) return false;
+  if (cond.unshelteredOnly && isEntityShelteredFromRain(draft, subjectId)) return false;
+  return true;
+}
+
 function executeEquilibrateTask(
   draft: Draft,
   task: ScheduledTask,
   spec: ProcessSpec,
   ambient: AmbientField,
-  quantityRegistry: QuantityRegistry
+  quantityRegistry: QuantityRegistry,
+  batchSteps = 1
 ): ProcessStepReport | null {
   const subject = draft.entity(task.subject);
   if (!subject || subject.lifecycle === 'retired') {
@@ -672,9 +691,6 @@ function executeEquilibrateTask(
 
   const quantity = spec.quantity ?? 'warmth';
   const watches = new Set<string>(buildProcessWatches(spec, subject.id));
-  if (Object.hasOwn(subject.v, 'frost_shield')) {
-    watches.add(`v:${subject.id}:frost_shield`);
-  }
 
   if (!isProcessGateOpen(spec, subject, ambient)) {
     const seasonNext =
@@ -692,6 +708,21 @@ function executeEquilibrateTask(
       kind: 'equilibrate',
       subjectId: subject.id,
       outcome: ok('gate-closed'),
+    };
+  }
+
+  if (!matchesAmbientCondition(draft, subject.id, spec, ambient)) {
+    draft.schedule(task.key, null, [...watches], {
+      kind: task.kind,
+      subject: task.subject,
+      params: task.params,
+    });
+    return {
+      taskKey: task.key,
+      specId: spec.id,
+      kind: 'equilibrate',
+      subjectId: subject.id,
+      outcome: ok('ambient-condition-unmet', { quantity, value: subject.v[quantity] ?? null }),
     };
   }
 
@@ -715,6 +746,12 @@ function executeEquilibrateTask(
     return null;
   }
 
+  const qSpec = quantityRegistry.get(quantity);
+  const isAmbientRainMode =
+    spec.conservationSource === 'ambient_rain' ||
+    spec.ambientField === 'weather' ||
+    spec.ambientField === 'weather_moisture';
+
   let target: number;
   if (spec.ambientField === 'temperatureC' || (quantity === 'warmth' && spec.targetValue === undefined)) {
     target = ambient.temperatureC;
@@ -722,25 +759,31 @@ function executeEquilibrateTask(
     target = ambient.humidity;
   } else if (spec.ambientField === 'windLevel') {
     target = ambient.windLevel;
-  } else if (
-    quantity === 'water' &&
-    (spec.ambientField === 'weather' ||
-      spec.ambientField === 'weather_moisture' ||
-      spec.targetValue === undefined)
-  ) {
+  } else if (isAmbientRainMode) {
     if (ambient.weather === 'rain' && !isEntityShelteredFromRain(draft, subject.id)) {
-      target = subject.limits.water ?? 5;
+      target = spec.targetValue ?? subject.limits[quantity] ?? 5;
     } else {
-      target = spec.targetValue ?? 0;
+      target = 0;
     }
   } else {
     target = spec.targetValue ?? 0;
   }
 
-  // Winter bud_vitality frost protection: frost_shield > 0 or above-freezing ambient prevents frost chilling
-  if (quantity === 'bud_vitality' && target < current) {
-    const shield = typeof subject.v.frost_shield === 'number' ? subject.v.frost_shield : 0;
-    if (shield > 0 || ambient.temperatureC > 0) {
+  // Conservation guard: never conjure conserved stocks out of thin air without an ambient rain source
+  if (qSpec?.conserved === true && target > current) {
+    const allowedAmbientRainGain =
+      isAmbientRainMode &&
+      ambient.weather === 'rain' &&
+      !isEntityShelteredFromRain(draft, subject.id);
+    if (!allowedAmbientRainGain) {
+      target = current;
+    }
+  }
+
+  // Declarative shield guard (replaces hardcoded bud_vitality / frost_shield check)
+  if (spec.shieldField && target < current) {
+    const shield = typeof subject.v[spec.shieldField] === 'number' ? (subject.v[spec.shieldField] as number) : 0;
+    if (shield > 0) {
       draft.schedule(task.key, null, [...watches], {
         kind: task.kind,
         subject: task.subject,
@@ -751,7 +794,7 @@ function executeEquilibrateTask(
         specId: spec.id,
         kind: 'equilibrate',
         subjectId: subject.id,
-        outcome: ok('shielded-at-rest', { quantity, value: current }),
+        outcome: ok('shielded-at-rest', { quantity, value: current, shieldField: spec.shieldField }),
       };
     }
   }
@@ -773,7 +816,8 @@ function executeEquilibrateTask(
     };
   }
 
-  const rate = Math.max(0.0001, Math.abs(spec.ratePerStep ?? 1));
+  const steps = Math.max(1, Math.floor(batchSteps));
+  const rate = Math.max(0.0001, Math.abs(spec.ratePerStep ?? 1)) * steps;
   const rawNext =
     current < clampedTarget
       ? Math.min(clampedTarget, current + rate)
@@ -781,8 +825,10 @@ function executeEquilibrateTask(
   const nextVal = quantityRegistry.clamp(quantity, rawNext, subject.limits[quantity]);
 
   const patch: Record<string, ScalarValue> = { [quantity]: nextVal };
-  if (quantity === 'water' && nextVal === 0 && subject.v.state === 'fresh') {
-    patch.state = 'dried';
+  if (nextVal === 0 && spec.transitionOnZero) {
+    for (const [k, v] of Object.entries(spec.transitionOnZero)) {
+      patch[k] = v;
+    }
   }
   draft.alter(subject.id, patch);
 
@@ -799,17 +845,25 @@ function executeEquilibrateTask(
     specId: spec.id,
     kind: 'equilibrate',
     subjectId: subject.id,
-    outcome: ok('equilibrated-step', { quantity, before: current, after: nextVal, reachedTarget }),
+    outcome: ok('equilibrated-step', {
+      quantity,
+      before: current,
+      after: nextVal,
+      reachedTarget,
+      steps,
+    }),
   };
 }
 
-function isWaterPlace(ent: EntityState): boolean {
-  return (
-    ent.v.water === true ||
-    ent.v.waterbody === true ||
-    ent.v.surfaceType === 'water' ||
-    /water|river|bend|stream|回水|河|溪|水/i.test(`${ent.id} ${ent.kind} ${ent.label}`)
-  );
+function matchesPlaceTraits(
+  ent: EntityState,
+  requiredTraits?: Record<string, ScalarValue>
+): boolean {
+  if (!requiredTraits) return true;
+  for (const [k, expected] of Object.entries(requiredTraits)) {
+    if (ent.v[k] !== expected) return false;
+  }
+  return true;
 }
 
 function executeMetabolismTask(
@@ -817,7 +871,8 @@ function executeMetabolismTask(
   task: ScheduledTask,
   spec: ProcessSpec,
   ambient: AmbientField,
-  quantityRegistry: QuantityRegistry
+  quantityRegistry: QuantityRegistry,
+  batchSteps = 1
 ): ProcessStepReport | null {
   const subject = draft.entity(task.subject);
   if (!subject || subject.lifecycle === 'retired') {
@@ -878,20 +933,8 @@ function executeMetabolismTask(
     };
   }
 
-  // Frostbitten flora produces leaves rather than blossoms/petal_raft in spring
-  const isFloralBloomProcess =
-    subject.v.frostbitten === true &&
-    (spec.quantity === 'blossoms' ||
-      spec.quantity === 'petals' ||
-      spec.spawn?.spawnKind === 'petal_raft' ||
-      spec.spawn?.costQuantity === 'blossoms' ||
-      spec.spawn?.costQuantity === 'petals');
-
-  if (isFloralBloomProcess) {
-    if (subject.v.leaves !== 1) {
-      draft.alter(subject.id, { blossoms: 0, leaves: 1 });
-    }
-    draft.schedule(task.key, null, [...new Set([...watches, `v:${subject.id}:frostbitten`])], {
+  if (!matchesAmbientCondition(draft, subject.id, spec, ambient)) {
+    draft.schedule(task.key, null, watches, {
       kind: task.kind,
       subject: task.subject,
       params: task.params,
@@ -901,121 +944,175 @@ function executeMetabolismTask(
       specId: spec.id,
       kind: 'metabolism',
       subjectId: subject.id,
-      outcome: ok('frostbitten-leaf-only'),
+      outcome: ok('ambient-condition-unmet'),
     };
   }
 
-  let nextVal: number | undefined;
-  let hitFloor = false;
-
-  if (spec.quantity && typeof spec.deltaPerCycle === 'number' && spec.deltaPerCycle !== 0) {
-    const cur = typeof subject.v[spec.quantity] === 'number' ? (subject.v[spec.quantity] as number) : 0;
-    const raw = cur + spec.deltaPerCycle;
-    const qSpec = quantityRegistry.get(spec.quantity);
-    const min = qSpec?.min ?? 0;
-    const max =
-      spec.clampToLimits !== false
-        ? (subject.limits[spec.quantity] ?? qSpec?.max ?? Infinity)
-        : Infinity;
-    nextVal = Math.max(min, Math.min(max, raw));
-    if (spec.deltaPerCycle < 0 && nextVal <= min) {
-      hitFloor = true;
+  // Declarative field blocker (replaces hardcoded frostbitten / blossoms check)
+  if (
+    spec.blockedByField &&
+    subject.v[spec.blockedByField.field] === spec.blockedByField.equals
+  ) {
+    if (spec.blockedByField.fallbackPatchV) {
+      const needsPatch = Object.entries(spec.blockedByField.fallbackPatchV).some(
+        ([k, v]) => subject.v[k] !== v
+      );
+      if (needsPatch) {
+        draft.alter(subject.id, spec.blockedByField.fallbackPatchV);
+      }
     }
-    if (nextVal !== cur) {
-      draft.alter(subject.id, { [spec.quantity]: nextVal });
-    }
+    draft.schedule(
+      task.key,
+      null,
+      [...new Set([...watches, `v:${subject.id}:${spec.blockedByField.field}`])],
+      {
+        kind: task.kind,
+        subject: task.subject,
+        params: task.params,
+      }
+    );
+    return {
+      taskKey: task.key,
+      specId: spec.id,
+      kind: 'metabolism',
+      subjectId: subject.id,
+      outcome: ok('blocked-by-field', { field: spec.blockedByField.field }),
+    };
   }
 
+  const steps = Math.max(1, Math.floor(batchSteps));
+  let nextVal: number | undefined;
+  let hitFloor = false;
   let spawnedId: EntityId | null = null;
-  if (spec.spawn) {
-    const sp = spec.spawn;
-    const refreshed = draft.entity(subject.id)!;
-    const avail =
-      typeof refreshed.v[sp.costQuantity] === 'number'
-        ? (refreshed.v[sp.costQuantity] as number)
-        : 0;
-    if (avail >= sp.minSourceAmount && avail >= sp.costAmount) {
-      let targetPlaceId: EntityId | null = null;
-      if (sp.targetEntity && draft.entity(sp.targetEntity)) {
-        targetPlaceId = sp.targetEntity;
-      } else if (sp.targetRelation) {
-        const directLinks = draft.links(sp.targetRelation, subject.id, null);
-        const subjectPlace = location(draft, subject.id);
-        const placeLinks =
-          directLinks.length > 0
-            ? directLinks
-            : subjectPlace
-              ? draft.links(sp.targetRelation, subjectPlace, null)
-              : [];
-        const candidates = placeLinks
-          .map((r) => draft.entity(r.to))
-          .filter((e): e is EntityState => Boolean(e && e.lifecycle !== 'retired'));
-        const preferred = candidates.find((e) => isWaterPlace(e)) ?? candidates[0];
-        targetPlaceId = preferred?.id ?? null;
-      } else {
-        targetPlaceId = location(draft, subject.id);
+
+  for (let stepIdx = 0; stepIdx < steps; stepIdx++) {
+    const curSub = draft.entity(subject.id);
+    if (!curSub || curSub.lifecycle === 'retired') break;
+
+    if (spec.quantity && typeof spec.deltaPerCycle === 'number' && spec.deltaPerCycle !== 0) {
+      const cur =
+        typeof curSub.v[spec.quantity] === 'number' ? (curSub.v[spec.quantity] as number) : 0;
+      const raw = cur + spec.deltaPerCycle;
+      const qSpec = quantityRegistry.get(spec.quantity);
+      const min = qSpec?.min ?? 0;
+      const max =
+        spec.clampToLimits !== false
+          ? (curSub.limits[spec.quantity] ?? qSpec?.max ?? Infinity)
+          : Infinity;
+      nextVal = Math.max(min, Math.min(max, raw));
+      if (spec.deltaPerCycle < 0 && nextVal <= min) {
+        hitFloor = true;
       }
+      if (nextVal !== cur) {
+        draft.alter(subject.id, { [spec.quantity]: nextVal });
+      }
+    }
 
-      if (targetPlaceId) {
-        draft.alter(subject.id, { [sp.costQuantity]: avail - sp.costAmount });
-
-        const existingAtTarget =
-          sp.mergeIntoExistingKind !== false
-            ? draft
-                .links('at', null, targetPlaceId)
-                .map((r) => draft.entity(r.from))
-                .find(
-                  (e): e is EntityState =>
-                    Boolean(
-                      e &&
-                        e.lifecycle === 'active' &&
-                        e.kind === sp.spawnKind &&
-                        e.v.dispersed !== true
-                    )
-                )
-            : undefined;
-
-        if (existingAtTarget) {
-          const mergedPatch: Record<string, ScalarValue> = {};
-          for (const [k, v] of Object.entries(sp.spawnV)) {
-            if (typeof v === 'number' && typeof existingAtTarget.v[k] === 'number') {
-              const lim = existingAtTarget.limits[k] ?? Infinity;
-              mergedPatch[k] = Math.min(lim, (existingAtTarget.v[k] as number) + v);
-            } else if (existingAtTarget.v[k] === undefined) {
-              mergedPatch[k] = v;
-            }
-          }
-          draft.alter(existingAtTarget.id, mergedPatch);
-          spawnedId = existingAtTarget.id;
+    if (spec.spawn) {
+      const sp = spec.spawn;
+      const refreshed = draft.entity(subject.id)!;
+      const avail =
+        typeof refreshed.v[sp.costQuantity] === 'number'
+          ? (refreshed.v[sp.costQuantity] as number)
+          : 0;
+      if (avail >= sp.minSourceAmount && avail >= sp.costAmount) {
+        let targetPlaceId: EntityId | null = null;
+        if (sp.targetEntity && draft.entity(sp.targetEntity)) {
+          targetPlaceId = sp.targetEntity;
+        } else if (sp.targetRelation) {
+          const directLinks = draft.links(sp.targetRelation, subject.id, null);
+          const subjectPlace = location(draft, subject.id);
+          const placeLinks =
+            directLinks.length > 0
+              ? directLinks
+              : subjectPlace
+                ? draft.links(sp.targetRelation, subjectPlace, null)
+                : [];
+          const candidates = placeLinks
+            .map((r) => draft.entity(r.to))
+            .filter((e): e is EntityState => Boolean(e && e.lifecycle !== 'retired'));
+          const preferred = sp.targetPlaceTraits
+            ? candidates.find((e) => matchesPlaceTraits(e, sp.targetPlaceTraits))
+            : candidates[0];
+          targetPlaceId = preferred?.id ?? null;
         } else {
-          const created = draft.spawnEntity({
-            prefix: sp.spawnKind,
-            label: sp.spawnLabel,
-            kind: sp.spawnKind,
-            caps: [...sp.spawnCaps] as CapabilityName[],
-            v: copy(sp.spawnV),
-            limits: copy(sp.spawnLimits ?? {}),
-          });
-          draft.link('at', created.id, targetPlaceId);
-          attachProcessesForEntity(draft, created.id);
-          spawnedId = created.id;
+          targetPlaceId = location(draft, subject.id);
+        }
 
-          for (const person of draft.byCap('person')) {
-            if (person.lifecycle === 'active' && location(draft, person.id) === targetPlaceId) {
-              draft.notice({
-                who: person.id,
-                placeId: targetPlaceId,
-                mode: 'seen',
-                topic: 'spawn',
-                subject: created.id,
-                detail: { kind: created.kind, label: created.label, v: copy(created.v) },
-                salience: 2,
-              });
+        if (targetPlaceId) {
+          draft.alter(subject.id, { [sp.costQuantity]: avail - sp.costAmount });
+
+          const existingAtTarget =
+            sp.mergeIntoExistingKind !== false
+              ? draft
+                  .links('at', null, targetPlaceId)
+                  .map((r) => draft.entity(r.from))
+                  .find(
+                    (e): e is EntityState =>
+                      Boolean(
+                        e &&
+                          e.lifecycle === 'active' &&
+                          e.kind === sp.spawnKind &&
+                          e.v.dispersed !== true
+                      )
+                  )
+              : undefined;
+
+          if (existingAtTarget) {
+            const mergedPatch: Record<string, ScalarValue> = {};
+            let anyChanged = false;
+            for (const [k, v] of Object.entries(sp.spawnV)) {
+              if (typeof v === 'number' && typeof existingAtTarget.v[k] === 'number') {
+                const lim = existingAtTarget.limits[k] ?? Infinity;
+                const updatedNum = Math.min(lim, (existingAtTarget.v[k] as number) + v);
+                if (updatedNum !== existingAtTarget.v[k]) anyChanged = true;
+                mergedPatch[k] = updatedNum;
+              } else if (existingAtTarget.v[k] === undefined) {
+                mergedPatch[k] = v;
+                anyChanged = true;
+              }
+            }
+            if (anyChanged) {
+              draft.alter(existingAtTarget.id, mergedPatch);
+            }
+            spawnedId = existingAtTarget.id;
+            // If batched and existing merged entity is already saturated, stop repeating early
+            if (steps > 1 && !anyChanged && !spec.quantity) {
+              break;
+            }
+          } else {
+            const created = draft.spawnEntity({
+              prefix: sp.spawnKind,
+              label: sp.spawnLabel,
+              kind: sp.spawnKind,
+              caps: [...sp.spawnCaps] as CapabilityName[],
+              v: copy(sp.spawnV),
+              limits: copy(sp.spawnLimits ?? {}),
+            });
+            draft.link('at', created.id, targetPlaceId);
+            attachProcessesForEntity(draft, created.id);
+            spawnedId = created.id;
+
+            for (const person of draft.byCap('person')) {
+              if (person.lifecycle === 'active' && location(draft, person.id) === targetPlaceId) {
+                draft.notice({
+                  who: person.id,
+                  placeId: targetPlaceId,
+                  mode: 'seen',
+                  topic: 'spawn',
+                  subject: created.id,
+                  detail: { kind: created.kind, label: created.label, v: copy(created.v) },
+                  salience: 2,
+                });
+              }
             }
           }
         }
+      } else if (steps > 1 && !spec.quantity) {
+        break;
       }
     }
+    if (hitFloor && !spec.spawn) break;
   }
 
   const stillAlive = draft.entity(subject.id);
@@ -1035,6 +1132,7 @@ function executeMetabolismTask(
     outcome: ok('metabolism-step', {
       ...(spec.quantity && nextVal !== undefined ? { [spec.quantity]: nextVal } : {}),
       ...(spawnedId ? { spawnedId } : {}),
+      steps,
     }),
   };
 }
@@ -1083,8 +1181,16 @@ function executeBifurcateTask(
   const watches = buildProcessWatches(spec, subject.id);
   const currentVal = subject.v[watchQ];
   const triggered = compareThreshold(currentVal, spec.operator ?? '<=', spec.threshold);
+  const latchKey = `proc:latched:${spec.id}:${subject.id}`;
+  const isLatched =
+    (spec.latchField ? subject.v[spec.latchField] === true : false) ||
+    draft.read<boolean>(latchKey) === true;
 
   if (!triggered) {
+    // Re-arm latch when value leaves threshold region unless `oncePerThreshold` is true
+    if (isLatched && spec.oncePerThreshold !== true) {
+      draft.write(latchKey, false);
+    }
     // If an active omen existed for this target and condition was averted before/at window close, mark averted
     for (const omen of listActiveOmens(draft, subject.id)) {
       if (draft.at >= omen.windowClosesAt) {
@@ -1105,6 +1211,21 @@ function executeBifurcateTask(
     };
   }
 
+  if (isLatched) {
+    draft.schedule(task.key, null, watches, {
+      kind: task.kind,
+      subject: task.subject,
+      params: task.params,
+    });
+    return {
+      taskKey: task.key,
+      specId: spec.id,
+      kind: 'bifurcate',
+      subjectId: subject.id,
+      outcome: ok('bifurcation-latched'),
+    };
+  }
+
   const proposedTier = spec.consequenceTier ?? 'L2';
   const audit = auditTransitionConsequence(draft, {
     targetId: subject.id,
@@ -1122,6 +1243,10 @@ function executeBifurcateTask(
       }
     }
     applyProcessTransition(draft, subject.id, spec.transition, spec.id);
+    draft.write(latchKey, true);
+    if (spec.latchField && draft.entity(subject.id)?.lifecycle !== 'retired') {
+      draft.alter(subject.id, { [spec.latchField]: true });
+    }
 
     const afterEnt = draft.entity(subject.id);
     if (afterEnt && afterEnt.lifecycle !== 'retired') {
@@ -1148,6 +1273,10 @@ function executeBifurcateTask(
 
   if (audit.degradedAlternative) {
     applyProcessTransition(draft, subject.id, audit.degradedAlternative, `${spec.id}:degraded`);
+    draft.write(latchKey, true);
+    if (spec.latchField && draft.entity(subject.id)?.lifecycle !== 'retired') {
+      draft.alter(subject.id, { [spec.latchField]: true });
+    }
     const afterEnt = draft.entity(subject.id);
     if (afterEnt && afterEnt.lifecycle !== 'retired') {
       draft.schedule(task.key, null, watches, {
@@ -1205,6 +1334,7 @@ function executeBifurcateTask(
 export interface ExecuteProcessesOptions {
   quantityRegistry?: QuantityRegistry;
   isOfflineCatchup?: boolean;
+  batchStepsByTask?: Record<string, number>;
 }
 
 export function executeDueProcesses(
@@ -1251,11 +1381,12 @@ export function executeDueProcesses(
   const bifurcates = otherTasks.filter((x) => x.spec.kind === 'bifurcate');
 
   for (const { task, spec } of nonBifurcate) {
+    const steps = options.batchStepsByTask?.[task.key] ?? 1;
     if (spec.kind === 'equilibrate') {
-      const r = executeEquilibrateTask(draft, task, spec, ambient, quantityRegistry);
+      const r = executeEquilibrateTask(draft, task, spec, ambient, quantityRegistry, steps);
       if (r) reports.push(r);
     } else if (spec.kind === 'metabolism') {
-      const r = executeMetabolismTask(draft, task, spec, ambient, quantityRegistry);
+      const r = executeMetabolismTask(draft, task, spec, ambient, quantityRegistry, steps);
       if (r) reports.push(r);
     }
   }

@@ -1,5 +1,6 @@
 import { DatabaseSync } from 'node:sqlite';
 import type {
+  BranchId,
   JournalRow,
   SerializedTablesSnapshot,
   Tick,
@@ -13,6 +14,7 @@ export interface OpenSqliteStoreOptions {
   initialTables?: SerializedTablesSnapshot;
   initialAt?: Tick;
   checkpointInterval?: number;
+  worldSeed?: string | number;
   interrupt?: (stage: 'before' | 'staged' | 'committed', row: JournalRow) => void;
 }
 
@@ -73,6 +75,10 @@ export class SqliteWorldStore implements WorldPersistenceAdapter {
         digest TEXT NOT NULL
       );
       CREATE INDEX IF NOT EXISTS idx_checkpoints_at ON checkpoints(at, seq);
+      CREATE TABLE IF NOT EXISTS kv_meta (
+        k TEXT PRIMARY KEY,
+        v TEXT NOT NULL
+      );
     `);
 
     const runTx = <T>(fn: () => T): T => {
@@ -122,6 +128,13 @@ export class SqliteWorldStore implements WorldPersistenceAdapter {
           db.prepare(
             'INSERT INTO checkpoints (seq, at, tables_json, digest) VALUES (0, ?, ?, ?)'
           ).run(initialAt, JSON.stringify(initSnap), snapDigest);
+
+          if (options.worldSeed !== undefined) {
+            db.prepare('INSERT OR REPLACE INTO kv_meta (k, v) VALUES (?, ?)').run(
+              'worldSeed',
+              JSON.stringify(options.worldSeed)
+            );
+          }
         } else {
           const nextEpoch = prior.epoch + 1;
           const parsedScope = JSON.parse(prior.scope_json) as WorldScope;
@@ -186,7 +199,34 @@ export class SqliteWorldStore implements WorldPersistenceAdapter {
     return row.latest_seq;
   }
 
-  appendRow(row: JournalRow, tablesAfter: SerializedTablesSnapshot): void {
+  getWorldSeed(): string | number | null {
+    const row = this.db.prepare('SELECT v FROM kv_meta WHERE k = ?').get('worldSeed') as
+      | { v: string }
+      | undefined;
+    if (!row) return null;
+    try {
+      const parsed = JSON.parse(row.v) as unknown;
+      return typeof parsed === 'string' || typeof parsed === 'number' ? parsed : null;
+    } catch {
+      return row.v;
+    }
+  }
+
+  setWorldSeed(seed: string | number): void {
+    this.db.exec('BEGIN IMMEDIATE');
+    try {
+      this.assertActiveEpoch();
+      this.db
+        .prepare('INSERT OR REPLACE INTO kv_meta (k, v) VALUES (?, ?)')
+        .run('worldSeed', JSON.stringify(seed));
+      this.db.exec('COMMIT');
+    } catch (err) {
+      this.db.exec('ROLLBACK');
+      throw err;
+    }
+  }
+
+  appendRow(row: JournalRow, tablesAfter?: SerializedTablesSnapshot | null): void {
     this.db.exec('BEGIN IMMEDIATE');
     try {
       this.assertActiveEpoch();
@@ -208,7 +248,7 @@ export class SqliteWorldStore implements WorldPersistenceAdapter {
         .run(row.at, row.seq, this.epoch, row.seq);
       demand(updated.changes === 1, 'stale-writer');
 
-      if (row.seq % this.checkpointInterval === 0) {
+      if (row.seq % this.checkpointInterval === 0 && tablesAfter) {
         const snapDigest = hash(tablesAfter);
         this.db
           .prepare(
@@ -389,6 +429,60 @@ export class SqliteWorldStore implements WorldPersistenceAdapter {
     });
   }
 
+  forkBranch(
+    newBranchId: BranchId,
+    options: { at?: Tick; seq?: number; scope?: Partial<WorldScope> } = {}
+  ): WorldPersistenceAdapter {
+    const genesisRow = this.db
+      .prepare('SELECT at, tables_json, digest FROM checkpoints WHERE seq = 0 LIMIT 1')
+      .get() as { at: number; tables_json: string; digest: string } | undefined;
+    demand(genesisRow !== undefined, 'missing-genesis-checkpoint');
+    const genesisSnap = JSON.parse(genesisRow.tables_json) as SerializedTablesSnapshot;
+    demand(hash(genesisSnap) === genesisRow.digest, 'corrupt-checkpoint:0');
+
+    const baseScope = this.getScope();
+    const targetScope: WorldScope = {
+      ...baseScope,
+      ...(options.scope ?? {}),
+      branch: newBranchId,
+      epoch: 1,
+    };
+
+    let rows: JournalRow[];
+    let targetCursor: Tick;
+    if (options.seq !== undefined) {
+      rows = this.listRows(1, options.seq);
+      targetCursor = rows.length > 0 ? rows[rows.length - 1].at : genesisRow.at;
+    } else if (options.at !== undefined) {
+      const targetAt = options.at;
+      rows = this.listRows().filter((r) => r.at <= targetAt);
+      targetCursor = Math.max(genesisRow.at, targetAt);
+    } else {
+      rows = this.listRows();
+      targetCursor = this.getCursor();
+    }
+
+    const forked = new InMemoryCheckpointStore({
+      epoch: 1,
+      initialAt: genesisRow.at,
+      initialTables: genesisSnap,
+      checkpointInterval: this.checkpointInterval,
+      worldSeed: this.getWorldSeed() ?? undefined,
+    });
+    const replayTables = Tables.fromSnapshot(genesisSnap);
+    for (const row of rows) {
+      replayTables.apply(row);
+      const cp =
+        row.seq % this.checkpointInterval === 0 ? replayTables.toSnapshot() : null;
+      forked.appendRow(row, cp);
+    }
+    if (targetCursor > forked.getCursor()) {
+      forked.advanceIdleCursor(targetCursor);
+    }
+    void targetScope;
+    return forked;
+  }
+
   close(): void {
     if (!this.closed) {
       this.db.close();
@@ -406,6 +500,7 @@ export class InMemoryCheckpointStore implements WorldPersistenceAdapter {
   readonly checkpointInterval: number;
   private cursor: Tick;
   private latestSeq = 0;
+  private worldSeed: string | number | null = null;
   private rows: JournalRow[] = [];
   private checkpoints: Array<{
     seq: number;
@@ -418,10 +513,12 @@ export class InMemoryCheckpointStore implements WorldPersistenceAdapter {
     initialAt?: Tick;
     initialTables?: SerializedTablesSnapshot;
     checkpointInterval?: number;
+    worldSeed?: string | number;
   } = {}) {
     this.epoch = options.epoch ?? 1;
     this.cursor = options.initialAt ?? 0;
     this.checkpointInterval = Math.max(1, options.checkpointInterval ?? 32);
+    this.worldSeed = options.worldSeed ?? null;
     this.checkpoints.push({
       seq: 0,
       at: this.cursor,
@@ -429,12 +526,20 @@ export class InMemoryCheckpointStore implements WorldPersistenceAdapter {
     });
   }
 
-  appendRow(row: JournalRow, tablesAfter: SerializedTablesSnapshot): void {
+  getWorldSeed(): string | number | null {
+    return this.worldSeed;
+  }
+
+  setWorldSeed(seed: string | number): void {
+    this.worldSeed = seed;
+  }
+
+  appendRow(row: JournalRow, tablesAfter?: SerializedTablesSnapshot | null): void {
     demand(row.seq === this.latestSeq + 1, 'non-sequential-row');
     this.rows.push(copy(row));
     this.latestSeq = row.seq;
     if (row.at > this.cursor) this.cursor = row.at;
-    if (row.seq % this.checkpointInterval === 0) {
+    if (row.seq % this.checkpointInterval === 0 && tablesAfter) {
       this.checkpoints.push({
         seq: row.seq,
         at: row.at,
@@ -517,11 +622,48 @@ export class InMemoryCheckpointStore implements WorldPersistenceAdapter {
       initialAt: this.checkpoints[0].at,
       initialTables: this.checkpoints[0].snapshot,
       checkpointInterval: this.checkpointInterval,
+      worldSeed: this.worldSeed ?? undefined,
     });
     forked.cursor = this.cursor;
     forked.latestSeq = this.latestSeq;
     forked.rows = copy(this.rows);
     forked.checkpoints = copy(this.checkpoints);
+    return forked;
+  }
+
+  forkBranch(
+    _newBranchId: BranchId,
+    options: { at?: Tick; seq?: number; scope?: Partial<WorldScope> } = {}
+  ): InMemoryCheckpointStore {
+    if (options.at === undefined && options.seq === undefined) {
+      return this.fork(1);
+    }
+    const genesis = this.checkpoints[0];
+    const forked = new InMemoryCheckpointStore({
+      epoch: 1,
+      initialAt: genesis.at,
+      initialTables: genesis.snapshot,
+      checkpointInterval: this.checkpointInterval,
+      worldSeed: this.worldSeed ?? undefined,
+    });
+    const rows =
+      options.seq !== undefined
+        ? this.rows.filter((r) => r.seq <= options.seq!)
+        : this.rows.filter((r) => r.at <= options.at!);
+    const targetCursor =
+      options.seq !== undefined
+        ? (rows.length > 0 ? rows[rows.length - 1].at : genesis.at)
+        : Math.max(genesis.at, options.at!);
+    const replayTables = Tables.fromSnapshot(genesis.snapshot);
+    for (const row of rows) {
+      replayTables.apply(row);
+      const cp =
+        row.seq % this.checkpointInterval === 0 ? replayTables.toSnapshot() : null;
+      forked.appendRow(row, cp);
+    }
+    if (targetCursor > forked.getCursor()) {
+      forked.advanceIdleCursor(targetCursor);
+    }
     return forked;
   }
 

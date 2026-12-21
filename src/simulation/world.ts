@@ -1,20 +1,26 @@
 import type {
   ActionOutcome,
   ActionProposal,
+  ActorOccupation,
   AffordanceVerb,
+  AttendanceRecord,
   BranchId,
   DecisionDriver,
   EntityId,
   EntityState,
+  InterludeDelta,
   JournalRead,
   JournalRow,
   PendingWindow,
   PotentialBlueprint,
   PrecisionLevel,
+  ProcessSpec,
   RoutineWindow,
   ScheduledTask,
+  SerializedTablesSnapshot,
   Tick,
   WindowKind,
+  WorldDraftRecord,
   WorldPersistenceAdapter,
   WorldScope,
 } from '../types.ts';
@@ -40,8 +46,8 @@ import {
   getAmbientField,
   getCalendarAt,
   getConsequencePolicy,
+  nextSeasonBoundaryAfter,
   QuantityRegistry,
-  TICKS_PER_SEASON,
 } from '../registry/index.ts';
 import {
   executeAction,
@@ -83,6 +89,7 @@ export interface SettledEventSummary {
 export interface StepUntilResult {
   cursor: Tick;
   settledEvents: SettledEventSummary[];
+  interludeDeltas: InterludeDelta[];
   pendingWindows: PendingWindow[];
   reachedTarget: boolean;
 }
@@ -143,8 +150,6 @@ export class World {
   private activeWindows = new Map<string, ActiveOpenWindowMeta>();
 
   constructor(options: WorldOptions = {}) {
-    this.seed = options.seed ?? 'entelecheia-seed-1';
-
     if (options.store) {
       this.store = options.store;
       this._now = options.store.getCursor();
@@ -157,19 +162,33 @@ export class World {
         for (const r of tailRows) hydrated.apply(r);
         this.tables = hydrated;
       }
+      const persistedSeed =
+        options.store.getWorldSeed?.() ??
+        this.tables.getRecord<string | number>('meta:worldSeed');
+      this.seed = options.seed ?? persistedSeed ?? 'entelecheia-seed-1';
+      if (persistedSeed === null || persistedSeed === undefined) {
+        options.store.setWorldSeed?.(this.seed);
+      }
     } else {
       const initAt = options.initialAt ?? 0;
       demand(isNonNegativeInt(initAt), 'invalid-initial-tick');
       this._now = initAt;
       this._seq = 0;
       this.tables = options.tables ? options.tables.clone() : new Tables();
+      const existingSeed = this.tables.getRecord<string | number>('meta:worldSeed');
+      this.seed = options.seed ?? existingSeed ?? 'entelecheia-seed-1';
+      if (existingSeed === null || existingSeed === undefined) {
+        this.tables.write('meta:worldSeed', null, this.seed, 0);
+      }
       this.store = new InMemoryCheckpointStore({
         epoch: options.scope?.epoch ?? 1,
         initialAt: initAt,
         initialTables: this.tables.toSnapshot(),
+        worldSeed: this.seed,
       });
     }
 
+    this.tables.attachStore(this.store);
     this.quantityRegistry = options.quantityRegistry ?? QuantityRegistry.fromTables(this.tables);
     const policy = getConsequencePolicy(this.tables);
 
@@ -183,11 +202,11 @@ export class World {
   }
 
   get now(): Tick {
-    return this._now;
+    return Math.max(this._now, this.store.getCursor());
   }
 
   get seq(): number {
-    return this._seq;
+    return Math.max(this._seq, this.store.getLatestSeq());
   }
 
   get scope(): WorldScope {
@@ -211,6 +230,8 @@ export class World {
     summary?: string,
     meta?: Record<string, unknown>
   ): JournalRow | null {
+    this._now = Math.max(this._now, this.store.getCursor());
+    this._seq = Math.max(this._seq, this.store.getLatestSeq());
     demand(draft.at >= this._now, `backward-draft-commit:${draft.at}<${this._now}`);
     draft.invalidate();
     validateSupports(draft);
@@ -225,8 +246,18 @@ export class World {
 
     const nextSeq = this._seq + 1;
     const row = draft.toJournalRow(nextSeq, domain, actor, summary, meta);
+
+    // P0-5 #1 & P1-7: Persist to store FIRST before mutating in-memory tables,
+    // and only materialize checkpoint snapshot on checkpoint boundaries!
+    const cpInterval = Math.max(1, this.store.checkpointInterval ?? 32);
+    let checkpointSnap: SerializedTablesSnapshot | null = null;
+    if (nextSeq % cpInterval === 0) {
+      const preview = this.tables.clone();
+      preview.apply(row);
+      checkpointSnap = preview.toSnapshot();
+    }
+    this.store.appendRow(row, checkpointSnap);
     this.tables.apply(row);
-    this.store.appendRow(row, this.tables.toSnapshot());
 
     this._seq = nextSeq;
     if (row.at > this._now) {
@@ -243,8 +274,8 @@ export class World {
     fn: (draft: Draft) => void,
     options: { at?: Tick; actor?: string | null; summary?: string } = {}
   ): JournalRow | null {
-    const at = options.at ?? this._now;
-    const draft = new Draft(this.tables, at, `${domain}:${at}:${this._seq + 1}`);
+    const at = options.at ?? this.now;
+    const draft = new Draft(this.tables, at, `${domain}:${at}:${this.seq + 1}`);
     fn(draft);
     return this.commitDraft(draft, domain, options.actor ?? null, options.summary);
   }
@@ -364,17 +395,93 @@ export class World {
   private nextExpansionSeasonBoundary(targetAt: Tick): Tick | null {
     const templates = this.tables.getRecord<string[]>(EXPANSION_TEMPLATES_KEY);
     if (!templates || templates.length === 0) return null;
-    const nextBoundary = (Math.floor(this._now / TICKS_PER_SEASON) + 1) * TICKS_PER_SEASON;
+    const nextBoundary = nextSeasonBoundaryAfter(this.tables, this._now);
     return nextBoundary > this._now && nextBoundary <= targetAt ? nextBoundary : null;
   }
 
+  private computeFastForwardBatch(
+    candidateTick: Tick,
+    targetAt: Tick,
+    procKeys: string[]
+  ): { effectiveTick: Tick; batchStepsByTask: Record<string, number> } | null {
+    if (procKeys.length === 0 || candidateTick >= targetAt) return null;
+
+    // Find earliest cap tick: targetAt, next season boundary, or next other scheduled task
+    let capTick = Math.min(targetAt, nextSeasonBoundaryAfter(this.tables, candidateTick) - 1);
+    for (const dueTick of this.tables.due.keys()) {
+      if (dueTick > candidateTick && dueTick < capTick) {
+        capTick = dueTick - 1;
+      }
+    }
+    if (capTick <= candidateTick) return null;
+
+    // Only batch when ALL due processes at candidateTick are pure single-subject equilibrate/metabolism
+    const specs: Array<{ key: string; task: ScheduledTask; spec: ProcessSpec; interval: number }> = [];
+    for (const k of procKeys) {
+      const task = this.tables.getRecord<ScheduledTask>(k);
+      if (!task) return null;
+      const specId = typeof task.params?.specId === 'string' ? task.params.specId : k.split(':')[2];
+      const spec = this.tables.getRecord<ProcessSpec>(`proc:${specId}`);
+      if (!spec || (spec.kind !== 'equilibrate' && spec.kind !== 'metabolism')) return null;
+      const interval = Math.max(1, Math.round(spec.intervalTicks ?? (spec.kind === 'metabolism' ? 60 : 1)));
+      specs.push({ key: k, task, spec, interval });
+    }
+    if (specs.length !== 1) return null;
+
+    const { key, task, spec, interval } = specs[0];
+    const maxPossibleSteps = Math.floor((capTick - candidateTick) / interval) + 1;
+    if (maxPossibleSteps <= 1) return null;
+
+    const subject = this.tables.getRecord<EntityState>(`e:${task.subject}`);
+    if (!subject || subject.lifecycle === 'retired') return null;
+
+    let safeSteps = maxPossibleSteps;
+
+    // Clamp steps so we stop cleanly at any bifurcate threshold watching this entity+quantity
+    if (spec.quantity) {
+      const curVal = subject.v[spec.quantity];
+      if (typeof curVal === 'number') {
+        const watchers = this.tables.watches.get(`v:${subject.id}:${spec.quantity}`);
+        if (watchers) {
+          for (const wKey of watchers) {
+            const wTask = this.tables.getRecord<ScheduledTask>(wKey);
+            if (!wTask || wTask.kind !== 'proc:bifurcate') continue;
+            const wSpecId =
+              typeof wTask.params?.specId === 'string' ? wTask.params.specId : wKey.split(':')[2];
+            const wSpec = this.tables.getRecord<ProcessSpec>(`proc:${wSpecId}`);
+            if (!wSpec || wSpec.threshold === undefined) continue;
+            const stepRate =
+              spec.kind === 'equilibrate'
+                ? Math.max(0.0001, Math.abs(spec.ratePerStep ?? 1))
+                : Math.abs(spec.deltaPerCycle ?? 0);
+            if (stepRate > 0) {
+              const dist = Math.abs(curVal - wSpec.threshold);
+              const stepsToHit = Math.max(1, Math.ceil(dist / stepRate));
+              safeSteps = Math.min(safeSteps, stepsToHit);
+            }
+          }
+        }
+      }
+    }
+
+    if (safeSteps <= 1) return null;
+    const effectiveTick = candidateTick + (safeSteps - 1) * interval;
+    return {
+      effectiveTick,
+      batchStepsByTask: { [key]: safeSteps },
+    };
+  }
+
   stepUntilDecision(targetAt: Tick, options: StepUntilOptions = {}): StepUntilResult {
+    this._now = Math.max(this._now, this.store.getCursor());
+    this._seq = Math.max(this._seq, this.store.getLatestSeq());
     demand(
       isNonNegativeInt(targetAt) && targetAt >= this._now,
       `invalid-target-tick:${String(targetAt)}<${this._now}`
     );
 
     const settledEvents: SettledEventSummary[] = [];
+    const interludeDeltas: InterludeDelta[] = [];
 
     if (
       !options.fastForwardQuietIntervals &&
@@ -384,6 +491,7 @@ export class World {
       return {
         cursor: this._now,
         settledEvents,
+        interludeDeltas,
         pendingWindows: [...this.activeWindows.values()].map((w) => copy(w.window)),
         reachedTarget: this._now === targetAt,
       };
@@ -441,6 +549,7 @@ export class World {
             return {
               cursor: targetAt,
               settledEvents,
+              interludeDeltas,
               pendingWindows: targetWindows.map((w) => copy(w)),
               reachedTarget: true,
             };
@@ -450,6 +559,7 @@ export class World {
         return {
           cursor: targetAt,
           settledEvents,
+          interludeDeltas,
           pendingWindows: [],
           reachedTarget: true,
         };
@@ -473,13 +583,32 @@ export class World {
           !k.startsWith('p:window:')
       );
 
+      let effectiveTick = candidateTick;
+      let batchStepsByTask: Record<string, number> | undefined;
+      if (
+        fastForward &&
+        enrouteKeys.length === 0 &&
+        promiseKeys.length === 0 &&
+        routineKeys.length === 0 &&
+        windowKeys.length === 0 &&
+        otherDueKeys.length === 0 &&
+        procKeys.length > 0
+      ) {
+        const batchPlan = this.computeFastForwardBatch(candidateTick, targetAt, procKeys);
+        if (batchPlan) {
+          effectiveTick = batchPlan.effectiveTick;
+          batchStepsByTask = batchPlan.batchStepsByTask;
+        }
+      }
+
       const settleDraft = new Draft(
         this.tables,
-        candidateTick,
-        `settle:${candidateTick}:${this._seq + 1}`
+        effectiveTick,
+        `settle:${effectiveTick}:${this._seq + 1}`
       );
       const arrivedActors: EntityId[] = [];
       const summaryParts: string[] = [];
+      const tickDeltas: InterludeDelta[] = [];
 
       for (const k of enrouteKeys) {
         const task = settleDraft.read<ScheduledTask>(k);
@@ -488,6 +617,14 @@ export class World {
           if (res) {
             arrivedActors.push(res.actorId);
             summaryParts.push(`arrive:${res.actorId}->${res.toPlaceId}`);
+            tickDeltas.push({
+              at: effectiveTick,
+              kind: 'arrival',
+              involvedEntities: [res.actorId, res.toPlaceId],
+              placeId: res.toPlaceId,
+              summary: `${res.actorId} arrived at ${res.toPlaceId}`,
+              causalChain: [`enroute:${res.actorId}`, `arrive:${res.toPlaceId}`],
+            });
           }
         }
       }
@@ -496,7 +633,18 @@ export class World {
         const task = settleDraft.read<ScheduledTask>(k);
         if (task) {
           const prom = settleDuePromise(settleDraft, task);
-          if (prom) summaryParts.push(`promise-due:${prom.id}`);
+          if (prom) {
+            summaryParts.push(`promise-due:${prom.id}`);
+            tickDeltas.push({
+              at: effectiveTick,
+              kind: 'promise_due',
+              involvedEntities: [prom.proposer, prom.counterparty],
+              placeId: prom.placeId ?? null,
+              summary: `Promise ${prom.id} reached due time`,
+              causalChain: [`promise:${prom.id}`],
+              visibleToActors: [prom.proposer, prom.counterparty],
+            });
+          }
         }
       }
 
@@ -504,18 +652,52 @@ export class World {
         const procReports = executeDueProcesses(settleDraft, procKeys, {
           quantityRegistry: this.quantityRegistry,
           isOfflineCatchup,
+          batchStepsByTask,
         });
         if (procReports.length > 0) {
           summaryParts.push(`procs:${procReports.length}`);
+          for (const pr of procReports) {
+            if (
+              pr.outcome.code === 'bifurcated' ||
+              pr.outcome.code === 'bifurcated-degraded' ||
+              (pr.outcome.data && 'spawnedId' in pr.outcome.data) ||
+              (pr.outcome.code === 'equilibrated-step' && pr.outcome.data?.reachedTarget === true)
+            ) {
+              const spawnedId =
+                typeof pr.outcome.data?.spawnedId === 'string'
+                  ? pr.outcome.data.spawnedId
+                  : null;
+              const involved = spawnedId ? [pr.subjectId, spawnedId] : [pr.subjectId];
+              const pLoc = location(settleDraft, spawnedId ?? pr.subjectId);
+              tickDeltas.push({
+                at: effectiveTick,
+                kind: pr.kind === 'bifurcate' ? 'bifurcation' : spawnedId ? 'spawn' : 'equilibrated',
+                involvedEntities: involved,
+                placeId: pLoc,
+                summary: `${pr.specId}:${pr.outcome.code}(${involved.join(',')})`,
+                causalChain: [`proc:${pr.specId}`, pr.outcome.code],
+              });
+            }
+          }
         }
       }
 
       const expReports = evaluateNaturalExpansions(
         settleDraft,
-        getAmbientField(settleDraft, candidateTick)
+        getAmbientField(settleDraft, effectiveTick)
       );
       if (expReports.length > 0) {
         summaryParts.push(`exp:${expReports.map((e) => e.templateId).join(',')}`);
+        for (const er of expReports) {
+          tickDeltas.push({
+            at: effectiveTick,
+            kind: 'expansion',
+            involvedEntities: [...er.spawnedIds],
+            placeId: er.anchorPlaceId,
+            summary: `Natural expansion ${er.templateId} at ${er.anchorPlaceId}`,
+            causalChain: [`expansion:${er.templateId}`],
+          });
+        }
       }
 
       for (const k of otherDueKeys) {
@@ -544,7 +726,7 @@ export class World {
           settleDraft.unschedule(wk);
         }
       } else {
-        // Even in interactive mode, skip routine windows whose actor is currently enroute/inactive/P0-P1
+        // Even in interactive mode, skip routine windows whose actor is occupied/enroute/inactive/P0-P1
         for (const rk of routineKeys) {
           const task = settleDraft.read<ScheduledTask>(rk);
           const routineId =
@@ -559,9 +741,10 @@ export class World {
             !actor ||
             !canAcceptExternalAction(actor) ||
             !isAutonomousDecisionPrecision(actor.precision) ||
+            actor.occupation?.lockAutonomousMove === true ||
             (typeof actor.v.enrouteTo === 'string' && actor.v.enrouteTo.length > 0);
           if (cannotOpen) {
-            const nextRoutineDue = computeNextRoutineDue(settleDraft, routine, candidateTick);
+            const nextRoutineDue = computeNextRoutineDue(settleDraft, routine, effectiveTick);
             settleDraft.schedule(rk, nextRoutineDue, task.watch, {
               kind: task.kind,
               subject: task.subject,
@@ -571,25 +754,28 @@ export class World {
         }
       }
 
-      const settledSummary = summaryParts.join('; ') || `tick:${candidateTick}`;
+      const settledSummary = summaryParts.join('; ') || `tick:${effectiveTick}`;
       const row = this.commitDraft(settleDraft, 'settle', null, settledSummary);
       if (row) {
         settledEvents.push({
-          at: candidateTick,
+          at: effectiveTick,
           seq: row.seq,
           domain: 'settle',
           summary: settledSummary,
         });
-      } else if (candidateTick > this._now) {
-        this._now = candidateTick;
-        this.store.advanceIdleCursor(candidateTick);
+        for (const delta of tickDeltas) {
+          interludeDeltas.push({ ...delta, seq: row.seq });
+        }
+      } else if (effectiveTick > this._now) {
+        this._now = effectiveTick;
+        this.store.advanceIdleCursor(effectiveTick);
       }
 
       if (!fastForward) {
-        const probe = new Draft(this.tables, candidateTick, `probe:win:${candidateTick}`);
+        const probe = new Draft(this.tables, effectiveTick, `probe:win:${effectiveTick}`);
         const opened: ActiveOpenWindowMeta[] = [];
 
-        for (const wk of this.tables.dueKeysAt(candidateTick).filter((k) => k.startsWith('p:window:'))) {
+        for (const wk of this.tables.dueKeysAt(effectiveTick).filter((k) => k.startsWith('p:window:'))) {
           const task = probe.read<ScheduledTask>(wk);
           if (!task) continue;
           const windowId =
@@ -605,7 +791,7 @@ export class World {
 
           const pw = this.buildPendingWindow(probe, {
             windowId,
-            at: candidateTick,
+            at: effectiveTick,
             kind,
             actorId,
             placeId,
@@ -619,7 +805,7 @@ export class World {
           }
         }
 
-        for (const rk of this.tables.dueKeysAt(candidateTick).filter((k) => k.startsWith('p:routine:'))) {
+        for (const rk of this.tables.dueKeysAt(effectiveTick).filter((k) => k.startsWith('p:routine:'))) {
           const task = probe.read<ScheduledTask>(rk);
           if (!task) continue;
           const routineId =
@@ -629,9 +815,20 @@ export class World {
             this.mutate('cleanup-routine', (d) => d.unschedule(rk));
             continue;
           }
+          const actorEnt = probe.entity(routine.actorId);
+          if (actorEnt?.occupation?.lockAutonomousMove === true) {
+            this.mutate('pause-occupied-routine', (d) => {
+              d.schedule(rk, null, task.watch, {
+                kind: task.kind,
+                subject: task.subject,
+                params: task.params,
+              });
+            });
+            continue;
+          }
           const pw = this.buildPendingWindow(probe, {
-            windowId: `routine_${routine.id}_${candidateTick}`,
-            at: candidateTick,
+            windowId: `routine_${routine.id}_${effectiveTick}`,
+            at: effectiveTick,
             kind: 'actor_decision',
             actorId: routine.actorId,
           });
@@ -639,7 +836,7 @@ export class World {
             opened.push({ window: pw, routineKey: rk });
           } else {
             this.mutate('advance-routine', (d) => {
-              const nextDue = computeNextRoutineDue(d, routine, candidateTick);
+              const nextDue = computeNextRoutineDue(d, routine, effectiveTick);
               d.schedule(rk, nextDue, task.watch, {
                 kind: task.kind,
                 subject: task.subject,
@@ -653,8 +850,8 @@ export class World {
           for (const actorId of arrivedActors) {
             if (opened.some((o) => o.window.actorId === actorId)) continue;
             const pw = this.buildPendingWindow(probe, {
-              windowId: `arrival_${actorId}_${candidateTick}`,
-              at: candidateTick,
+              windowId: `arrival_${actorId}_${effectiveTick}`,
+              at: effectiveTick,
               kind: 'actor_decision',
               actorId,
             });
@@ -664,23 +861,25 @@ export class World {
 
         if (opened.length > 0) {
           this.activeWindows.clear();
-          this.activeWindowsAt = candidateTick;
+          this.activeWindowsAt = effectiveTick;
           for (const meta of opened) {
             this.activeWindows.set(meta.window.windowId, meta);
           }
           return {
-            cursor: candidateTick,
+            cursor: effectiveTick,
             settledEvents,
+            interludeDeltas,
             pendingWindows: opened.map((o) => copy(o.window)),
-            reachedTarget: candidateTick === targetAt,
+            reachedTarget: effectiveTick === targetAt,
           };
         }
       }
 
-      if (candidateTick >= targetAt && this.tables.dueKeysAt(candidateTick).length === 0) {
+      if (effectiveTick >= targetAt && this.tables.dueKeysAt(effectiveTick).length === 0) {
         return {
           cursor: targetAt,
           settledEvents,
+          interludeDeltas,
           pendingWindows: [],
           reachedTarget: true,
         };
@@ -744,6 +943,8 @@ export class World {
     proposals: ActionProposal[],
     options: { contentionMode?: 'tie-break' | 'suspend-all' } = {}
   ): AdjudicateWindowResult {
+    this._now = Math.max(this._now, this.store.getCursor());
+    this._seq = Math.max(this._seq, this.store.getLatestSeq());
     demand(isNonNegativeInt(at) && at >= this._now, `invalid-window-tick:${at}<${this._now}`);
     if (at > this._now) {
       this._now = at;
@@ -986,9 +1187,11 @@ export class World {
   ): Promise<{
     cursor: Tick;
     settledEvents: SettledEventSummary[];
+    interludeDeltas: InterludeDelta[];
     adjudications: AdjudicateWindowResult[];
   }> {
     const allSettled: SettledEventSummary[] = [];
+    const allDeltas: InterludeDelta[] = [];
     const adjudications: AdjudicateWindowResult[] = [];
 
     let safetyGuard = 0;
@@ -998,6 +1201,7 @@ export class World {
 
       const step = this.stepUntilDecision(targetAt, options);
       allSettled.push(...step.settledEvents);
+      allDeltas.push(...step.interludeDeltas);
 
       if (step.pendingWindows.length === 0) {
         if (step.reachedTarget) break;
@@ -1016,7 +1220,285 @@ export class World {
     return {
       cursor: this._now,
       settledEvents: allSettled,
+      interludeDeltas: allDeltas,
       adjudications,
+    };
+  }
+
+  /**
+   * Single-settlement offline catch-up (P1-7):
+   * Advances environment & processes with `fastForwardQuietIntervals: true` + `isOfflineCatchup: true`,
+   * then performs at most ONE lightweight autonomous life beat for idle unlocked `P2+` residents
+   * without repeating for the same offline interval.
+   */
+  settleOfflineCatchup(
+    targetAt: Tick,
+    options: { allowLightweightResidentBeat?: boolean } = {}
+  ): {
+    cursor: Tick;
+    alreadySettled: boolean;
+    settledEvents: SettledEventSummary[];
+    interludeDeltas: InterludeDelta[];
+  } {
+    demand(isNonNegativeInt(targetAt) && targetAt >= this._now, `invalid-target-tick:${String(targetAt)}`);
+    const lastSettledAt = this.tables.getRecord<Tick>('meta:lastOfflineSettledAt');
+    if (lastSettledAt !== null && targetAt <= lastSettledAt) {
+      return {
+        cursor: this._now,
+        alreadySettled: true,
+        settledEvents: [],
+        interludeDeltas: [],
+      };
+    }
+
+    const step = this.stepUntilDecision(targetAt, {
+      fastForwardQuietIntervals: true,
+      isOfflineCatchup: true,
+    });
+    const deltas = [...step.interludeDeltas];
+
+    if (options.allowLightweightResidentBeat !== false) {
+      const row = this.mutate(
+        'offline-catchup',
+        (draft) => {
+          draft.write('meta:lastOfflineSettledAt', targetAt);
+          const routineIds = draft.read<string[]>('registry:routineIds') ?? [];
+          const movedActors = new Set<EntityId>();
+          for (const rId of routineIds) {
+            const routine = draft.read<RoutineWindow>(`routine:${rId}`);
+            if (!routine || !routine.targetPlaceId || movedActors.has(routine.actorId)) continue;
+            const actor = draft.entity(routine.actorId);
+            if (
+              !actor ||
+              !canAcceptExternalAction(actor) ||
+              !isAutonomousDecisionPrecision(actor.precision) ||
+              actor.occupation?.lockAutonomousMove === true
+            ) {
+              continue;
+            }
+            const curPlace = location(draft, actor.id);
+            const dest = draft.entity(routine.targetPlaceId);
+            if (!curPlace || curPlace === routine.targetPlaceId || !dest || !capable(dest, 'place')) {
+              continue;
+            }
+            const hasRoute = draft
+              .entries<{ to: EntityId; blocked?: boolean }>(`routes:${curPlace}`)
+              .some((r) => r.to === routine.targetPlaceId && !r.blocked);
+            if (!hasRoute) continue;
+
+            draft.unlink('at', actor.id, null);
+            draft.link('at', actor.id, routine.targetPlaceId);
+            draft.notice({
+              who: actor.id,
+              placeId: routine.targetPlaceId,
+              mode: 'self',
+              topic: 'offline_routine_visit',
+              subject: routine.targetPlaceId,
+              detail: { fromPlaceId: curPlace, toPlaceId: routine.targetPlaceId },
+              salience: 1,
+            });
+            movedActors.add(actor.id);
+            deltas.push({
+              at: targetAt,
+              kind: 'offline_resident_beat',
+              involvedEntities: [actor.id, routine.targetPlaceId],
+              placeId: routine.targetPlaceId,
+              summary: `${actor.label} visited ${dest.label} during offline interval`,
+              causalChain: [`routine:${routine.id}`, `offline_catchup:${targetAt}`],
+              visibleToActors: [actor.id],
+            });
+          }
+        },
+        { at: targetAt, summary: `offline-catchup@${targetAt}` }
+      );
+      if (row) {
+        step.settledEvents.push({
+          at: targetAt,
+          seq: row.seq,
+          domain: 'offline-catchup',
+          summary: `offline-catchup@${targetAt}`,
+        });
+      }
+    } else {
+      this.mutate(
+        'offline-catchup',
+        (draft) => {
+          draft.write('meta:lastOfflineSettledAt', targetAt);
+        },
+        { at: targetAt, summary: `offline-catchup@${targetAt}` }
+      );
+    }
+
+    return {
+      cursor: this._now,
+      alreadySettled: false,
+      settledEvents: step.settledEvents,
+      interludeDeltas: deltas,
+    };
+  }
+
+  // --- P1-2: Actor Occupation Lock & Co-Attendance ---
+
+  setOccupation(actorId: EntityId, occupation: ActorOccupation): EntityState {
+    let updated: EntityState | null = null;
+    this.mutate(
+      'occupation',
+      (draft) => {
+        const actor = draft.entity(actorId);
+        demand(actor !== null, `missing-actor:${actorId}`);
+        updated = draft.alter(actorId, {}, { occupation: copy(occupation) });
+        if (occupation.lockAutonomousMove) {
+          const routineIds = draft.read<string[]>('registry:routineIds') ?? [];
+          for (const rId of routineIds) {
+            const routine = draft.read<RoutineWindow>(`routine:${rId}`);
+            if (routine && routine.actorId === actorId) {
+              const rk = `p:routine:${rId}`;
+              const existingTask = draft.read<ScheduledTask>(rk);
+              if (existingTask) {
+                draft.schedule(rk, null, existingTask.watch, {
+                  kind: existingTask.kind,
+                  subject: existingTask.subject,
+                  params: existingTask.params,
+                });
+              }
+            }
+          }
+        }
+      },
+      { summary: `occupation:set:${actorId}:${occupation.kind}` }
+    );
+    return updated!;
+  }
+
+  clearOccupation(actorId: EntityId): EntityState {
+    let updated: EntityState | null = null;
+    this.mutate(
+      'occupation',
+      (draft) => {
+        const actor = draft.entity(actorId);
+        demand(actor !== null, `missing-actor:${actorId}`);
+        updated = draft.alter(actorId, {}, { occupation: null });
+        const routineIds = draft.read<string[]>('registry:routineIds') ?? [];
+        for (const rId of routineIds) {
+          const routine = draft.read<RoutineWindow>(`routine:${rId}`);
+          if (routine && routine.actorId === actorId) {
+            registerRoutineInDraft(draft, routine, draft.at);
+          }
+        }
+      },
+      { summary: `occupation:clear:${actorId}` }
+    );
+    return updated!;
+  }
+
+  getOccupation(actorId: EntityId): ActorOccupation | null {
+    const actor = this.tables.getRecord<EntityState>(`e:${actorId}`);
+    return actor?.occupation ? copy(actor.occupation) : null;
+  }
+
+  listAttendance(actorId?: EntityId): AttendanceRecord[] {
+    return this.tables.listGroup<AttendanceRecord>(
+      actorId ? `attendance:actor:${actorId}` : 'attendance:all'
+    );
+  }
+
+  // --- P1-3: Two-Stage Pencil World Draft Lifecycle ---
+
+  createWorldDraft(
+    placeId: EntityId,
+    blueprint: PotentialBlueprint,
+    note?: string
+  ): WorldDraftRecord {
+    const place = this.tables.getRecord<EntityState>(`e:${placeId}`);
+    demand(place !== null && capable(place, 'place'), `invalid-draft-place:${placeId}`);
+    let created: WorldDraftRecord | null = null;
+    this.mutate(
+      'world-draft',
+      (draft) => {
+        const seq = draft.allocateDraftSeq();
+        const id = `wdraft_${seq}`;
+        created = {
+          id,
+          placeId,
+          blueprint: copy(blueprint),
+          createdAt: draft.at,
+          updatedAt: draft.at,
+          ...(note ? { note } : {}),
+        };
+        draft.write(`draft_entity:${id}`, created);
+      },
+      { summary: `world-draft:create:${blueprint.blueprintId}@${placeId}` }
+    );
+    return copy(created!);
+  }
+
+  eraseWorldDraft(draftId: string): boolean {
+    const key = draftId.startsWith('draft_entity:') ? draftId : `draft_entity:${draftId}`;
+    const existing = this.tables.getRecord<WorldDraftRecord>(key);
+    if (!existing) return false;
+    this.mutate(
+      'world-draft',
+      (draft) => {
+        draft.write(key, null);
+      },
+      { summary: `world-draft:erase:${existing.id}` }
+    );
+    return true;
+  }
+
+  listWorldDrafts(placeId?: EntityId): WorldDraftRecord[] {
+    return this.tables.listGroup<WorldDraftRecord>(
+      placeId ? `world_drafts:place:${placeId}` : 'world_drafts:all'
+    );
+  }
+
+  commitWorldDraft(draftId: string): {
+    row: JournalRow | null;
+    entityMap: Record<string, EntityId>;
+    spawnedIds: EntityId[];
+    processIds: string[];
+  } {
+    const key = draftId.startsWith('draft_entity:') ? draftId : `draft_entity:${draftId}`;
+    const existing = this.tables.getRecord<WorldDraftRecord>(key);
+    demand(existing !== null, `missing-world-draft:${draftId}`);
+
+    let expandedResult = {
+      entityMap: {} as Record<string, EntityId>,
+      spawnedIds: [] as EntityId[],
+      processIds: [] as string[],
+    };
+
+    const row = this.mutate(
+      'grant',
+      (draft) => {
+        draft.write(key, null);
+        expandedResult = expandSubgraph(draft, existing.blueprint, existing.placeId);
+        for (const person of draft.byCap('person')) {
+          if (person.lifecycle !== 'active' || location(draft, person.id) !== existing.placeId) {
+            continue;
+          }
+          for (const spawnedId of expandedResult.spawnedIds) {
+            if (visible(draft, person.id, spawnedId)) {
+              const ent = draft.entity(spawnedId)!;
+              draft.notice({
+                who: person.id,
+                placeId: existing.placeId,
+                mode: 'seen',
+                topic: 'grant',
+                subject: spawnedId,
+                detail: { label: ent.label, kind: ent.kind },
+                salience: 2,
+              });
+            }
+          }
+        }
+      },
+      { summary: `world-draft:commit:${existing.id}@${existing.placeId}` }
+    );
+
+    return {
+      row,
+      ...expandedResult,
     };
   }
 
@@ -1171,40 +1653,63 @@ export class World {
     return updated!;
   }
 
-  fork(newBranchId: BranchId): World {
+  fork(
+    newBranchId: BranchId,
+    options: { at?: Tick; seq?: number } = {}
+  ): World {
     demand(isValidEntityId(newBranchId), `invalid-branch-id:${String(newBranchId)}`);
-    let forkedStore: InMemoryCheckpointStore;
+    let forkedStore: WorldPersistenceAdapter;
 
-    if (this.store instanceof InMemoryCheckpointStore) {
-      forkedStore = this.store.fork(1);
+    if (typeof this.store.forkBranch === 'function') {
+      forkedStore = this.store.forkBranch(newBranchId, {
+        ...(options.at !== undefined ? { at: options.at } : {}),
+        ...(options.seq !== undefined ? { seq: options.seq } : {}),
+        scope: { ...this._scope, branch: newBranchId, epoch: 1 },
+      });
+    } else if (this.store instanceof InMemoryCheckpointStore) {
+      forkedStore = this.store.forkBranch(newBranchId, options);
     } else {
       const { snapshot: genesisSnap } = this.store.loadSnapshotAtSeq(0);
-      forkedStore = new InMemoryCheckpointStore({
+      const allRows =
+        options.seq !== undefined
+          ? this.store.listRows(1, options.seq)
+          : options.at !== undefined
+            ? this.store.listRows(1, this._seq).filter((r) => r.at <= options.at!)
+            : this.store.listRows(1, this._seq);
+      const initialAt = allRows.length > 0 ? Math.min(allRows[0].at, this._now) : 0;
+      const mem = new InMemoryCheckpointStore({
         epoch: 1,
-        initialAt: 0,
+        initialAt,
         initialTables: genesisSnap,
+        checkpointInterval: this.store.checkpointInterval ?? 32,
+        worldSeed: this.seed,
       });
-      const allRows = this.store.listRows(1, this._seq);
       const replayTables = Tables.fromSnapshot(genesisSnap);
+      const cpInterval = Math.max(1, this.store.checkpointInterval ?? 32);
       for (const r of allRows) {
         replayTables.apply(r);
-        forkedStore.appendRow(r, replayTables.toSnapshot());
+        mem.appendRow(r, r.seq % cpInterval === 0 ? replayTables.toSnapshot() : null);
       }
-      if (this._now > forkedStore.getCursor()) {
-        forkedStore.advanceIdleCursor(this._now);
+      const targetCursor =
+        options.seq !== undefined
+          ? (allRows.length > 0 ? allRows[allRows.length - 1].at : initialAt)
+          : options.at !== undefined
+            ? options.at
+            : this._now;
+      if (targetCursor > mem.getCursor()) {
+        mem.advanceIdleCursor(targetCursor);
       }
+      forkedStore = mem;
     }
 
     return new World({
       scope: {
         ...this._scope,
         branch: newBranchId,
-        epoch: 1,
+        epoch: forkedStore.epoch,
       },
       seed: this.seed,
-      tables: this.tables.clone(),
       store: forkedStore,
-      quantityRegistry: QuantityRegistry.fromTables(this.tables),
     });
   }
 }

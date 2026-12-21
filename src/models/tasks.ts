@@ -45,6 +45,52 @@ export interface TaskRunOptions {
   signal?: AbortSignal;
   ceiling?: ConsequenceTier;
   fallbackToOffline?: boolean;
+  maxOutputTokens?: number;
+  actorId?: string;
+  bucket?: 'work' | 'autonomous';
+  purpose?: string;
+}
+
+const RETHROW_GATEWAY_CODES = new Set([
+  'unconfirmed_paid_call',
+  'budget_requests_exceeded',
+  'budget_tokens_exceeded',
+  'cancelled',
+  'timeout',
+  'network',
+  'configuration',
+  'delegate_missing',
+  'invalid_api_key',
+  'authentication_error',
+  'permission_error',
+  'rate_limit_exceeded',
+  'rate_limit_error',
+  'insufficient_quota',
+  'RESOURCE_EXHAUSTED',
+  'UNAUTHENTICATED',
+  'PERMISSION_DENIED',
+  'UNAVAILABLE',
+]);
+
+function shouldRethrowGatewayError(err: unknown, gateway?: ModelGateway): boolean {
+  if (err instanceof Error && err.name === 'AbortError') {
+    return true;
+  }
+  if (err instanceof ModelCallError) {
+    return RETHROW_GATEWAY_CODES.has(err.code);
+  }
+  if (gateway?.mode === 'delegate') {
+    // Never swallow host delegate errors (budget, auth, cancellation, quota) into offline fallback
+    return true;
+  }
+  if (
+    err &&
+    typeof err === 'object' &&
+    ('code' in err || 'status' in err)
+  ) {
+    return true;
+  }
+  return false;
 }
 
 function offlineReceipt(
@@ -62,15 +108,6 @@ function offlineReceipt(
     latencyMs: 0,
     fallbackUsed,
   };
-}
-
-function shouldRethrowGatewayError(err: unknown): boolean {
-  if (!(err instanceof ModelCallError)) return false;
-  return (
-    err.code === 'unconfirmed_paid_call' ||
-    err.code === 'budget_requests_exceeded' ||
-    err.code === 'budget_tokens_exceeded'
-  );
 }
 
 function buildSystemPrompt(baseInstruction: string, ceiling?: ConsequenceTier): string {
@@ -146,6 +183,10 @@ export async function runM1SpeechAct(
       userPayload: input,
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
     const validated = validateM1Output(data, input);
     if (validated) {
@@ -159,7 +200,7 @@ export async function runM1SpeechAct(
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return { output: solveM1Offline(input), receipt: offlineReceipt('M1', true) };
@@ -290,6 +331,10 @@ export async function runM2Decision(
       },
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId ?? input.slice.actorId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
 
     const validated = validateM2Output(data, input.slice, input.availableVerbs);
@@ -307,7 +352,7 @@ export async function runM2Decision(
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return { output: solveM2Offline(input), receipt: offlineReceipt('M2', true) };
@@ -389,6 +434,10 @@ export async function runM3NeutralLayout(
       userPayload: slice,
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
     const validated = validateM3Output(data, slice);
     if (validated) return { output: validated, receipt };
@@ -400,7 +449,7 @@ export async function runM3NeutralLayout(
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return { output: solveM3Offline(slice), receipt: offlineReceipt('M3', true) };
@@ -472,6 +521,10 @@ export async function runM4PublicOpportunity(
       userPayload: slice,
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
     const checked = validateM4Output(data, slice);
     if (checked.ok) {
@@ -485,7 +538,7 @@ export async function runM4PublicOpportunity(
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return { output: solveM4Offline(slice), receipt: offlineReceipt('M4', true) };
@@ -547,6 +600,10 @@ export async function runM5GroundedSpeech(
       },
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId ?? input.speechSlice.speakerId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
 
     const strictGuard = validateM5Speech(data, input.speechSlice, {
@@ -576,7 +633,7 @@ export async function runM5GroundedSpeech(
       guard: offlineGuard,
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return runOffline(true);
@@ -699,6 +756,10 @@ export async function runM6NarrationAndShots(
       },
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
+      maxOutputTokens: options.maxOutputTokens,
+      actorId: options.actorId,
+      bucket: options.bucket ?? 'autonomous',
+      purpose: options.purpose ?? 'world',
     });
     const validated = validateM6Output(data, input);
     if (validated) return { output: validated, receipt };
@@ -710,7 +771,7 @@ export async function runM6NarrationAndShots(
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
-    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+    if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
     return { output: solveM6Offline(input), receipt: offlineReceipt('M6', true) };

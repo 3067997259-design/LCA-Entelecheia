@@ -40,6 +40,11 @@ export type DelegateHandler = (request: {
   systemPrompt: string;
   userPayload: unknown;
   model: string;
+  signal?: AbortSignal;
+  maxOutputTokens?: number;
+  actorId?: string;
+  bucket?: 'work' | 'autonomous';
+  purpose?: string;
 }) =>
   | Promise<DelegateResponseEnvelope | Record<string, unknown>>
   | DelegateResponseEnvelope
@@ -791,6 +796,7 @@ export class ModelGateway {
   private config: ModelEndpointConfig;
   private budget: ModelBudgetPolicy;
   private delegateHandler?: DelegateHandler;
+  private readonly nowMs: () => number;
   private requestsUsed = 0;
   private totalTokensUsed = 0;
   private receipts: ModelUsageReceipt[] = [];
@@ -800,6 +806,7 @@ export class ModelGateway {
     options?: {
       budget?: ModelBudgetPolicy;
       delegate?: DelegateHandler;
+      nowMs?: () => number;
     }
   ) {
     checkConfig(ALL_PROTOCOLS.includes(config.mode), 'configuration', config.apiKey);
@@ -812,6 +819,7 @@ export class ModelGateway {
       confirmedByUser: options?.budget?.confirmedByUser ?? false,
     };
     this.delegateHandler = options?.delegate;
+    this.nowMs = options?.nowMs ?? (() => Date.now());
   }
 
   get mode(): ProviderProtocol {
@@ -857,6 +865,14 @@ export class ModelGateway {
   }
 
   private assertWithinBudget(isRealHttp: boolean, callConfirmed?: boolean): void {
+    if (isRealHttp && this.config.disallowNativeNetwork) {
+      throw new ModelCallError({
+        code: 'configuration',
+        reason: '⚠ 原生网络调用已被宿主禁用，请改走 delegate 通道',
+        secretToScrub: this.config.apiKey,
+      });
+    }
+
     if (isRealHttp && this.budget.requireExplicitConfirmation !== false) {
       const confirmed =
         callConfirmed === true ||
@@ -867,6 +883,10 @@ export class ModelGateway {
           secretToScrub: this.config.apiKey,
         });
       }
+    }
+
+    if (this.config.disableBuiltinBudget === true) {
+      return;
     }
 
     if (this.requestsUsed >= this.budget.maxRequests) {
@@ -890,6 +910,10 @@ export class ModelGateway {
     confirmedByUser?: boolean;
     signal?: AbortSignal;
     maxJsonChars?: number;
+    maxOutputTokens?: number;
+    actorId?: string;
+    bucket?: 'work' | 'autonomous';
+    purpose?: string;
   }): Promise<{ data: T; receipt: ModelUsageReceipt }> {
     const mode = this.config.mode;
     if (mode === 'offline') {
@@ -900,8 +924,14 @@ export class ModelGateway {
       if (!this.delegateHandler) {
         throw new ModelCallError({ code: 'delegate_missing' });
       }
+      if (request.signal?.aborted) {
+        throw new ModelCallError({
+          code: 'cancelled',
+          reason: '⚠ 请求在发起前已取消',
+        });
+      }
       this.assertWithinBudget(false, request.confirmedByUser);
-      const started = Date.now();
+      const started = this.nowMs();
       this.requestsUsed += 1;
       const model = this.config.model ?? 'delegate-mock';
 
@@ -910,9 +940,23 @@ export class ModelGateway {
         systemPrompt: request.systemPrompt,
         userPayload: request.userPayload,
         model,
+        ...(request.signal ? { signal: request.signal } : {}),
+        ...(request.maxOutputTokens !== undefined || this.config.maxOutputTokens !== undefined
+          ? { maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens }
+          : {}),
+        ...(request.actorId ? { actorId: request.actorId } : {}),
+        ...(request.bucket ? { bucket: request.bucket } : {}),
+        ...(request.purpose ? { purpose: request.purpose } : {}),
       });
 
-      const latencyMs = Math.max(0, Date.now() - started);
+      if (request.signal?.aborted) {
+        throw new ModelCallError({
+          code: 'cancelled',
+          reason: '⚠ 请求在返回前已取消',
+        });
+      }
+
+      const latencyMs = Math.max(0, this.nowMs() - started);
       const dataObj = isDelegateEnvelope(rawResult) ? rawResult.data : rawResult;
       if (!dataObj || typeof dataObj !== 'object' || Array.isArray(dataObj)) {
         throw new ModelCallError({ code: 'format' });
@@ -956,14 +1000,14 @@ export class ModelGateway {
     const apiKey = this.config.apiKey ?? '';
     validateApiKey(routed, apiKey);
 
-    const started = Date.now();
+    const started = this.nowMs();
     this.requestsUsed += 1;
 
     const { body, requestId } = await exchangeHttp({
       target: routed.target,
       mode,
       model: routed.model,
-      maxOutputTokens: this.config.maxOutputTokens ?? 512,
+      maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens ?? 512,
       effort: this.config.effort,
       apiKey,
       systemPrompt: request.systemPrompt,
@@ -972,7 +1016,7 @@ export class ModelGateway {
       signal: request.signal,
     });
 
-    const latencyMs = Math.max(0, Date.now() - started);
+    const latencyMs = Math.max(0, this.nowMs() - started);
     const usage = extractProviderUsage(body);
     if (typeof usage.totalTokens === 'number') {
       this.totalTokensUsed += usage.totalTokens;

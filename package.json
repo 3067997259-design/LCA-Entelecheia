@@ -1,0 +1,35 @@
+{
+  "name": "lca-entelecheia",
+  "version": "1.0.0",
+  "description": "Entelecheia (隐德来希) — Deterministic, epistemic, open-world simulation kernel for Love, College & Agent",
+  "type": "module",
+  "main": "./dist/cjs/index.js",
+  "module": "./dist/esm/index.js",
+  "types": "./dist/esm/index.d.ts",
+  "exports": {
+    ".": {
+      "types": "./dist/esm/index.d.ts",
+      "import": "./dist/esm/index.js",
+      "require": "./dist/cjs/index.js"
+    }
+  },
+  "files": [
+    "dist",
+    "contracts",
+    "README.md"
+  ],
+  "engines": {
+    "node": ">=22.18.0"
+  },
+  "scripts": {
+    "typecheck": "node tools/build-dist.mjs --typecheck",
+    "build": "node tools/build-dist.mjs",
+    "test": "node --test src/kernel/kernel.test.ts src/simulation/simulation.test.ts src/epistemic/epistemic.test.ts src/models/models.test.ts src/bridges/bridges.test.ts src/e2e/entelecheia-e2e.test.ts src/e2e/remediation-regression.test.ts",
+    "probe": "node src/workbench/cli.ts --probe",
+    "workbench": "node src/workbench/cli.ts"
+  },
+  "devDependencies": {
+    "@types/node": "^24.0.0",
+    "typescript": "^5.9.3"
+  }
+}

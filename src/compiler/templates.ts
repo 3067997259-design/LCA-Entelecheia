@@ -76,19 +76,30 @@ function deriveBlueprintId(input: CompileInput): string {
   );
 }
 
-/**
- * Deterministic physical-archetype template compiler (`compileWithTemplates`):
- * Maps neutral `CompileInput` descriptions into orthogonal capabilities, quantities,
- * declarative `ProcessSpec`s, routines, affordances, and explicit `gaps` without
- * protagonist bias or free conserved stock fabrication.
- */
-export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
-  assertNeutralCompileInput(input);
-  const desc = input.elementDescription.trim();
-  const bpId = deriveBlueprintId(input);
+function extractSubjectPhrase(desc: string): string {
+  const trimmed = desc.trim();
+  const deIdx = trimmed.lastIndexOf('的');
+  if (deIdx >= 0 && deIdx < trimmed.length - 1) {
+    const tail = trimmed.slice(deIdx + 1).trim();
+    if (tail.length > 0) return tail;
+  }
+  const enPrepMatch = trimmed.match(
+    /^(.+?)\s+(?:outside|near|by|beside|in\s+front\s+of|behind|under|north\s+of|south\s+of|east\s+of|west\s+of|at|on)\s+/i
+  );
+  if (enPrepMatch && enPrepMatch[1].trim().length > 0) {
+    return enPrepMatch[1].trim();
+  }
+  return trimmed;
+}
 
+function compileMatchedArchetype(
+  target: string,
+  desc: string,
+  input: CompileInput,
+  bpId: string
+): PotentialBlueprint | null {
   // 1. Flowering / Deciduous Tree (`樱` / `花树` / `梅` / `桃树` / `cherry` / `tree`)
-  if (/樱|花树|梅|桃树|杏树|海棠|柳树|树|cherry|plum|peach|blossom|tree/i.test(desc)) {
+  if (/樱|花树|梅|桃树|杏树|海棠|柳树|树|cherry|plum|peach|blossom|tree/i.test(target)) {
     const isWinterOrFreeze =
       input.calendar.season === 'winter' || input.ambient.temperatureC <= 2;
     const initiallyBlooming = /盛开|开花|满树花|正开|blooming|in\s+bloom/i.test(desc);
@@ -129,6 +140,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
         targetValue: 10,
         ratePerStep: 5,
         intervalTicks: 60,
+        shieldField: 'frost_shield',
         gate: {
           field: 'frost_shield',
           max: 0,
@@ -144,6 +156,8 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
         operator: '<=',
         threshold: 20,
         consequenceTier: 'L2',
+        oncePerThreshold: true,
+        latchField: 'frostbitten',
         transition: {
           patchV: {
             frostbitten: true,
@@ -180,7 +194,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
       });
     }
 
-    // Spring bloom metabolism on non-conserved `bud_vitality`
+    // Spring bloom metabolism on non-conserved `bud_vitality` (declaratively blocked when frostbitten)
     processes.push({
       id: `${bpId}_spring_bloom`,
       kind: 'metabolism',
@@ -190,6 +204,11 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
       intervalTicks: 120,
       seasonFilter: ['spring'],
       clampToLimits: true,
+      blockedByField: {
+        field: 'frostbitten',
+        equals: true,
+        fallbackPatchV: { blossoms: 0, leaves: 1 },
+      },
     });
 
     processes.push({
@@ -200,6 +219,11 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
       operator: '>=',
       threshold: 75,
       consequenceTier: 'L1',
+      oncePerThreshold: true,
+      gate: {
+        field: 'frostbitten',
+        equals: false,
+      },
       transition: {
         patchV: {
           frostbitten: false,
@@ -226,9 +250,11 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
         },
         spawn: {
           targetEntity: waterPlace.id,
+          targetRelation: 'adjacent',
+          targetPlaceTraits: { water: true },
           spawnKind: 'petal_raft',
           spawnLabel: '花筏',
-          spawnCaps: ['surface', 'organic', 'material'],
+          spawnCaps: ['surface', 'organic', 'material', 'dispersible'],
           spawnV: {
             petals: 4,
             dispersed: false,
@@ -256,7 +282,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
             : /桃树|peach/i.test(desc)
               ? 'peach_tree'
               : 'cherry_tree',
-          caps: ['flora', 'anchor'],
+          caps: ['flora', 'anchor', 'protectable'],
           precision: 'P2',
           v,
           limits: {
@@ -283,13 +309,360 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
     };
   }
 
-  // 2. Shop / Bookstore / Venue (`书店` / `小店` / `茶铺` / `画材` / `bookstore` / `shop`)
-  if (/书店|旧书铺|小店|茶铺|茶室|画材|杂货|花店|咖啡|商铺|bookstore|shop|teahouse|cafe|store/i.test(desc)) {
-    const kind = /书店|书铺|bookstore/i.test(desc)
+  // 2a. Traversable Paths / Trails / Boardwalks (`小径` / `海岸小径` / `步道` / `trail` / `path`)
+  if (
+    /小径|路径|步道|小路|海岸小径|林间小道|堤路|trail|path|footpath|boardwalk|lane|roadway/i.test(
+      target
+    )
+  ) {
+    const relations: Array<{ kind: RelationKind; from: string; to: string }> = [
+      { kind: 'at', from: 'trail_1', to: input.placeId },
+      { kind: 'adjacent', from: input.placeId, to: 'trail_1' },
+      { kind: 'adjacent', from: 'trail_1', to: input.placeId },
+    ];
+    return {
+      blueprintId: bpId,
+      sourceDescription: desc,
+      entities: [
+        {
+          localKey: 'trail_1',
+          label: desc,
+          kind: 'trail',
+          caps: ['place', 'trail', 'connector', 'anchor', 'surface'],
+          precision: 'P2',
+          v: {
+            water: 0,
+            surface_wet: false,
+            outdoor: true,
+            seat: 'flat',
+            area: 16,
+            limit: 300,
+          },
+          limits: {
+            water: 10,
+            load: 300,
+          },
+          tags: ['traversable_trail'],
+        },
+      ],
+      relations,
+      routes: [
+        {
+          from: input.placeId,
+          to: 'trail_1',
+          bidirectional: true,
+          travelTicks: 5,
+        },
+      ],
+      processes: [
+        {
+          id: `${bpId}_rain_puddle`,
+          kind: 'equilibrate',
+          subjectId: 'trail_1',
+          quantity: 'water',
+          targetValue: 6,
+          ratePerStep: 2,
+          intervalTicks: 15,
+          conservationSource: 'ambient_rain',
+          ambientCondition: {
+            weatherIn: ['rain'],
+            unshelteredOnly: true,
+          },
+        },
+        {
+          id: `${bpId}_puddle_dry`,
+          kind: 'equilibrate',
+          subjectId: 'trail_1',
+          quantity: 'water',
+          targetValue: 0,
+          ratePerStep: 1,
+          intervalTicks: 60,
+          ambientCondition: {
+            weatherIn: ['clear', 'breeze', 'overcast'],
+          },
+        },
+        {
+          id: `${bpId}_wet_surface`,
+          kind: 'bifurcate',
+          subjectId: 'trail_1',
+          watchQuantity: 'water',
+          operator: '>=',
+          threshold: 2,
+          consequenceTier: 'L1',
+          oncePerThreshold: true,
+          latchField: 'surface_wet',
+          transition: {
+            patchV: {
+              surface_wet: true,
+            },
+            addTags: ['wet_ground'],
+            emitTopic: 'trail_wet_surface',
+          },
+        },
+      ],
+      traceEmitters: [
+        {
+          traceKind: 'footprint',
+          label: '湿漉漉的鞋印',
+          topic: 'footprint',
+          aspect: 'trail_trace',
+          minWater: 1,
+          ttlTicks: 720,
+        },
+      ],
+      newAffordances: ['move', 'observe', 'inspect', 'place'],
+      gaps: [
+        { field: 'lengthM', reason: '描述未给定小径全长与坡度，保留未知' },
+        { field: 'pavingMaterial', reason: '描述未指定路面石子或泥土材质，保留未知' },
+      ],
+      compilerMode: 'template',
+    };
+  }
+
+  // 2b. Fixed Landmarks / Towers / Lighthouses (`灯塔` / `钟楼` / `凉亭` / `lighthouse` / `landmark`)
+  if (
+    /灯塔|钟楼|水塔|石塔|瞭望台|凉亭|亭|雕像|纪念碑|码头|lighthouse|tower|beacon|pavilion|monument|landmark/i.test(
+      target
+    )
+  ) {
+    const isLighthouse = /灯塔|lighthouse|beacon/i.test(target);
+    return {
+      blueprintId: bpId,
+      sourceDescription: desc,
+      entities: [
+        {
+          localKey: 'landmark_1',
+          label: desc,
+          kind: isLighthouse ? 'lighthouse' : 'landmark',
+          caps: ['anchor', 'landmark', 'shelter'],
+          precision: 'P2',
+          v: {
+            beacon_lux: 20,
+            visibility_range_m: 120,
+            outdoor: true,
+            beacon_lit: false,
+          },
+          limits: {
+            beacon_lux: 100,
+            visibility_range_m: 2000,
+          },
+          tags: [isLighthouse ? 'coastal_beacon' : 'fixed_landmark'],
+        },
+      ],
+      customQuantities: [
+        {
+          name: 'beacon_lux',
+          unit: 'lx',
+          kind: 'intensity',
+          conserved: false,
+          min: 0,
+          max: 100,
+        },
+        {
+          name: 'visibility_range_m',
+          unit: 'm',
+          kind: 'intensity',
+          conserved: false,
+          min: 0,
+          max: 2000,
+        },
+      ],
+      relations: [{ kind: 'at', from: 'landmark_1', to: input.placeId }],
+      processes: [
+        {
+          id: `${bpId}_beacon_power`,
+          kind: 'equilibrate',
+          subjectId: 'landmark_1',
+          quantity: 'beacon_lux',
+          targetValue: 85,
+          ratePerStep: 20,
+          intervalTicks: 60,
+          ambientCondition: {
+            weatherIn: ['rain', 'overcast', 'frost'],
+          },
+        },
+        {
+          id: `${bpId}_beacon_lit`,
+          kind: 'bifurcate',
+          subjectId: 'landmark_1',
+          watchQuantity: 'beacon_lux',
+          operator: '>=',
+          threshold: 60,
+          consequenceTier: 'L1',
+          oncePerThreshold: true,
+          latchField: 'beacon_lit',
+          transition: {
+            patchV: {
+              beacon_lit: true,
+              visibility_range_m: 800,
+            },
+            addTags: ['beacon_active'],
+            emitTopic: 'landmark_beacon_lit',
+          },
+        },
+      ],
+      newAffordances: ['observe', 'inspect', 'wait'],
+      gaps: [
+        { field: 'profile.heightAbovePlaneCm', reason: '描述未指定建筑精确高度，保留未知' },
+        { field: 'builtYear', reason: '描述未给定修建年份与维护记录，保留未知' },
+      ],
+      compilerMode: 'template',
+    };
+  }
+
+  // 2c. Living Creatures / Animals (`流浪猫` / `猫` / `狗` / `海鸥` / `cat` / `creature`)
+  if (
+    /流浪猫|小猫|花猫|猫|小狗|狗|犬|水鸟|海鸥|鸥|鸭|鹅|兔|松鼠|鹿|狐|cat|stray|dog|bird|duck|rabbit|squirrel|animal|creature/i.test(
+      target
+    )
+  ) {
+    const kind = /猫|cat/i.test(target)
+      ? 'stray_cat'
+      : /狗|犬|dog/i.test(target)
+        ? 'stray_dog'
+        : /鸟|鸥|鸭|鹅|bird|duck/i.test(target)
+          ? 'waterbird'
+          : 'creature';
+    const routines: RoutineWindow[] = [
+      {
+        id: `${bpId}_creature_roam`,
+        actorId: 'creature_1',
+        startMinuteOfDay: 420,
+        endMinuteOfDay: 1140,
+        targetPlaceId: input.placeId,
+        preferredOps: ['observe', 'wait'],
+        intervalTicks: 90,
+      },
+    ];
+    return {
+      blueprintId: bpId,
+      sourceDescription: desc,
+      entities: [
+        {
+          localKey: 'creature_1',
+          label: desc,
+          kind,
+          caps: ['creature', 'routine', 'organic'],
+          precision: 'P2',
+          v: {
+            affinity: 25,
+            hunger: 30,
+            mass: 4,
+            shy: true,
+            friendly: false,
+          },
+          limits: {
+            affinity: 100,
+            hunger: 100,
+          },
+          tags: ['living_creature'],
+          attention: {
+            interests: ['food', 'weather', 'movement'],
+            bandwidth: 2,
+          },
+        },
+      ],
+      customQuantities: [
+        {
+          name: 'affinity',
+          unit: 'pt',
+          kind: 'intensity',
+          conserved: false,
+          min: 0,
+          max: 100,
+        },
+        {
+          name: 'hunger',
+          unit: 'pt',
+          kind: 'intensity',
+          conserved: false,
+          min: 0,
+          max: 100,
+        },
+      ],
+      relations: [{ kind: 'at', from: 'creature_1', to: input.placeId }],
+      processes: [
+        {
+          id: `${bpId}_creature_hunger`,
+          kind: 'metabolism',
+          subjectId: 'creature_1',
+          quantity: 'hunger',
+          deltaPerCycle: 5,
+          intervalTicks: 180,
+          clampToLimits: true,
+        },
+        {
+          id: `${bpId}_creature_trust`,
+          kind: 'bifurcate',
+          subjectId: 'creature_1',
+          watchQuantity: 'affinity',
+          operator: '>=',
+          threshold: 60,
+          consequenceTier: 'L1',
+          oncePerThreshold: true,
+          latchField: 'friendly',
+          transition: {
+            patchV: {
+              friendly: true,
+              shy: false,
+            },
+            addTags: ['approaches_people'],
+            emitTopic: 'creature_warmed_up',
+          },
+        },
+      ],
+      routines,
+      newAffordances: ['observe', 'inspect', 'wait'],
+      gaps: [
+        { field: 'coatPattern', reason: '描述未指定毛色与花纹细节，保留未知' },
+        { field: 'homeDen', reason: '描述未指定夜间栖息窝点，保留未知' },
+      ],
+      compilerMode: 'template',
+    };
+  }
+
+  // 2d. Fixed Benches / Seats (`长椅` / `木椅` / `石凳` / `bench` / `seat`)
+  if (/长椅|木椅|石凳|座椅|凉椅|长凳|bench|seat|pew/i.test(target)) {
+    return {
+      blueprintId: bpId,
+      sourceDescription: desc,
+      entities: [
+        {
+          localKey: 'bench_1',
+          label: desc,
+          kind: 'bench',
+          caps: ['surface', 'anchor', 'rigid'],
+          precision: 'P2',
+          v: {
+            seat: 'flat',
+            area: 6,
+            limit: 200,
+            outdoor: true,
+          },
+          limits: {
+            load: 200,
+          },
+          tags: ['fixed_seat'],
+        },
+      ],
+      relations: [{ kind: 'at', from: 'bench_1', to: input.placeId }],
+      processes: [],
+      newAffordances: ['place', 'inspect', 'observe'],
+      gaps: [
+        { field: 'profile.heightAbovePlaneCm', reason: '描述未指明椅面离地高度，保留未知' },
+        { field: 'woodFinish', reason: '描述未指定漆面颜色与磨损程度，保留未知' },
+      ],
+      compilerMode: 'template',
+    };
+  }
+
+  // 3. Shop / Bookstore / Venue (`书店` / `小店` / `茶铺` / `画材` / `bookstore` / `shop`)
+  if (/书店|旧书铺|小店|茶铺|茶室|画材|杂货|花店|咖啡|商铺|bookstore|shop|teahouse|cafe|store/i.test(target)) {
+    const kind = /书店|书铺|bookstore/i.test(target)
       ? 'bookstore'
-      : /茶|teahouse/i.test(desc)
+      : /茶|teahouse/i.test(target)
         ? 'teahouse'
-        : /画材/i.test(desc)
+        : /画材/i.test(target)
           ? 'art_shop'
           : 'local_shop';
 
@@ -337,6 +710,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
           operator: '<=',
           threshold: 0,
           consequenceTier: 'L2',
+          oncePerThreshold: true,
           transition: {
             setLifecycle: 'retired',
             fossilize: true,
@@ -357,6 +731,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
           operator: '>=',
           threshold: 85,
           consequenceTier: 'L1',
+          oncePerThreshold: true,
           transition: {
             addTags: ['community_venue'],
             emitTopic: 'community_hub_ready',
@@ -372,12 +747,12 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
     };
   }
 
-  // 3. Angler / Passerby / Resident (`钓` / `渔` / `画师` / `旅人` / `angler` / `fisherman`)
-  if (/钓|渔|画师|旅人|游人|行人|老伯|摊主|angler|fisherman|painter|traveler|passerby/i.test(desc)) {
-    const isAngler = /钓|渔|angler|fisherman/i.test(desc);
+  // 4. Angler / Passerby / Resident (`钓` / `渔` / `画师` / `旅人` / `angler` / `fisherman`)
+  if (/钓|渔|画师|旅人|游人|行人|老伯|摊主|angler|fisherman|painter|traveler|passerby/i.test(target)) {
+    const isAngler = /钓|渔|angler|fisherman/i.test(target);
     const kind = isAngler
       ? 'angler'
-      : /画师|painter/i.test(desc)
+      : /画师|painter/i.test(target)
         ? 'sketch_painter'
         : 'passerby';
     const routines: RoutineWindow[] = [
@@ -456,6 +831,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
           operator: '<=',
           threshold: 10,
           consequenceTier: 'L2',
+          oncePerThreshold: true,
           transition: {
             setLifecycle: 'retired',
             fossilize: true,
@@ -473,22 +849,38 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
       newAffordances: ['chat', 'borrow', 'giveBack', 'teach_fishing', 'teach'],
       gaps: [
         { field: 'profile.standingHeightCm', reason: '描述未指定人物身高与惯用手，保留未知' },
-        { field: 'homePlaceId', reason: '描述未指定该居民常住点，仅登记当前日常出没点' },
+        { field: 'homePlaceId', reason: '描述未指定该居民常住点，仅登记日常出没点' },
       ],
       compilerMode: 'template',
     };
   }
 
   // 4a. Bridge / Connector (`木桥` / `桥` / `栈道` / `bridge`)
-  if (/木桥|石桥|便桥|桥|栈道|连廊|渡口|bridge|footbridge|connector/i.test(desc)) {
+  if (/木桥|石桥|便桥|桥|栈道|连廊|渡口|bridge|footbridge|connector/i.test(target)) {
     const relations: Array<{ kind: RelationKind; from: string; to: string }> = [
       { kind: 'at', from: 'bridge_1', to: input.placeId },
+      { kind: 'adjacent', from: input.placeId, to: 'bridge_1' },
+      { kind: 'adjacent', from: 'bridge_1', to: input.placeId },
+    ];
+    const routes = [
+      {
+        from: input.placeId,
+        to: 'bridge_1',
+        bidirectional: true,
+        travelTicks: 2,
+      },
     ];
     if (input.adjacentPlaces.length > 0) {
-      relations.push({
-        kind: 'adjacent',
+      const otherId = input.adjacentPlaces[0].id;
+      relations.push(
+        { kind: 'adjacent', from: 'bridge_1', to: otherId },
+        { kind: 'adjacent', from: otherId, to: 'bridge_1' }
+      );
+      routes.push({
         from: 'bridge_1',
-        to: input.adjacentPlaces[0].id,
+        to: otherId,
+        bidirectional: true,
+        travelTicks: 2,
       });
     }
     return {
@@ -499,7 +891,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
           localKey: 'bridge_1',
           label: desc,
           kind: 'bridge',
-          caps: ['connector', 'surface', 'anchor', 'rigid'],
+          caps: ['place', 'connector', 'surface', 'anchor', 'rigid'],
           precision: 'P2',
           v: {
             seat: 'flat',
@@ -512,6 +904,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
         },
       ],
       relations,
+      routes,
       processes: [],
       newAffordances: ['move', 'observe', 'place', 'inspect'],
       gaps: [
@@ -523,7 +916,7 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
   }
 
   // 4b. Shelter / Frost Straw Mat (`草席` / `护树草帘` / `雨棚`)
-  if (/草席|护树草帘|草帘|防霜|麻袋片|雨棚|遮雨布|straw|mat|shelter|tarp/i.test(desc)) {
+  if (/草席|护树草帘|草帘|防霜|麻袋片|雨棚|遮雨布|straw|mat|shelter|tarp/i.test(target)) {
     return {
       blueprintId: bpId,
       sourceDescription: desc,
@@ -555,9 +948,9 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
   }
 
   // 4c. Furniture / Support (`长板` / `木马` / `画架` / `桌`)
-  if (/长板|木板|隔板|木马|画架|支架|长桌|桌子|工作台|书架|board|plank|easel|sawhorse|trestle|table/i.test(desc)) {
-    const isPairedSupport = /木马|画架|支架|easel|sawhorse|trestle/i.test(desc);
-    const isBoard = /长板|木板|隔板|board|plank/i.test(desc);
+  if (/长板|木板|隔板|木马|画架|支架|长桌|桌子|工作台|书架|board|plank|easel|sawhorse|trestle|table/i.test(target)) {
+    const isPairedSupport = /木马|画架|支架|easel|sawhorse|trestle/i.test(target);
+    const isBoard = /长板|木板|隔板|board|plank/i.test(target);
 
     const caps: CapabilityName[] = isPairedSupport
       ? ['portable', 'surface']
@@ -600,9 +993,9 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
   }
 
   // 4d. Vessel (`茶壶` / `杯` / `水壶` / `桶`)
-  if (/茶壶|水壶|壶|茶杯|杯|碗|水桶|瓶|teapot|kettle|cup|mug|bowl|bucket|vessel/i.test(desc)) {
-    const isSmall = /茶杯|杯|碗|cup|mug|bowl/i.test(desc);
-    const hasLid = /茶壶|水壶|壶|瓶|teapot|kettle/i.test(desc);
+  if (/茶壶|水壶|壶|茶杯|杯|碗|水桶|瓶|teapot|kettle|cup|mug|bowl|bucket|vessel/i.test(target)) {
+    const isSmall = /茶杯|杯|碗|cup|mug|bowl/i.test(target);
+    const hasLid = /茶壶|水壶|壶|瓶|teapot|kettle/i.test(target);
     const caps: CapabilityName[] = hasLid
       ? ['portable', 'vessel', 'liquid', 'closable']
       : ['portable', 'vessel', 'liquid'];
@@ -645,8 +1038,8 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
   }
 
   // 4e. Pouch / Catcher / Box (`纸袋` / `篮` / `网兜` / `木盒`)
-  if (/纸袋|布袋|袋|竹篮|篮|网兜|盒|匣|箱|bag|pouch|basket|net|box/i.test(desc)) {
-    const isBox = /盒|匣|箱|box/i.test(desc);
+  if (/纸袋|布袋|袋|竹篮|篮|网兜|盒|匣|箱|bag|pouch|basket|net|box/i.test(target)) {
+    const isBox = /盒|匣|箱|box/i.test(target);
     const caps: CapabilityName[] = isBox
       ? ['portable', 'closable', 'vessel']
       : ['portable', 'pouch', 'catcher'];
@@ -679,6 +1072,28 @@ export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
       ],
       compilerMode: 'template',
     };
+  }
+
+  return null;
+}
+
+/**
+ * Deterministic physical-archetype template compiler (`compileWithTemplates`):
+ * Maps neutral `CompileInput` descriptions into orthogonal capabilities, quantities,
+ * declarative `ProcessSpec`s, routines, affordances, and explicit `gaps` without
+ * protagonist bias or free conserved stock fabrication.
+ */
+export function compileWithTemplates(input: CompileInput): PotentialBlueprint {
+  assertNeutralCompileInput(input);
+  const desc = input.elementDescription.trim();
+  const bpId = deriveBlueprintId(input);
+  const subjectPhrase = extractSubjectPhrase(desc);
+
+  const matched =
+    compileMatchedArchetype(subjectPhrase, desc, input, bpId) ??
+    (subjectPhrase !== desc ? compileMatchedArchetype(desc, desc, input, bpId) : null);
+  if (matched) {
+    return matched;
   }
 
   // Conservative physical fallback: records gaps instead of guessing hidden capabilities

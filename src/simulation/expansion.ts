@@ -33,6 +33,7 @@ import {
   getPlaceCrowd,
   nextMatchingSeasonTick,
   registerProcess,
+  registerQuantityInDraft,
   setPlaceCrowd,
   SUBSTRATE_WEATHER_KEY,
   TICKS_PER_DAY,
@@ -49,6 +50,7 @@ export function computeNextRoutineDue(
   const actor = draft.entity(routine.actorId);
   if (!actor || actor.lifecycle !== 'active') return null;
   if (actor.precision === 'P0' || actor.precision === 'P1') return null;
+  if (actor.occupation?.lockAutonomousMove === true) return null;
 
   const startMin = Math.max(0, Math.min(TICKS_PER_DAY - 1, Math.floor(routine.startMinuteOfDay)));
   const endMin = Math.max(startMin, Math.min(TICKS_PER_DAY, Math.floor(routine.endMinuteOfDay)));
@@ -164,6 +166,13 @@ export function expandSubgraph(
   const anchor = draft.entity(anchorPlaceId);
   demand(anchor !== null && capable(anchor, 'place'), `invalid-anchor-place:${anchorPlaceId}`);
 
+  // Register any custom quantities declared on the blueprint before instantiating entities/processes
+  if ('customQuantities' in blueprintOrTemplate && Array.isArray(blueprintOrTemplate.customQuantities)) {
+    for (const qSpec of blueprintOrTemplate.customQuantities) {
+      registerQuantityInDraft(draft, qSpec);
+    }
+  }
+
   const entityMap: Record<string, EntityId> = {};
   const spawnedIds: EntityId[] = [];
   const processIds: string[] = [];
@@ -240,6 +249,54 @@ export function expandSubgraph(
     );
     if (!hasPlacement) {
       draft.link('at', spawnedId, anchorPlaceId);
+    }
+  }
+
+  // Materialize explicit traversable routes declared on the blueprint
+  if ('routes' in blueprintOrTemplate && Array.isArray(blueprintOrTemplate.routes)) {
+    for (const rSpec of blueprintOrTemplate.routes) {
+      const fromId = resolveRefId(rSpec.from, entityMap, anchorPlaceId);
+      const toId = resolveRefId(rSpec.to, entityMap, anchorPlaceId);
+      if (fromId !== toId && isValidEntityId(fromId) && isValidEntityId(toId)) {
+        connectPlaces(draft, {
+          ...(rSpec.id ? { id: rSpec.id } : {}),
+          from: fromId,
+          to: toId,
+          travelTicks: Math.max(1, Math.round(rSpec.travelTicks || 2)),
+          ...(rSpec.mode ? { mode: rSpec.mode } : {}),
+          ...(rSpec.blocked !== undefined ? { blocked: rSpec.blocked } : {}),
+          bidirectional: rSpec.bidirectional !== false,
+        });
+      }
+    }
+  }
+
+  // Attach trace emitters to spawned place/trail entity (or anchor place)
+  if (
+    'traceEmitters' in blueprintOrTemplate &&
+    Array.isArray(blueprintOrTemplate.traceEmitters) &&
+    blueprintOrTemplate.traceEmitters.length > 0
+  ) {
+    const placeTargetId =
+      spawnedIds.find((id) => {
+        const e = draft.entity(id);
+        return Boolean(e && (capable(e, 'place') || capable(e, 'trail')));
+      }) ?? anchorPlaceId;
+    const targetEnt = draft.entity(placeTargetId);
+    if (targetEnt) {
+      const existingEmitters = Array.isArray(targetEnt.meta?.traceEmitters)
+        ? (targetEnt.meta.traceEmitters as unknown[])
+        : [];
+      draft.alter(
+        placeTargetId,
+        {},
+        {
+          meta: {
+            ...(targetEnt.meta ?? {}),
+            traceEmitters: [...existingEmitters, ...copy(blueprintOrTemplate.traceEmitters)],
+          },
+        }
+      );
     }
   }
 

@@ -20,7 +20,21 @@ import type {
   SerializedTablesSnapshot,
   Tick,
   TimeGranularity,
+  WorldPersistenceAdapter,
 } from '../types.ts';
+
+export const PRIVATE_V_KEYS = new Set<string>([
+  'secret',
+  'secretNote',
+  'privateNote',
+  'password',
+  'privateCarry',
+  'privateTo',
+]);
+
+export function isPrivateVKey(key: string): boolean {
+  return PRIVATE_V_KEYS.has(key) || key.startsWith('_');
+}
 
 export const copy = <T>(value: T): T => structuredClone(value);
 export const equal = (a: unknown, b: unknown): boolean => isDeepStrictEqual(a, b);
@@ -124,12 +138,22 @@ export function members(key: string, value: unknown): string[] {
     return [`eyes:${String(obj.who)}`, `obs:subject:${String(obj.subject)}`];
   }
   if (key.startsWith('m:')) {
-    return [
+    const groups = new Set<string>([
       'messages:all',
       `inbox:${String(obj.to)}`,
       `outbox:${String(obj.from)}`,
       `drafts:${String(obj.from)}:${String(obj.to)}:${String(obj.channel)}`,
-    ];
+      `drafts:from:${String(obj.from)}`,
+      `drafts:scope:${String(obj.book ?? '')}:${String(obj.branch ?? '')}:${String(obj.from)}:${String(obj.to)}:${String(obj.channel)}:${String(obj.seatActorId ?? '')}:${String(obj.borrowSessionId ?? '')}`,
+    ]);
+    if (Array.isArray(obj.recipients)) {
+      for (const r of obj.recipients) {
+        if (typeof r === 'string' && r.length > 0) {
+          groups.add(`inbox:${r}`);
+        }
+      }
+    }
+    return [...groups];
   }
   if (key.startsWith('prom:')) {
     return [
@@ -140,6 +164,26 @@ export function members(key: string, value: unknown): string[] {
   }
   if (key.startsWith('omen:')) {
     return ['omens:all', `omens:target:${String(obj.target)}`];
+  }
+  if (key.startsWith('appellation:')) {
+    return [
+      'appellations:all',
+      `appellations:observer:${String(obj.observerId)}`,
+      `appellations:entity:${String(obj.entityId)}`,
+    ];
+  }
+  if (key.startsWith('sched:')) {
+    return ['schedules:all', `schedules:actor:${String(obj.actorId)}`];
+  }
+  if (key.startsWith('attend:')) {
+    return [
+      'attendance:all',
+      `attendance:actor:${String(obj.proposer)}`,
+      `attendance:actor:${String(obj.invitee)}`,
+    ];
+  }
+  if (key.startsWith('draft_entity:')) {
+    return ['world_drafts:all', `world_drafts:place:${String(obj.placeId)}`];
   }
   return [];
 }
@@ -167,6 +211,15 @@ export class Tables {
   ranges = new Map<string, Set<string>>();
   watches = new Map<string, Set<string>>();
   due = new Map<Tick, Set<string>>();
+  private attachedStore: WorldPersistenceAdapter | null = null;
+
+  attachStore(store: WorldPersistenceAdapter | null): void {
+    this.attachedStore = store;
+  }
+
+  getAttachedStore(): WorldPersistenceAdapter | null {
+    return this.attachedStore;
+  }
 
   rev(key: string): number {
     return this.versions.get(key) ?? 0;
@@ -380,15 +433,62 @@ export class Draft {
       .filter((v): v is T => v !== null);
   }
 
-  allocateCreationSeq(): number {
-    const current = this.read<number>('meta:creationSeq') ?? 0;
+  allocateEntitySeq(): number {
+    const existing = this.read<number>('meta:entitySeq');
+    const current = existing ?? this.read<number>('meta:creationSeq') ?? 0;
     const next = current + 1;
-    this.write('meta:creationSeq', next);
+    this.write('meta:entitySeq', next);
+    return next;
+  }
+
+  allocateCreationSeq(): number {
+    return this.allocateEntitySeq();
+  }
+
+  allocatePromiseSeq(): number {
+    const current = this.read<number>('meta:promiseSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:promiseSeq', next);
+    return next;
+  }
+
+  allocateOmenSeq(): number {
+    const current = this.read<number>('meta:omenSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:omenSeq', next);
+    return next;
+  }
+
+  allocateDraftSeq(): number {
+    const current = this.read<number>('meta:draftSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:draftSeq', next);
+    return next;
+  }
+
+  allocateMessageSeq(): number {
+    const current = this.read<number>('meta:messageSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:messageSeq', next);
+    return next;
+  }
+
+  allocateScheduleSeq(): number {
+    const current = this.read<number>('meta:scheduleSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:scheduleSeq', next);
+    return next;
+  }
+
+  allocateAttendanceSeq(): number {
+    const current = this.read<number>('meta:attendanceSeq') ?? 0;
+    const next = current + 1;
+    this.write('meta:attendanceSeq', next);
     return next;
   }
 
   spawnEntity(spec: SpawnEntityInput): EntityState {
-    const creationSeq = this.allocateCreationSeq();
+    const creationSeq = this.allocateEntitySeq();
     const prefix = spec.prefix ?? (spec.kind.replace(/[^a-zA-Z0-9_-]/g, '_') || 'ent');
     const id = spec.id ?? `${prefix}_${creationSeq}`;
     demand(isValidEntityId(id), `invalid-entity-id:${id}`);
@@ -406,6 +506,7 @@ export class Draft {
       creationSeq,
       createdAt: this.at,
       retiredAt: null,
+      stateRevision: 1,
       v: copy(spec.v ?? {}),
       limits: copy(spec.limits ?? {}),
       ...(spec.tags ? { tags: [...new Set(spec.tags)] } : {}),
@@ -428,9 +529,47 @@ export class Draft {
   ): EntityState {
     const existing = this.entity(id);
     demand(existing !== null, `missing-entity:${id}`);
+
+    let publicChanged = false;
+    for (const [k, val] of Object.entries(deltaV)) {
+      if (!isPrivateVKey(k) && !equal(existing.v[k], val)) {
+        publicChanged = true;
+        break;
+      }
+    }
+    if (!publicChanged && patch) {
+      const publicTopKeys: Array<keyof typeof patch> = [
+        'label',
+        'kind',
+        'caps',
+        'lifecycle',
+        'precision',
+        'retiredAt',
+        'limits',
+        'tags',
+        'profile',
+        'occupation',
+      ];
+      for (const k of publicTopKeys) {
+        if (k in patch && !equal(existing[k], patch[k])) {
+          publicChanged = true;
+          break;
+        }
+      }
+    }
+
+    const baseRev = existing.stateRevision ?? 1;
+    const nextStateRevision =
+      patch?.stateRevision !== undefined
+        ? patch.stateRevision
+        : publicChanged
+          ? baseRev + 1
+          : baseRev;
+
     const updated: EntityState = {
       ...existing,
       ...(patch ? copy(patch) : {}),
+      stateRevision: nextStateRevision,
       v: {
         ...existing.v,
         ...copy(deltaV),
@@ -622,24 +761,36 @@ export class Draft {
     const changed = new Set<string>();
     for (const [key, before, after] of this.changes()) {
       changed.add(key);
+      const beforeGroups = before !== null && before !== undefined ? members(key, before) : [];
+      const afterGroups = after !== null && after !== undefined ? members(key, after) : [];
+
       if (key.startsWith('e:')) {
-        const bV = (before as EntityState | null)?.v ?? {};
-        const aV = (after as EntityState | null)?.v ?? {};
+        const bEnt = before as EntityState | null;
+        const aEnt = after as EntityState | null;
+        const bV = bEnt?.v ?? {};
+        const aV = aEnt?.v ?? {};
         const entityId = key.slice(2);
         for (const field of new Set([...Object.keys(bV), ...Object.keys(aV)])) {
-          if (bV[field] !== aV[field]) {
+          if (!equal(bV[field], aV[field])) {
             changed.add(`v:${entityId}:${field}`);
           }
         }
-      }
-      if (
-        key.startsWith('r:') ||
-        key.startsWith('route:') ||
-        key.startsWith('station:')
-      ) {
-        for (const g of members(key, before ?? after)) {
-          changed.add(g);
+        // Notify capability and lifecycle group transitions (both additions and removals)
+        const bSet = new Set(beforeGroups);
+        const aSet = new Set(afterGroups);
+        for (const g of bSet) {
+          if (!aSet.has(g)) changed.add(g);
         }
+        for (const g of aSet) {
+          if (!bSet.has(g)) changed.add(g);
+        }
+        if (bEnt?.lifecycle !== aEnt?.lifecycle) {
+          if (bEnt?.lifecycle) changed.add(`lifecycle:${bEnt.lifecycle}`);
+          if (aEnt?.lifecycle) changed.add(`lifecycle:${aEnt.lifecycle}`);
+        }
+      } else {
+        for (const g of beforeGroups) changed.add(g);
+        for (const g of afterGroups) changed.add(g);
       }
     }
 

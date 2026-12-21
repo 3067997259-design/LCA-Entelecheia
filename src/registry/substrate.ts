@@ -31,12 +31,20 @@ export const SEASONS_ORDER: readonly Season[] = ['spring', 'summer', 'autumn', '
 export const SUBSTRATE_WEATHER_KEY = 'substrate:weather';
 export const SUBSTRATE_CROWD_KEY = 'substrate:crowd';
 
+interface SeasonAnchorEntry {
+  sinceAt: Tick;
+  season: Season;
+  dayIndex: number;
+}
+
 interface StoredWeatherRecord {
   startSeason?: Season;
   seasonAnchor?: {
     season: Season;
     dayIndex: number;
+    sinceAt?: Tick;
   };
+  seasonAnchors?: SeasonAnchorEntry[];
   overrideForSeason?: Season;
   pinnedAcrossSeasons?: boolean;
   weather?: WeatherCondition;
@@ -132,13 +140,35 @@ export function tickToCalendar(tick: Tick, startSeason: Season = 'spring'): Cale
   };
 }
 
-export function getCalendarAt(tablesOrDraft: Tables | Draft, tick: Tick): CalendarTime {
+export function getCalendarAt(
+  tablesOrDraft: Tables | Draft,
+  tick: Tick,
+  defaultStartSeason?: Season
+): CalendarTime {
+  const safeTick = Math.max(0, Math.floor(tick));
   const stored = readFrom<StoredWeatherRecord>(tablesOrDraft, SUBSTRATE_WEATHER_KEY);
-  if (stored?.seasonAnchor) {
-    const safeTick = Math.max(0, Math.floor(tick));
+
+  // Pick the latest seasonAnchor effective at or before safeTick so historical queries stay immutable
+  let activeAnchor: { season: Season; dayIndex: number } | null = null;
+  if (stored?.seasonAnchors && stored.seasonAnchors.length > 0) {
+    for (const anchor of stored.seasonAnchors) {
+      if (anchor.sinceAt <= safeTick) {
+        activeAnchor = anchor;
+      } else {
+        break;
+      }
+    }
+  } else if (stored?.seasonAnchor) {
+    const anchorSince = stored.seasonAnchor.sinceAt ?? stored.seasonAnchor.dayIndex * TICKS_PER_DAY;
+    if (anchorSince <= safeTick) {
+      activeAnchor = stored.seasonAnchor;
+    }
+  }
+
+  if (activeAnchor) {
     const totalDays = Math.floor(safeTick / TICKS_PER_DAY);
-    const deltaDays = totalDays - stored.seasonAnchor.dayIndex;
-    const anchorIdx = Math.max(0, SEASONS_ORDER.indexOf(stored.seasonAnchor.season));
+    const deltaDays = totalDays - activeAnchor.dayIndex;
+    const anchorIdx = Math.max(0, SEASONS_ORDER.indexOf(activeAnchor.season));
     const seasonShift = Math.floor(deltaDays / DAYS_PER_SEASON);
     const seasonIdx =
       ((anchorIdx + seasonShift) % SEASONS_ORDER.length + SEASONS_ORDER.length) %
@@ -164,7 +194,18 @@ export function getCalendarAt(tablesOrDraft: Tables | Draft, tick: Tick): Calend
       formatted,
     };
   }
-  return tickToCalendar(tick, stored?.startSeason ?? 'spring');
+  return tickToCalendar(safeTick, stored?.startSeason ?? defaultStartSeason ?? 'spring');
+}
+
+export function nextSeasonBoundaryAfter(
+  tablesOrDraft: Tables | Draft,
+  afterTick: Tick,
+  defaultStartSeason?: Season
+): Tick {
+  const cal = getCalendarAt(tablesOrDraft, afterTick, defaultStartSeason);
+  const currentDay = Math.floor(Math.max(0, afterTick) / TICKS_PER_DAY);
+  const remainingDays = DAYS_PER_SEASON - cal.dayOfSeason + 1;
+  return Math.max(afterTick + 1, (currentDay + remainingDays) * TICKS_PER_DAY);
 }
 
 export function nextMatchingSeasonTick(
@@ -209,10 +250,27 @@ export function setWeather(draft: Draft, weatherPatch: WeatherPatch): AmbientFie
     next.startSeason = weatherPatch.startSeason;
   }
   if (weatherPatch.season !== undefined) {
-    next.seasonAnchor = {
+    const newAnchor: SeasonAnchorEntry = {
+      sinceAt: draft.at,
       season: weatherPatch.season,
       dayIndex: Math.floor(draft.at / TICKS_PER_DAY),
     };
+    const existingAnchors: SeasonAnchorEntry[] = next.seasonAnchors
+      ? [...next.seasonAnchors]
+      : next.seasonAnchor
+        ? [
+            {
+              sinceAt: next.seasonAnchor.sinceAt ?? next.seasonAnchor.dayIndex * TICKS_PER_DAY,
+              season: next.seasonAnchor.season,
+              dayIndex: next.seasonAnchor.dayIndex,
+            },
+          ]
+        : [];
+    const filtered = existingAnchors.filter((a) => a.sinceAt !== draft.at);
+    filtered.push(newAnchor);
+    filtered.sort((a, b) => a.sinceAt - b.sinceAt);
+    next.seasonAnchors = filtered;
+    next.seasonAnchor = newAnchor;
   }
 
   // Compute active season after applying any season/startSeason update

@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
 import { readFileSync } from 'node:fs';
 import { randomUUID } from 'node:crypto';
+import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
 import {
@@ -27,7 +28,23 @@ import type {
   WorkbenchSnapshotInput,
 } from './presets.ts';
 
-const UI_HTML_PATH = fileURLToPath(new URL('./ui.html', import.meta.url));
+function resolveWorkbenchDir(): string {
+  const prevPrepare = Error.prepareStackTrace;
+  try {
+    Error.prepareStackTrace = (_err, stack) => stack;
+    const err = new Error();
+    const stack = err.stack as unknown as Array<{ getFileName?: () => string | null }>;
+    const file = Array.isArray(stack) ? stack[0]?.getFileName?.() : null;
+    if (file) {
+      return dirname(file.startsWith('file://') ? fileURLToPath(file) : file);
+    }
+  } finally {
+    Error.prepareStackTrace = prevPrepare;
+  }
+  return join(process.cwd(), 'src', 'workbench');
+}
+
+const UI_HTML_PATH = join(resolveWorkbenchDir(), 'ui.html');
 
 export interface StartWorkbenchServerOptions {
   port?: number;

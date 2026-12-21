@@ -1,9 +1,12 @@
 import type {
   ActionOutcome,
   AffordanceVerb,
+  AttendanceRecord,
   CapabilityName,
+  CitedRef,
   EntityId,
   EntityState,
+  MessageChannel,
   ProcessSpec,
   PromiseRecord,
   PromiseStage,
@@ -11,6 +14,7 @@ import type {
   ScalarValue,
   ScheduledTask,
   Tick,
+  TraceEmitterSpec,
   WorldScope,
 } from '../types.ts';
 import {
@@ -68,11 +72,99 @@ const CONTAINER_CAPS: readonly CapabilityName[] = [
   'shelter',
 ];
 
-const PETAL_DRYING_SPEC_ID = 'organic_petal_drying';
+const GENERIC_ORGANIC_DRYING_SPEC_ID = 'organic_moisture_evaporation';
 
 function isContainerEntity(ent: EntityState | null | undefined): ent is EntityState {
   if (!capable(ent)) return false;
   return CONTAINER_CAPS.some((c) => ent.caps.includes(c));
+}
+
+function getActiveCoAttendingCompanions(draft: Draft, actorId: EntityId): EntityId[] {
+  const companions = new Set<EntityId>();
+  const records = draft.entries<AttendanceRecord>(`attendance:actor:${actorId}`);
+  for (const rec of records) {
+    if (rec.stage !== 'co_attending') continue;
+    if (rec.proposer === actorId) companions.add(rec.invitee);
+    if (rec.invitee === actorId) companions.add(rec.proposer);
+  }
+  return [...companions];
+}
+
+function emitSurfaceTracesOnVisit(
+  draft: Draft,
+  placeId: EntityId,
+  visitor: EntityState
+): void {
+  const place = draft.entity(placeId);
+  if (!place) return;
+  const emitters: TraceEmitterSpec[] = [];
+  if (Array.isArray(place.meta?.traceEmitters)) {
+    emitters.push(...(place.meta.traceEmitters as TraceEmitterSpec[]));
+  }
+  for (const rel of draft.links('at', null, placeId)) {
+    const ent = draft.entity(rel.from);
+    if (ent && ent.lifecycle === 'active' && Array.isArray(ent.meta?.traceEmitters)) {
+      emitters.push(...(ent.meta.traceEmitters as TraceEmitterSpec[]));
+    }
+  }
+  if (emitters.length === 0) return;
+
+  const ambient = getAmbientField(draft, draft.at);
+  const placeWater = typeof place.v.water === 'number' ? place.v.water : 0;
+
+  for (const emitter of emitters) {
+    const minWater = emitter.minWater ?? (emitter.requiresWetWeather ? 1 : 0);
+    const wetEnough =
+      !emitter.requiresWetWeather ||
+      ambient.weather === 'rain' ||
+      placeWater >= Math.max(1, minWater);
+    if (!wetEnough) continue;
+
+    const traceId = `trace_${placeId}_${emitter.traceKind}_${visitor.id}`;
+    const existing = draft.entity(traceId);
+    if (existing && existing.lifecycle === 'active') {
+      draft.alter(traceId, {
+        fresh: true,
+        actorId: visitor.id,
+        lastVisitedAt: draft.at,
+      });
+    } else if (!existing) {
+      const created = draft.spawnEntity({
+        id: traceId,
+        label: emitter.label,
+        kind: emitter.traceKind,
+        caps: ['material'],
+        v: {
+          fresh: true,
+          actorId: visitor.id,
+          createdAt: draft.at,
+          lastVisitedAt: draft.at,
+        },
+        tags: ['surface_trace', emitter.traceKind],
+        meta: {
+          aspect: emitter.aspect ?? 'trail_trace',
+          topic: emitter.topic ?? 'surface_trace',
+        },
+      });
+      draft.link('at', created.id, placeId);
+    }
+
+    // Only physically present observers at `placeId` may notice the trace; distant actors never see it!
+    broadcastCoPresentObservation(
+      draft,
+      placeId,
+      visitor.id,
+      traceId,
+      emitter.topic ?? 'surface_trace',
+      {
+        traceKind: emitter.traceKind,
+        label: emitter.label,
+        actorId: visitor.id,
+        placeId,
+      },
+      { aspect: emitter.aspect ?? 'trail_trace', salience: 2 }
+    );
+  }
 }
 
 function detachPhysicalPlacement(draft: Draft, itemId: EntityId): void {
@@ -186,12 +278,21 @@ export function settleEnrouteArrival(
     });
 
     for (const ent of visibleAtDest) {
-      const aspect = ent.caps.includes('flora')
-        ? 'flora'
-        : ent.kind === 'petal_raft'
-          ? 'water_surface'
-          : undefined;
-      const baseSalience = ent.kind === 'petal_raft' || ent.caps.includes('flora') ? 2 : 1;
+      const metaAspect =
+        typeof ent.meta?.aspect === 'string' ? ent.meta.aspect : undefined;
+      const aspect =
+        metaAspect ??
+        (ent.caps.includes('flora')
+          ? 'flora'
+          : ent.caps.includes('dispersible')
+            ? 'water_surface'
+            : undefined);
+      const baseSalience =
+        ent.caps.includes('dispersible') ||
+        ent.caps.includes('flora') ||
+        ent.tags?.includes('surface_trace')
+          ? 2
+          : 1;
       if (passesAttentionFilter(actor, aspect, baseSalience)) {
         draft.notice({
           who: actorId,
@@ -206,6 +307,8 @@ export function settleEnrouteArrival(
       }
     }
   }
+
+  emitSurfaceTracesOnVisit(draft, toPlaceId, actor);
 
   broadcastCoPresentObservation(
     draft,
@@ -366,24 +469,41 @@ export function executeAction(
       }
 
       const arrivalAt = draft.at + travelTicks;
-      draft.alter(actorId, {
-        enrouteFrom: actorPlace,
-        enrouteTo: toPlaceId,
-        enrouteArrivalAt: arrivalAt,
-        ...(avoidPlaceId ? { lastDetourAvoided: avoidPlaceId } : {}),
+      const companions = getActiveCoAttendingCompanions(draft, actorId).filter((compId) => {
+        const comp = draft.entity(compId);
+        return Boolean(
+          comp &&
+            canAcceptExternalAction(comp) &&
+            location(draft, compId) === actorPlace &&
+            !(typeof comp.v.enrouteTo === 'string' && comp.v.enrouteTo.length > 0)
+        );
       });
 
-      draft.schedule(`p:enroute:${actorId}`, arrivalAt, [`e:${actorId}`], {
-        kind: 'enroute_arrival',
-        subject: actorId,
-        params: {
-          fromPlaceId: actorPlace,
-          toPlaceId,
-          routeId: chosenRouteId,
-          detour: op === 'detour',
-          ...(avoidPlaceId ? { avoidPlaceId } : {}),
-        },
-      });
+      const startTravelFor = (travelerId: EntityId) => {
+        draft.alter(travelerId, {
+          enrouteFrom: actorPlace,
+          enrouteTo: toPlaceId,
+          enrouteArrivalAt: arrivalAt,
+          ...(avoidPlaceId ? { lastDetourAvoided: avoidPlaceId } : {}),
+        });
+
+        draft.schedule(`p:enroute:${travelerId}`, arrivalAt, [`e:${travelerId}`], {
+          kind: 'enroute_arrival',
+          subject: travelerId,
+          params: {
+            fromPlaceId: actorPlace,
+            toPlaceId,
+            routeId: chosenRouteId,
+            detour: op === 'detour',
+            ...(avoidPlaceId ? { avoidPlaceId } : {}),
+          },
+        });
+      };
+
+      startTravelFor(actorId);
+      for (const compId of companions) {
+        startTravelFor(compId);
+      }
 
       broadcastCoPresentObservation(
         draft,
@@ -391,7 +511,7 @@ export function executeAction(
         actorId,
         actorId,
         'depart',
-        { actorId, fromPlaceId: actorPlace, toPlaceId, arrivalAt },
+        { actorId, fromPlaceId: actorPlace, toPlaceId, arrivalAt, companions },
         { salience: 1 }
       );
 
@@ -402,6 +522,7 @@ export function executeAction(
         routeId: chosenRouteId,
         travelTicks,
         arrivalAt,
+        ...(companions.length > 0 ? { companions } : {}),
       });
     }
 
@@ -692,12 +813,15 @@ export function executeAction(
       if (source.v.dispersed === true) return blocked('source-dispersed');
       if (!visible(draft, actorId, sourceId)) return blocked('not-visible');
 
-      const stockField =
-        typeof args.quantity === 'string'
-          ? args.quantity
-          : Object.hasOwn(source.v, 'petals')
-            ? 'petals'
-            : 'units';
+      const metaStockField =
+        typeof source.meta?.sampleQuantity === 'string' ? source.meta.sampleQuantity : undefined;
+      const inferredStockField =
+        metaStockField ??
+        (['petals', 'units', 'fruits', 'leaves', 'samples'].find(
+          (k) => typeof source.v[k] === 'number' && (source.v[k] as number) >= 1
+        ) ??
+          'units');
+      const stockField = typeof args.quantity === 'string' ? args.quantity : inferredStockField;
       const stockVal = source.v[stockField];
       if (typeof stockVal !== 'number' || stockVal < 1) {
         return blocked('insufficient-stock', `${sourceId} has no remaining ${stockField}`);
@@ -739,30 +863,36 @@ export function executeAction(
       const sampleKind =
         typeof args.sampleKind === 'string'
           ? args.sampleKind
-          : stockField === 'petals'
-            ? 'petal'
-            : 'sample';
+          : typeof source.meta?.sampleKind === 'string'
+            ? source.meta.sampleKind
+            : stockField === 'petals'
+              ? 'petal'
+              : 'sample';
       const sampleLabel =
         typeof args.sampleLabel === 'string'
           ? args.sampleLabel
-          : stockField === 'petals'
-            ? '樱花瓣'
+          : typeof source.meta?.sampleLabel === 'string'
+            ? source.meta.sampleLabel
             : `${source.label}样本`;
+      const isOrganicSample =
+        capable(source, 'organic') ||
+        capable(source, 'flora') ||
+        typeof source.v.water === 'number' ||
+        stockField === 'petals';
 
       const sample = draft.spawnEntity({
         prefix: sampleKind,
         label: sampleLabel,
         kind: sampleKind,
-        caps: ['portable', 'material', 'organic'],
+        caps: isOrganicSample ? ['portable', 'material', 'organic'] : ['portable', 'material'],
         v: {
-          water: 2,
+          ...(isOrganicSample ? { water: 2, state: 'fresh' } : {}),
           mass: 0,
           area: 1,
-          state: 'fresh',
           originId: sourceId,
         },
         limits: {
-          water: 2,
+          ...(isOrganicSample ? { water: 2 } : {}),
         },
       });
 
@@ -772,24 +902,35 @@ export function executeAction(
         draft.link('held', sample.id, actorId);
       }
 
-      // Attach natural drying equilibrate process so the fresh petal dries over days
-      let dryingSpec = draft.read<ProcessSpec>(`proc:${PETAL_DRYING_SPEC_ID}`);
-      if (!dryingSpec) {
-        dryingSpec = {
-          id: PETAL_DRYING_SPEC_ID,
-          kind: 'equilibrate',
-          quantity: 'water',
-          targetValue: 0,
-          ratePerStep: 1,
-          intervalTicks: TICKS_PER_DAY,
-        };
-        registerProcess(draft, dryingSpec, [sample.id]);
-      } else {
-        scheduleProcessForEntity(draft, dryingSpec, sample.id);
+      // Attach declarative organic drying process (no hardcoded petal specialization)
+      if (isOrganicSample) {
+        let dryingSpec = draft.read<ProcessSpec>(`proc:${GENERIC_ORGANIC_DRYING_SPEC_ID}`);
+        if (!dryingSpec) {
+          dryingSpec = {
+            id: GENERIC_ORGANIC_DRYING_SPEC_ID,
+            kind: 'equilibrate',
+            quantity: 'water',
+            targetValue: 0,
+            ratePerStep: 1,
+            intervalTicks: TICKS_PER_DAY,
+            conservationSource: 'ambient_evaporation',
+            transitionOnZero: { state: 'dried' },
+          };
+          registerProcess(draft, dryingSpec, [sample.id]);
+        } else {
+          scheduleProcessForEntity(draft, dryingSpec, sample.id);
+        }
       }
       attachProcessesForEntity(draft, sample.id);
 
       validateSupports(draft);
+
+      const sampleAspect =
+        typeof source.meta?.aspect === 'string'
+          ? source.meta.aspect
+          : capable(source, 'flora')
+            ? 'flora'
+            : 'sample';
 
       draft.notice({
         who: actorId,
@@ -797,7 +938,7 @@ export function executeAction(
         mode: 'self',
         topic: 'collectSample',
         subject: sample.id,
-        aspect: 'flora',
+        aspect: sampleAspect,
         detail: {
           sourceId,
           sampleId: sample.id,
@@ -813,7 +954,7 @@ export function executeAction(
         sourceId,
         'collectSample',
         { actorId, sourceId },
-        { aspect: 'flora', salience: 2 }
+        { aspect: sampleAspect, salience: 2 }
       );
 
       return ok('sample-collected', {
@@ -835,11 +976,30 @@ export function executeAction(
         return blocked('not-co-located');
       }
 
-      const patchV: Record<string, ScalarValue> = {
-        dispersed: true,
-        ...(Object.hasOwn(target.v, 'petals') ? { petals: 0 } : {}),
-      };
+      const isDispersible =
+        capable(target, 'dispersible') ||
+        target.v.dispersible === true ||
+        Boolean(target.tags?.includes('dispersible')) ||
+        typeof target.v.petals === 'number' ||
+        typeof target.v.units === 'number';
+      if (!isDispersible) {
+        return blocked('not-dispersible', `${targetId} cannot be dispersed`);
+      }
+
+      const patchV: Record<string, ScalarValue> = { dispersed: true };
+      const stockKeys = ['petals', 'units', 'density', 'leaves', 'samples'];
+      if (typeof target.meta?.stockField === 'string') {
+        stockKeys.push(target.meta.stockField);
+      }
+      for (const k of stockKeys) {
+        if (Object.hasOwn(target.v, k)) patchV[k] = 0;
+      }
       draft.alter(targetId, patchV);
+
+      const disperseAspect =
+        typeof target.meta?.aspect === 'string'
+          ? target.meta.aspect
+          : 'environment';
 
       broadcastCoPresentObservation(
         draft,
@@ -848,7 +1008,7 @@ export function executeAction(
         targetId,
         'disperse',
         { actorId, targetId, dispersed: true },
-        { aspect: 'water_surface', salience: 3 }
+        { aspect: disperseAspect, salience: 3 }
       );
 
       draft.retireEntity(targetId, 'retired', 'dispersed');
@@ -870,8 +1030,21 @@ export function executeAction(
       if (!targetId) return rejected('shape', 'wrapProtect requires targetId');
       const target = draft.entity(targetId);
       if (!target || !capable(target)) return blocked('missing-target');
-      if (!capable(target, 'flora') && !Object.hasOwn(target.v, 'frost_shield')) {
-        return blocked('not-protectable-flora');
+
+      const shieldField =
+        typeof args.shieldField === 'string'
+          ? args.shieldField
+          : typeof target.meta?.shieldField === 'string'
+            ? target.meta.shieldField
+            : Object.hasOwn(target.v, 'frost_shield') || capable(target, 'flora')
+              ? 'frost_shield'
+              : Object.hasOwn(target.v, 'weather_shield')
+                ? 'weather_shield'
+                : capable(target, 'protectable')
+                  ? 'weather_shield'
+                  : null;
+      if (!shieldField) {
+        return blocked('not-protectable', `${targetId} does not support protective wrapping`);
       }
       if (!visible(draft, actorId, targetId)) return blocked('not-visible');
 
@@ -887,11 +1060,11 @@ export function executeAction(
         draft.link('fixed', matId, targetId);
       }
 
-      const maxShield = target.limits.frost_shield ?? 3;
+      const maxShield = target.limits[shieldField] ?? 3;
       const requested = typeof args.shieldLevel === 'number' ? args.shieldLevel : 1;
-      const frostShield = Math.max(1, Math.min(maxShield, Math.round(requested)));
+      const shieldValue = Math.max(1, Math.min(maxShield, Math.round(requested)));
 
-      draft.alter(targetId, { frost_shield: frostShield });
+      draft.alter(targetId, { [shieldField]: shieldValue });
 
       for (const omen of listActiveOmens(draft, targetId)) {
         resolveOmen(draft, omen.id, 'averted');
@@ -899,14 +1072,21 @@ export function executeAction(
 
       validateSupports(draft);
 
+      const protectAspect =
+        typeof target.meta?.aspect === 'string'
+          ? target.meta.aspect
+          : capable(target, 'flora')
+            ? 'flora'
+            : 'protection';
+
       draft.notice({
         who: actorId,
         ...(actorPlace ? { placeId: actorPlace } : {}),
         mode: 'self',
         topic: 'wrapProtect',
         subject: targetId,
-        aspect: 'flora',
-        detail: { frost_shield: frostShield },
+        aspect: protectAspect,
+        detail: { shieldField, [shieldField]: shieldValue },
         salience: 2,
       });
       broadcastCoPresentObservation(
@@ -915,11 +1095,11 @@ export function executeAction(
         actorId,
         targetId,
         'wrapProtect',
-        { actorId, targetId, frost_shield: frostShield },
-        { aspect: 'flora', salience: 2 }
+        { actorId, targetId, shieldField, [shieldField]: shieldValue },
+        { aspect: protectAspect, salience: 2 }
       );
 
-      return ok('wrapped-protected', { targetId, frost_shield: frostShield });
+      return ok('wrapped-protected', { targetId, shieldField, [shieldField]: shieldValue });
     }
 
     case 'repair': {
@@ -958,7 +1138,7 @@ export function executeAction(
       if (!capable(item, 'portable')) return blocked('not-portable');
 
       const lenderId =
-        asEntityId(args.lenderId ?? args.ownerId) ??
+        asEntityId(args.lenderId ?? args.ownerId ?? args.fromId) ??
         draft.first('owner', itemId) ??
         holderOf(draft, itemId);
       if (!lenderId || lenderId === actorId) return blocked('no-lender');
@@ -1016,7 +1196,31 @@ export function executeAction(
       if (!req || req.status !== 'pending') return blocked('missing-loan-request');
       if (req.lenderId !== actorId) return blocked('not-lender');
 
-      const accept = args.accept !== false;
+      let accept: boolean;
+      if (typeof args.decision === 'string') {
+        const d = args.decision.trim().toLowerCase();
+        if (d === 'approve' || d === 'accept' || d === 'approved' || d === 'accepted') {
+          accept = true;
+        } else if (
+          d === 'decline' ||
+          d === 'reject' ||
+          d === 'deny' ||
+          d === 'declined' ||
+          d === 'rejected'
+        ) {
+          accept = false;
+        } else {
+          return rejected('shape', `Invalid answerBorrow decision: ${args.decision}`);
+        }
+      } else if (typeof args.accept === 'boolean') {
+        accept = args.accept;
+      } else {
+        return rejected(
+          'shape',
+          'answerBorrow requires explicit decision ("approve"|"decline") or boolean accept'
+        );
+      }
+
       if (!accept) {
         draft.write(reqId, { ...req, status: 'declined' });
         return ok('borrow-declined', {
@@ -1051,7 +1255,7 @@ export function executeAction(
       }
       validateSupports(draft);
 
-      const seq = draft.allocateCreationSeq();
+      const seq = draft.allocatePromiseSeq();
       const promiseId = `loan_${req.itemId}_${seq}`;
       const dueAt =
         typeof args.dueAt === 'number' && args.dueAt > draft.at ? Math.round(args.dueAt) : null;
@@ -1072,6 +1276,8 @@ export function executeAction(
             stage: 'agreed',
             by: actorId,
             note: `Lent ${req.itemId} to ${req.borrowerId}`,
+            newDueAt: dueAt,
+            ...(actorPlace ? { newPlaceId: actorPlace } : {}),
           },
         ],
       };
@@ -1344,7 +1550,7 @@ export function executeAction(
         return blocked('counterparty-unavailable');
       }
 
-      const seq = draft.allocateCreationSeq();
+      const seq = draft.allocatePromiseSeq();
       const id =
         typeof args.id === 'string' && isValidEntityId(args.id)
           ? args.id
@@ -1366,7 +1572,15 @@ export function executeAction(
         stage: 'proposed',
         updatedAt: draft.at,
         sourceRef: draft.id,
-        history: [{ at: draft.at, stage: 'proposed', by: actorId }],
+        history: [
+          {
+            at: draft.at,
+            stage: 'proposed',
+            by: actorId,
+            newDueAt: dueAt,
+            ...(placeId ? { newPlaceId: placeId } : {}),
+          },
+        ],
       };
 
       draft.write(`prom:${id}`, record);
@@ -1424,16 +1638,37 @@ export function executeAction(
       }
 
       let nextDueAt = prom.dueAt;
-      if (nextStage === 'rescheduled' && typeof args.newDueAt === 'number') {
-        nextDueAt = Math.max(draft.at + 1, Math.round(args.newDueAt));
+      let nextPlaceId = prom.placeId;
+      if (nextStage === 'rescheduled') {
+        if (typeof args.newDueAt === 'number') {
+          nextDueAt = Math.max(draft.at + 1, Math.round(args.newDueAt));
+        }
+        const maybePlace = asEntityId(args.newPlaceId ?? args.placeId);
+        if (maybePlace) {
+          nextPlaceId = maybePlace;
+        }
       }
 
       const updated: PromiseRecord = {
         ...prom,
+        ...(nextPlaceId ? { placeId: nextPlaceId } : {}),
         stage: nextStage,
         dueAt: nextDueAt,
         updatedAt: draft.at,
-        history: [...prom.history, { at: draft.at, stage: nextStage, by: actorId }],
+        history: [
+          ...prom.history,
+          {
+            at: draft.at,
+            stage: nextStage,
+            by: actorId,
+            ...(nextDueAt !== prom.dueAt
+              ? { oldDueAt: prom.dueAt, newDueAt: nextDueAt }
+              : {}),
+            ...(nextPlaceId !== prom.placeId
+              ? { oldPlaceId: prom.placeId ?? null, newPlaceId: nextPlaceId ?? null }
+              : {}),
+          },
+        ],
       };
       draft.write(`prom:${promiseId}`, updated);
 
@@ -1469,13 +1704,26 @@ export function executeAction(
       }
 
       const note = typeof args.note === 'string' ? args.note : undefined;
+      const evidenceSeq =
+        typeof args.evidenceSeq === 'number' ? Math.round(args.evidenceSeq) : undefined;
+      const observationId =
+        typeof args.observationId === 'string' ? args.observationId : undefined;
+      const artifactRef = typeof args.artifactRef === 'string' ? args.artifactRef : undefined;
       const updated: PromiseRecord = {
         ...prom,
         stage: 'fulfilled',
         updatedAt: draft.at,
         history: [
           ...prom.history,
-          { at: draft.at, stage: 'fulfilled', by: actorId, ...(note ? { note } : {}) },
+          {
+            at: draft.at,
+            stage: 'fulfilled',
+            by: actorId,
+            ...(note ? { note } : {}),
+            ...(evidenceSeq !== undefined ? { evidenceSeq } : {}),
+            ...(observationId ? { observationId } : {}),
+            ...(artifactRef ? { artifactRef } : {}),
+          },
         ],
       };
       draft.write(`prom:${promiseId}`, updated);
@@ -1498,25 +1746,161 @@ export function executeAction(
       return ok('promise-fulfilled', { promiseId, stage: 'fulfilled' });
     }
 
+    case 'proposeOuting':
+    case 'inviteAttendance': {
+      const invitee = asEntityId(args.inviteeId ?? args.to ?? args.targetActorId);
+      const targetPlaceId = asEntityId(args.placeId ?? args.toPlaceId);
+      if (!invitee || !targetPlaceId) {
+        return rejected('shape', `${op} requires inviteeId and placeId`);
+      }
+      if (invitee === actorId) return blocked('self-attendance');
+      const other = draft.entity(invitee);
+      if (!other || !canAcceptExternalAction(other)) return blocked('invitee-unavailable');
+      const dest = draft.entity(targetPlaceId);
+      if (!dest || !capable(dest, 'place')) return blocked('invalid-destination');
+
+      const seq = draft.allocateAttendanceSeq();
+      const id =
+        typeof args.id === 'string' && isValidEntityId(args.id) ? args.id : `attend_${seq}`;
+      const stage = op === 'proposeOuting' ? 'proposed_solo' : 'invited_co_attend';
+      const note = typeof args.note === 'string' ? args.note : undefined;
+      const rec: AttendanceRecord = {
+        id,
+        proposer: actorId,
+        invitee,
+        placeId: targetPlaceId,
+        stage,
+        createdAt: draft.at,
+        updatedAt: draft.at,
+        ...(note ? { note } : {}),
+        history: [{ at: draft.at, stage, by: actorId, ...(note ? { note } : {}) }],
+      };
+      draft.write(`attend:${id}`, rec);
+
+      draft.notice({
+        who: invitee,
+        ...(actorPlace ? { placeId: actorPlace } : {}),
+        mode: 'heard',
+        topic: stage,
+        subject: targetPlaceId,
+        viaActor: actorId,
+        detail: { attendanceId: id, proposer: actorId, placeId: targetPlaceId, stage },
+        salience: 2,
+      });
+
+      return ok(stage, { attendanceId: id, stage, placeId: targetPlaceId, invitee });
+    }
+
+    case 'acceptAttendance': {
+      const attendanceId = typeof args.attendanceId === 'string' ? args.attendanceId : '';
+      if (!isValidEntityId(attendanceId)) {
+        return rejected('shape', 'acceptAttendance requires attendanceId');
+      }
+      const rec = draft.read<AttendanceRecord>(`attend:${attendanceId}`);
+      if (!rec) return blocked('missing-attendance');
+      if (rec.invitee !== actorId) return blocked('not-invitee');
+      if (rec.stage !== 'invited_co_attend') {
+        return blocked('invalid-attendance-stage', `Cannot co-attend from stage ${rec.stage}`);
+      }
+
+      const updated: AttendanceRecord = {
+        ...rec,
+        stage: 'co_attending',
+        updatedAt: draft.at,
+        history: [...rec.history, { at: draft.at, stage: 'co_attending', by: actorId }],
+      };
+      draft.write(`attend:${attendanceId}`, updated);
+
+      for (const [who, other] of [
+        [rec.proposer, rec.invitee],
+        [rec.invitee, rec.proposer],
+      ] as const) {
+        const ent = draft.entity(who);
+        if (ent && ent.lifecycle === 'active') {
+          draft.alter(
+            who,
+            {},
+            {
+              occupation: {
+                kind: 'co_attending',
+                since: draft.at,
+                lockAutonomousMove: true,
+                companionIds: [other],
+                note: `attendance:${attendanceId}`,
+              },
+            }
+          );
+        }
+      }
+
+      return ok('co-attending', {
+        attendanceId,
+        stage: 'co_attending',
+        proposer: rec.proposer,
+        invitee: rec.invitee,
+        placeId: rec.placeId,
+      });
+    }
+
+    case 'leaveAttendance': {
+      const attendanceId = typeof args.attendanceId === 'string' ? args.attendanceId : '';
+      if (!isValidEntityId(attendanceId)) {
+        return rejected('shape', 'leaveAttendance requires attendanceId');
+      }
+      const rec = draft.read<AttendanceRecord>(`attend:${attendanceId}`);
+      if (!rec) return blocked('missing-attendance');
+      if (rec.proposer !== actorId && rec.invitee !== actorId) {
+        return blocked('not-attendance-party');
+      }
+      if (rec.stage === 'ended') return ok('attendance-already-ended', { attendanceId });
+
+      const updated: AttendanceRecord = {
+        ...rec,
+        stage: 'ended',
+        updatedAt: draft.at,
+        history: [...rec.history, { at: draft.at, stage: 'ended', by: actorId }],
+      };
+      draft.write(`attend:${attendanceId}`, updated);
+
+      for (const who of [rec.proposer, rec.invitee]) {
+        const ent = draft.entity(who);
+        if (ent && ent.occupation?.kind === 'co_attending') {
+          draft.alter(who, {}, { occupation: null });
+        }
+      }
+
+      return ok('attendance-ended', { attendanceId, stage: 'ended' });
+    }
+
     case 'sendMessage':
     case 'dm': {
       const to = asEntityId(args.to ?? args.recipientId);
+      const rawRecipients = Array.isArray(args.recipients)
+        ? args.recipients.filter((r): r is EntityId => isValidEntityId(r) && r !== actorId)
+        : [];
+      const primaryTo = to ?? rawRecipients[0] ?? null;
       const body = typeof args.body === 'string' ? args.body.trim() : '';
-      if (!to || !body) {
+      if (!primaryTo || !body) {
         return rejected('shape', 'sendMessage requires recipient `to` and non-empty `body`');
       }
-      const channel =
-        args.channel === 'say' || args.channel === 'letter' || args.channel === 'board'
+      const recipients = [...new Set([primaryTo, ...rawRecipients])];
+      const channel: MessageChannel =
+        args.channel === 'say' ||
+        args.channel === 'letter' ||
+        args.channel === 'board' ||
+        args.channel === 'group'
           ? args.channel
           : 'dm';
-      const citedRefs = Array.isArray(args.citedRefs)
-        ? args.citedRefs.filter((r): r is string => typeof r === 'string')
+      const citedRefs: CitedRef[] = Array.isArray(args.citedRefs)
+        ? args.citedRefs.filter(
+            (r): r is CitedRef =>
+              typeof r === 'string' ||
+              (r !== null && typeof r === 'object' && typeof (r as { ref?: unknown }).ref === 'string')
+          )
         : [];
-      const subject = typeof args.subject === 'string' ? args.subject : to;
+      const subject = typeof args.subject === 'string' ? args.subject : primaryTo;
 
-      const curSeq = draft.read<number>('meta:messageSeq') ?? 0;
-      const nextSeq = curSeq + 1;
-      draft.write('meta:messageSeq', nextSeq);
+      const nextSeq = draft.allocateMessageSeq();
       const msgId =
         typeof args.id === 'string' && isValidEntityId(args.id) ? args.id : `msg_${nextSeq}`;
 
@@ -1530,11 +1914,13 @@ export function executeAction(
         branch,
         channel,
         from: actorId,
-        to,
+        to: primaryTo,
+        ...(recipients.length > 1 ? { recipients } : {}),
         body,
         citedRefs,
         createdAt: draft.at,
         updatedAt: draft.at,
+        submittedAt: draft.at,
         stage,
         deliveredAt: stage === 'delivered' ? draft.at : null,
         readAt: null,
@@ -1550,28 +1936,33 @@ export function executeAction(
         topic: 'message_sent',
         subject,
         ref: `m:${msgId}`,
-        detail: { messageId: msgId, to, channel, body, citedRefs },
+        detail: { messageId: msgId, to: primaryTo, recipients, channel, body, citedRefs },
         salience: 2,
       });
 
-      return ok('message-accepted', { messageId: msgId, to, channel, stage });
+      return ok('message-accepted', { messageId: msgId, to: primaryTo, recipients, channel, stage });
     }
 
     case 'saveDraft': {
       const to = asEntityId(args.to ?? args.recipientId);
       const body = typeof args.body === 'string' ? args.body : '';
       if (!to) return rejected('shape', 'saveDraft requires recipient `to`');
-      const channel =
-        args.channel === 'say' || args.channel === 'letter' || args.channel === 'board'
+      const channel: MessageChannel =
+        args.channel === 'say' ||
+        args.channel === 'letter' ||
+        args.channel === 'board' ||
+        args.channel === 'group'
           ? args.channel
           : 'dm';
-      const citedRefs = Array.isArray(args.citedRefs)
-        ? args.citedRefs.filter((r): r is string => typeof r === 'string')
+      const citedRefs: CitedRef[] = Array.isArray(args.citedRefs)
+        ? args.citedRefs.filter(
+            (r): r is CitedRef =>
+              typeof r === 'string' ||
+              (r !== null && typeof r === 'object' && typeof (r as { ref?: unknown }).ref === 'string')
+          )
         : [];
 
-      const curSeq = draft.read<number>('meta:messageSeq') ?? 0;
-      const nextSeq = curSeq + 1;
-      draft.write('meta:messageSeq', nextSeq);
+      const nextSeq = draft.allocateMessageSeq();
       const draftId =
         typeof args.id === 'string' && isValidEntityId(args.id) ? args.id : `draft_${nextSeq}`;
 
@@ -1589,6 +1980,7 @@ export function executeAction(
         citedRefs,
         createdAt: draft.at,
         updatedAt: draft.at,
+        submittedAt: null,
         stage: 'draft',
         deliveredAt: null,
         readAt: null,
@@ -1666,7 +2058,16 @@ export function listAvailableVerbsForActor(draft: Draft, actorId: EntityId): Aff
   }
 
   const surfaces = localVisible.filter((e) => capable(e, 'surface'));
-  if (heldItems.length > 0 && surfaces.length > 0) {
+  const placeableItems = [
+    ...heldItems,
+    ...localVisible.filter(
+      (e) =>
+        capable(e, 'portable') &&
+        holderOf(draft, e.id) === null &&
+        permitted(draft, actorId, e.id)
+    ),
+  ];
+  if (placeableItems.length > 0 && surfaces.length > 0) {
     verbs.push({
       op: 'place',
       requiredFields: ['itemId'],
@@ -1712,7 +2113,11 @@ export function listAvailableVerbsForActor(draft: Draft, actorId: EntityId): Aff
   }
 
   const dispersibles = localVisible.filter(
-    (e) => e.kind === 'petal_raft' || Object.hasOwn(e.v, 'petals')
+    (e) =>
+      capable(e, 'dispersible') ||
+      e.v.dispersible === true ||
+      Boolean(e.tags?.includes('dispersible')) ||
+      Object.hasOwn(e.v, 'petals')
   );
   if (dispersibles.length > 0) {
     verbs.push({
@@ -1722,15 +2127,59 @@ export function listAvailableVerbsForActor(draft: Draft, actorId: EntityId): Aff
     });
   }
 
-  const floraTargets = localVisible.filter(
-    (e) => capable(e, 'flora') || Object.hasOwn(e.v, 'frost_shield')
+  const protectableTargets = localVisible.filter(
+    (e) =>
+      capable(e, 'protectable') ||
+      capable(e, 'flora') ||
+      typeof e.meta?.shieldField === 'string' ||
+      Object.hasOwn(e.v, 'frost_shield') ||
+      Object.hasOwn(e.v, 'weather_shield')
   );
-  if (floraTargets.length > 0) {
+  if (protectableTargets.length > 0) {
     verbs.push({
       op: 'wrapProtect',
       requiredFields: ['targetId'],
-      optionalFields: ['materialId'],
-      targets: floraTargets.map((f) => f.id),
+      optionalFields: ['materialId', 'shieldField'],
+      targets: protectableTargets.map((f) => f.id),
+    });
+  }
+
+  const repairableTargets = localVisible.filter(
+    (e) =>
+      e.v.damaged === true ||
+      e.v.broken === true ||
+      (typeof e.v.integrity === 'number' && e.v.integrity < (e.limits.integrity ?? 100)) ||
+      (typeof e.v.viability === 'number' && e.v.viability < (e.limits.viability ?? 100))
+  );
+  if (repairableTargets.length > 0) {
+    verbs.push({
+      op: 'repair',
+      requiredFields: ['targetId'],
+      optionalFields: ['field', 'amount'],
+      targets: repairableTargets.map((r) => r.id),
+    });
+  }
+
+  const pendingLoanRequestIds: string[] = [];
+  const candidateLoanKeys = new Set<string>();
+  for (const k of draft.tables.records.keys()) {
+    if (k.startsWith('loanreq:')) candidateLoanKeys.add(k);
+  }
+  for (const k of draft.pending.keys()) {
+    if (k.startsWith('loanreq:')) candidateLoanKeys.add(k);
+  }
+  for (const lk of [...candidateLoanKeys].sort()) {
+    const req = draft.read<LoanRequestRecord>(lk);
+    if (req && req.status === 'pending' && req.lenderId === actorId) {
+      pendingLoanRequestIds.push(req.id);
+    }
+  }
+  if (pendingLoanRequestIds.length > 0) {
+    verbs.push({
+      op: 'answerBorrow',
+      requiredFields: ['requestId', 'decision'],
+      optionalFields: ['accept', 'dueAt'],
+      targets: pendingLoanRequestIds,
     });
   }
 

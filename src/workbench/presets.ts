@@ -2,6 +2,7 @@ import { randomUUID } from 'node:crypto';
 import type {
   AmbientField,
   CalendarTime,
+  CompileInput,
   ConsequencePolicy,
   ConsequenceTier,
   DeliveryStage,
@@ -15,7 +16,9 @@ import type {
   ObservationRecord,
   ProviderProtocol,
   Rc1CompileResult,
+  Rc1TargetSpec,
   RelationEdge,
+  ScalarValue,
   Season,
   Tick,
   VisualSnapshotV1,
@@ -32,6 +35,17 @@ import {
   Tables,
   visible,
 } from '../kernel/index.ts';
+import {
+  connectPlaces,
+  DEFAULT_CAUSAL_WHITELIST,
+  getAmbientField,
+  getConsequencePolicy,
+  setConsequencePolicy,
+  setWeather,
+} from '../registry/index.ts';
+import { World } from '../simulation/index.ts';
+import { PotentialCompiler } from '../compiler/index.ts';
+import { ModelCallError, ModelGateway } from '../models/index.ts';
 import {
   compileToRc1Scene,
   exportVisualSnapshot,
@@ -217,6 +231,9 @@ export interface WorkbenchStateView {
 
 export interface WorkbenchSession {
   scope: WorldScope;
+  world: World;
+  compiler: PotentialCompiler;
+  gateway: ModelGateway;
   tables: Tables;
   store: InMemoryCheckpointStore;
   bridge: LcaHostBridge;
@@ -274,6 +291,7 @@ export interface WorkbenchSnapshotInput {
   placeId?: EntityId;
   at?: Tick;
   workflow?: string;
+  target?: Rc1TargetSpec;
 }
 
 export interface WorkbenchHooks {
@@ -338,12 +356,7 @@ function commitSessionDraft(
   summary: string
 ): JournalRow | null {
   if (!draft.hasChanges()) return null;
-  draft.invalidate();
-  const seq = session.store.getLatestSeq() + 1;
-  const row = draft.toJournalRow(seq, domain, actor, summary);
-  session.tables.apply(row);
-  session.store.appendRow(row, session.tables.toSnapshot());
-  return row;
+  return session.world.commitDraft(draft, domain, actor, summary);
 }
 
 /**
@@ -389,7 +402,7 @@ export function createRiverBendSession(): WorkbenchSession {
     kind: 'place',
     caps: ['place', 'anchor', 'liquid', 'catcher'],
     precision: 'P3',
-    v: { waterSurface: '回水缓旋', petals: 0, flowRate: 2, raftFormed: false },
+    v: { water: true, waterSurface: '回水缓旋', petals: 0, flowRate: 2, raftFormed: false },
     profile: {
       referencePlane: 'river_datum_0',
       heightAbovePlaneCm: 0,
@@ -439,24 +452,35 @@ export function createRiverBendSession(): WorkbenchSession {
     },
   });
 
-  // Adjacency topology
-  const adjacencies: Array<[EntityId, EntityId]> = [
-    ['west-bank', 'slow-bend'],
-    ['slow-bend', 'west-bank'],
-    ['slow-bend', 'wood-bridge'],
-    ['wood-bridge', 'slow-bend'],
-    ['west-bank', 'wood-bridge'],
-    ['wood-bridge', 'west-bank'],
-    ['west-bank', 'art-shop'],
-    ['art-shop', 'west-bank'],
-    ['art-shop', 'tea-room'],
-    ['tea-room', 'art-shop'],
-    ['wood-bridge', 'tea-room'],
-    ['tea-room', 'wood-bridge'],
+  // Adjacency & route topology (registers both `route:*` and bidirectional `adjacent` links)
+  const routePairs: Array<[EntityId, EntityId, number]> = [
+    ['west-bank', 'slow-bend', 3],
+    ['slow-bend', 'wood-bridge', 4],
+    ['west-bank', 'wood-bridge', 5],
+    ['west-bank', 'art-shop', 6],
+    ['art-shop', 'tea-room', 4],
+    ['wood-bridge', 'tea-room', 5],
   ];
-  for (const [a, b] of adjacencies) {
-    d.link('adjacent', a, b);
+  for (const [a, b, travelTicks] of routePairs) {
+    connectPlaces(d, { from: a, to: b, travelTicks, bidirectional: true, mode: 'walk' });
   }
+
+  // Canonical L1 substrate ambient & consequence policy inside genesis Tables
+  setWeather(d, {
+    startSeason: 'spring',
+    season: 'spring',
+    weather: 'breeze',
+    temperatureC: 16,
+    humidity: 58,
+    windLevel: 2,
+  });
+  setConsequencePolicy(d, {
+    ceiling: 'L2',
+    bondedEntities: ['t', 'q'],
+    havenPlaces: ['tea-room', 'art-shop'],
+    offlineCatchupSafe: true,
+    l4Confirmed: false,
+  });
 
   // 2. Residents & Routine Entities
   d.spawnEntity({
@@ -630,12 +654,13 @@ export function createRiverBendSession(): WorkbenchSession {
   const genesisRow = d.toJournalRow(1, 'genesis', 'host', '载入河湾小镇初态');
   tables.apply(genesisRow);
 
+  const policy = getConsequencePolicy(tables);
   const scope: WorldScope = {
     world: 'river-bend-town',
     branch: 'main',
     epoch: 1,
     rulesVersion: '2.0.0',
-    policyVersion: 1,
+    policyVersion: policy.version,
   };
 
   const store = new InMemoryCheckpointStore({
@@ -643,6 +668,14 @@ export function createRiverBendSession(): WorkbenchSession {
     initialAt: initialTick,
     initialTables: tables.toSnapshot(),
     checkpointInterval: 16,
+    worldSeed: 'river-bend-town',
+  });
+
+  const world = new World({
+    scope,
+    tables,
+    store,
+    seed: 'river-bend-town',
   });
 
   const clockMapper = new WallClockMapper({
@@ -658,22 +691,8 @@ export function createRiverBendSession(): WorkbenchSession {
     externalExportAllowed: true,
   });
 
-  const policy: ConsequencePolicy = {
-    ceiling: 'L2',
-    version: 1,
-    effectiveAt: initialTick,
-    bondedEntities: ['t', 'q'],
-    havenPlaces: ['tea-room', 'art-shop'],
-    offlineCatchupSafe: true,
-    l4Confirmed: false,
-  };
-
   const ambient: AmbientField = {
-    season: 'spring',
-    weather: 'breeze',
-    temperatureC: 16,
-    humidity: 58,
-    windLevel: 2,
+    ...getAmbientField(tables, initialTick),
     crowdDensityByPlace: {
       'west-bank': 2,
       'slow-bend': 0,
@@ -683,8 +702,21 @@ export function createRiverBendSession(): WorkbenchSession {
     },
   };
 
+  const budget: ModelBudgetPolicy = {
+    maxRequests: 10,
+    maxTotalTokens: 8000,
+    requireExplicitConfirmation: true,
+    confirmedByUser: false,
+  };
+
+  const gateway = new ModelGateway({ mode: 'offline' }, { budget });
+  const compiler = new PotentialCompiler();
+
   return {
     scope,
+    world,
+    compiler,
+    gateway,
     tables,
     store,
     bridge,
@@ -701,12 +733,7 @@ export function createRiverBendSession(): WorkbenchSession {
       maxOutputTokens: 256,
       timeoutMs: 12_000,
     },
-    budget: {
-      maxRequests: 10,
-      maxTotalTokens: 8000,
-      requireExplicitConfirmation: true,
-      confirmedByUser: false,
-    },
+    budget,
     usage: {
       requestsUsed: 0,
       tokensUsed: 0,
@@ -725,39 +752,70 @@ export function defaultAdvanceTime(
   input: WorkbenchAdvanceInput
 ): JournalRow[] {
   const rows: JournalRow[] = [];
-  const startTick = session.store.getCursor();
+  const startTick = session.world.now;
+  const seqBefore = session.store.getLatestSeq();
 
-  if (input.weather) {
-    session.ambient.weather = input.weather;
-    if (input.weather === 'frost') session.ambient.temperatureC = 1;
-    else if (input.weather === 'rain') session.ambient.temperatureC = 11;
-    else if (input.weather === 'clear') session.ambient.temperatureC = 19;
-    else session.ambient.temperatureC = 15;
+  if (input.weather || input.toSeason) {
+    let tempC = session.ambient.temperatureC;
+    if (input.toSeason) {
+      const targetIdx = SEASONS_ORDER.indexOf(input.toSeason);
+      if (targetIdx >= 0) {
+        session.seasonIndex = targetIdx;
+        session.ambient.season = input.toSeason;
+        if (input.toSeason === 'winter') tempC = 2;
+        if (input.toSeason === 'spring') tempC = 16;
+        if (input.toSeason === 'summer') tempC = 27;
+        if (input.toSeason === 'autumn') tempC = 14;
+      }
+    }
+    if (input.weather) {
+      session.ambient.weather = input.weather;
+      if (input.weather === 'frost') tempC = 1;
+      else if (input.weather === 'rain') tempC = 11;
+      else if (input.weather === 'clear') tempC = 19;
+      else tempC = 15;
+    }
+    session.ambient.temperatureC = tempC;
+    const weatherRow = session.world.mutate(
+      'ambient',
+      (wd) => {
+        setWeather(wd, {
+          ...(input.toSeason ? { season: input.toSeason } : {}),
+          ...(input.weather ? { weather: input.weather } : {}),
+          temperatureC: tempC,
+        });
+      },
+      { actor: 'host', summary: `调整环境：${session.ambient.season}/${session.ambient.weather}` }
+    );
+    if (weatherRow) rows.push(weatherRow);
   }
 
   let deltaMinutes = Math.max(1, Math.min(43_200, input.minutes ?? 10));
-  if (input.toSeason) {
-    const targetIdx = SEASONS_ORDER.indexOf(input.toSeason);
-    if (targetIdx >= 0) {
-      session.seasonIndex = targetIdx;
-      session.ambient.season = input.toSeason;
-      if (input.toSeason === 'winter') session.ambient.temperatureC = 2;
-      if (input.toSeason === 'spring') session.ambient.temperatureC = 16;
-      if (input.toSeason === 'summer') session.ambient.temperatureC = 27;
-      if (input.toSeason === 'autumn') session.ambient.temperatureC = 14;
-      deltaMinutes = input.minutes ?? 60;
-    }
+  if (input.toSeason && input.minutes === undefined) {
+    deltaMinutes = 60;
   }
 
   const targetTick = startTick + deltaMinutes;
-  session.store.advanceIdleCursor(targetTick);
+
+  // Execute real L2 World simulation & compiled ProcessSpecs up to targetTick
+  session.world.stepUntilDecision(targetTick, {
+    fastForwardQuietIntervals: true,
+    isOfflineCatchup: false,
+  });
+  const worldSettledSeqAfter = session.store.getLatestSeq();
+  if (worldSettledSeqAfter > seqBefore + rows.length) {
+    const newWorldRows = session.store
+      .listRows(seqBefore + 1, worldSettledSeqAfter)
+      .filter((r) => !rows.some((existing) => existing.seq === r.seq));
+    rows.push(...newWorldRows);
+  }
 
   const d = new Draft(session.tables, targetTick, `sim-step-${targetTick}`);
 
   if (input.moveActor) {
     const actor = d.entity(input.moveActor.actorId);
     const dest = d.entity(input.moveActor.toPlaceId);
-    if (capable(actor, 'person') && capable(dest, 'place')) {
+    if (actor && dest && capable(actor, 'person') && capable(dest, 'place')) {
       d.unlink('at', actor.id, null);
       d.unlink('on', actor.id, null);
       d.link('at', actor.id, dest.id);
@@ -993,129 +1051,103 @@ export function defaultDrawElement(
     });
   }
 
-  const d = new Draft(session.tables, now, `brush-${now}-${session.store.getLatestSeq() + 1}`);
-  const spawnedIds: EntityId[] = [];
-  let summary = '';
+  // Compile through real L4 PotentialCompiler + validateBlueprint, then materialize via L2 World.grantBlueprint
+  const adjacentPlaces = session.tables
+    .listGroup<RelationEdge>(`g:adjacent:${placeEnt.id}:*`)
+    .map((edge) => {
+      const adjEnt = session.tables.getRecord<EntityState>(`e:${edge.to}`);
+      const adjTraits: Record<string, ScalarValue> = {};
+      if (adjEnt) {
+        for (const [k, v] of Object.entries(adjEnt.v)) {
+          if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
+            adjTraits[k] = v;
+          }
+        }
+      }
+      return {
+        id: edge.to,
+        label: adjEnt?.label ?? edge.to,
+        traits: adjTraits,
+      };
+    });
 
-  const key = input.presetKey || (
-    description.includes('冬') && description.includes('樱')
-      ? 'winter-cherry'
-      : description.includes('樱')
-        ? 'spring-cherry'
-        : description.includes('钓')
-          ? 'angler'
-          : description.includes('书店') || description.includes('书铺')
-            ? 'bookshop'
-            : 'custom'
-  );
-
-  if (key === 'winter-cherry') {
-    const tree = d.spawnEntity({
-      prefix: 'winter_cherry',
-      label: '冬日野樱树',
-      kind: 'cherry_tree',
-      caps: ['flora', 'anchor', 'organic'],
-      precision: 'P2',
-      v: {
-        bloom: 5,
-        budVitality: 7,
-        fallenPetals: 0,
-        plantedSeason: 'winter',
-        sourceNote: description,
-      },
-      limits: { bloom: 12, budVitality: 10 },
-    });
-    d.link('at', tree.id, placeEnt.id);
-    spawnedIds.push(tree.id);
-    summary = `于${placeEnt.label}落笔添入「${tree.label}」(${tree.id})`;
-  } else if (key === 'spring-cherry') {
-    const tree = d.spawnEntity({
-      prefix: 'spring_cherry',
-      label: '春日野樱树',
-      kind: 'cherry_tree',
-      caps: ['flora', 'anchor', 'organic'],
-      precision: 'P2',
-      v: {
-        bloom: 9,
-        budVitality: 9,
-        fallenPetals: 2,
-        plantedSeason: 'spring',
-        sourceNote: description,
-      },
-      limits: { bloom: 12, budVitality: 10 },
-    });
-    d.link('at', tree.id, placeEnt.id);
-    spawnedIds.push(tree.id);
-    summary = `于${placeEnt.label}落笔添入「${tree.label}」(${tree.id})`;
-  } else if (key === 'angler') {
-    const angler = d.spawnEntity({
-      prefix: 'angler',
-      label: '河边钓客',
-      kind: 'angler',
-      caps: ['person', 'routine'],
-      precision: 'P2',
-      v: { interest: 2, catchCount: 0, activity: '支竿垂钓' },
-      attention: { interests: ['fish_bite', 'water_flow'] },
-    });
-    const stool = d.spawnEntity({
-      prefix: 'stool',
-      label: '钓客的折叠木凳',
-      kind: 'stool',
-      caps: ['portable', 'surface'],
-      precision: 'P2',
-      v: { mass: 1, area: 1, limit: 80, stateRevision: 1 },
-    });
-    d.link('at', angler.id, placeEnt.id);
-    d.link('at', stool.id, placeEnt.id);
-    d.link('owner', stool.id, angler.id);
-    spawnedIds.push(angler.id, stool.id);
-    summary = `于${placeEnt.label}落笔添入「${angler.label}」与「${stool.label}」`;
-  } else if (key === 'bookshop') {
-    const shop = d.spawnEntity({
-      prefix: 'bookshop',
-      label: '街角新书店',
-      kind: 'bookshop',
-      caps: ['market', 'shelter', 'surface', 'anchor'],
-      precision: 'P2',
-      v: { upkeep: 5, booksStock: 18, open: true },
-    });
-    d.link('at', shop.id, placeEnt.id);
-    spawnedIds.push(shop.id);
-    summary = `于${placeEnt.label}落笔添入「${shop.label}」(${shop.id})`;
-  } else {
-    const shortLabel = description.slice(0, 18);
-    const customEnt = d.spawnEntity({
-      prefix: 'drawn',
-      label: shortLabel,
-      kind: 'drawn_element',
-      caps: ['portable', 'surface'],
-      precision: 'P2',
-      v: { description, stateRevision: 1 },
-    });
-    d.link('at', customEnt.id, placeEnt.id);
-    spawnedIds.push(customEnt.id);
-    summary = `于${placeEnt.label}落笔添入自定义元素「${shortLabel}」(${customEnt.id})`;
-  }
-
-  // Co-located residents witness the newly drawn physical presence at their place ONLY
-  for (const resident of d.byCap('person')) {
-    if (resident.lifecycle !== 'active') continue;
-    if (location(d, resident.id) === placeEnt.id) {
-      d.notice({
-        id: `obs-${resident.id}-draw-${spawnedIds[0]}-${now}`,
-        who: resident.id,
-        at: now,
-        placeId: placeEnt.id,
-        mode: 'seen',
-        topic: `${placeEnt.label}出现了${d.entity(spawnedIds[0])?.label ?? description}`,
-        subject: spawnedIds[0],
-        ref: `brush-ref-${spawnedIds[0]}`,
-      });
+  const placeTraits: Record<string, ScalarValue> = {};
+  for (const [k, v] of Object.entries(placeEnt.v)) {
+    if (typeof v === 'string' || typeof v === 'number' || typeof v === 'boolean' || v === null) {
+      placeTraits[k] = v;
     }
   }
 
+  const compileInput: CompileInput = {
+    elementDescription: description,
+    placeId: placeEnt.id,
+    placeLabel: placeEnt.label,
+    placeTraits,
+    adjacentPlaces,
+    calendar: computeCalendarTime(now, session.ambient.season),
+    ambient: copy(session.ambient),
+    registeredQuantities: session.world.quantityRegistry.list(),
+    consequenceCeiling: session.policy.ceiling,
+    causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
+  };
+
+  const compiled = session.compiler.compileSync(compileInput);
+  if (!compiled.validation.valid) {
+    throw new WorkbenchApiError({
+      summary: `入场潜质编译拦截：${compiled.validation.errors.join('；')}`,
+      httpStatus: 422,
+      errorCode: 'CAUSAL_WHITELIST_REJECTED',
+      requestId: `req_${randomUUID().slice(0, 8)}`,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+
+  const blueprint = copy(compiled.blueprint);
+  // Harmonize workbench showcase labels & initial quantities on built-in quick presets
+  if (input.presetKey === 'winter-cherry' && blueprint.entities[0]) {
+    blueprint.entities[0].label = '冬日野樱树';
+    blueprint.entities[0].v = {
+      ...blueprint.entities[0].v,
+      bloom: 5,
+      budVitality: 7,
+      fallenPetals: 0,
+      plantedSeason: 'winter',
+    };
+  } else if (input.presetKey === 'spring-cherry' && blueprint.entities[0]) {
+    blueprint.entities[0].label = '春日野樱树';
+    blueprint.entities[0].v = {
+      ...blueprint.entities[0].v,
+      bloom: 9,
+      budVitality: 9,
+      fallenPetals: 2,
+      plantedSeason: 'spring',
+    };
+  } else if (input.presetKey === 'angler') {
+    for (const entSpec of blueprint.entities) {
+      if (entSpec.kind === 'angler') {
+        entSpec.label = '河边钓客';
+        entSpec.v = { ...entSpec.v, interest: 2, catchCount: 0, activity: '支竿垂钓' };
+      } else if (entSpec.kind === 'folding_stool' || entSpec.kind === 'stool') {
+        entSpec.kind = 'stool';
+        entSpec.label = '钓客的折叠木凳';
+      }
+    }
+  } else if (input.presetKey === 'bookshop' && blueprint.entities[0]) {
+    blueprint.entities[0].label = '街角新书店';
+    blueprint.entities[0].v = { ...blueprint.entities[0].v, upkeep: 5, booksStock: 18, open: true };
+  }
+
+  const granted = session.world.grantBlueprint(blueprint, placeEnt.id);
+  const spawnedIds = granted.spawnedIds;
+  const primaryLabel =
+    (spawnedIds[0] ? session.tables.getRecord<EntityState>(`e:${spawnedIds[0]}`)?.label : null) ??
+    description.slice(0, 18);
+  const summary =
+    spawnedIds.length > 1
+      ? `于${placeEnt.label}落笔添入「${primaryLabel}」等 ${spawnedIds.length} 项元素`
+      : `于${placeEnt.label}落笔添入「${primaryLabel}」(${spawnedIds[0] ?? 'none'})`;
+
   session.selectedSnapshotPlaceId = placeEnt.id;
-  commitSessionDraft(session, d, 'potential-brush', 'writer', summary);
   return { spawnedIds, summary };
 }
 
@@ -1207,53 +1239,87 @@ async function callLiveGatewayReply(
   const systemPrompt = [
     `你是河湾小镇的居民「${recipient.label}」，身处「${slice.placeLabel}」。`,
     '严格只根据下方列出的本人亲见(SEEN)与听说(HEARD)记录作答；记录外的事坦诚表示自己没见到或不知道，严禁把听说当成亲眼看见，严禁提及任何未列出的他人私密物品。',
-    '回答简洁自然，两到三句中文即可。',
+    '只输出严格 JSON：{"replyText": "两到三句简洁中文"}。',
     '本人见闻账本：',
     epistemicContext || '（暂无额外见闻）',
   ].join('\n');
 
-  const startedAt = Date.now();
-  let resp: Response;
-  try {
-    const headers: Record<string, string> = {
-      'content-type': 'application/json',
-    };
-    let bodyPayload: Record<string, unknown>;
-
-    if (protocol === 'messages') {
-      headers['x-api-key'] = apiKey;
-      headers['anthropic-version'] = '2023-06-01';
-      bodyPayload = {
-        model: modelName,
-        max_tokens: 256,
-        system: systemPrompt,
-        messages: [{ role: 'user', content: userText }],
-      };
-    } else if (protocol === 'responses') {
-      headers['authorization'] = `Bearer ${apiKey}`;
-      bodyPayload = {
-        model: modelName,
-        input: `${systemPrompt}\n\n来信：${userText}`,
-      };
-    } else {
-      headers['authorization'] = `Bearer ${apiKey}`;
-      bodyPayload = {
-        model: modelName,
-        max_tokens: 256,
-        messages: [
-          { role: 'system', content: systemPrompt },
-          { role: 'user', content: userText },
-        ],
-      };
+  // Route through canonical L5 ModelGateway with ephemeral per-call key (never persisted)
+  const remainingReqs = Math.max(1, session.budget.maxRequests - session.usage.requestsUsed);
+  const remainingTokens = Math.max(1, session.budget.maxTotalTokens - session.usage.tokensUsed);
+  const ephemeralGw = new ModelGateway(
+    {
+      mode: protocol,
+      url: endpointUrl,
+      model: modelName,
+      apiKey,
+      maxOutputTokens: session.gatewayEndpoint.maxOutputTokens ?? 256,
+      timeoutMs: session.gatewayEndpoint.timeoutMs ?? 12_000,
+    },
+    {
+      budget: {
+        maxRequests: remainingReqs,
+        maxTotalTokens: remainingTokens,
+        requireExplicitConfirmation: true,
+        confirmedByUser: confirmed,
+      },
     }
+  );
 
-    resp = await fetch(endpointUrl, {
-      method: 'POST',
-      headers,
-      body: JSON.stringify(bodyPayload),
-      signal: AbortSignal.timeout(session.gatewayEndpoint.timeoutMs ?? 12_000),
+  try {
+    const { data, receipt } = await ephemeralGw.callJson<{ replyText?: string; utterance?: string }>({
+      task: 'M5',
+      systemPrompt,
+      userPayload: {
+        recipient: recipient.label,
+        place: slice.placeLabel,
+        message: userText,
+      },
+      confirmedByUser: confirmed,
+      maxOutputTokens: session.gatewayEndpoint.maxOutputTokens ?? 256,
+      actorId: recipient.id,
+      bucket: 'work',
+      purpose: 'workbench_dm_reply',
     });
+
+    const totTok = receipt.totalTokens ?? (receipt.inputTokens ?? 0) + (receipt.outputTokens ?? 0);
+    session.usage.requestsUsed += 1;
+    session.usage.tokensUsed += totTok;
+    session.usage.receipts.push(receipt);
+
+    const rawReply =
+      typeof data.replyText === 'string'
+        ? data.replyText.trim()
+        : typeof data.utterance === 'string'
+          ? data.utterance.trim()
+          : '';
+    return {
+      replyText: rawReply || `${recipient.label}收到了来信。`,
+      receipt,
+    };
   } catch (err) {
+    if (err instanceof ModelCallError) {
+      const status =
+        err.status ??
+        (err.code === 'unconfirmed_paid_call'
+          ? 403
+          : err.code === 'budget_requests_exceeded' || err.code === 'budget_tokens_exceeded'
+            ? 429
+            : err.code === 'key'
+              ? 401
+              : err.code === 'endpoint' || err.code === 'model' || err.code === 'configuration'
+                ? 400
+                : 502);
+      throw new WorkbenchApiError({
+        summary: `模型网关调用失败（${endpointHost} · ${err.code}）`,
+        httpStatus: status,
+        errorCode: scrubSecrets(err.code, apiKey),
+        requestId: scrubSecrets(err.requestId ?? reqId, apiKey),
+        endpointHost,
+        protocol,
+        timestampIso: new Date().toISOString(),
+      });
+    }
     const rawMsg = err instanceof Error ? err.message : String(err);
     throw new WorkbenchApiError({
       summary: `连接模型网关失败（${endpointHost}）`,
@@ -1265,69 +1331,6 @@ async function callLiveGatewayReply(
       timestampIso: new Date().toISOString(),
     });
   }
-
-  const upstreamReqId =
-    resp.headers.get('x-request-id') ?? resp.headers.get('request-id') ?? reqId;
-
-  if (!resp.ok) {
-    let rawErrCode = `HTTP_${resp.status}`;
-    try {
-      const errJson = (await resp.json()) as Record<string, unknown>;
-      const nested = errJson.error as Record<string, unknown> | undefined;
-      if (typeof nested?.code === 'string') rawErrCode = nested.code;
-      else if (typeof nested?.type === 'string') rawErrCode = nested.type;
-    } catch {
-      // ignore non-json upstream body
-    }
-    throw new WorkbenchApiError({
-      summary: `上游模型网关返回异常状态（HTTP ${resp.status}）`,
-      httpStatus: resp.status,
-      errorCode: scrubSecrets(rawErrCode, apiKey),
-      requestId: scrubSecrets(upstreamReqId, apiKey),
-      endpointHost,
-      protocol,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  const json = (await resp.json()) as Record<string, unknown>;
-  let replyText = '';
-  const choices = json.choices as Array<{ message?: { content?: string } }> | undefined;
-  if (Array.isArray(choices) && typeof choices[0]?.message?.content === 'string') {
-    replyText = choices[0].message.content.trim();
-  } else if (typeof json.output_text === 'string') {
-    replyText = json.output_text.trim();
-  } else if (Array.isArray(json.content)) {
-    const firstText = (json.content as Array<{ text?: string }>).find((c) => typeof c.text === 'string');
-    replyText = firstText?.text?.trim() ?? '';
-  }
-
-  const usageObj = (json.usage ?? {}) as Record<string, number>;
-  const inTok = typeof usageObj.prompt_tokens === 'number' ? usageObj.prompt_tokens : 120;
-  const outTok = typeof usageObj.completion_tokens === 'number' ? usageObj.completion_tokens : 60;
-  const totTok = typeof usageObj.total_tokens === 'number' ? usageObj.total_tokens : inTok + outTok;
-
-  const receipt: ModelUsageReceipt = {
-    task: 'M5',
-    mode: protocol,
-    model: modelName,
-    inputTokens: inTok,
-    outputTokens: outTok,
-    totalTokens: totTok,
-    reasoningTokens: null,
-    latencyMs: Date.now() - startedAt,
-    fallbackUsed: false,
-    requestId: scrubSecrets(upstreamReqId, apiKey),
-  };
-
-  session.usage.requestsUsed += 1;
-  session.usage.tokensUsed += totTok;
-  session.usage.receipts.push(receipt);
-
-  return {
-    replyText: replyText || `${recipient.label}收到了来信。`,
-    receipt,
-  };
 }
 
 function buildOfflineHeuristicReply(
@@ -1583,13 +1586,17 @@ export function defaultSetPolicy(
         timestampIso: new Date().toISOString(),
       });
     }
-    session.policy = {
-      ...session.policy,
-      ceiling: input.ceiling,
-      version: session.policy.version + 1,
-      effectiveAt: now,
-      l4Confirmed: input.ceiling === 'L4' ? true : Boolean(input.l4Confirmed),
-    };
+    session.world.mutate(
+      'policy',
+      (pd) => {
+        setConsequencePolicy(pd, {
+          ceiling: input.ceiling,
+          l4Confirmed: input.ceiling === 'L4' ? true : Boolean(input.l4Confirmed),
+        });
+      },
+      { actor: 'host', summary: `后果档位更新至 ${input.ceiling}` }
+    );
+    session.policy = getConsequencePolicy(session.tables);
     session.scope = {
       ...session.scope,
       policyVersion: session.policy.version,
@@ -1617,6 +1624,7 @@ export function defaultSetPolicy(
   if (typeof input.confirmedByUser === 'boolean') {
     session.budget.confirmedByUser = input.confirmedByUser;
   }
+  session.gateway.updateBudget(session.budget);
 
   return copy(session.policy);
 }
@@ -1763,13 +1771,20 @@ export function defaultExportSnapshots(
     calendarResolver: calResolver,
   });
 
+  const rc1Target: Rc1TargetSpec = input.target ?? {
+    workspace_id: '0'.repeat(32),
+    release: 'V1',
+    epoch: session.scope.epoch,
+    mode: 'local',
+  };
+
   return {
     placeId,
     placeLabel,
     at,
     qingxiFirstPerson: {
       snapshot: qSnap,
-      rc1: qSnap ? compileToRc1Scene(qSnap, { workflow: input.workflow }) : null,
+      rc1: qSnap ? compileToRc1Scene(qSnap, { target: rc1Target }) : null,
       ...(qAtPlace
         ? {}
         : {
@@ -1778,7 +1793,7 @@ export function defaultExportSnapshots(
     },
     taoziFirstPerson: {
       snapshot: tSnap,
-      rc1: tSnap ? compileToRc1Scene(tSnap, { workflow: input.workflow }) : null,
+      rc1: tSnap ? compileToRc1Scene(tSnap, { target: rc1Target }) : null,
       ...(tAtPlace
         ? {}
         : {
@@ -1787,7 +1802,7 @@ export function defaultExportSnapshots(
     },
     thirdPerson: {
       snapshot: thirdSnap,
-      rc1: compileToRc1Scene(thirdSnap, { workflow: input.workflow }),
+      rc1: compileToRc1Scene(thirdSnap, { target: rc1Target }),
     },
   };
 }

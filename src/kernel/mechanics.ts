@@ -54,10 +54,22 @@ export function isActive(entity: EntityState | null | undefined): entity is Enti
   return Boolean(entity && entity.lifecycle !== 'retired');
 }
 
+export function hasCap(
+  entity: EntityState | null | undefined,
+  cap: CapabilityName
+): boolean {
+  return isActive(entity) && entity.caps.includes(cap);
+}
+
+export function capable(entity: EntityState | null | undefined): entity is EntityState;
+export function capable(
+  entity: EntityState | null | undefined,
+  cap: CapabilityName
+): boolean;
 export function capable(
   entity: EntityState | null | undefined,
   cap?: CapabilityName
-): entity is EntityState {
+): boolean {
   if (!isActive(entity)) return false;
   return cap === undefined ? true : entity.caps.includes(cap);
 }
@@ -261,7 +273,7 @@ export function capacity(
   extra?: EntityState | null
 ): 'no-seat' | 'unresolved' | 'no-space' | null {
   const base = t.entity(baseId);
-  if (!capable(base, 'surface')) return 'no-seat';
+  if (!base || !capable(base, 'surface')) return 'no-seat';
   const seat = base.v.seat ?? 'flat';
   if (seat === null) return 'unresolved';
 
@@ -308,7 +320,7 @@ export function checkPlace(
 ): PlaceCheckStatus {
   const item = t.entity(itemId);
   const bases = Array.isArray(baseIds) ? [...new Set(baseIds)] : [baseIds];
-  if (!capable(item, 'portable') || bases.length === 0) return 'cycle';
+  if (!item || !capable(item, 'portable') || bases.length === 0) return 'cycle';
   for (const baseId of bases) {
     if (
       itemId === baseId ||
@@ -408,9 +420,9 @@ export function isSupportChainStable(t: Draft, id: EntityId): boolean {
   return true;
 }
 
-export function destabilize(t: Draft, id: EntityId): void {
+export function destabilize(t: Draft, id: EntityId, fallbackPlace?: EntityId | null): void {
   if (isSupportChainStable(t, id)) return;
-  const oldPlace = location(t, id);
+  const oldPlace = location(t, id) ?? fallbackPlace ?? null;
   t.unlink('on', id, null);
   const landingSurface = t.first('landing', id);
   if (landingSurface && checkPlace(t, id, landingSurface) === 'stable') {
@@ -421,7 +433,7 @@ export function destabilize(t: Draft, id: EntityId): void {
     t.link('at', id, oldPlace);
   }
   for (const r of t.links('on', null, id)) {
-    destabilize(t, r.from);
+    destabilize(t, r.from, oldPlace);
   }
 }
 
@@ -432,10 +444,10 @@ export function retireSupport(t: Draft, id: EntityId): void {
   t.unlink('on', id, null);
   t.unlink('fixed', null, id);
   for (const r of children) {
+    destabilize(t, r.from, oldPlace);
     if (oldPlace && !location(t, r.from)) {
       t.link('at', r.from, oldPlace);
     }
-    destabilize(t, r.from);
   }
 }
 

@@ -13,6 +13,8 @@ export {
   countIndependentRootSources,
   supersedeObservation,
   queryObservationsAt,
+  extractCitedRefKey,
+  normalizeCitedRefs,
   saveDraftMessage,
   listDraftMessages,
   submitMessage,
@@ -27,6 +29,16 @@ export {
   cancelPromise,
   checkDuePromises,
   listPromisesForActor,
+  recordScheduleInstance,
+  updateScheduleInstance,
+  listScheduleInstancesForActor,
+  setCrossWallState,
+  getCrossWallState,
+  setAppellation,
+  resolveAppellationAt,
+  listAppellationsForObserver,
+  atTables,
+  resolveTablesAtTick,
   sliceForDecision,
   sliceForSpeech,
   sliceForNeutralLayout,
@@ -34,6 +46,7 @@ export {
   sliceForShot,
 } from './epistemic/index.ts';
 export type {
+  TablesAtTick,
   DecisionViewSlice,
   SpeechViewSlice,
   NeutralLayoutViewSlice,
@@ -73,6 +86,7 @@ import {
   getAmbientField,
   getCalendarAt,
   getConsequencePolicy,
+  setWeather,
 } from './registry/index.ts';
 import { World, type WorldOptions } from './simulation/index.ts';
 import { sliceForDecision } from './epistemic/index.ts';
@@ -99,6 +113,11 @@ export class EntelecheiaRuntime {
     this.gateway = options.gateway ?? new ModelGateway({ mode: 'offline' });
     this.compiler = new PotentialCompiler({ gateway: this.gateway });
     this.startSeason = options.startSeason ?? 'spring';
+    if (options.startSeason) {
+      this.world.mutate('runtime-init-season', (draft) => {
+        setWeather(draft, { season: this.startSeason });
+      });
+    }
   }
 
   buildCompileInput(placeId: EntityId, elementDescription: string): CompileInput {
@@ -159,7 +178,7 @@ export class EntelecheiaRuntime {
         if (!win.actorId) continue;
         const slice = sliceForDecision(this.world.tables, win.actorId, win.at, {
           worldSeed: this.world.seed,
-          deadlineTicks: win.deadlineTicks ?? null,
+          windowDeadlineTicks: win.deadlineTicks ?? null,
         });
         const { output } = await runM2Decision(
           {

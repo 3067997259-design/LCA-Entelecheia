@@ -123,6 +123,6 @@ async function main(argv: string[]): Promise<void> {
 }
 
 const invokedPath = process.argv[1] ?? '';
-if (invokedPath.endsWith('cli.ts')) {
+if (invokedPath.endsWith('cli.ts') || invokedPath.endsWith('cli.js')) {
   void main(process.argv.slice(2));
 }

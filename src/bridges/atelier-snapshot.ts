@@ -1,13 +1,14 @@
 import type {
   ActionOutcome,
+  AtelierW1DraftSnapshot,
   BookId,
   BranchId,
   EntityId,
   EntityState,
-  FactStatus,
   ObservationRecord,
   Rc1CompileResult,
   Rc1ScenePayload,
+  Rc1TargetSpec,
   ScalarValue,
   Tick,
   VisualDetailProposal,
@@ -24,14 +25,83 @@ import {
   copy,
   demand,
   Draft,
+  hash,
   holderOf,
+  isPrivateVKey,
   location,
   ok,
   Tables,
   visible,
 } from '../kernel/index.ts';
+import { resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
+const EXT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/;
+const WORKSPACE_ID_RE = /^[0-9a-f]{32}$/;
+const RELEASE_ID_RE = /^V[1-9][0-9]{0,9}$/;
+const LOCAL_TIME_RE = /^(?:[01][0-9]|2[0-3]):[0-5][0-9]$/;
+const UNSAFE_MULTILINE_RE = /[\x00-\x09\x0b-\x1f\x7f-\x9f\ud800-\udfff\u202a-\u202e\u2066-\u2069]/;
+const UNSAFE_SINGLELINE_RE = /[\x00-\x1f\x7f-\x9f\ud800-\udfff\u202a-\u202e\u2066-\u2069]/;
+const RESERVED_JS_KEYS = new Set([
+  'constructor',
+  'prototype',
+  '__proto__',
+  'toString',
+  'valueOf',
+  'hasOwnProperty',
+  'then',
+  'isPrototypeOf',
+  'propertyIsEnumerable',
+  'toLocaleString',
+]);
+
+function isValidExtId(value: unknown): value is string {
+  return (
+    typeof value === 'string' &&
+    EXT_ID_RE.test(value) &&
+    !RESERVED_JS_KEYS.has(value)
+  );
+}
+
+function sanitizeExtId(value: unknown, fallbackPrefix: string): string {
+  if (isValidExtId(value)) return value;
+  const raw = typeof value === 'string' ? value : String(value ?? '');
+  const cleaned = raw.replace(/[^A-Za-z0-9._:-]+/g, '-').replace(/^[^A-Za-z0-9]+/, '');
+  if (cleaned.length > 0 && cleaned.length <= 96 && !RESERVED_JS_KEYS.has(cleaned)) {
+    return cleaned;
+  }
+  return `${fallbackPrefix}_${hash(raw).slice(0, 16)}`;
+}
+
+function sanitizeSingleLine(value: string, limit: number, fallback = 'scene'): string {
+  const cleaned = value
+    .replace(/\r?\n/g, ' ')
+    .replace(UNSAFE_SINGLELINE_RE, '')
+    .trim()
+    .slice(0, limit);
+  return cleaned.length > 0 ? cleaned : fallback;
+}
+
+function normalizeRequestText(value: string): string | null {
+  const normalized = value.replace(/\r\n/g, '\n').replace(/\r/g, '\n');
+  if (normalized.trim().length === 0) return null;
+  if (normalized.length > 8192) return null;
+  if (UNSAFE_MULTILINE_RE.test(normalized)) return null;
+  const newlineCount = (normalized.match(/\n/g) ?? []).length;
+  if (newlineCount > 127) return null;
+  if (Buffer.byteLength(normalized, 'utf8') > 32768) return null;
+  return normalized;
+}
+
+function publicEntityStateRev(entity: EntityState): number {
+  if (typeof entity.v.stateRevision === 'number' && entity.v.stateRevision >= 1) {
+    return Math.floor(entity.v.stateRevision);
+  }
+  if (typeof entity.stateRevision === 'number' && entity.stateRevision >= 1) {
+    return Math.floor(entity.stateRevision);
+  }
+  return 1;
+}
 
 export interface EntityIdentityQuery {
   id?: EntityId | null;
@@ -113,7 +183,7 @@ export function applyHandoffAction(
 }> {
   const actor = draft.entity(input.actorId);
   const item = draft.entity(input.itemId);
-  if (!capable(actor, 'person') || !capable(item)) {
+  if (!actor || !item || !capable(actor, 'person') || !capable(item)) {
     return blocked('missing-entity');
   }
   const actorPlace = location(draft, actor.id);
@@ -177,7 +247,7 @@ export function applyHandoffAction(
       item: item.id,
       stage: 'taken',
       holder: actor.id,
-      support: `hand-${actor.id}`,
+      support: actor.id,
       stateRevision: nextRev,
     });
   }
@@ -196,7 +266,7 @@ export function applyHandoffAction(
       item: item.id,
       stage: 'offering',
       holder: actor.id,
-      support: `hand-${actor.id}`,
+      support: actor.id,
       stateRevision: currentStateRev,
     });
   }
@@ -231,7 +301,7 @@ export function applyHandoffAction(
       item: item.id,
       stage: 'received',
       holder: actor.id,
-      support: `hand-${actor.id}`,
+      support: actor.id,
       stateRevision: nextRev,
     });
   }
@@ -251,7 +321,10 @@ export interface QueryFactParams {
  * E05: Six-state explicit fact query (`confirmed`, `explicitly_absent`, `unknown`,
  * `reported_only`, `conflict`, `unavailable`). Never fabricates substitutes.
  */
-export function queryFactAt(tables: Tables, params: QueryFactParams): VisualFact {
+export function queryFactAt(
+  tablesOrAt: Tables | TablesAtTick,
+  params: QueryFactParams
+): VisualFact {
   const factId = `fact:${params.subject}:${params.property}`;
   if (params.indexBehind) {
     return {
@@ -263,9 +336,19 @@ export function queryFactAt(tables: Tables, params: QueryFactParams): VisualFact
     };
   }
 
+  const tables = resolveTablesAtTick(tablesOrAt, params.at);
   const draft = new Draft(tables, params.at, 'query-fact-readonly');
   const entity = draft.entity(params.subject);
   const viewer = params.observer ?? PUBLIC_CAMERA_OBSERVER;
+
+  if (isPrivateVKey(params.property) && viewer !== params.subject) {
+    return {
+      id: factId,
+      subject: params.subject,
+      property: params.property,
+      status: 'unknown',
+    };
+  }
 
   if (!entity) {
     if (tables.isRetiredAt(`e:${params.subject}`, params.at)) {
@@ -387,7 +470,9 @@ export function queryFactAt(tables: Tables, params: QueryFactParams): VisualFact
       value: val,
       basis:
         basisMap[params.property] ??
-        (typeof entity.v.lastBasis === 'string' ? entity.v.lastBasis : `rev:${tables.rev('e:' + entity.id)}`),
+        (typeof entity.v.lastBasis === 'string' && isValidExtId(entity.v.lastBasis)
+          ? entity.v.lastBasis
+          : `rev:${publicEntityStateRev(entity)}`),
       status: 'confirmed',
     };
   }
@@ -443,8 +528,11 @@ export interface ExportVisualSnapshotParams {
   sceneRevision?: number;
   request?: string;
   focusEntities?: EntityId[];
+  mayOcclude?: string[];
   previousSnapshotId?: string;
   previousEntityIds?: EntityId[];
+  differentInstanceIds?: EntityId[];
+  unknownInstanceIds?: EntityId[];
   indexBehind?: boolean;
   calendarResolver?: (at: Tick) => { day: number; localTime: string };
 }
@@ -497,7 +585,7 @@ const INTERNAL_V_KEYS = new Set([
  * Replaces hardcoded library `projection.cjs` and enforces R1-R7 / E01-E08 / E12.
  */
 export function exportVisualSnapshot(
-  tables: Tables,
+  tablesOrAt: Tables | TablesAtTick,
   params: ExportVisualSnapshotParams
 ): VisualSnapshotV1 {
   if (params.viewMode === 'first_person') {
@@ -507,6 +595,7 @@ export function exportVisualSnapshot(
     );
   }
 
+  const tables = resolveTablesAtTick(tablesOrAt, params.at);
   const draft = new Draft(tables, params.at, 'visual-snapshot-readonly');
   const resolvedPlaceId =
     params.placeId ?? (params.observer ? location(draft, params.observer) : null);
@@ -553,14 +642,13 @@ export function exportVisualSnapshot(
     const isSelfFirstPerson =
       params.viewMode === 'first_person' && ent.id === params.observer;
     const isPlace = capable(ent, 'place');
-    const stateRev =
-      typeof ent.v.stateRevision === 'number'
-        ? ent.v.stateRevision
-        : Math.max(1, tables.rev(`e:${ent.id}`));
+    const isPerson = capable(ent, 'person');
+    const stateRev = publicEntityStateRev(ent);
     return {
       id: ent.id,
       label: ent.label,
       kind: ent.kind,
+      isPerson,
       stateRevision: stateRev,
       visible: !isSelfFirstPerson,
       inFrame: !isPlace && !isSelfFirstPerson,
@@ -595,20 +683,29 @@ export function exportVisualSnapshot(
     const isSelfFirstPerson =
       params.viewMode === 'first_person' && ent.id === params.observer;
     const isPlace = capable(ent, 'place');
+    const isPerson = capable(ent, 'person');
 
     if (!isPlace && !isSelfFirstPerson) {
-      if (!focusFilter || focusFilter.has(ent.id)) {
-        // P0 crowd pools stay ambient unless explicitly focused
-        if (ent.precision !== 'P0' || focusFilter?.has(ent.id)) {
+      if (focusFilter) {
+        if (focusFilter.has(ent.id)) {
+          mustShowSet.add(ent.id);
+        }
+      } else if (ent.precision !== 'P0') {
+        // Default must_show converges to people + actively interacted (held / handoff) items;
+        // passive background furniture/fixtures remain in `entities[]` & `facts[]`.
+        const activelyInteracted =
+          !isPerson &&
+          (holderOf(draft, ent.id) !== null || typeof ent.v.handoffStage === 'string');
+        if (isPerson || activelyInteracted) {
           mustShowSet.add(ent.id);
         }
       }
     }
 
     const basisDefault =
-      typeof ent.v.lastBasis === 'string'
+      typeof ent.v.lastBasis === 'string' && isValidExtId(ent.v.lastBasis)
         ? ent.v.lastBasis
-        : `rev:${Math.max(1, tables.rev('e:' + ent.id))}`;
+        : `rev:${publicEntityStateRev(ent)}`;
 
     // Physical profile & scale facts (E07)
     if (ent.profile) {
@@ -694,19 +791,37 @@ export function exportVisualSnapshot(
     }
 
     // Explicit railing / physical geometry constraint on places/structures (E08)
-    if (typeof ent.v.railingHeightCm === 'number') {
+    const railHeight =
+      typeof ent.v.rail_top_cm === 'number'
+        ? ent.v.rail_top_cm
+        : typeof ent.v.railingHeightCm === 'number'
+          ? ent.v.railingHeightCm
+          : null;
+    if (railHeight !== null) {
       const refPlane = ent.profile?.referencePlane ?? 'deck_0';
       facts.push({
         id: `fact:${ent.id}:railing_height_cm`,
         subject: ent.id,
         property: 'railing_height_cm',
-        value: ent.v.railingHeightCm,
+        value: railHeight,
         unit: 'cm',
         referencePlane: refPlane,
         basis: basisDefault,
         status: 'confirmed',
       });
-      hardConstraints.push(`railing_height_cm:${ent.id}=${ent.v.railingHeightCm}@${refPlane}`);
+      if (ent.kind === 'rail' || typeof ent.v.rail_top_cm === 'number') {
+        facts.push({
+          id: `fact:${ent.id}:rail_top_cm`,
+          subject: ent.id,
+          property: 'rail_top_cm',
+          value: railHeight,
+          unit: 'cm',
+          referencePlane: refPlane,
+          basis: basisDefault,
+          status: 'confirmed',
+        });
+      }
+      hardConstraints.push(`railing_height_cm:${ent.id}=${railHeight}@${refPlane}`);
     }
 
     // Reach vs elevated target check (E08)
@@ -755,7 +870,7 @@ export function exportVisualSnapshot(
       const owner = draft.first('owner', ent.id);
       const support =
         holder !== null
-          ? `hand-${holder}`
+          ? holder
           : (draft.first('on', ent.id) ??
             draft.first('inside', ent.id) ??
             draft.first('at', ent.id) ??
@@ -770,14 +885,24 @@ export function exportVisualSnapshot(
         status: 'confirmed',
       });
 
-      facts.push({
-        id: `fact:${ent.id}:held_by`,
-        subject: ent.id,
-        property: 'held_by',
-        value: holder,
-        basis: basisDefault,
-        status: 'confirmed',
-      });
+      if (holder !== null) {
+        facts.push({
+          id: `fact:${ent.id}:held_by`,
+          subject: ent.id,
+          property: 'held_by',
+          value: holder,
+          basis: basisDefault,
+          status: 'confirmed',
+        });
+      } else {
+        facts.push({
+          id: `fact:${ent.id}:held_by`,
+          subject: ent.id,
+          property: 'held_by',
+          basis: basisDefault,
+          status: 'explicitly_absent',
+        });
+      }
 
       if (owner) {
         facts.push({
@@ -830,7 +955,14 @@ export function exportVisualSnapshot(
 
     // Export entity domain properties & explicit missingness (E03, E05)
     for (const key of Object.keys(ent.v).sort()) {
-      if (INTERNAL_V_KEYS.has(key) || key === 'railingHeightCm') continue;
+      if (
+        INTERNAL_V_KEYS.has(key) ||
+        isPrivateVKey(key) ||
+        key === 'railingHeightCm' ||
+        key === 'rail_top_cm'
+      ) {
+        continue;
+      }
       const queried = queryFactAt(tables, {
         subject: ent.id,
         property: key,
@@ -874,16 +1006,15 @@ export function exportVisualSnapshot(
     }
   }
 
-  // Visible History Revision: computed strictly from visible entities so invisible private
-  // changes (E06) never leak through revision numbers or snapshot_id!
+  // Visible History Revision: computed strictly from per-entity public stateRevision so
+  // unrelated global journal events or invisible private writes (E06) never leak or drift!
   const visibleMaxRev = entityEntries.reduce(
-    (acc, entry) => Math.max(acc, tables.rev(`e:${entry.id}`), entry.stateRevision),
+    (acc, entry) => Math.max(acc, entry.stateRevision),
     1
   );
   const historyRevision = params.historyRevision ?? visibleMaxRev;
   const sceneId = params.sceneId ?? `${resolvedPlaceId}-scene`;
-  const sceneRevision =
-    params.sceneRevision ?? Math.max(1, tables.rev(`e:${resolvedPlaceId}`));
+  const sceneRevision = params.sceneRevision ?? publicEntityStateRev(placeEntity);
   const step = params.step ?? 1;
   const event = params.event ?? `moment-${params.at}`;
   const cal = (params.calendarResolver ?? defaultCalendarResolver)(params.at);
@@ -893,7 +1024,7 @@ export function exportVisualSnapshot(
   const entitySig = entityEntries
     .map((e) => `${e.id}@${e.stateRevision}`)
     .join('+');
-  const snapshotId = [
+  const snapshotId = `snap_${hash([
     params.scope.world,
     params.scope.branch,
     event,
@@ -903,11 +1034,13 @@ export function exportVisualSnapshot(
     String(sceneRevision),
     viewerTag,
     entitySig,
-  ].join('/');
+  ]).slice(0, 24)}`;
 
   const mustShow = [...mustShowSet].sort();
   const nonPersonInMustShow = entityEntries.some(
-    (e) => mustShow.includes(e.id) && e.kind !== 'person' && e.kind !== 'resident'
+    (e) =>
+      mustShow.includes(e.id) &&
+      !(e.isPerson ?? (e.kind === 'person' || e.kind === 'resident'))
   );
   const hasBlockingFacts = facts.some(
     (f) => f.status === 'conflict' || f.status === 'unavailable'
@@ -921,6 +1054,18 @@ export function exportVisualSnapshot(
   const sameInstances = (params.previousEntityIds ?? [])
     .filter((prevId) => entityEntries.some((e) => e.id === prevId))
     .sort();
+  const differentInstances = (params.differentInstanceIds ?? [])
+    .filter((id) => entityEntries.some((e) => e.id === id) && !sameInstances.includes(id))
+    .sort();
+  const unknownInstances = (params.unknownInstanceIds ?? [])
+    .filter(
+      (id) =>
+        entityEntries.some((e) => e.id === id) &&
+        !sameInstances.includes(id) &&
+        !differentInstances.includes(id)
+    )
+    .sort();
+  const mayOcclude = params.mayOcclude ? [...new Set(params.mayOcclude)] : undefined;
 
   const snapshot: VisualSnapshotV1 = {
     format: 'visual-snapshot/1',
@@ -963,15 +1108,25 @@ export function exportVisualSnapshot(
       must_not_show: [...new Set(mustNotShow)],
       performance: [...new Set(performance)],
       artistic_freedom: [...new Set(artisticFreedom)],
+      ...(mayOcclude && mayOcclude.length > 0 ? { may_occlude: mayOcclude } : {}),
       ...(hardConstraints.length > 0
         ? { hard_constraints: [...new Set(hardConstraints)] }
         : {}),
     },
-    ...(params.previousSnapshotId || sameInstances.length > 0
+    ...(params.previousSnapshotId ||
+    sameInstances.length > 0 ||
+    differentInstances.length > 0 ||
+    unknownInstances.length > 0
       ? {
           continuity: {
             ...(params.previousSnapshotId ? { previous: params.previousSnapshotId } : {}),
             same_instances: sameInstances,
+            ...(differentInstances.length > 0
+              ? { different_instances: differentInstances }
+              : {}),
+            ...(unknownInstances.length > 0
+              ? { unknown_instances: unknownInstances }
+              : {}),
           },
         }
       : {}),
@@ -981,18 +1136,368 @@ export function exportVisualSnapshot(
   return snapshot;
 }
 
+const W1_ALLOWED_FACT_SUBJECTS: Record<
+  'standing_height_cm' | 'rail_top_cm' | 'held_by' | 'owner' | 'location' | 'cover_color',
+  ReadonlySet<'person' | 'place' | 'book_copy' | 'bookmark' | 'rail'>
+> = {
+  standing_height_cm: new Set(['person']),
+  rail_top_cm: new Set(['rail']),
+  held_by: new Set(['book_copy', 'bookmark']),
+  owner: new Set(['book_copy', 'bookmark']),
+  location: new Set(['book_copy', 'bookmark']),
+  cover_color: new Set(['book_copy']),
+};
+
+function mapEntityKindToW1(
+  entry: VisualEntityEntry,
+  scenePlaceId: EntityId
+): 'person' | 'place' | 'book_copy' | 'bookmark' | 'rail' | null {
+  if (entry.id === scenePlaceId || entry.kind === 'place') return 'place';
+  if (
+    entry.isPerson === true ||
+    entry.kind === 'person' ||
+    entry.kind === 'resident' ||
+    entry.kind === 'angler' ||
+    entry.kind === 'passerby' ||
+    entry.kind === 'sketch_painter'
+  ) {
+    return 'person';
+  }
+  if (entry.kind === 'book_copy') return 'book_copy';
+  if (entry.kind === 'bookmark') return 'bookmark';
+  if (entry.kind === 'rail') return 'rail';
+  return null;
+}
+
+function mapStatusToW1(
+  status: VisualFact['status']
+): 'confirmed' | 'absent' | 'unknown' | 'estimated' | 'conflict' | 'unavailable' {
+  if (status === 'explicitly_absent') return 'absent';
+  if (status === 'reported_only') return 'estimated';
+  return status;
+}
+
+/**
+ * Projects an internal `visual-snapshot/1` onto Atelier's strict offline W1 draft
+ * (`visual-snapshot-draft/0`, validated by `world-kit/check.py`).
+ */
+export function toAtelierW1Draft(snapshot: VisualSnapshotV1): AtelierW1DraftSnapshot {
+  const snapshotId = sanitizeExtId(snapshot.snapshot_id, 'snap');
+  const scenePlaceId = sanitizeExtId(snapshot.scene.place, 'place');
+  const observerId =
+    snapshot.view.mode === 'first_person' && snapshot.view.observer
+      ? sanitizeExtId(snapshot.view.observer, 'obs')
+      : undefined;
+
+  const w1Entities: AtelierW1DraftSnapshot['entities'] = [];
+  const entityMap = new Map<string, AtelierW1DraftSnapshot['entities'][number]>();
+  const rawIdToW1Id = new Map<string, string>();
+
+  for (const e of snapshot.entities) {
+    const kind = mapEntityKindToW1(e, snapshot.scene.place);
+    if (!kind) continue;
+    const id = sanitizeExtId(e.id, kind);
+    if (entityMap.has(id)) continue;
+    rawIdToW1Id.set(e.id, id);
+    const isObs = snapshot.view.mode === 'first_person' && id === observerId;
+    const cleanName = sanitizeSingleLine(e.label, 96, '');
+    const record: AtelierW1DraftSnapshot['entities'][number] = {
+      id,
+      kind,
+      state: Math.max(1, Math.floor(e.stateRevision || 1)),
+      ...(cleanName.length > 0 ? { name: cleanName } : {}),
+      ...(kind === 'person'
+        ? { visible: isObs ? false : Boolean(e.visible) }
+        : typeof e.visible === 'boolean'
+          ? { visible: e.visible }
+          : {}),
+    };
+    w1Entities.push(record);
+    entityMap.set(id, record);
+  }
+
+  if (!entityMap.has(scenePlaceId)) {
+    const placeRec: AtelierW1DraftSnapshot['entities'][number] = {
+      id: scenePlaceId,
+      kind: 'place',
+      state: Math.max(1, Math.floor(snapshot.scene.revision || 1)),
+    };
+    w1Entities.push(placeRec);
+    entityMap.set(scenePlaceId, placeRec);
+  }
+
+  if (snapshot.view.mode === 'first_person' && observerId) {
+    const existingObs = entityMap.get(observerId);
+    if (existingObs) {
+      existingObs.kind = 'person';
+      existingObs.visible = false;
+    } else {
+      const obsRec: AtelierW1DraftSnapshot['entities'][number] = {
+        id: observerId,
+        kind: 'person',
+        state: 1,
+        visible: false,
+      };
+      w1Entities.push(obsRec);
+      entityMap.set(observerId, obsRec);
+    }
+  }
+
+  // First pass: inspect held_by status per subject so location invariants always align
+  const heldByBySubject = new Map<
+    string,
+    { status: 'confirmed' | 'absent' | 'unknown' | 'estimated' | 'conflict' | 'unavailable'; holder?: string }
+  >();
+  for (const f of snapshot.facts) {
+    if (f.property !== 'held_by') continue;
+    const subjId = rawIdToW1Id.get(f.subject) ?? sanitizeExtId(f.subject, 'ent');
+    const st = mapStatusToW1(f.status);
+    const holderRaw = typeof f.value === 'string' ? rawIdToW1Id.get(f.value) ?? f.value : undefined;
+    const holder = holderRaw && entityMap.get(holderRaw)?.kind === 'person' ? holderRaw : undefined;
+    heldByBySubject.set(subjId, { status: st, holder });
+  }
+
+  const w1Facts: AtelierW1DraftSnapshot['facts'] = [];
+  const seenFactIds = new Set<string>();
+  const seenSubjectProp = new Set<string>();
+
+  for (const f of snapshot.facts) {
+    const subjId = rawIdToW1Id.get(f.subject) ?? (entityMap.has(f.subject) ? f.subject : null);
+    if (!subjId) continue;
+    const subjEnt = entityMap.get(subjId);
+    if (!subjEnt) continue;
+
+    let prop:
+      | 'standing_height_cm'
+      | 'rail_top_cm'
+      | 'held_by'
+      | 'owner'
+      | 'location'
+      | 'cover_color'
+      | null = null;
+    if (
+      f.property === 'standing_height_cm' ||
+      f.property === 'rail_top_cm' ||
+      f.property === 'held_by' ||
+      f.property === 'owner' ||
+      f.property === 'location' ||
+      f.property === 'cover_color'
+    ) {
+      prop = f.property;
+    } else if (f.property === 'railing_height_cm' && subjEnt.kind === 'rail') {
+      prop = 'rail_top_cm';
+    }
+    if (!prop) continue;
+    if (!W1_ALLOWED_FACT_SUBJECTS[prop].has(subjEnt.kind)) continue;
+
+    const spKey = `${subjId}::${prop}`;
+    if (seenSubjectProp.has(spKey)) continue;
+
+    const st = mapStatusToW1(f.status);
+    const factId = sanitizeExtId(f.id, 'fact');
+    if (seenFactIds.has(factId)) continue;
+
+    const needsBasis = st === 'confirmed' || st === 'absent' || st === 'estimated';
+    const basis = needsBasis
+      ? sanitizeExtId(f.basis ?? `rev:${subjEnt.state}`, 'basis')
+      : f.basis && isValidExtId(f.basis)
+        ? f.basis
+        : undefined;
+
+    if (st !== 'confirmed' && st !== 'estimated') {
+      seenFactIds.add(factId);
+      seenSubjectProp.add(spKey);
+      w1Facts.push({
+        id: factId,
+        subject: subjId,
+        property: prop,
+        status: st,
+        ...(basis ? { basis } : {}),
+        ...(f.use ? { use: f.use } : {}),
+      });
+      continue;
+    }
+
+    // Validate & project confirmed/estimated value strictly per W1 check.py rules
+    let value: string | number | undefined;
+    if (prop === 'standing_height_cm' || prop === 'rail_top_cm') {
+      if (typeof f.value !== 'number' || !Number.isFinite(f.value) || f.value <= 0 || f.value > 1000) {
+        continue;
+      }
+      value = f.value;
+    } else if (prop === 'cover_color') {
+      if (typeof f.value !== 'string') continue;
+      const clean = sanitizeSingleLine(f.value, 64, '');
+      if (!clean) continue;
+      value = clean;
+    } else if (prop === 'held_by') {
+      if (typeof f.value !== 'string') continue;
+      const mapped = rawIdToW1Id.get(f.value) ?? f.value;
+      if (entityMap.get(mapped)?.kind !== 'person') continue;
+      value = mapped;
+    } else if (prop === 'owner') {
+      if (typeof f.value !== 'string') continue;
+      const mapped = rawIdToW1Id.get(f.value) ?? f.value;
+      const targetKind = entityMap.get(mapped)?.kind;
+      if (targetKind !== 'person' && targetKind !== 'place') continue;
+      value = mapped;
+    } else if (prop === 'location') {
+      const heldInfo = heldByBySubject.get(subjId);
+      if (heldInfo?.status === 'confirmed' && heldInfo.holder) {
+        value = heldInfo.holder;
+      } else if (heldInfo?.status === 'absent') {
+        const mapped = typeof f.value === 'string' ? rawIdToW1Id.get(f.value) ?? f.value : '';
+        value = entityMap.get(mapped)?.kind === 'place' ? mapped : scenePlaceId;
+      } else {
+        const mapped = typeof f.value === 'string' ? rawIdToW1Id.get(f.value) ?? f.value : '';
+        const targetKind = entityMap.get(mapped)?.kind;
+        value = targetKind === 'person' || targetKind === 'place' ? mapped : scenePlaceId;
+      }
+    }
+
+    if (value === undefined) continue;
+    seenFactIds.add(factId);
+    seenSubjectProp.add(spKey);
+    w1Facts.push({
+      id: factId,
+      subject: subjId,
+      property: prop,
+      status: st,
+      ...(basis ? { basis } : {}),
+      value,
+      ...(f.use ? { use: f.use } : {}),
+    });
+  }
+
+  const cleanTextList = (items: string[] | undefined): string[] => {
+    const out: string[] = [];
+    const seen = new Set<string>();
+    for (const item of items ?? []) {
+      const clean = sanitizeSingleLine(item, 512, '');
+      if (clean && !seen.has(clean)) {
+        seen.add(clean);
+        out.push(clean);
+      }
+    }
+    return out;
+  };
+
+  const w1MustNotShow = cleanTextList(snapshot.shot.must_not_show);
+  const mustNotShowSet = new Set(w1MustNotShow);
+  const w1MustShow: string[] = [];
+  const seenMustShow = new Set<string>();
+  for (const id of snapshot.shot.must_show) {
+    const mapped = rawIdToW1Id.get(id) ?? id;
+    const ent = entityMap.get(mapped);
+    if (!ent || ent.visible === false || mustNotShowSet.has(mapped) || seenMustShow.has(mapped)) {
+      continue;
+    }
+    seenMustShow.add(mapped);
+    w1MustShow.push(mapped);
+  }
+
+  const localTime = LOCAL_TIME_RE.test(snapshot.moment.local_time)
+    ? snapshot.moment.local_time
+    : '00:00';
+  const requestText =
+    normalizeRequestText(snapshot.request) ??
+    sanitizeSingleLine(snapshot.request, 8192, `scene ${scenePlaceId}`);
+
+  let continuity: AtelierW1DraftSnapshot['continuity'] | undefined;
+  if (snapshot.continuity?.previous) {
+    const prevId = sanitizeExtId(snapshot.continuity.previous, 'prev');
+    if (prevId !== snapshotId) {
+      const seenCont = new Set<string>();
+      const pickCont = (ids: EntityId[] | undefined): string[] => {
+        const res: string[] = [];
+        for (const id of ids ?? []) {
+          const mapped = rawIdToW1Id.get(id) ?? id;
+          if (entityMap.has(mapped) && !seenCont.has(mapped)) {
+            seenCont.add(mapped);
+            res.push(mapped);
+          }
+        }
+        return res;
+      };
+      const same = pickCont(snapshot.continuity.same_instances);
+      const diff = pickCont(snapshot.continuity.different_instances);
+      const unk = pickCont(snapshot.continuity.unknown_instances);
+      continuity = {
+        previous: prevId,
+        ...(same.length > 0 ? { same_instances: same } : {}),
+        ...(diff.length > 0 ? { different_instances: diff } : {}),
+        ...(unk.length > 0 ? { unknown_instances: unk } : {}),
+      };
+    }
+  }
+
+  const w1MayOcclude = cleanTextList(snapshot.shot.may_occlude);
+
+  return {
+    format: 'visual-snapshot-draft/0',
+    snapshot_id: snapshotId,
+    scope: {
+      world: sanitizeExtId(snapshot.scope.world, 'world'),
+      branch: sanitizeExtId(snapshot.scope.branch, 'main'),
+    },
+    moment: {
+      event: sanitizeExtId(snapshot.moment.event, 'event'),
+      step: Math.max(1, Math.floor(snapshot.moment.step || 1)),
+      day: Math.max(1, Math.floor(snapshot.moment.day || 1)),
+      local_time: localTime,
+      history_revision: Math.max(1, Math.floor(snapshot.moment.history_revision || 1)),
+    },
+    scene: {
+      id: sanitizeExtId(snapshot.scene.id, 'scene'),
+      revision: Math.max(1, Math.floor(snapshot.scene.revision || 1)),
+      place: scenePlaceId,
+    },
+    view:
+      snapshot.view.mode === 'first_person' && observerId
+        ? { mode: 'first_person', observer: observerId, intent: 'event' }
+        : { mode: 'third_person', intent: 'event' },
+    request: requestText,
+    entities: w1Entities,
+    facts: w1Facts,
+    shot: {
+      must_show: w1MustShow,
+      must_not_show: w1MustNotShow,
+      performance: cleanTextList(snapshot.shot.performance),
+      artistic_freedom: cleanTextList(snapshot.shot.artistic_freedom),
+      ...(w1MayOcclude.length > 0 ? { may_occlude: w1MayOcclude } : {}),
+    },
+    ...(continuity ? { continuity } : {}),
+    distribution: 'local_only',
+  };
+}
+
 export interface CompileRc1Options {
-  workflow?: string;
-  pageId?: string;
-  intentId?: string;
+  target?: Rc1TargetSpec;
+  encounter?: number;
   characterActions?: Record<EntityId, string>;
   characterOutfits?: Record<EntityId, string>;
 }
 
+function isValidRc1Target(target: unknown): target is Rc1TargetSpec {
+  if (!target || typeof target !== 'object') return false;
+  const t = target as Record<string, unknown>;
+  return (
+    typeof t.workspace_id === 'string' &&
+    WORKSPACE_ID_RE.test(t.workspace_id) &&
+    typeof t.release === 'string' &&
+    RELEASE_ID_RE.test(t.release) &&
+    typeof t.epoch === 'number' &&
+    Number.isInteger(t.epoch) &&
+    t.epoch >= 1 &&
+    t.epoch <= 2_147_483_647 &&
+    (t.mode === 'local' || t.mode === 'external')
+  );
+}
+
 /**
- * E12: Honest compiler to strict 7-field `lca.scene/1`.
+ * E12: Honest compiler to strict Atelier `lca.scene/1` (matching `scene_contract.py` / `scene-v1.schema.json`).
  * Never silently strips item instance identities, physical height/railing hard constraints,
- * or `must_not_show` handoff disambiguations.
+ * or `must_not_show` handoff disambiguations, and supports third-person empty shots (`characters: []`).
  */
 export function compileToRc1Scene(
   snapshot: VisualSnapshotV1,
@@ -1001,7 +1506,7 @@ export function compileToRc1Scene(
   const missingCapabilities: string[] = [];
 
   const personEntities = snapshot.entities.filter(
-    (e) => e.kind === 'person' || e.kind === 'resident'
+    (e) => e.isPerson ?? (e.kind === 'person' || e.kind === 'resident')
   );
   const personIds = new Set(personEntities.map((p) => p.id));
 
@@ -1024,8 +1529,60 @@ export function compileToRc1Scene(
     missingCapabilities.push('unresolved_fact_status');
   }
 
-  if (personEntities.length === 0) {
-    missingCapabilities.push('empty_character_cast');
+  if (personEntities.length > 8) {
+    missingCapabilities.push('character_count_exceeds_rc1_limit');
+  }
+
+  if (
+    snapshot.view.mode === 'first_person' &&
+    (!snapshot.view.observer ||
+      !isValidExtId(snapshot.view.observer) ||
+      !personIds.has(snapshot.view.observer))
+  ) {
+    missingCapabilities.push('missing_first_person_observer');
+  }
+
+  if (!isValidRc1Target(options.target)) {
+    missingCapabilities.push('invalid_rc1_target');
+  }
+
+  if (
+    !isValidExtId(snapshot.scope.world) ||
+    !isValidExtId(snapshot.scope.branch) ||
+    !isValidExtId(snapshot.moment.event) ||
+    !isValidExtId(snapshot.scene.id) ||
+    !isValidExtId(snapshot.scene.place)
+  ) {
+    missingCapabilities.push('invalid_scene_identifier');
+  }
+
+  const normalizedRequest = normalizeRequestText(snapshot.request);
+  if (normalizedRequest === null) {
+    missingCapabilities.push('invalid_request_text');
+  }
+
+  if (
+    options.encounter !== undefined &&
+    (!Number.isInteger(options.encounter) || options.encounter < 1 || options.encounter > 9999)
+  ) {
+    missingCapabilities.push('invalid_encounter_number');
+  }
+
+  for (const p of personEntities) {
+    if (!isValidExtId(p.id)) {
+      missingCapabilities.push(`invalid_character_id:${p.id}`);
+    }
+    const outfit = options.characterOutfits?.[p.id];
+    if (outfit !== undefined && !isValidExtId(outfit)) {
+      missingCapabilities.push(`invalid_character_outfit:${p.id}`);
+    }
+    const action = options.characterActions?.[p.id];
+    if (
+      action !== undefined &&
+      (action.trim().length === 0 || action.length > 240 || UNSAFE_SINGLELINE_RE.test(action))
+    ) {
+      missingCapabilities.push(`invalid_character_action:${p.id}`);
+    }
   }
 
   if (missingCapabilities.length > 0) {
@@ -1037,38 +1594,60 @@ export function compileToRc1Scene(
     };
   }
 
-  const characters = personEntities.map((p) => {
+  const characters: Rc1ScenePayload['characters'] = personEntities.map((p) => {
     const isObserverSelf =
       snapshot.view.mode === 'first_person' && snapshot.view.observer === p.id;
     const outfit = options.characterOutfits?.[p.id];
+    const action = !isObserverSelf ? options.characterActions?.[p.id] : undefined;
     return {
       id: p.id,
-      inFrame: isObserverSelf ? false : p.inFrame,
-      action:
-        options.characterActions?.[p.id] ??
-        (isObserverSelf ? 'observing_first_person' : 'present_in_scene'),
-      ...(outfit ? { outfit } : {}),
+      visible: isObserverSelf ? false : Boolean(p.visible && p.inFrame),
+      ...(action !== undefined ? { action } : {}),
+      ...(outfit !== undefined ? { outfit } : {}),
     };
   });
 
+  const cleanTime =
+    snapshot.moment.local_time &&
+    snapshot.moment.local_time.trim().length > 0 &&
+    snapshot.moment.local_time.length <= 64 &&
+    !UNSAFE_SINGLELINE_RE.test(snapshot.moment.local_time)
+      ? snapshot.moment.local_time
+      : undefined;
+
+  const scene: Rc1ScenePayload['scene'] = {
+    world_id: snapshot.scope.world,
+    branch_id: snapshot.scope.branch,
+    event_id: snapshot.moment.event,
+    id: snapshot.scene.id,
+    revision: Math.max(1, Math.min(2_147_483_647, Math.floor(snapshot.scene.revision))),
+    place: snapshot.scene.place,
+    ...(cleanTime !== undefined ? { time: cleanTime } : {}),
+    ...(options.encounter !== undefined ? { encounter: options.encounter } : {}),
+  };
+
+  const camera: Rc1ScenePayload['camera'] =
+    snapshot.view.mode === 'first_person'
+      ? {
+          perspective: 'first_person',
+          observer: snapshot.view.observer!,
+        }
+      : {
+          perspective: 'third_person',
+        };
+
   const payload: Rc1ScenePayload = {
     schema: 'lca.scene/1',
-    workflow: options.workflow ?? 'atelier.character.rc1',
+    workflow: 'lca-scene',
     target: {
-      world: snapshot.scope.world,
-      branch: snapshot.scope.branch,
-      pageId: options.pageId ?? snapshot.scene.id,
-      intentId: options.intentId ?? snapshot.snapshot_id,
+      workspace_id: options.target!.workspace_id,
+      release: options.target!.release,
+      epoch: options.target!.epoch,
+      mode: options.target!.mode,
     },
-    request: snapshot.request,
-    scene: {
-      placeId: snapshot.scene.place,
-      timeOfDay: snapshot.moment.local_time,
-    },
-    camera: {
-      mode: snapshot.view.mode,
-      ...(snapshot.view.observer ? { observerId: snapshot.view.observer } : {}),
-    },
+    request: normalizedRequest!,
+    scene,
+    camera,
     characters,
   };
 
@@ -1332,10 +1911,38 @@ export class VisualProposalRegistry {
         return receipt;
       }
 
+      const explicitPlaceId = proposal.createEntitySpec.placeId;
+      const fallbackTargetPlace =
+        !explicitPlaceId &&
+        proposal.targetEntityId &&
+        capable(tables.getRecord<EntityState>(`e:${proposal.targetEntityId}`), 'place')
+          ? proposal.targetEntityId
+          : undefined;
+      const spawnPlaceId = explicitPlaceId ?? fallbackTargetPlace;
+      const placeEnt = spawnPlaceId
+        ? tables.getRecord<EntityState>(`e:${spawnPlaceId}`)
+        : null;
+      if (!spawnPlaceId || !placeEnt || !capable(placeEnt, 'place')) {
+        const receipt: VisualProposalReceipt = {
+          proposalId,
+          status: 'rejected',
+          reason: '新建实体提案缺少有效的落地地点 placeId',
+        };
+        this.receipts.set(proposalId, receipt);
+        return receipt;
+      }
+
+      const explicitEntityId =
+        proposal.targetEntityId &&
+        proposal.targetEntityId !== spawnPlaceId &&
+        tables.getRecord(`e:${proposal.targetEntityId}`) === null
+          ? proposal.targetEntityId
+          : undefined;
+
       const applyAt = Math.max(cursor, proposal.effectiveAt);
       const draft = new Draft(tables, applyAt, `visual-proposal:${proposalId}`);
       const spawned = draft.spawnEntity({
-        id: proposal.targetEntityId,
+        id: explicitEntityId,
         label: proposal.createEntitySpec.label,
         kind: proposal.createEntitySpec.kind,
         caps: proposal.createEntitySpec.caps,
@@ -1344,25 +1951,29 @@ export class VisualProposalRegistry {
             ? { [proposal.property]: proposal.value, lastBasis: `visual:${proposalId}` }
             : { lastBasis: `visual:${proposalId}` },
       });
-      if (proposal.targetEntityId === undefined) {
-        // Ensure deterministic link if target place exists
-        void spawned;
-      }
+      draft.link('at', spawned.id, spawnPlaceId);
       const nextSeq = store.getLatestSeq() + 1;
       const row = draft.toJournalRow(
         nextSeq,
         'visual-proposal',
         'author',
         `approve-entity:${spawned.id}`,
-        { proposalId, imageRef: proposal.imageRef }
+        { proposalId, imageRef: proposal.imageRef, placeId: spawnPlaceId }
       );
+      const cpInterval = store.checkpointInterval ?? 200;
+      let checkpointSnap;
+      if (nextSeq % cpInterval === 0) {
+        const snapTables = tables.clone();
+        snapTables.apply(row);
+        checkpointSnap = snapTables.toSnapshot();
+      }
+      store.appendRow(row, checkpointSnap);
       tables.apply(row);
-      store.appendRow(row, tables.toSnapshot());
 
       const receipt: VisualProposalReceipt = {
         proposalId,
         status: 'approved',
-        reason: `已显式创建新实体 ${spawned.id}（自时点 ${applyAt} 起生效，零回填旧见闻）`,
+        reason: `已显式创建新实体 ${spawned.id}（落地于 ${spawnPlaceId}，自时点 ${applyAt} 起生效，零回填旧见闻）`,
         appliedSeq: nextSeq,
       };
       this.receipts.set(proposalId, receipt);
@@ -1391,10 +2002,16 @@ export class VisualProposalRegistry {
       return receipt;
     }
 
-    const currentRev = tables.rev(targetKey);
-    if (currentRev > proposal.basisRevision) {
-      // Check whether the entity's target property or state mutated since basisRevision
-      const rowsSince = store.listRows(proposal.basisRevision + 1, store.getLatestSeq());
+    const currentEntityRev = publicEntityStateRev(targetEnt);
+    const basisSeq = proposal.basisSeq ?? proposal.basisRevision ?? 0;
+    const currentSeqRev = tables.rev(targetKey);
+    const stateRevAdvanced =
+      proposal.basisEntityStateRevision !== undefined &&
+      currentEntityRev > proposal.basisEntityStateRevision;
+    const seqRevAdvanced = currentSeqRev > basisSeq;
+
+    if (stateRevAdvanced || seqRevAdvanced) {
+      const rowsSince = store.listRows(basisSeq + 1, store.getLatestSeq());
       const propertyChangedSinceBasis = rowsSince.some((r) =>
         r.changes.some(([k, before, after]) => {
           if (k !== targetKey) return false;
@@ -1403,7 +2020,7 @@ export class VisualProposalRegistry {
           return bVal !== aVal;
         })
       );
-      if (propertyChangedSinceBasis || rowsSince.length === 0) {
+      if (propertyChangedSinceBasis || (stateRevAdvanced && rowsSince.length === 0) || (seqRevAdvanced && rowsSince.length === 0)) {
         const receipt: VisualProposalReceipt = {
           proposalId,
           status: 'stale',
@@ -1462,8 +2079,15 @@ export class VisualProposalRegistry {
         effectiveAt: proposal.effectiveAt,
       }
     );
+    const cpInterval = store.checkpointInterval ?? 200;
+    let checkpointSnap;
+    if (nextSeq % cpInterval === 0) {
+      const snapTables = tables.clone();
+      snapTables.apply(row);
+      checkpointSnap = snapTables.toSnapshot();
+    }
+    store.appendRow(row, checkpointSnap);
     tables.apply(row);
-    store.appendRow(row, tables.toSnapshot());
 
     const receipt: VisualProposalReceipt = {
       proposalId,

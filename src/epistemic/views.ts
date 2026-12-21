@@ -9,12 +9,14 @@ import type {
   ObservationRecord,
   PromiseRecord,
   RelationEdge,
+  ResolvedAppellation,
   ScalarValue,
   Season,
   Tick,
   VisualEntityEntry,
   VisualFact,
   WeatherCondition,
+  WorldPersistenceAdapter,
 } from '../types.ts';
 import {
   capable,
@@ -24,6 +26,7 @@ import {
   Draft,
   holderOf,
   isNonNegativeInt,
+  isPrivateVKey,
   location,
   permitted,
   Tables,
@@ -31,7 +34,8 @@ import {
   weight,
 } from '../kernel/index.ts';
 import { queryObservationsAt, TICKS_PER_DAY } from './ledger.ts';
-import { listPromisesForActor, listReadableInbox } from './inbox.ts';
+import { extractCitedRefKey, listPromisesForActor, listReadableInbox } from './inbox.ts';
+import { resolveAppellationAt } from './appellation.ts';
 
 export interface VisibleEntitySummary {
   id: EntityId;
@@ -94,6 +98,7 @@ export interface SpeechViewSlice {
   withheldPrivate: ObservationRecord[];
   privateSubjectLabels: string[];
   entityLabels: Record<EntityId, string>;
+  todayMarginalia?: Record<EntityId, NonNullable<ResolvedAppellation['todayMarginalia']>>;
 }
 
 export interface NeutralLayoutViewSlice {
@@ -149,30 +154,77 @@ export interface ShotViewSlice {
   mustNotShow: string[];
 }
 
-const PRIVATE_V_KEYS = new Set(['secret', 'secretNote', 'privateNote', 'password', 'privateCarry']);
 const SEASONS_ORDER: readonly Season[] = ['spring', 'summer', 'autumn', 'winter'];
+
+export interface TablesAtTick {
+  readonly __tablesAtTick: true;
+  readonly at: Tick;
+  readonly tables: Tables;
+}
+
+export function resolveTablesAtTick(
+  tablesOrWrapper: Tables | TablesAtTick,
+  at: Tick,
+  storeOverride?: WorldPersistenceAdapter | null
+): Tables {
+  const baseTables =
+    '__tablesAtTick' in tablesOrWrapper ? tablesOrWrapper.tables : tablesOrWrapper;
+  if ('__tablesAtTick' in tablesOrWrapper && tablesOrWrapper.at === at) {
+    return baseTables;
+  }
+  const store = storeOverride ?? baseTables.getAttachedStore();
+  if (store && at < store.getCursor()) {
+    const { snapshot, tailRows } = store.loadSnapshotAt(at);
+    const reconstructed = Tables.fromSnapshot(snapshot);
+    for (const row of tailRows) {
+      reconstructed.apply(row);
+    }
+    return reconstructed;
+  }
+  return baseTables;
+}
+
+export function atTables(
+  tables: Tables,
+  at: Tick,
+  store?: WorldPersistenceAdapter | null
+): TablesAtTick {
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  return {
+    __tablesAtTick: true,
+    at,
+    tables: resolveTablesAtTick(tables, at, store),
+  };
+}
 
 function sanitizePublicV(v: Record<string, ScalarValue>): Record<string, ScalarValue> {
   const out: Record<string, ScalarValue> = {};
   for (const [k, val] of Object.entries(v)) {
-    if (PRIVATE_V_KEYS.has(k) || k.startsWith('_')) continue;
+    if (isPrivateVKey(k)) continue;
     out[k] = val;
   }
   return out;
 }
 
 /**
- * Builds an isolated historical `Tables` view containing only entities and edges
- * created at or before `at` and not retired at or before `at`.
+ * Builds an isolated historical `Tables` view at exact tick `at`.
+ * When an attached `WorldPersistenceAdapter` exists and `at < store.getCursor()`,
+ * first reconstructs the true point-in-time `Tables` via checkpoint + tail replay so
+ * post-`at` field rewrites and retirements never leak into historical queries (`P0-5 #4`).
  */
-function buildHistoricalReadDraft(tables: Tables, at: Tick, tag: string): Draft {
+function buildHistoricalReadDraft(
+  tablesOrWrapper: Tables | TablesAtTick,
+  at: Tick,
+  tag: string
+): { roDraft: Draft; histTables: Tables } {
+  const histTables = resolveTablesAtTick(tablesOrWrapper, at);
   const filtered = new Tables();
-  for (const [k, raw] of tables.records.entries()) {
-    const ver = tables.rev(k);
+  for (const [k, raw] of histTables.records.entries()) {
+    const ver = histTables.rev(k);
     if (k.startsWith('e:')) {
       const ent = raw as EntityState;
       if (ent.createdAt > at) continue;
-      if (tables.isRetiredAt(k, at)) continue;
+      if (histTables.isRetiredAt(k, at)) continue;
       if (ent.retiredAt !== null && ent.retiredAt !== undefined && ent.retiredAt <= at) {
         continue;
       }
@@ -187,7 +239,7 @@ function buildHistoricalReadDraft(tables: Tables, at: Tick, tag: string): Draft 
     }
     filtered.write(k, null, raw, ver);
   }
-  return new Draft(filtered, at, tag);
+  return { roDraft: new Draft(filtered, at, tag), histTables };
 }
 
 function summarizeEntityForObserver(
@@ -229,14 +281,14 @@ function summarizeEntityForObserver(
  * `deadlineTicks` countdown, and `actorId`'s own active observations — zero private info of others.
  */
 export function sliceForDecision(
-  tables: Tables,
+  tables: Tables | TablesAtTick,
   actorId: EntityId,
   at: Tick,
   options?: { worldSeed?: string | number; windowDeadlineTicks?: number | null }
 ): DecisionViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
-  const seed = options?.worldSeed ?? (tables.getRecord<string>('meta:seed') ?? 'seed-default');
-  const roDraft = buildHistoricalReadDraft(tables, at, `view:decision:${actorId}`);
+  const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:decision:${actorId}`);
+  const seed = options?.worldSeed ?? (histTables.getRecord<string>('meta:seed') ?? 'seed-default');
   const actor = roDraft.entity(actorId);
   const placeId = actor ? location(roDraft, actorId) : null;
   const placeEnt = placeId ? roDraft.entity(placeId) : null;
@@ -287,7 +339,7 @@ export function sliceForDecision(
   }
 
   // Active loans involving actorId (surviving even if lender retired/fossilized!)
-  const rawLoans = tables.listGroup<RelationEdge>('g:loan:*:*');
+  const rawLoans = histTables.listGroup<RelationEdge>('g:loan:*:*');
   const activeLoans: ActiveLoanSummary[] = [];
   for (const rel of rawLoans) {
     if (rel.since > at) continue;
@@ -338,7 +390,7 @@ export function sliceForDecision(
     'due',
     'rescheduled',
   ]);
-  const activePromises: ActivePromiseSummary[] = listPromisesForActor(tables, actorId, at)
+  const activePromises: ActivePromiseSummary[] = listPromisesForActor(histTables, actorId, at)
     .filter((p) => activePromiseStages.has(p.stage))
     .map((p) => ({
       ...p,
@@ -357,8 +409,8 @@ export function sliceForDecision(
   const deadlineTicks =
     committedDeadlines.length > 0 ? Math.min(...committedDeadlines) : null;
 
-  const readMessages = listReadableInbox(tables, actorId, at, { onlyRead: true });
-  const observations = queryObservationsAt(tables, actorId, at, {
+  const readMessages = listReadableInbox(histTables, actorId, at, { onlyRead: true });
+  const observations = queryObservationsAt(histTables, actorId, at, {
     applyMemoryDecay: true,
   });
 
@@ -477,7 +529,7 @@ function isObservationAuthorizedForAudience(
   if (obs.ref.startsWith('m:')) {
     const msg = tables.getRecord<MessageRecord>(obs.ref);
     if (msg && (msg.channel === 'dm' || msg.channel === 'letter')) {
-      const participants = new Set<EntityId>([msg.from, msg.to]);
+      const participants = new Set<EntityId>([msg.from, msg.to, ...(msg.recipients ?? [])]);
       const isSamePair =
         audienceIds.length > 0 && audienceIds.every((aud) => participants.has(aud));
       if (isSamePair) return true;
@@ -487,7 +539,8 @@ function isObservationAuthorizedForAudience(
       // A DM citing a public (non-private) world observation/entity (e.g. Qingxi's H01 petal_raft report)
       // may be relayed as `mode: 'heard'`, whereas uncited/personal third-party DMs stay private!
       if (msg.citedRefs.length > 0) {
-        const allPublicCitations = msg.citedRefs.every((cRef) => {
+        const allPublicCitations = msg.citedRefs.every((rawCited) => {
+          const cRef = extractCitedRefKey(rawCited);
           if (tables.isRetiredAt(cRef, obs.at)) return false;
           if (cRef.startsWith('m:')) {
             const citedMsg = tables.getRecord<MessageRecord>(cRef);
@@ -511,7 +564,12 @@ function isObservationAuthorizedForAudience(
               audienceIds
             );
           }
-          const entId = cRef.startsWith('e:') ? cRef.slice(2) : cRef;
+          const entId =
+            typeof rawCited === 'object' && rawCited.entityId
+              ? rawCited.entityId
+              : cRef.startsWith('e:')
+                ? cRef.slice(2)
+                : cRef;
           return !isEntityPrivateToAudience(roDraft, tables, entId, speakerId, audienceIds);
         });
         if (allPublicCitations) return true;
@@ -531,16 +589,17 @@ function isObservationAuthorizedForAudience(
  * not authorized for `audienceIds`.
  */
 export function sliceForSpeech(
-  tables: Tables,
+  tables: Tables | TablesAtTick,
   speakerId: EntityId,
   audienceIds: EntityId[],
   channel: MessageChannel,
   at: Tick
 ): SpeechViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
-  const roDraft = buildHistoricalReadDraft(tables, at, `view:speech:${speakerId}`);
+  const liveTables = '__tablesAtTick' in tables ? tables.tables : tables;
+  const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:speech:${speakerId}`);
   const speaker = roDraft.entity(speakerId);
-  const usable = queryObservationsAt(tables, speakerId, at, {
+  const usable = queryObservationsAt(histTables, speakerId, at, {
     applyMemoryDecay: true,
   });
 
@@ -551,7 +610,7 @@ export function sliceForSpeech(
     if (
       isObservationAuthorizedForAudience(
         roDraft,
-        tables,
+        histTables,
         obs,
         speakerId,
         audienceIds,
@@ -564,11 +623,30 @@ export function sliceForSpeech(
     }
   }
 
+  // P0-3 #1 & P1-4: strictly scope `entityLabels` to speaker, audience, and entities referenced
+  // by `shareableWithAudience` (projected at `at` through per-observer appellation ledger).
+  // Never dump the entire live `tables.records` (which leaks unseen private-pouch items or future names).
+  const allowedLabelIds = new Set<EntityId>([speakerId, ...audienceIds]);
+  for (const obs of shareableWithAudience) {
+    if (obs.subject) allowedLabelIds.add(obs.subject);
+    if (obs.placeId) allowedLabelIds.add(obs.placeId);
+    if (obs.viaActor) allowedLabelIds.add(obs.viaActor);
+  }
+
   const entityLabels: Record<EntityId, string> = {};
-  for (const [k, raw] of tables.records.entries()) {
-    if (k.startsWith('e:') && raw && typeof raw === 'object') {
-      const e = raw as EntityState;
-      entityLabels[e.id] = e.label;
+  const todayMarginalia: Record<EntityId, NonNullable<ResolvedAppellation['todayMarginalia']>> = {};
+  for (const id of [...allowedLabelIds].sort()) {
+    const histEnt = roDraft.entity(id);
+    const hasAppellation =
+      liveTables.getRecord(`appellation:${speakerId}:${id}`) !== null ||
+      histTables.getRecord(`appellation:${speakerId}:${id}`) !== null;
+    if (!histEnt && !hasAppellation) continue;
+    const resolved = resolveAppellationAt(liveTables, speakerId, id, at, {
+      fallbackLabel: histEnt?.label ?? id,
+    });
+    entityLabels[id] = resolved.label;
+    if (resolved.todayMarginalia) {
+      todayMarginalia[id] = resolved.todayMarginalia;
     }
   }
 
@@ -577,14 +655,18 @@ export function sliceForSpeech(
   for (const priv of withheldPrivate) {
     if (!shareableSubjects.has(priv.subject)) {
       privateSubjectSet.add(priv.subject);
-      const lbl = entityLabels[priv.subject];
-      if (lbl) privateSubjectSet.add(lbl);
+      const privEnt =
+        roDraft.entity(priv.subject) ??
+        histTables.getRecord<EntityState>(`e:${priv.subject}`);
+      if (privEnt?.label) {
+        privateSubjectSet.add(privEnt.label);
+      }
     }
   }
 
   return {
     speakerId,
-    speakerLabel: speaker?.label ?? null,
+    speakerLabel: entityLabels[speakerId] ?? speaker?.label ?? null,
     audienceIds: [...audienceIds],
     channel,
     at,
@@ -592,6 +674,7 @@ export function sliceForSpeech(
     withheldPrivate,
     privateSubjectLabels: [...privateSubjectSet].sort(),
     entityLabels,
+    ...(Object.keys(todayMarginalia).length > 0 ? { todayMarginalia } : {}),
   };
 }
 
@@ -601,12 +684,12 @@ export function sliceForSpeech(
  * ZERO search target, ZERO social/ownership graph, and ZERO user wish.
  */
 export function sliceForNeutralLayout(
-  tables: Tables,
+  tables: Tables | TablesAtTick,
   placeId: EntityId,
   at: Tick
 ): NeutralLayoutViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
-  const roDraft = buildHistoricalReadDraft(tables, at, `view:layout:${placeId}`);
+  const { roDraft } = buildHistoricalReadDraft(tables, at, `view:layout:${placeId}`);
   const place = roDraft.entity(placeId);
   demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
 
@@ -683,11 +766,33 @@ function inferSeasonAndWeather(
     tables.getRecord<AmbientField>('ambient:current');
   const substrateWeather = tables.getRecord<{
     startSeason?: Season;
+    seasonAnchor?: { season: Season; effectiveAt: Tick };
+    seasonAnchors?: Array<{ season: Season; effectiveAt: Tick }>;
     weather?: WeatherCondition;
   }>('substrate:weather');
   const substrateCrowd = tables.getRecord<Record<EntityId, number>>('substrate:crowd');
-  const startIdx = Math.max(0, SEASONS_ORDER.indexOf(substrateWeather?.startSeason ?? 'spring'));
-  const seasonIdx = (startIdx + Math.floor(at / (TICKS_PER_DAY * 30))) % 4;
+
+  let anchorSeason: Season = substrateWeather?.startSeason ?? 'spring';
+  let anchorTick = 0;
+  const anchors = substrateWeather?.seasonAnchors;
+  if (Array.isArray(anchors) && anchors.length > 0) {
+    for (const a of anchors) {
+      if (a.effectiveAt <= at && a.effectiveAt >= anchorTick) {
+        anchorSeason = a.season;
+        anchorTick = a.effectiveAt;
+      }
+    }
+  } else if (
+    substrateWeather?.seasonAnchor &&
+    substrateWeather.seasonAnchor.effectiveAt <= at
+  ) {
+    anchorSeason = substrateWeather.seasonAnchor.season;
+    anchorTick = substrateWeather.seasonAnchor.effectiveAt;
+  }
+
+  const startIdx = Math.max(0, SEASONS_ORDER.indexOf(anchorSeason));
+  const elapsed = Math.max(0, at - anchorTick);
+  const seasonIdx = (startIdx + Math.floor(elapsed / (TICKS_PER_DAY * 30))) % 4;
   const derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
   return {
     season: storedAmbient?.season ?? derivedSeason,
@@ -702,16 +807,16 @@ function inferSeasonAndWeather(
  * knowledge of individual protagonist free times or personal wishes.
  */
 export function sliceForPublicWindow(
-  tables: Tables,
+  tables: Tables | TablesAtTick,
   placeId: EntityId,
   at: Tick
 ): PublicWindowViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
-  const roDraft = buildHistoricalReadDraft(tables, at, `view:public:${placeId}`);
+  const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:public:${placeId}`);
   const place = roDraft.entity(placeId);
   demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
 
-  const { season, weather, ambientCrowd } = inferSeasonAndWeather(tables, at);
+  const { season, weather, ambientCrowd } = inferSeasonAndWeather(histTables, at);
   const placeCrowdVal =
     typeof place.v.crowdDensity === 'number'
       ? place.v.crowdDensity
@@ -768,7 +873,7 @@ export function sliceForPublicWindow(
  *   are strictly excluded by `visible(roDraft, effectiveObserver, entityId)`.
  */
 export function sliceForShot(
-  tables: Tables,
+  tables: Tables | TablesAtTick,
   params: {
     observerId?: EntityId | null;
     viewMode: 'first_person' | 'third_person';
@@ -785,7 +890,7 @@ export function sliceForShot(
     );
   }
 
-  const roDraft = buildHistoricalReadDraft(tables, at, `view:shot:${placeId}`);
+  const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:shot:${placeId}`);
   const place = roDraft.entity(placeId);
   demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
 
@@ -816,9 +921,10 @@ export function sliceForShot(
       id: ent.id,
       label: ent.label,
       kind: ent.kind,
-      stateRevision: tables.rev(`e:${ent.id}`),
+      stateRevision: Math.max(1, ent.stateRevision ?? 1),
       visible: true,
       inFrame,
+      isPerson: capable(ent, 'person'),
     });
 
     if (inFrame) {
@@ -893,7 +999,7 @@ export function sliceForShot(
   // Include hearsay-only observations of observer as `reported_only` (never `confirmed`!)
   if (observerId) {
     const confirmedSubjects = new Set(entities.map((e) => e.id));
-    const heardObs = queryObservationsAt(tables, observerId, at, { mode: 'heard' });
+    const heardObs = queryObservationsAt(histTables, observerId, at, { mode: 'heard' });
     for (const h of heardObs) {
       if (!confirmedSubjects.has(h.subject)) {
         facts.push({

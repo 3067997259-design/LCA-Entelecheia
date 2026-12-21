@@ -32,6 +32,11 @@ export type CapabilityName =
   | 'connector'
   | 'material'
   | 'organic'
+  | 'landmark'
+  | 'creature'
+  | 'trail'
+  | 'dispersible'
+  | 'protectable'
   | (string & {});
 
 export type RelationKind =
@@ -101,6 +106,41 @@ export interface AttentionProfile {
 
 export type ScalarValue = number | string | boolean | null;
 
+export interface ActorOccupation {
+  kind: 'pomodoro_focus' | 'user_work' | 'co_attending' | (string & {});
+  since: Tick;
+  lockAutonomousMove: boolean;
+  note?: string;
+  companionIds?: EntityId[];
+}
+
+export type AttendanceStage = 'proposed_solo' | 'invited_co_attend' | 'co_attending' | 'ended';
+
+export interface AttendanceRecord {
+  id: string;
+  proposer: EntityId;
+  invitee: EntityId;
+  placeId: EntityId;
+  stage: AttendanceStage;
+  createdAt: Tick;
+  updatedAt: Tick;
+  note?: string;
+  history: Array<{
+    at: Tick;
+    stage: AttendanceStage;
+    by: EntityId;
+    note?: string;
+  }>;
+}
+
+export interface CrossWallState {
+  knowsWriterExists?: {
+    sinceAt: Tick;
+    basis: string;
+  } | null;
+  willingToTalkToWriter?: boolean;
+}
+
 export interface EntityState {
   id: EntityId;
   label: string;
@@ -111,6 +151,9 @@ export interface EntityState {
   creationSeq: number;
   createdAt: Tick;
   retiredAt?: Tick | null;
+  stateRevision?: number;
+  occupation?: ActorOccupation | null;
+  crossWall?: CrossWallState;
   v: Record<string, ScalarValue>;
   limits: Record<string, number>;
   tags?: string[];
@@ -167,13 +210,20 @@ export interface SerializedTablesSnapshot {
 
 export interface WorldPersistenceAdapter {
   readonly epoch: number;
-  appendRow(row: JournalRow, tablesAfter: SerializedTablesSnapshot): void;
+  readonly checkpointInterval?: number;
+  appendRow(row: JournalRow, tablesAfter?: SerializedTablesSnapshot | null): void;
   advanceIdleCursor(at: Tick): void;
   loadSnapshotAt(at: Tick): { checkpointSeq: number; snapshot: SerializedTablesSnapshot; tailRows: JournalRow[] };
   loadSnapshotAtSeq(seq: number): { checkpointSeq: number; snapshot: SerializedTablesSnapshot; tailRows: JournalRow[] };
   getCursor(): Tick;
   getLatestSeq(): number;
   listRows(fromSeq?: number, toSeq?: number): JournalRow[];
+  getWorldSeed?(): string | number | null;
+  setWorldSeed?(seed: string | number): void;
+  forkBranch?(
+    newBranchId: BranchId,
+    options?: { at?: Tick; seq?: number; scope?: Partial<WorldScope> }
+  ): WorldPersistenceAdapter;
   close(): void;
 }
 
@@ -241,6 +291,7 @@ export interface ProcessSpawnSpec {
   costAmount: number;
   minSourceAmount: number;
   mergeIntoExistingKind?: boolean;
+  targetPlaceTraits?: Record<string, ScalarValue>;
 }
 
 export interface ProcessTransitionSpec {
@@ -276,11 +327,26 @@ export interface ProcessSpec {
   // equilibrate
   ambientField?: string;
   targetValue?: number;
+  shieldField?: string;
+  ambientCondition?: {
+    minTempC?: number;
+    maxTempC?: number;
+    weatherIn?: WeatherCondition[];
+    weatherNotIn?: WeatherCondition[];
+    unshelteredOnly?: boolean;
+  };
+  transitionOnZero?: Record<string, ScalarValue>;
+  conservationSource?: 'ambient_rain' | 'ambient_evaporation' | 'internal';
   // metabolism
   deltaPerCycle?: number;
   seasonFilter?: Season[];
   weatherFilter?: WeatherCondition[];
   clampToLimits?: boolean;
+  blockedByField?: {
+    field: string;
+    equals: ScalarValue;
+    fallbackPatchV?: Record<string, ScalarValue>;
+  };
   spawn?: ProcessSpawnSpec;
   // bifurcate
   watchQuantity?: string;
@@ -289,6 +355,8 @@ export interface ProcessSpec {
   consequenceTier?: ConsequenceTier;
   transition?: ProcessTransitionSpec;
   fallbackL2Transition?: ProcessTransitionSpec;
+  oncePerThreshold?: boolean;
+  latchField?: string;
 }
 
 export interface CalendarTime {
@@ -408,6 +476,72 @@ export interface ExpansionTemplate {
   once?: boolean;
 }
 
+export interface InterludeDelta {
+  at: Tick;
+  seq?: number;
+  kind: string;
+  involvedEntities: EntityId[];
+  placeId?: EntityId | null;
+  summary: string;
+  causalChain: string[];
+  visibleToActors?: EntityId[];
+}
+
+export interface WorldDraftRecord {
+  id: string;
+  placeId: EntityId;
+  blueprint: PotentialBlueprint;
+  createdAt: Tick;
+  updatedAt: Tick;
+  note?: string;
+}
+
+export interface AppellationEntry {
+  sinceAt: Tick;
+  appellation: string;
+  basis: string;
+  recognized: boolean;
+}
+
+export interface AppellationRecord {
+  observerId: EntityId;
+  entityId: EntityId;
+  history: AppellationEntry[];
+}
+
+export interface ResolvedAppellation {
+  label: string;
+  recognized: boolean;
+  basis?: string;
+  todayMarginalia?: {
+    label: string;
+    recognizedAt: Tick;
+    basis: string;
+  };
+}
+
+export type ScheduleInstanceStatus =
+  | 'planned'
+  | 'happened'
+  | 'cut_short'
+  | 'missed'
+  | 'skipped';
+
+export interface ScheduleInstanceRecord {
+  id: string;
+  actorId: EntityId;
+  title: string;
+  placeId?: EntityId;
+  plannedAt: Tick;
+  dueAt?: Tick | null;
+  status: ScheduleInstanceStatus;
+  updatedAt: Tick;
+  eventSeq?: number;
+  observationId?: string;
+  artifactRef?: string;
+  note?: string;
+}
+
 // --- L3: Epistemic Ledger (B), Multi-Contact Inbox & Promises (D), View Slicers (V) ---
 
 export type ObservationMode = 'seen' | 'heard' | 'inferred' | 'self';
@@ -440,7 +574,18 @@ export type DeliveryStage =
   | 'read'
   | 'withdrawn';
 
-export type MessageChannel = 'dm' | 'say' | 'letter' | 'board';
+export type MessageChannel = 'dm' | 'say' | 'letter' | 'board' | 'group';
+
+export interface StructuredCitedRef {
+  ref: string;
+  entityId?: EntityId;
+  atTick?: Tick;
+  stateRevision?: number;
+  pageId?: string;
+  artifactVariant?: string;
+}
+
+export type CitedRef = string | StructuredCitedRef;
 
 export interface MessageRecord {
   id: string;
@@ -449,17 +594,21 @@ export interface MessageRecord {
   channel: MessageChannel;
   from: EntityId;
   to: EntityId;
+  recipients?: EntityId[];
   body: string;
-  citedRefs: string[];
+  citedRefs: CitedRef[];
   createdAt: Tick;
   updatedAt: Tick;
   stage: DeliveryStage;
+  submittedAt?: Tick | null;
   deliveredAt?: Tick | null;
   readAt?: Tick | null;
   withdrawnAt?: Tick | null;
   revision: number;
   addressVersion: number;
   sourceId?: string;
+  seatActorId?: EntityId;
+  borrowSessionId?: string;
 }
 
 export type PromiseStage =
@@ -488,6 +637,13 @@ export interface PromiseRecord {
     stage: PromiseStage;
     by: EntityId;
     note?: string;
+    oldDueAt?: Tick | null;
+    newDueAt?: Tick | null;
+    oldPlaceId?: EntityId | null;
+    newPlaceId?: EntityId | null;
+    evidenceSeq?: number;
+    observationId?: string;
+    artifactRef?: string;
   }>;
 }
 
@@ -508,6 +664,17 @@ export interface CompileInput {
   registeredQuantities: QuantitySpec[];
   consequenceCeiling: ConsequenceTier;
   causalWhitelist: string[];
+}
+
+export interface TraceEmitterSpec {
+  id?: string;
+  traceKind: string;
+  label: string;
+  topic?: string;
+  aspect?: string;
+  requiresWetWeather?: boolean;
+  minWater?: number;
+  ttlTicks?: number;
 }
 
 export interface PotentialBlueprint {
@@ -531,6 +698,9 @@ export interface PotentialBlueprint {
     to: string;
   }>;
   processes: ProcessSpec[];
+  customQuantities?: QuantitySpec[];
+  routes?: Array<Omit<RouteSpec, 'id'> & { id?: string; bidirectional?: boolean }>;
+  traceEmitters?: TraceEmitterSpec[];
   routines?: RoutineWindow[];
   newAffordances: string[];
   gaps: Array<{
@@ -566,6 +736,8 @@ export interface ModelEndpointConfig {
   maxOutputTokens?: number;
   effort?: 'low' | 'medium' | 'high' | 'default';
   timeoutMs?: number;
+  disableBuiltinBudget?: boolean;
+  disallowNativeNetwork?: boolean;
 }
 
 export interface ModelBudgetPolicy {
@@ -712,6 +884,7 @@ export interface VisualFact {
   referencePlane?: string;
   basis?: string;
   status: FactStatus;
+  use?: 'local_only' | 'visible';
 }
 
 export interface VisualEntityEntry {
@@ -721,6 +894,7 @@ export interface VisualEntityEntry {
   stateRevision: number;
   visible: boolean;
   inFrame: boolean;
+  isPerson?: boolean;
 }
 
 export interface VisualSnapshotV1 {
@@ -759,36 +933,114 @@ export interface VisualSnapshotV1 {
     performance: string[];
     artistic_freedom: string[];
     hard_constraints?: string[];
+    may_occlude?: string[];
   };
   continuity?: {
     previous?: string;
     same_instances: EntityId[];
+    different_instances?: EntityId[];
+    unknown_instances?: EntityId[];
   };
   distribution: 'local_only' | 'atelier_rc1_eligible';
 }
 
-export interface Rc1ScenePayload {
-  schema: 'lca.scene/1';
-  workflow: string;
-  target: {
-    world: string;
-    branch: string;
-    pageId: string;
-    intentId: string;
+export interface AtelierW1DraftSnapshot {
+  format: 'visual-snapshot-draft/0';
+  snapshot_id: string;
+  scope: {
+    world: BookId;
+    branch: BranchId;
+  };
+  moment: {
+    event: string;
+    step: number;
+    day: number;
+    local_time: string;
+    history_revision: number;
+  };
+  scene: {
+    id: string;
+    revision: number;
+    place: EntityId;
+  };
+  view: {
+    mode: 'first_person' | 'third_person';
+    observer?: EntityId;
+    intent: 'event';
   };
   request: string;
+  entities: Array<{
+    id: EntityId;
+    kind: 'person' | 'place' | 'book_copy' | 'bookmark' | 'rail';
+    state: number;
+    name?: string;
+    visible?: boolean;
+  }>;
+  facts: Array<{
+    id: string;
+    subject: EntityId;
+    property:
+      | 'standing_height_cm'
+      | 'rail_top_cm'
+      | 'held_by'
+      | 'owner'
+      | 'location'
+      | 'cover_color';
+    status: 'confirmed' | 'absent' | 'unknown' | 'estimated' | 'conflict' | 'unavailable';
+    basis?: string;
+    value?: string | number;
+    use?: 'local_only' | 'visible';
+  }>;
+  shot: {
+    must_show: EntityId[];
+    must_not_show: string[];
+    performance: string[];
+    artistic_freedom: string[];
+    may_occlude?: string[];
+  };
+  continuity?: {
+    previous: string;
+    same_instances?: EntityId[];
+    different_instances?: EntityId[];
+    unknown_instances?: EntityId[];
+  };
+  distribution: 'local_only';
+}
+
+export interface Rc1TargetSpec {
+  workspace_id: string;
+  release: string;
+  epoch: number;
+  mode: 'local' | 'external';
+}
+
+export interface Rc1ScenePayload {
+  schema: 'lca.scene/1';
+  workflow: 'lca-scene';
+  target: Rc1TargetSpec;
+  request: string;
   scene: {
-    placeId: string;
-    timeOfDay: string;
+    world_id: string;
+    branch_id: string;
+    event_id: string;
+    id: string;
+    revision: number;
+    place?: string;
+    time?: string;
+    encounter?: number;
   };
-  camera: {
-    mode: 'first_person' | 'third_person';
-    observerId?: string;
-  };
+  camera:
+    | {
+        perspective: 'first_person';
+        observer: string;
+      }
+    | {
+        perspective: 'third_person';
+      };
   characters: Array<{
     id: string;
-    inFrame: boolean;
-    action: string;
+    visible: boolean;
+    action?: string;
     outfit?: string;
   }>;
 }
@@ -814,12 +1066,15 @@ export interface VisualDetailProposal {
     label: string;
     kind: string;
     caps: CapabilityName[];
+    placeId?: EntityId;
   };
   property?: string;
   value?: ScalarValue;
   unit?: string;
   basisSnapshotId: string;
-  basisRevision: number;
+  basisRevision?: number;
+  basisSeq?: number;
+  basisEntityStateRevision?: number;
   imageRef: string;
   effectiveAt: Tick;
   mode: 'fill_unknown' | 'new_change' | 'correction';

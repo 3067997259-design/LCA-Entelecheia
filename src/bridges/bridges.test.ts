@@ -1279,9 +1279,12 @@ describe('Atelier Multi-POV Snapshot, RC1 Compiler & Visual Proposals (E01-E12)'
     assert.equal(charOnlySnap.distribution, 'atelier_rc1_eligible');
 
     const compiled = compileToRc1Scene(charOnlySnap, {
-      workflow: 'atelier.portrait.v1',
-      pageId: 'page-800',
-      intentId: 'intent-800',
+      target: {
+        workspace_id: 'a'.repeat(32),
+        release: 'V1',
+        epoch: 1,
+        mode: 'local',
+      },
     });
     assert.equal(compiled.status, 'compiled');
     if (compiled.status === 'compiled') {
@@ -1295,12 +1298,16 @@ describe('Atelier Multi-POV Snapshot, RC1 Compiler & Visual Proposals (E01-E12)'
         'workflow',
       ]);
       assert.equal(compiled.payload.schema, 'lca.scene/1');
-      assert.equal(compiled.payload.camera.mode, 'first_person');
-      assert.equal(compiled.payload.camera.observerId, 't');
+      assert.equal(compiled.payload.workflow, 'lca-scene');
+      assert.equal(compiled.payload.camera.perspective, 'first_person');
+      if (compiled.payload.camera.perspective === 'first_person') {
+        assert.equal(compiled.payload.camera.observer, 't');
+      }
       const obsChar = compiled.payload.characters.find((c) => c.id === 't');
       const qChar = compiled.payload.characters.find((c) => c.id === 'q');
-      assert.equal(obsChar?.inFrame, false);
-      assert.equal(qChar?.inFrame, true);
+      assert.equal(obsChar?.visible, false);
+      assert.equal(obsChar?.action, undefined);
+      assert.equal(qChar?.visible, true);
     }
 
     // Add specific book copy instance with handoff must_not_show -> compileToRc1Scene honestly refuses!

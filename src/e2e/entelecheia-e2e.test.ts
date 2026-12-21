@@ -505,7 +505,14 @@ test('E2E Lifecycle 1B: Spring Cherry Tree -> Hanaikada (H01-H13) -> Qingxi M2 o
       (f) => f.subject === 'q' && f.property === 'standing_height_cm' && f.value === 155
     )
   );
-  const rc1Attempt = compileToRc1Scene(taoziShot1328, { workflow: 'atelier.render/1' });
+  const rc1Attempt = compileToRc1Scene(taoziShot1328, {
+    target: {
+      workspace_id: 'a'.repeat(32),
+      release: 'V1',
+      epoch: 1,
+      mode: 'local',
+    },
+  });
   assert.ok(rc1Attempt.status === 'compiled' || rc1Attempt.status === 'refused_local_only');
 
   // 7. H10 Cross-Season Petal Drying & Retrieval at Day 64:
@@ -673,6 +680,7 @@ test('E2E Lifecycle 3: Street-Corner New Bookstore -> low-footfall closure prese
 
   const pubSlice = sliceForPublicWindow(thriveWorld.tables, 'art-shop', thriveWorld.now);
   const m4Out = await runM4PublicOpportunity(pubSlice);
+  assert.ok(m4Out.output !== null);
   assert.equal(m4Out.output.placeId, 'art-shop');
   assert.ok(m4Out.output.services.length > 0);
 });

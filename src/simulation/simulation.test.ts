@@ -657,7 +657,7 @@ describe('Bug #2 Fix: Petal collectSample into Paper-Bag, Privacy, Retrieval & C
 
     // Equilibrate task now sleeps at due === null watching weather & water
     const dryingTask = world.tables.getRecord<ScheduledTask>(
-      processTaskKey('organic_petal_drying', sampleId)
+      processTaskKey('organic_moisture_evaporation', sampleId)
     );
     assert.equal(dryingTask?.due, null);
     assert.equal(dryingTask?.watch.includes(`v:${sampleId}:water`), true);
@@ -779,6 +779,7 @@ describe('L1-L4 Consequence Policy Gates, Winter Cherry Frostbite Degradation & 
           targetValue: 15,
           ratePerStep: 25,
           intervalTicks: 60,
+          shieldField: 'frost_shield',
           gate: { seasonIn: ['winter'] },
         });
 
@@ -791,6 +792,8 @@ describe('L1-L4 Consequence Policy Gates, Winter Cherry Frostbite Degradation & 
           operator: '<=',
           threshold: 20,
           consequenceTier: 'L3',
+          oncePerThreshold: true,
+          latchField: 'frostbitten',
           transition: {
             fossilize: true,
             patchV: { dead: true, blossoms: 0 },
@@ -801,7 +804,7 @@ describe('L1-L4 Consequence Policy Gates, Winter Cherry Frostbite Degradation & 
           },
         });
 
-        // Spring bloom + petal drift into adjacent slow-bend
+        // Spring bloom + petal drift into adjacent slow-bend (declaratively blocked when frostbitten)
         registerProcess(draft, {
           id: 'cherry_spring_bloom',
           kind: 'metabolism',
@@ -810,11 +813,16 @@ describe('L1-L4 Consequence Policy Gates, Winter Cherry Frostbite Degradation & 
           deltaPerCycle: 10,
           intervalTicks: TICKS_PER_DAY,
           seasonFilter: ['spring'],
+          blockedByField: {
+            field: 'frostbitten',
+            equals: true,
+          },
           spawn: {
             targetRelation: 'adjacent',
+            targetPlaceTraits: { water: true },
             spawnKind: 'petal_raft',
             spawnLabel: '河湾花筏',
-            spawnCaps: ['organic'],
+            spawnCaps: ['organic', 'dispersible'],
             spawnV: { petals: 8 },
             costQuantity: 'blossoms',
             costAmount: 5,

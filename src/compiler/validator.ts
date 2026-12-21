@@ -51,6 +51,27 @@ const MECHANICAL_OR_STATE_FIELDS = new Set<string>([
   'outdoor',
   'water_body',
   'door_color',
+  'surface_wet',
+  'railingHeightCm',
+  'rail_top_cm',
+  'sampleKind',
+  'sampleLabel',
+  'shieldField',
+  'lit',
+]);
+
+const VALID_QUANTITY_KINDS = new Set<QuantitySpec['kind']>([
+  'stock',
+  'intensity',
+  'counter',
+  'categorical',
+]);
+
+const VALID_CONSERVATION_SOURCES = new Set<string>([
+  'ambient_rain',
+  'ambient_river',
+  'ambient_reservoir',
+  'ambient_atmosphere',
 ]);
 
 const MECHANICAL_LIMIT_KEYS = new Set<string>(['load', 'area', 'items']);
@@ -234,6 +255,43 @@ export function validateBlueprint(
   const ceilingRank = TIER_RANK[context.consequenceCeiling] ?? TIER_RANK.L2;
 
   const sanitized = copy(blueprint);
+
+  // P2-2: Validate and register blueprint-declared `customQuantities`
+  if (sanitized.customQuantities !== undefined) {
+    if (!Array.isArray(sanitized.customQuantities)) {
+      errors.push('invalid-custom-quantities');
+    } else {
+      for (const cq of sanitized.customQuantities) {
+        if (
+          !cq ||
+          typeof cq !== 'object' ||
+          typeof cq.name !== 'string' ||
+          cq.name.trim().length === 0 ||
+          typeof cq.unit !== 'string' ||
+          !VALID_QUANTITY_KINDS.has(cq.kind) ||
+          typeof cq.conserved !== 'boolean' ||
+          typeof cq.min !== 'number' ||
+          !Number.isFinite(cq.min) ||
+          (cq.max !== undefined &&
+            (typeof cq.max !== 'number' || !Number.isFinite(cq.max) || cq.max < cq.min))
+        ) {
+          errors.push(`invalid-custom-quantity:${String(cq?.name ?? 'unknown')}`);
+          continue;
+        }
+        if (FORBIDDEN_CAUSAL_TOKENS.some((bad) => cq.name.includes(bad))) {
+          errors.push(`forbidden-causal-quantity:${cq.name}`);
+          continue;
+        }
+        const existing = quantityMap.get(cq.name);
+        if (existing && existing.conserved && !cq.conserved) {
+          errors.push(`conservation:cannot-weaken-conserved-quantity:${cq.name}`);
+          continue;
+        }
+        quantityMap.set(cq.name, cq);
+      }
+    }
+  }
+
   const localKeys = new Set<string>();
 
   for (const ent of sanitized.entities ?? []) {
@@ -329,8 +387,13 @@ export function validateBlueprint(
         if (proc.kind === 'metabolism' && (proc.deltaPerCycle ?? 0) > 0) {
           errors.push(`conservation:free-stock-metabolism:${proc.id}:${proc.quantity}`);
         }
-        if (proc.kind === 'equilibrate' && (proc.targetValue ?? 0) > 0) {
-          errors.push(`conservation:free-stock-equilibrate:${proc.id}:${proc.quantity}`);
+        if (proc.kind === 'equilibrate') {
+          const hasValidSource =
+            typeof proc.conservationSource === 'string' &&
+            VALID_CONSERVATION_SOURCES.has(proc.conservationSource);
+          if (!hasValidSource && (proc.targetValue === undefined || proc.targetValue > 0)) {
+            errors.push(`conservation:free-stock-equilibrate:${proc.id}:${proc.quantity}`);
+          }
         }
       }
     }
@@ -410,6 +473,47 @@ export function validateBlueprint(
           errors.push(
             `consequence-ceiling-exceeded:${proc.id}:${tier}>${context.consequenceCeiling}`
           );
+        }
+      }
+    }
+  }
+
+  // Validate optional routes & traceEmitters (`P2-2`)
+  if (sanitized.routes !== undefined) {
+    if (!Array.isArray(sanitized.routes)) {
+      errors.push('invalid-blueprint-routes');
+    } else {
+      for (const route of sanitized.routes) {
+        if (
+          !route ||
+          typeof route.from !== 'string' ||
+          route.from.length === 0 ||
+          typeof route.to !== 'string' ||
+          route.to.length === 0 ||
+          route.from === route.to ||
+          typeof route.travelTicks !== 'number' ||
+          !Number.isFinite(route.travelTicks) ||
+          route.travelTicks < 1
+        ) {
+          errors.push(`invalid-route:${String(route?.from ?? '')}->${String(route?.to ?? '')}`);
+        }
+      }
+    }
+  }
+
+  if (sanitized.traceEmitters !== undefined) {
+    if (!Array.isArray(sanitized.traceEmitters)) {
+      errors.push('invalid-blueprint-trace-emitters');
+    } else {
+      for (const te of sanitized.traceEmitters) {
+        if (
+          !te ||
+          typeof te.traceKind !== 'string' ||
+          te.traceKind.trim().length === 0 ||
+          typeof te.label !== 'string' ||
+          te.label.trim().length === 0
+        ) {
+          errors.push(`invalid-trace-emitter:${String(te?.traceKind ?? 'unknown')}`);
         }
       }
     }

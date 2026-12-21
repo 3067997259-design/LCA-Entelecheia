@@ -1,14 +1,20 @@
 import type {
   BookId,
   BranchId,
+  CitedRef,
+  CrossWallState,
   DeliveryStage,
   EntityId,
+  EntityState,
   MessageChannel,
   MessageRecord,
   ObservationRecord,
   PromiseRecord,
   PromiseStage,
   RetirementStamp,
+  ScheduleInstanceRecord,
+  ScheduleInstanceStatus,
+  StructuredCitedRef,
   Tick,
   TimeGranularity,
 } from '../types.ts';
@@ -21,6 +27,17 @@ import {
   Tables,
 } from '../kernel/index.ts';
 
+export interface SeatValidationContext {
+  from: EntityId;
+  to: EntityId;
+  recipients?: EntityId[];
+  channel: MessageChannel;
+  seatActorId?: EntityId;
+  borrowSessionId?: string;
+}
+
+export type SeatValidator = (ctx: SeatValidationContext) => boolean;
+
 export interface SaveDraftMessageInput {
   id?: string;
   book?: BookId;
@@ -28,10 +45,14 @@ export interface SaveDraftMessageInput {
   channel: MessageChannel;
   from: EntityId;
   to: EntityId;
+  recipients?: EntityId[];
   body: string;
-  citedRefs?: string[];
+  citedRefs?: CitedRef[];
   addressVersion?: number;
   sourceId?: string;
+  seatActorId?: EntityId;
+  borrowSessionId?: string;
+  seatValidator?: SeatValidator;
 }
 
 export interface SubmitMessageInput extends SaveDraftMessageInput {
@@ -39,6 +60,7 @@ export interface SubmitMessageInput extends SaveDraftMessageInput {
 }
 
 export interface AdvanceMessageOptions {
+  readerId?: EntityId;
   topic?: string;
   subject?: string;
   aspect?: string;
@@ -48,6 +70,14 @@ export interface AdvanceMessageOptions {
   salience?: number;
   shareable?: boolean;
   authorizedAudience?: EntityId[];
+}
+
+export interface ListDraftMessagesOptions {
+  at?: Tick;
+  book?: BookId;
+  branch?: BranchId;
+  seatActorId?: EntityId;
+  borrowSessionId?: string;
 }
 
 export interface ProposePromiseInput {
@@ -61,11 +91,44 @@ export interface ProposePromiseInput {
   note?: string;
 }
 
+export interface ReschedulePromiseOptions {
+  note?: string;
+  newPlaceId?: EntityId;
+}
+
+export interface FulfillPromiseOptions {
+  note?: string;
+  evidenceSeq?: number;
+  observationId?: string;
+  artifactRef?: string;
+}
+
 export interface CheckDuePromisesOptions {
   graceTicks?: number;
 }
 
-const VALID_CHANNELS = new Set<MessageChannel>(['dm', 'say', 'letter', 'board']);
+export interface RecordScheduleInstanceInput {
+  id?: string;
+  actorId: EntityId;
+  title: string;
+  placeId?: EntityId;
+  plannedAt?: Tick;
+  dueAt?: Tick | null;
+  status?: ScheduleInstanceStatus;
+  eventSeq?: number;
+  observationId?: string;
+  artifactRef?: string;
+  note?: string;
+}
+
+const VALID_CHANNELS = new Set<MessageChannel>(['dm', 'say', 'letter', 'board', 'group']);
+const VALID_SCHEDULE_STATUSES = new Set<ScheduleInstanceStatus>([
+  'planned',
+  'happened',
+  'cut_short',
+  'missed',
+  'skipped',
+]);
 
 const ALLOWED_DELIVERY_TRANSITIONS: Record<DeliveryStage, readonly DeliveryStage[]> = {
   draft: ['accepted', 'withdrawn'],
@@ -86,17 +149,58 @@ function normalizePromiseId(rawId: string): string {
 }
 
 function allocateMsgSeq(draft: Draft): number {
-  const cur = draft.read<number>('meta:messageSeq') ?? 0;
-  const next = cur + 1;
-  draft.write('meta:messageSeq', next);
-  return next;
+  return draft.allocateMessageSeq();
 }
 
 function allocatePromiseSeq(draft: Draft): number {
-  const cur = draft.read<number>('meta:promiseSeq') ?? 0;
-  const next = cur + 1;
-  draft.write('meta:promiseSeq', next);
-  return next;
+  return draft.allocatePromiseSeq();
+}
+
+export function extractCitedRefKey(ref: CitedRef): string {
+  return typeof ref === 'string' ? ref : ref.ref;
+}
+
+function citedRefSignature(ref: CitedRef): string {
+  if (typeof ref === 'string') return `s:${ref}`;
+  return [
+    'o',
+    ref.ref,
+    ref.entityId ?? '',
+    ref.atTick ?? '',
+    ref.stateRevision ?? '',
+    ref.pageId ?? '',
+    ref.artifactVariant ?? '',
+  ].join('|');
+}
+
+export function normalizeCitedRefs(refs?: CitedRef[]): CitedRef[] {
+  if (!refs || refs.length === 0) return [];
+  const seen = new Set<string>();
+  const out: CitedRef[] = [];
+  for (const raw of refs) {
+    if (typeof raw === 'string') {
+      const sig = citedRefSignature(raw);
+      if (!seen.has(sig)) {
+        seen.add(sig);
+        out.push(raw);
+      }
+    } else if (raw && typeof raw === 'object') {
+      const cleaned: StructuredCitedRef = {
+        ref: raw.ref,
+        ...(raw.entityId !== undefined ? { entityId: raw.entityId } : {}),
+        ...(raw.atTick !== undefined ? { atTick: raw.atTick } : {}),
+        ...(raw.stateRevision !== undefined ? { stateRevision: raw.stateRevision } : {}),
+        ...(raw.pageId !== undefined ? { pageId: raw.pageId } : {}),
+        ...(raw.artifactVariant !== undefined ? { artifactVariant: raw.artifactVariant } : {}),
+      };
+      const sig = citedRefSignature(cleaned);
+      if (!seen.has(sig)) {
+        seen.add(sig);
+        out.push(cleaned);
+      }
+    }
+  }
+  return out;
 }
 
 function isKeyRetiredAt(store: Tables | Draft, targetKey: string, queryAt: Tick): boolean {
@@ -123,34 +227,79 @@ export function canTransitionDeliveryStage(
 function assertValidMessageParticipants(
   from: EntityId,
   to: EntityId,
-  channel: MessageChannel
-): void {
+  channel: MessageChannel,
+  recipients?: EntityId[]
+): EntityId[] | undefined {
   // Bodiless writer 'w' and any resident ID are valid without requiring physical coordinates
   demand(isValidEntityId(from), `invalid-sender:${String(from)}`);
   demand(isValidEntityId(to), `invalid-recipient:${String(to)}`);
   demand(from !== to, 'self-message');
   demand(VALID_CHANNELS.has(channel), `invalid-channel:${String(channel)}`);
+  if (recipients && recipients.length > 0) {
+    const uniq: EntityId[] = [];
+    const seen = new Set<EntityId>();
+    for (const r of [to, ...recipients]) {
+      demand(isValidEntityId(r), `invalid-recipient:${String(r)}`);
+      demand(r !== from, 'self-message');
+      if (!seen.has(r)) {
+        seen.add(r);
+        uniq.push(r);
+      }
+    }
+    return uniq;
+  }
+  return undefined;
 }
 
-function assertCitedRefsActive(draft: Draft, citedRefs: string[]): void {
-  for (const ref of citedRefs) {
+function assertCitedRefsActive(draft: Draft, citedRefs: CitedRef[]): void {
+  for (const item of citedRefs) {
+    const ref = extractCitedRefKey(item);
     demand(typeof ref === 'string' && ref.length > 0, 'invalid-cited-ref');
     demand(!draft.isRetired(ref, draft.at), `retired-cited-ref:${ref}`);
   }
 }
 
+function checkWriterSeatHook(
+  input: SaveDraftMessageInput,
+  normalizedRecipients?: EntityId[]
+): void {
+  if (!input.seatValidator) return;
+  const involvesWriter =
+    input.from === 'w' ||
+    input.to === 'w' ||
+    Boolean(normalizedRecipients?.includes('w'));
+  if (involvesWriter) {
+    const allowed = input.seatValidator({
+      from: input.from,
+      to: input.to,
+      ...(normalizedRecipients ? { recipients: normalizedRecipients } : {}),
+      channel: input.channel,
+      ...(input.seatActorId ? { seatActorId: input.seatActorId } : {}),
+      ...(input.borrowSessionId ? { borrowSessionId: input.borrowSessionId } : {}),
+    });
+    demand(allowed, 'seat-validation-failed');
+  }
+}
+
 /**
- * Channel & Recipient Draft Isolation (`H05`):
- * Stores `stage: 'draft'` indexed under `drafts:<from>:<to>:<channel>`.
- * Never enters `to`'s readable inbox and never creates any `heard` observation.
+ * Channel & Recipient Draft Isolation (`H05`, `P1-5`):
+ * Stores `stage: 'draft'` indexed under `drafts:<from>:<to>:<channel>` and full scope key
+ * `drafts:scope:<book>:<branch>:<from>:<to>:<channel>:<seatActorId>:<borrowSessionId>`.
+ * Never enters recipients' readable inbox and never creates any `heard` observation.
  */
 export function saveDraftMessage(
   draft: Draft,
   input: SaveDraftMessageInput
 ): MessageRecord {
-  assertValidMessageParticipants(input.from, input.to, input.channel);
+  const normalizedRecipients = assertValidMessageParticipants(
+    input.from,
+    input.to,
+    input.channel,
+    input.recipients
+  );
+  checkWriterSeatHook(input, normalizedRecipients);
   demand(typeof input.body === 'string', 'invalid-body');
-  const citedRefs = [...new Set(input.citedRefs ?? [])];
+  const citedRefs = normalizeCitedRefs(input.citedRefs);
   assertCitedRefsActive(draft, citedRefs);
 
   const book = input.book ?? 'book-default';
@@ -168,11 +317,14 @@ export function saveDraftMessage(
           existing.to === input.to &&
           existing.channel === input.channel &&
           existing.book === book &&
-          existing.branch === branch,
+          existing.branch === branch &&
+          (existing.seatActorId ?? undefined) === input.seatActorId &&
+          (existing.borrowSessionId ?? undefined) === input.borrowSessionId,
         'draft-scope-mismatch'
       );
       const updated: MessageRecord = {
         ...existing,
+        ...(normalizedRecipients ? { recipients: normalizedRecipients } : {}),
         body: input.body,
         citedRefs,
         updatedAt: draft.at,
@@ -195,17 +347,21 @@ export function saveDraftMessage(
     channel: input.channel,
     from: input.from,
     to: input.to,
+    ...(normalizedRecipients ? { recipients: normalizedRecipients } : {}),
     body: input.body,
     citedRefs,
     createdAt: draft.at,
     updatedAt: draft.at,
     stage: 'draft',
+    submittedAt: null,
     deliveredAt: null,
     readAt: null,
     withdrawnAt: null,
     revision: 1,
     addressVersion: input.addressVersion ?? 1,
     ...(input.sourceId !== undefined ? { sourceId: input.sourceId } : {}),
+    ...(input.seatActorId !== undefined ? { seatActorId: input.seatActorId } : {}),
+    ...(input.borrowSessionId !== undefined ? { borrowSessionId: input.borrowSessionId } : {}),
   };
   draft.write(`m:${id}`, record);
   return record;
@@ -232,6 +388,19 @@ export function submitMessage(
       `invalid-delivery-transition:${existing.stage}->accepted`
     );
     demand(draft.at >= existing.updatedAt, 'message-time-order');
+    if (typeof messageIdOrInput === 'object' && messageIdOrInput.seatValidator) {
+      checkWriterSeatHook(
+        {
+          ...messageIdOrInput,
+          from: existing.from,
+          to: existing.to,
+          channel: existing.channel,
+          seatActorId: messageIdOrInput.seatActorId ?? existing.seatActorId,
+          borrowSessionId: messageIdOrInput.borrowSessionId ?? existing.borrowSessionId,
+        },
+        existing.recipients
+      );
+    }
     assertCitedRefsActive(draft, existing.citedRefs);
 
     const updated: MessageRecord = {
@@ -240,6 +409,7 @@ export function submitMessage(
         ? { body: messageIdOrInput.body }
         : {}),
       stage: 'accepted',
+      submittedAt: draft.at,
       updatedAt: draft.at,
       revision: existing.revision + 1,
     };
@@ -270,7 +440,7 @@ function resolveMessageRootSourceId(
   if (options?.rootSourceId) return options.rootSourceId;
   if (msg.sourceId) return msg.sourceId;
   if (msg.citedRefs.length === 1) {
-    const ref = msg.citedRefs[0];
+    const ref = extractCitedRefKey(msg.citedRefs[0]);
     const obsKey = ref.startsWith('o:') ? ref : `o:${ref}`;
     const citedObs = draft.read<ObservationRecord>(obsKey);
     if (citedObs && citedObs.rootSourceId) {
@@ -306,15 +476,26 @@ export function advanceMessageDelivery(
   demand(!draft.isRetired(`m:${id}`, draft.at), `retired-message:${id}`);
   demand(draft.at >= msg.updatedAt, 'message-time-order');
 
-  // Idempotent replay at identical stage & timestamp
-  if (msg.stage === nextStage && msg.updatedAt === draft.at) {
+  // Idempotent replay at identical stage & timestamp, or secondary recipient read on multi-recipient message
+  const allRecipients = [
+    ...new Set([msg.to, ...(msg.recipients ?? [])].filter((r) => r !== msg.from)),
+  ];
+  const isAdditionalMultiRead =
+    msg.stage === 'read' &&
+    nextStage === 'read' &&
+    Boolean(options?.readerId) &&
+    allRecipients.includes(options!.readerId!);
+
+  if (msg.stage === nextStage && msg.updatedAt === draft.at && !isAdditionalMultiRead) {
     return msg;
   }
 
-  demand(
-    canTransitionDeliveryStage(msg.stage, nextStage),
-    `invalid-delivery-transition:${msg.stage}->${nextStage}`
-  );
+  if (!isAdditionalMultiRead) {
+    demand(
+      canTransitionDeliveryStage(msg.stage, nextStage),
+      `invalid-delivery-transition:${msg.stage}->${nextStage}`
+    );
+  }
   assertCitedRefsActive(draft, msg.citedRefs);
 
   const updated: MessageRecord = {
@@ -323,7 +504,7 @@ export function advanceMessageDelivery(
     updatedAt: draft.at,
     revision: msg.revision + 1,
     ...(nextStage === 'delivered' ? { deliveredAt: draft.at } : {}),
-    ...(nextStage === 'read' ? { readAt: draft.at } : {}),
+    ...(nextStage === 'read' ? { readAt: msg.readAt ?? draft.at } : {}),
   };
   draft.write(`m:${id}`, updated);
 
@@ -334,7 +515,7 @@ export function advanceMessageDelivery(
     let inferredAspect = options?.aspect;
 
     if ((!inferredTopic || !inferredSubject) && updated.citedRefs.length === 1) {
-      const ref = updated.citedRefs[0];
+      const ref = extractCitedRefKey(updated.citedRefs[0]);
       const obsKey = ref.startsWith('o:') ? ref : `o:${ref}`;
       const citedObs = draft.read<ObservationRecord>(obsKey);
       if (citedObs) {
@@ -344,33 +525,41 @@ export function advanceMessageDelivery(
       }
     }
 
-    draft.notice({
-      id: `${updated.to}:m:${updated.id}:heard`,
-      who: updated.to,
-      at: draft.at,
-      mode: 'heard',
-      topic: inferredTopic ?? 'message',
-      subject: inferredSubject ?? updated.id,
-      ...(inferredAspect ? { aspect: inferredAspect } : {}),
-      detail: {
-        messageId: updated.id,
-        from: updated.from,
-        to: updated.to,
-        channel: updated.channel,
-        body: updated.body,
-        citedRefs: [...updated.citedRefs],
-        ...(options?.shareable !== undefined ? { shareable: options.shareable } : {}),
-        ...(options?.authorizedAudience
-          ? { authorizedAudience: [...options.authorizedAudience] }
-          : {}),
-        ...(options?.detail ? copy(options.detail) : {}),
-      },
-      ref: `m:${updated.id}`,
-      rootSourceId,
-      viaActor: updated.from,
-      precision: options?.precision ?? 'minute',
-      salience: options?.salience ?? 1,
-    });
+    const readers = options?.readerId
+      ? (demand(allRecipients.includes(options.readerId), `unauthorized-reader:${options.readerId}`),
+        [options.readerId])
+      : allRecipients;
+
+    for (const reader of readers) {
+      draft.notice({
+        id: `${reader}:m:${updated.id}:heard`,
+        who: reader,
+        at: draft.at,
+        mode: 'heard',
+        topic: inferredTopic ?? 'message',
+        subject: inferredSubject ?? updated.id,
+        ...(inferredAspect ? { aspect: inferredAspect } : {}),
+        detail: {
+          messageId: updated.id,
+          from: updated.from,
+          to: updated.to,
+          ...(updated.recipients ? { recipients: [...updated.recipients] } : {}),
+          channel: updated.channel,
+          body: updated.body,
+          citedRefs: copy(updated.citedRefs),
+          ...(options?.shareable !== undefined ? { shareable: options.shareable } : {}),
+          ...(options?.authorizedAudience
+            ? { authorizedAudience: [...options.authorizedAudience] }
+            : {}),
+          ...(options?.detail ? copy(options.detail) : {}),
+        },
+        ref: `m:${updated.id}`,
+        rootSourceId,
+        viaActor: updated.from,
+        precision: options?.precision ?? 'minute',
+        salience: options?.salience ?? 1,
+      });
+    }
   }
 
   return updated;
@@ -412,24 +601,46 @@ export function listDraftMessages(
   from: EntityId,
   to: EntityId,
   channel: MessageChannel,
-  at?: Tick
+  atOrOptions?: Tick | ListDraftMessagesOptions
 ): MessageRecord[] {
+  const opts: ListDraftMessagesOptions =
+    typeof atOrOptions === 'number' ? { at: atOrOptions } : (atOrOptions ?? {});
+  const at = opts.at;
+
   const group = listGroupFrom<MessageRecord>(
     tablesOrDraft,
     `drafts:${from}:${to}:${channel}`
   );
-  return group
-    .filter((m) => {
-      if (at !== undefined) {
-        if (m.createdAt > at) return false;
-        if (isKeyRetiredAt(tablesOrDraft, `m:${m.id}`, at)) return false;
-        if (m.withdrawnAt != null && m.withdrawnAt <= at) return false;
-        // Was still a draft at `at` only if still currently draft
-        return m.stage === 'draft';
-      }
-      return m.stage === 'draft';
-    })
-    .sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
+  const out: MessageRecord[] = [];
+  for (const m of group) {
+    if (opts.book !== undefined && m.book !== opts.book) continue;
+    if (opts.branch !== undefined && m.branch !== opts.branch) continue;
+    if (opts.seatActorId !== undefined && m.seatActorId !== opts.seatActorId) continue;
+    if (opts.borrowSessionId !== undefined && m.borrowSessionId !== opts.borrowSessionId) continue;
+
+    if (at !== undefined) {
+      if (m.createdAt > at) continue;
+      if (isKeyRetiredAt(tablesOrDraft, `m:${m.id}`, at)) continue;
+      if (m.withdrawnAt != null && m.withdrawnAt <= at) continue;
+      // Historical projection: was still a draft at `at` if not yet submitted by `at`
+      const wasDraftAt =
+        m.submittedAt !== undefined && m.submittedAt !== null
+          ? m.submittedAt > at
+          : m.stage === 'draft';
+      if (!wasDraftAt) continue;
+      out.push({
+        ...copy(m),
+        stage: 'draft',
+        submittedAt: null,
+        deliveredAt: null,
+        readAt: null,
+        withdrawnAt: null,
+      });
+    } else if (m.stage === 'draft') {
+      out.push(copy(m));
+    }
+  }
+  return out.sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
 }
 
 function projectMessageAtTick(
@@ -560,6 +771,8 @@ export function proposePromise(
         at: draft.at,
         stage: 'proposed',
         by: input.proposer,
+        newDueAt: dueAt,
+        ...(input.placeId ? { newPlaceId: input.placeId } : {}),
         ...(input.note ? { note: input.note } : {}),
       },
     ],
@@ -642,6 +855,10 @@ export function agreePromise(
         at: draft.at,
         stage: 'agreed',
         by: byActor,
+        ...(options?.dueAt !== undefined ? { oldDueAt: prom.dueAt, newDueAt: dueAt } : {}),
+        ...(options?.placeId !== undefined
+          ? { oldPlaceId: prom.placeId ?? null, newPlaceId: options.placeId }
+          : {}),
         ...(options?.note ? { note: options.note } : {}),
       },
     ],
@@ -656,7 +873,7 @@ export function reschedulePromise(
   promiseId: string,
   byActor: EntityId,
   newDueAt: Tick,
-  note?: string
+  noteOrOptions?: string | ReschedulePromiseOptions
 ): PromiseRecord {
   const prom = readEditablePromise(draft, promiseId, byActor);
   demand(
@@ -670,8 +887,12 @@ export function reschedulePromise(
     `invalid-reschedule-dueAt:${String(newDueAt)}`
   );
 
+  const opts: ReschedulePromiseOptions =
+    typeof noteOrOptions === 'string' ? { note: noteOrOptions } : (noteOrOptions ?? {});
+
   const updated: PromiseRecord = {
     ...prom,
+    ...(opts.newPlaceId !== undefined ? { placeId: opts.newPlaceId } : {}),
     dueAt: newDueAt,
     stage: 'rescheduled',
     updatedAt: draft.at,
@@ -681,7 +902,12 @@ export function reschedulePromise(
         at: draft.at,
         stage: 'rescheduled',
         by: byActor,
-        ...(note ? { note } : {}),
+        oldDueAt: prom.dueAt,
+        newDueAt,
+        ...(opts.newPlaceId !== undefined
+          ? { oldPlaceId: prom.placeId ?? null, newPlaceId: opts.newPlaceId }
+          : {}),
+        ...(opts.note ? { note: opts.note } : {}),
       },
     ],
   };
@@ -694,13 +920,16 @@ export function fulfillPromise(
   draft: Draft,
   promiseId: string,
   byActor: EntityId,
-  note?: string
+  noteOrEvidence?: string | FulfillPromiseOptions
 ): PromiseRecord {
   const prom = readEditablePromise(draft, promiseId, byActor);
   demand(
     ['agreed', 'due', 'rescheduled'].includes(prom.stage),
     `invalid-promise-transition:${prom.stage}->fulfilled`
   );
+
+  const opts: FulfillPromiseOptions =
+    typeof noteOrEvidence === 'string' ? { note: noteOrEvidence } : (noteOrEvidence ?? {});
 
   const updated: PromiseRecord = {
     ...prom,
@@ -712,7 +941,10 @@ export function fulfillPromise(
         at: draft.at,
         stage: 'fulfilled',
         by: byActor,
-        ...(note ? { note } : {}),
+        ...(opts.note ? { note: opts.note } : {}),
+        ...(opts.evidenceSeq !== undefined ? { evidenceSeq: opts.evidenceSeq } : {}),
+        ...(opts.observationId !== undefined ? { observationId: opts.observationId } : {}),
+        ...(opts.artifactRef !== undefined ? { artifactRef: opts.artifactRef } : {}),
       },
     ],
   };
@@ -776,14 +1008,14 @@ export function checkDuePromises(
         nextHistory.push({
           at: prom.dueAt,
           stage: 'due',
-          by: prom.proposer,
+          by: 'clock',
           note: 'reached-due-tick',
         });
       }
       nextHistory.push({
         at: draft.at,
         stage: 'missed',
-        by: prom.proposer,
+        by: 'clock',
         note: 'deadline-elapsed',
       });
       const missed: PromiseRecord = {
@@ -805,7 +1037,7 @@ export function checkDuePromises(
           {
             at: draft.at,
             stage: 'due',
-            by: prom.proposer,
+            by: 'clock',
             note: 'due-now',
           },
         ],
@@ -842,18 +1074,163 @@ export function listPromisesForActor(
     if (p.createdAt > at) continue;
     if (isKeyRetiredAt(tablesOrDraft, p.sourceRef, at)) continue;
 
-    // Project historical stage at `at` from promise history
+    // Project exact historical stage, dueAt, and placeId at `at` without future leakage
+    let dueAtAt: Tick | null = p.dueAt;
+    let placeIdAt: EntityId | undefined = p.placeId;
+    for (let i = p.history.length - 1; i >= 0; i--) {
+      const h = p.history[i];
+      if (h.at > at) {
+        if (h.oldDueAt !== undefined) dueAtAt = h.oldDueAt;
+        if (h.oldPlaceId !== undefined) placeIdAt = h.oldPlaceId ?? undefined;
+      }
+    }
+
     let stageAt: PromiseStage = p.history[0]?.stage ?? p.stage;
     for (const h of p.history) {
-      if (h.at <= at) stageAt = h.stage;
+      if (h.at <= at) {
+        stageAt = h.stage;
+        if (h.newDueAt !== undefined) dueAtAt = h.newDueAt;
+        if (h.newPlaceId !== undefined) placeIdAt = h.newPlaceId ?? undefined;
+      }
     }
     if (stageSet && !stageSet.has(stageAt)) continue;
-    out.push({
+    const projected: PromiseRecord = {
       ...copy(p),
+      dueAt: dueAtAt,
       stage: stageAt,
       history: p.history.filter((h) => h.at <= at).map((h) => copy(h)),
-    });
+    };
+    if (placeIdAt !== undefined) {
+      projected.placeId = placeIdAt;
+    } else {
+      delete projected.placeId;
+    }
+    out.push(projected);
   }
 
   return out.sort((a, b) => a.createdAt - b.createdAt || a.id.localeCompare(b.id));
+}
+
+// --- Single-Actor Schedule Instance Ledger (`P1-6`) ---
+
+export function recordScheduleInstance(
+  draft: Draft,
+  input: RecordScheduleInstanceInput
+): ScheduleInstanceRecord {
+  demand(isValidEntityId(input.actorId), `invalid-actor:${String(input.actorId)}`);
+  demand(typeof input.title === 'string' && input.title.trim().length > 0, 'invalid-schedule-title');
+  const status: ScheduleInstanceStatus = input.status ?? 'planned';
+  demand(VALID_SCHEDULE_STATUSES.has(status), `invalid-schedule-status:${String(status)}`);
+
+  const seq = draft.allocateScheduleSeq();
+  const id = input.id ? (input.id.startsWith('sched:') ? input.id.slice(6) : input.id) : `sched_${seq}`;
+  demand(isValidEntityId(id), `invalid-schedule-id:${id}`);
+  demand(draft.read(`sched:${id}`) === null, `duplicate-schedule:${id}`);
+
+  const record: ScheduleInstanceRecord = {
+    id,
+    actorId: input.actorId,
+    title: input.title.trim(),
+    ...(input.placeId ? { placeId: input.placeId } : {}),
+    plannedAt: input.plannedAt ?? draft.at,
+    dueAt: input.dueAt ?? null,
+    status,
+    updatedAt: draft.at,
+    ...(input.eventSeq !== undefined ? { eventSeq: input.eventSeq } : {}),
+    ...(input.observationId !== undefined ? { observationId: input.observationId } : {}),
+    ...(input.artifactRef !== undefined ? { artifactRef: input.artifactRef } : {}),
+    ...(input.note !== undefined ? { note: input.note } : {}),
+  };
+  draft.write(`sched:${id}`, record);
+  return record;
+}
+
+export function updateScheduleInstance(
+  draft: Draft,
+  scheduleId: string,
+  patch: {
+    status?: ScheduleInstanceStatus;
+    eventSeq?: number;
+    observationId?: string;
+    artifactRef?: string;
+    note?: string;
+  }
+): ScheduleInstanceRecord {
+  const id = scheduleId.startsWith('sched:') ? scheduleId.slice(6) : scheduleId;
+  const existing = draft.read<ScheduleInstanceRecord>(`sched:${id}`);
+  demand(existing !== null, `missing-schedule:${id}`);
+  if (patch.status !== undefined) {
+    demand(VALID_SCHEDULE_STATUSES.has(patch.status), `invalid-schedule-status:${String(patch.status)}`);
+  }
+  const updated: ScheduleInstanceRecord = {
+    ...existing,
+    ...(patch.status !== undefined ? { status: patch.status } : {}),
+    ...(patch.eventSeq !== undefined ? { eventSeq: patch.eventSeq } : {}),
+    ...(patch.observationId !== undefined ? { observationId: patch.observationId } : {}),
+    ...(patch.artifactRef !== undefined ? { artifactRef: patch.artifactRef } : {}),
+    ...(patch.note !== undefined ? { note: patch.note } : {}),
+    updatedAt: draft.at,
+  };
+  draft.write(`sched:${id}`, updated);
+  return updated;
+}
+
+export function listScheduleInstancesForActor(
+  tablesOrDraft: Tables | Draft,
+  actorId: EntityId,
+  at?: Tick,
+  options?: { statuses?: ScheduleInstanceStatus[] }
+): ScheduleInstanceRecord[] {
+  const statusSet = options?.statuses ? new Set(options.statuses) : null;
+  const raw = listGroupFrom<ScheduleInstanceRecord>(tablesOrDraft, `schedules:actor:${actorId}`);
+  return raw
+    .filter((s) => {
+      if (at !== undefined && s.plannedAt > at) return false;
+      if (statusSet && !statusSet.has(s.status)) return false;
+      return true;
+    })
+    .map((s) => copy(s))
+    .sort((a, b) => a.plannedAt - b.plannedAt || a.id.localeCompare(b.id));
+}
+
+// --- Cross-Wall Epistemic Flags (`P1-6`, Act 6) ---
+
+export function setCrossWallState(
+  draft: Draft,
+  actorId: EntityId,
+  patch: Partial<CrossWallState>
+): EntityState {
+  const ent = draft.entity(actorId);
+  demand(ent !== null, `missing-entity:${actorId}`);
+  const prev: CrossWallState = ent.crossWall ?? {
+    knowsWriterExists: null,
+    willingToTalkToWriter: false,
+  };
+  const next: CrossWallState = {
+    knowsWriterExists:
+      patch.knowsWriterExists !== undefined
+        ? patch.knowsWriterExists
+          ? { sinceAt: patch.knowsWriterExists.sinceAt, basis: patch.knowsWriterExists.basis }
+          : null
+        : prev.knowsWriterExists ?? null,
+    willingToTalkToWriter: patch.willingToTalkToWriter ?? prev.willingToTalkToWriter ?? false,
+  };
+  return draft.alter(actorId, {}, { crossWall: next });
+}
+
+export function getCrossWallState(
+  tablesOrDraft: Tables | Draft,
+  actorId: EntityId
+): CrossWallState {
+  const ent =
+    tablesOrDraft instanceof Draft
+      ? tablesOrDraft.entity(actorId)
+      : tablesOrDraft.getRecord<EntityState>(`e:${actorId}`);
+  if (!ent?.crossWall) {
+    return {
+      knowsWriterExists: null,
+      willingToTalkToWriter: false,
+    };
+  }
+  return copy(ent.crossWall);
 }
