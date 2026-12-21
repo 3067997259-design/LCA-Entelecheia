@@ -1,0 +1,720 @@
+import type {
+  AffordanceVerb,
+  CapabilityName,
+  ConsequenceTier,
+  EntityId,
+  M1SpeechActOutput,
+  M2DecisionOutput,
+  M3NeutralLayoutOutput,
+  M4PublicOpportunityOutput,
+  M5SpeechOutput,
+  M6NarrationOutput,
+  M6ShotCandidate,
+  ModelUsageReceipt,
+} from '../types.ts';
+import type {
+  DecisionViewSlice,
+  NeutralLayoutViewSlice,
+  PublicWindowViewSlice,
+} from '../epistemic/index.ts';
+import { sliceForShot } from '../epistemic/index.ts';
+import { copy, demand } from '../kernel/index.ts';
+import { ModelCallError, ModelGateway } from './providers.ts';
+import {
+  getRestraintSystemRules,
+  type M5GuardResult,
+  MotifCooldownLedger,
+  stripMoralizingCliches,
+  validateM5Speech,
+} from './guards.ts';
+import {
+  type M1TaskInput,
+  type M2TaskInput,
+  type M5TaskInput,
+  type M6TaskInput,
+  solveM1Offline,
+  solveM2Offline,
+  solveM3Offline,
+  solveM4Offline,
+  solveM5Offline,
+  solveM6Offline,
+} from './offline-brain.ts';
+
+export interface TaskRunOptions {
+  confirmedByUser?: boolean;
+  signal?: AbortSignal;
+  ceiling?: ConsequenceTier;
+  fallbackToOffline?: boolean;
+}
+
+function offlineReceipt(
+  task: ModelUsageReceipt['task'],
+  fallbackUsed = false
+): ModelUsageReceipt {
+  return {
+    task,
+    mode: 'offline',
+    model: 'offline-heuristic',
+    inputTokens: null,
+    outputTokens: null,
+    totalTokens: null,
+    reasoningTokens: null,
+    latencyMs: 0,
+    fallbackUsed,
+  };
+}
+
+function shouldRethrowGatewayError(err: unknown): boolean {
+  if (!(err instanceof ModelCallError)) return false;
+  return (
+    err.code === 'unconfirmed_paid_call' ||
+    err.code === 'budget_requests_exceeded' ||
+    err.code === 'budget_tokens_exceeded'
+  );
+}
+
+function buildSystemPrompt(baseInstruction: string, ceiling?: ConsequenceTier): string {
+  const restraint = ceiling ? getRestraintSystemRules(ceiling) : [];
+  if (restraint.length === 0) return baseInstruction;
+  return `${baseInstruction}\n【高烈度克制硬约束】\n${restraint.join('\n')}`;
+}
+
+// --- M1: Speech Act Decomposition ---
+
+const M1_VALID_INTENTS = new Set<M1SpeechActOutput['intent']>([
+  'inform',
+  'ask',
+  'propose_promise',
+  'request_borrow',
+  'greet',
+  'chat',
+]);
+
+export function validateM1Output(
+  candidate: unknown,
+  input: M1TaskInput
+): M1SpeechActOutput | null {
+  if (!candidate || typeof candidate !== 'object') return null;
+  const c = candidate as Record<string, unknown>;
+  if (typeof c.intent !== 'string' || !M1_VALID_INTENTS.has(c.intent as M1SpeechActOutput['intent'])) {
+    return null;
+  }
+  if (!Array.isArray(c.topics) || !c.topics.every((t) => typeof t === 'string')) {
+    return null;
+  }
+  if (!Array.isArray(c.claims)) return null;
+
+  if (input.allowedTopics && input.allowedTopics.length > 0) {
+    const allow = new Set(input.allowedTopics);
+    if (c.topics.some((t) => !allow.has(t as string))) return null;
+  }
+
+  return {
+    intent: c.intent as M1SpeechActOutput['intent'],
+    topics: [...(c.topics as string[])],
+    claims: (c.claims as Array<Record<string, unknown>>)
+      .filter((cl) => cl && typeof cl.subject === 'string' && typeof cl.predicate === 'string')
+      .map((cl) => ({
+        subject: cl.subject as string,
+        predicate: cl.predicate as string,
+        ...(cl.value !== undefined ? { value: cl.value as M1SpeechActOutput['claims'][0]['value'] } : {}),
+      })),
+    questionTarget: typeof c.questionTarget === 'string' ? c.questionTarget : null,
+    proposedDueOffsetTicks:
+      typeof c.proposedDueOffsetTicks === 'number' && Number.isFinite(c.proposedDueOffsetTicks)
+        ? c.proposedDueOffsetTicks
+        : null,
+  };
+}
+
+export async function runM1SpeechAct(
+  input: M1TaskInput,
+  gateway?: ModelGateway,
+  options: TaskRunOptions = {}
+): Promise<{ output: M1SpeechActOutput; receipt: ModelUsageReceipt }> {
+  if (!gateway || gateway.mode === 'offline') {
+    return { output: solveM1Offline(input), receipt: offlineReceipt('M1', false) };
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<M1SpeechActOutput>({
+      task: 'M1',
+      systemPrompt: buildSystemPrompt(
+        '你是 M1 话语意图拆解器。只输出合法 JSON 对象 {intent, topics, claims, questionTarget, proposedDueOffsetTicks}。严禁把听说升级为亲见事实。',
+        options.ceiling
+      ),
+      userPayload: input,
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+    const validated = validateM1Output(data, input);
+    if (validated) {
+      return { output: validated, receipt };
+    }
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({ code: 'format', reason: '⚠ M1 输出未通过意图与主题白名单校验' });
+    }
+    return {
+      output: solveM1Offline(input),
+      receipt: { ...receipt, fallbackUsed: true },
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return { output: solveM1Offline(input), receipt: offlineReceipt('M1', true) };
+  }
+}
+
+// --- M2: Resident Action & Conditional Plan Decision ---
+
+function resolveLocalCodeArg(val: unknown, slice: DecisionViewSlice): unknown {
+  if (typeof val === 'string' && Object.hasOwn(slice.localCodeMap, val)) {
+    return slice.localCodeMap[val];
+  }
+  if (Array.isArray(val)) {
+    return val.map((item) => resolveLocalCodeArg(item, slice));
+  }
+  return val;
+}
+
+export function validateM2Output(
+  candidate: unknown,
+  slice: DecisionViewSlice,
+  availableVerbs: AffordanceVerb[]
+): M2DecisionOutput | null {
+  if (!candidate || typeof candidate !== 'object') return null;
+  const c = candidate as Record<string, unknown>;
+  if (typeof c.op !== 'string') return null;
+
+  const verb = availableVerbs.find((v) => v.op === c.op);
+  if (!verb) return null;
+
+  const rawArgs =
+    c.args && typeof c.args === 'object' && !Array.isArray(c.args)
+      ? (c.args as Record<string, unknown>)
+      : {};
+
+  const resolvedArgs: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(rawArgs)) {
+    resolvedArgs[k] = resolveLocalCodeArg(v, slice);
+  }
+
+  for (const reqField of verb.requiredFields) {
+    if (!Object.hasOwn(resolvedArgs, reqField) || resolvedArgs[reqField] === undefined) {
+      return null;
+    }
+  }
+
+  // Build entity reference whitelist accessible to this actor
+  const allowedEntityIds = new Set<string>([
+    slice.actorId,
+    ...(slice.placeId ? [slice.placeId] : []),
+    ...slice.visibleEntities.map((e) => e.id),
+    ...slice.heldItems.map((e) => e.id),
+    ...slice.accessiblePouchContents.map((e) => e.id),
+    ...slice.activeLoans.flatMap((l) => [l.itemId, l.lenderId, l.borrowerId]),
+    ...slice.bondedPeers,
+    ...slice.acquaintedPeers,
+    ...slice.activePromises.flatMap((p) => [
+      p.id,
+      p.proposer,
+      p.counterparty,
+      ...(p.placeId ? [p.placeId] : []),
+    ]),
+    ...(verb.targets ?? []),
+  ]);
+
+  const entityRefFields = [
+    'targetId',
+    'itemId',
+    'baseId',
+    'containerId',
+    'sourceId',
+    'fromId',
+    'toId',
+    'to',
+  ];
+  for (const f of entityRefFields) {
+    const refVal = resolvedArgs[f];
+    if (typeof refVal === 'string' && !allowedEntityIds.has(refVal)) {
+      return null;
+    }
+  }
+  if (Array.isArray(resolvedArgs.baseIds)) {
+    if (
+      resolvedArgs.baseIds.length === 0 ||
+      !resolvedArgs.baseIds.every(
+        (id) => typeof id === 'string' && allowedEntityIds.has(id)
+      )
+    ) {
+      return null;
+    }
+  }
+  if (typeof resolvedArgs.promiseId === 'string') {
+    if (!slice.activePromises.some((p) => p.id === resolvedArgs.promiseId)) {
+      return null;
+    }
+  }
+
+  return {
+    op: verb.op,
+    args: resolvedArgs,
+    ...(typeof c.reason === 'string' ? { reason: c.reason } : {}),
+    ...(c.conditionalPlan && typeof c.conditionalPlan === 'object'
+      ? { conditionalPlan: copy(c.conditionalPlan as M2DecisionOutput['conditionalPlan']) }
+      : {}),
+  };
+}
+
+export async function runM2Decision(
+  input: M2TaskInput,
+  gateway?: ModelGateway,
+  options: TaskRunOptions = {}
+): Promise<{ output: M2DecisionOutput; receipt: ModelUsageReceipt }> {
+  if (!gateway || gateway.mode === 'offline') {
+    return { output: solveM2Offline(input), receipt: offlineReceipt('M2', false) };
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<M2DecisionOutput>({
+      task: 'M2',
+      systemPrompt: buildSystemPrompt(
+        '你是 M2 居民行动决策器。只输出一个合法 JSON 对象 {op, args, reason?, conditionalPlan?}。op 必须来自 availableVerbs，引用实体必须来自当前可见切片。',
+        options.ceiling
+      ),
+      userPayload: {
+        slice: input.slice,
+        availableVerbs: input.availableVerbs,
+        season: input.season ?? null,
+      },
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+
+    const validated = validateM2Output(data, input.slice, input.availableVerbs);
+    if (validated) {
+      return { output: validated, receipt };
+    }
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({
+        code: 'format',
+        reason: '⚠ M2 动作提案超出可用动词或可见引用白名单',
+      });
+    }
+    return {
+      output: solveM2Offline(input),
+      receipt: { ...receipt, fallbackUsed: true },
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return { output: solveM2Offline(input), receipt: offlineReceipt('M2', true) };
+  }
+}
+
+// --- M3: Neutral Local Spatial Layout (`F34`) ---
+
+const FORBIDDEN_M3_CAPS = new Set<CapabilityName>(['person', 'place', 'routine']);
+
+export function validateM3Output(
+  candidate: unknown,
+  slice: NeutralLayoutViewSlice
+): M3NeutralLayoutOutput | null {
+  if (!candidate || typeof candidate !== 'object') return null;
+  const c = candidate as Record<string, unknown>;
+  if (!Array.isArray(c.items) || c.items.length > 16) return null;
+
+  const knownTargets = new Set<string>([
+    slice.placeId,
+    ...slice.fixtures.map((f) => f.id),
+  ]);
+  const seenKeys = new Set<string>();
+  const validItems: M3NeutralLayoutOutput['items'] = [];
+
+  for (const raw of c.items) {
+    if (!raw || typeof raw !== 'object') return null;
+    const item = raw as Record<string, unknown>;
+    if (
+      typeof item.localKey !== 'string' ||
+      !item.localKey ||
+      seenKeys.has(item.localKey) ||
+      typeof item.label !== 'string' ||
+      !item.label ||
+      typeof item.kind !== 'string' ||
+      !Array.isArray(item.caps) ||
+      item.caps.length === 0
+    ) {
+      return null;
+    }
+    // M3 cannot inject people, places, or autonomous routines!
+    if (item.caps.some((cap) => typeof cap !== 'string' || FORBIDDEN_M3_CAPS.has(cap))) {
+      return null;
+    }
+    if (
+      item.onOrInside !== undefined &&
+      (typeof item.onOrInside !== 'string' ||
+        (!knownTargets.has(item.onOrInside) && !seenKeys.has(item.onOrInside)))
+    ) {
+      return null;
+    }
+    seenKeys.add(item.localKey);
+    validItems.push(copy(item as unknown as M3NeutralLayoutOutput['items'][0]));
+  }
+
+  return { items: validItems };
+}
+
+export async function runM3NeutralLayout(
+  slice: NeutralLayoutViewSlice,
+  gateway?: ModelGateway,
+  options: TaskRunOptions = {}
+): Promise<{ output: M3NeutralLayoutOutput; receipt: ModelUsageReceipt }> {
+  // Enforce F34 neutrality: input slice must never carry protagonist/wish fields
+  const rawSlice = slice as unknown as Record<string, unknown>;
+  for (const badKey of ['protagonistId', 'searchTarget', 'userWish', 'actorId']) {
+    demand(!Object.hasOwn(rawSlice, badKey), `f34-neutrality-violation:${badKey}`);
+  }
+
+  if (!gateway || gateway.mode === 'offline') {
+    return { output: solveM3Offline(slice), receipt: offlineReceipt('M3', false) };
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<M3NeutralLayoutOutput>({
+      task: 'M3',
+      systemPrompt:
+        '你是 M3 中性空间布局器（F34）。只根据客观空间属性输出合法 JSON 对象 {items}，严禁生成人物、秘密、事件或迎合任何搜索目标。',
+      userPayload: slice,
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+    const validated = validateM3Output(data, slice);
+    if (validated) return { output: validated, receipt };
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({ code: 'format', reason: '⚠ M3 空间布局提案未通过中性结构校验' });
+    }
+    return {
+      output: solveM3Offline(slice),
+      receipt: { ...receipt, fallbackUsed: true },
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return { output: solveM3Offline(slice), receipt: offlineReceipt('M3', true) };
+  }
+}
+
+// --- M4: Untargeted Public Opportunity ---
+
+export function validateM4Output(
+  candidate: unknown,
+  slice: PublicWindowViewSlice
+): { ok: true; value: M4PublicOpportunityOutput | null } | { ok: false } {
+  if (candidate === null) return { ok: true, value: null };
+  if (!candidate || typeof candidate !== 'object') return { ok: false };
+  const c = candidate as Record<string, unknown>;
+  if (c.proposal === null) return { ok: true, value: null };
+
+  if (
+    typeof c.kind !== 'string' ||
+    !c.kind ||
+    typeof c.title !== 'string' ||
+    !c.title ||
+    c.placeId !== slice.placeId ||
+    typeof c.durationTicks !== 'number' ||
+    c.durationTicks <= 0 ||
+    !Array.isArray(c.services)
+  ) {
+    return { ok: false };
+  }
+
+  if (c.requiresHostEntityId !== undefined) {
+    if (
+      typeof c.requiresHostEntityId !== 'string' ||
+      !slice.publicVenues.some((v) => v.id === c.requiresHostEntityId)
+    ) {
+      return { ok: false };
+    }
+  }
+
+  return {
+    ok: true,
+    value: {
+      kind: c.kind,
+      title: c.title,
+      placeId: slice.placeId,
+      durationTicks: c.durationTicks,
+      services: c.services.map(String),
+      ...(typeof c.requiresHostEntityId === 'string'
+        ? { requiresHostEntityId: c.requiresHostEntityId }
+        : {}),
+    },
+  };
+}
+
+export async function runM4PublicOpportunity(
+  slice: PublicWindowViewSlice,
+  gateway?: ModelGateway,
+  options: TaskRunOptions = {}
+): Promise<{ output: M4PublicOpportunityOutput | null; receipt: ModelUsageReceipt }> {
+  if (!gateway || gateway.mode === 'offline') {
+    return { output: solveM4Offline(slice), receipt: offlineReceipt('M4', false) };
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<Record<string, unknown>>({
+      task: 'M4',
+      systemPrompt:
+        '你是 M4 公共机会提案器。只根据公开场地与时令输出合法 JSON 对象 {kind, title, placeId, durationTicks, services, requiresHostEntityId?} 或 {"proposal": null}。不指定任何角色必须到场。',
+      userPayload: slice,
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+    const checked = validateM4Output(data, slice);
+    if (checked.ok) {
+      return { output: checked.value, receipt };
+    }
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({ code: 'format', reason: '⚠ M4 公共机会提案超出场地白名单' });
+    }
+    return {
+      output: solveM4Offline(slice),
+      receipt: { ...receipt, fallbackUsed: true },
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return { output: solveM4Offline(slice), receipt: offlineReceipt('M4', true) };
+  }
+}
+
+// --- M5: Grounded Character Speech (seen vs heard + anti-cliché + privacy guard) ---
+
+export async function runM5GroundedSpeech(
+  input: M5TaskInput,
+  gateway?: ModelGateway,
+  options: TaskRunOptions & { stripClichesBeforeReject?: boolean } = {}
+): Promise<{
+  output: M5SpeechOutput;
+  receipt: ModelUsageReceipt;
+  guard: M5GuardResult;
+}> {
+  const runOffline = (fallbackUsed: boolean): {
+    output: M5SpeechOutput;
+    receipt: ModelUsageReceipt;
+    guard: M5GuardResult;
+  } => {
+    const out = solveM5Offline(input);
+    const guard = validateM5Speech(out, input.speechSlice);
+    return {
+      output: guard.sanitizedOutput,
+      receipt: offlineReceipt('M5', fallbackUsed),
+      guard,
+    };
+  };
+
+  if (!gateway || gateway.mode === 'offline') {
+    return runOffline(false);
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<M5SpeechOutput>({
+      task: 'M5',
+      systemPrompt: buildSystemPrompt(
+        [
+          '你是 M5 角色有据台词生成器。只输出一个合法 JSON 对象 {text, citations, suppressedTopics?}。',
+          '1. 严格区分亲见（mode: "seen"）与听说（mode: "heard"），仅有 heard 时严禁自称“我亲眼看见”。',
+          '2. 每条 citation.ref 必须来自 shareableWithAudience，严禁泄露任何未授权私密信息。',
+          '3. 若对方陈述与已知 seen/heard 记录矛盾，应自然指出并纠正，严禁顺从迎合错误前提。',
+          '4. 严禁追加“总而言之”“这大概就是青春吧”“让人不禁感叹”“我们要珍惜当下”等点题升华套话。',
+        ].join('\n'),
+        options.ceiling
+      ),
+      userPayload: {
+        speakerId: input.speechSlice.speakerId,
+        speakerLabel: input.speechSlice.speakerLabel,
+        audienceIds: input.speechSlice.audienceIds,
+        channel: input.speechSlice.channel,
+        at: input.speechSlice.at,
+        shareableWithAudience: input.speechSlice.shareableWithAudience,
+        entityLabels: input.speechSlice.entityLabels,
+        promptOrQuestion: input.promptOrQuestion ?? null,
+        incomingClaims: input.incomingClaims ?? null,
+      },
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+
+    const strictGuard = validateM5Speech(data, input.speechSlice, {
+      allowStripCliches: Boolean(options.stripClichesBeforeReject),
+    });
+
+    if (strictGuard.valid) {
+      return {
+        output: strictGuard.sanitizedOutput,
+        receipt,
+        guard: strictGuard,
+      };
+    }
+
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({
+        code: 'format',
+        reason: `⚠ M5 台词未通过认知边界与反俗套校验 (${strictGuard.violations[0] ?? 'guard'})`,
+      });
+    }
+
+    const offlineOut = solveM5Offline(input);
+    const offlineGuard = validateM5Speech(offlineOut, input.speechSlice);
+    return {
+      output: offlineGuard.sanitizedOutput,
+      receipt: { ...receipt, fallbackUsed: true },
+      guard: offlineGuard,
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return runOffline(true);
+  }
+}
+
+// --- M6: Chapter Narration & Shot Candidate Selection ---
+
+export function validateM6Output(
+  candidate: unknown,
+  input: M6TaskInput
+): M6NarrationOutput | null {
+  if (!candidate || typeof candidate !== 'object') return null;
+  const c = candidate as Record<string, unknown>;
+  if (
+    typeof c.chapterTitle !== 'string' ||
+    !Array.isArray(c.summaryLines) ||
+    !Array.isArray(c.shotCandidates)
+  ) {
+    return null;
+  }
+
+  const drawableMoments = input.moments.filter((m) => m.drawable !== false);
+  const sanitizedShots: M6ShotCandidate[] = [];
+
+  for (const rawShot of c.shotCandidates) {
+    if (!rawShot || typeof rawShot !== 'object') return null;
+    const s = rawShot as Record<string, unknown>;
+    if (
+      typeof s.momentAt !== 'number' ||
+      typeof s.placeId !== 'string' ||
+      (s.viewMode !== 'first_person' && s.viewMode !== 'third_person') ||
+      typeof s.motifKey !== 'string' ||
+      typeof s.requestSummary !== 'string'
+    ) {
+      return null;
+    }
+
+    const matchingMoment = drawableMoments.find(
+      (m) => m.at === s.momentAt && m.placeId === s.placeId
+    );
+    if (!matchingMoment) return null;
+
+    const observerId =
+      typeof s.observerId === 'string' ? (s.observerId as EntityId) : null;
+    if (s.viewMode === 'first_person' && !observerId) return null;
+
+    // Enforce POV visibility & first-person exclusion via `sliceForShot`!
+    const povSlice = sliceForShot(input.tables, {
+      observerId,
+      viewMode: s.viewMode,
+      placeId: s.placeId,
+      at: s.momentAt,
+    });
+    const visibleSet = new Set(povSlice.mustShow);
+
+    const requestedMustShow = Array.isArray(s.mustShow)
+      ? (s.mustShow as string[])
+      : povSlice.mustShow;
+
+    // Reject if candidate attempts to show observer in first_person or invisible/private items!
+    if (s.viewMode === 'first_person' && observerId && requestedMustShow.includes(observerId)) {
+      return null;
+    }
+    if (requestedMustShow.some((id) => !visibleSet.has(id))) {
+      return null;
+    }
+
+    sanitizedShots.push({
+      momentAt: s.momentAt,
+      placeId: s.placeId,
+      observerId,
+      viewMode: s.viewMode,
+      motifKey: s.motifKey,
+      requestSummary: stripMoralizingCliches(s.requestSummary).cleanedText,
+      mustShow: [...requestedMustShow],
+      mustNotShow: [...new Set([...povSlice.mustNotShow, ...(Array.isArray(s.mustNotShow) ? s.mustNotShow.map(String) : [])])],
+      performanceNotes: Array.isArray(s.performanceNotes)
+        ? s.performanceNotes.map(String)
+        : ['克制自然姿态'],
+    });
+  }
+
+  const filteredShots = input.motifLedger
+    ? input.motifLedger.filterShotCandidates(sanitizedShots, input.at, {
+        cooldownTicks: input.cooldownTicks,
+        recordAccepted: true,
+      }).accepted
+    : sanitizedShots;
+
+  return {
+    chapterTitle: stripMoralizingCliches(c.chapterTitle).cleanedText || '日常记事',
+    summaryLines: c.summaryLines
+      .map((line) => stripMoralizingCliches(String(line)).cleanedText)
+      .filter((l) => l.length > 0),
+    shotCandidates: filteredShots,
+  };
+}
+
+export async function runM6NarrationAndShots(
+  input: M6TaskInput,
+  gateway?: ModelGateway,
+  options: TaskRunOptions = {}
+): Promise<{ output: M6NarrationOutput; receipt: ModelUsageReceipt }> {
+  if (!gateway || gateway.mode === 'offline') {
+    return { output: solveM6Offline(input), receipt: offlineReceipt('M6', false) };
+  }
+
+  try {
+    const { data, receipt } = await gateway.callJson<M6NarrationOutput>({
+      task: 'M6',
+      systemPrompt: buildSystemPrompt(
+        '你是 M6 章节整理与画页初筛器。只从已发生且获准展示的片段中输出合法 JSON 对象 {chapterTitle, summaryLines, shotCandidates}。禁止续写未发生事件，禁止点题升华。',
+        options.ceiling ?? 'L2'
+      ),
+      userPayload: {
+        at: input.at,
+        chapterTitle: input.chapterTitle ?? null,
+        moments: input.moments,
+      },
+      confirmedByUser: options.confirmedByUser,
+      signal: options.signal,
+    });
+    const validated = validateM6Output(data, input);
+    if (validated) return { output: validated, receipt };
+    if (options.fallbackToOffline === false) {
+      throw new ModelCallError({ code: 'format', reason: '⚠ M6 画页候选未通过视角可见性校验' });
+    }
+    return {
+      output: solveM6Offline(input),
+      receipt: { ...receipt, fallbackUsed: true },
+    };
+  } catch (err) {
+    if (shouldRethrowGatewayError(err) || options.fallbackToOffline === false) {
+      throw err;
+    }
+    return { output: solveM6Offline(input), receipt: offlineReceipt('M6', true) };
+  }
+}
+
+export { MotifCooldownLedger };

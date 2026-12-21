@@ -1,0 +1,922 @@
+import type {
+  AmbientField,
+  AttentionProfile,
+  CapabilityName,
+  EntityId,
+  EntityState,
+  MessageChannel,
+  MessageRecord,
+  ObservationRecord,
+  PromiseRecord,
+  RelationEdge,
+  ScalarValue,
+  Season,
+  Tick,
+  VisualEntityEntry,
+  VisualFact,
+  WeatherCondition,
+} from '../types.ts';
+import {
+  capable,
+  copy,
+  demand,
+  deriveLocalCode,
+  Draft,
+  holderOf,
+  isNonNegativeInt,
+  location,
+  permitted,
+  Tables,
+  visible,
+  weight,
+} from '../kernel/index.ts';
+import { queryObservationsAt, TICKS_PER_DAY } from './ledger.ts';
+import { listPromisesForActor, listReadableInbox } from './inbox.ts';
+
+export interface VisibleEntitySummary {
+  id: EntityId;
+  localCode: string;
+  label: string;
+  kind: string;
+  caps: CapabilityName[];
+  v: Record<string, ScalarValue>;
+  limits: Record<string, number>;
+  tags: string[];
+  heldBy: EntityId | null;
+  onBases: EntityId[];
+  insideParent: EntityId | null;
+  owner: EntityId | null;
+  permittedToObserver: boolean;
+  currentLoad: number | null;
+}
+
+export interface ActiveLoanSummary {
+  itemId: EntityId;
+  localCode: string;
+  lenderId: EntityId;
+  borrowerId: EntityId;
+  since: Tick;
+}
+
+export interface ActivePromiseSummary extends PromiseRecord {
+  deadlineTicks: number | null;
+}
+
+export interface DecisionViewSlice {
+  actorId: EntityId;
+  actorLabel: string | null;
+  at: Tick;
+  placeId: EntityId | null;
+  placeLabel: string | null;
+  distracted: boolean;
+  attention?: AttentionProfile;
+  bondedPeers: EntityId[];
+  acquaintedPeers: EntityId[];
+  visibleEntities: VisibleEntitySummary[];
+  heldItems: VisibleEntitySummary[];
+  accessiblePouchContents: VisibleEntitySummary[];
+  activeLoans: ActiveLoanSummary[];
+  activePromises: ActivePromiseSummary[];
+  readMessages: MessageRecord[];
+  observations: ObservationRecord[];
+  deadlineTicks: number | null;
+  localCodeMap: Record<string, EntityId>;
+  entityToLocalCode: Record<EntityId, string>;
+}
+
+export interface SpeechViewSlice {
+  speakerId: EntityId;
+  speakerLabel: string | null;
+  audienceIds: EntityId[];
+  channel: MessageChannel;
+  at: Tick;
+  shareableWithAudience: ObservationRecord[];
+  withheldPrivate: ObservationRecord[];
+  privateSubjectLabels: string[];
+  entityLabels: Record<EntityId, string>;
+}
+
+export interface NeutralLayoutViewSlice {
+  placeId: EntityId;
+  placeKind: string;
+  placeCaps: CapabilityName[];
+  placeTraits: Record<string, ScalarValue>;
+  at: Tick;
+  adjacentPlaces: Array<{
+    id: EntityId;
+    kind: string;
+    caps: CapabilityName[];
+  }>;
+  fixtures: Array<{
+    id: EntityId;
+    kind: string;
+    caps: CapabilityName[];
+    v: Record<string, ScalarValue>;
+    limits: Record<string, number>;
+    onBases: EntityId[];
+    insideParent: EntityId | null;
+  }>;
+}
+
+export interface PublicWindowViewSlice {
+  placeId: EntityId;
+  placeLabel: string;
+  at: Tick;
+  season: Season;
+  weather: WeatherCondition;
+  crowdDensity: number;
+  publicVenues: Array<{
+    id: EntityId;
+    label: string;
+    kind: string;
+    caps: CapabilityName[];
+    tags: string[];
+    viability: number | null;
+    services: string[];
+  }>;
+  publicSurfacesCount: number;
+}
+
+export interface ShotViewSlice {
+  observerId: EntityId | null;
+  viewMode: 'first_person' | 'third_person';
+  placeId: EntityId;
+  placeLabel: string;
+  at: Tick;
+  entities: VisualEntityEntry[];
+  facts: VisualFact[];
+  mustShow: EntityId[];
+  mustNotShow: string[];
+}
+
+const PRIVATE_V_KEYS = new Set(['secret', 'secretNote', 'privateNote', 'password', 'privateCarry']);
+const SEASONS_ORDER: readonly Season[] = ['spring', 'summer', 'autumn', 'winter'];
+
+function sanitizePublicV(v: Record<string, ScalarValue>): Record<string, ScalarValue> {
+  const out: Record<string, ScalarValue> = {};
+  for (const [k, val] of Object.entries(v)) {
+    if (PRIVATE_V_KEYS.has(k) || k.startsWith('_')) continue;
+    out[k] = val;
+  }
+  return out;
+}
+
+/**
+ * Builds an isolated historical `Tables` view containing only entities and edges
+ * created at or before `at` and not retired at or before `at`.
+ */
+function buildHistoricalReadDraft(tables: Tables, at: Tick, tag: string): Draft {
+  const filtered = new Tables();
+  for (const [k, raw] of tables.records.entries()) {
+    const ver = tables.rev(k);
+    if (k.startsWith('e:')) {
+      const ent = raw as EntityState;
+      if (ent.createdAt > at) continue;
+      if (tables.isRetiredAt(k, at)) continue;
+      if (ent.retiredAt !== null && ent.retiredAt !== undefined && ent.retiredAt <= at) {
+        continue;
+      }
+      filtered.write(k, null, ent, ver);
+      continue;
+    }
+    if (k.startsWith('r:')) {
+      const rel = raw as RelationEdge;
+      if (rel.since > at) continue;
+      filtered.write(k, null, rel, ver);
+      continue;
+    }
+    filtered.write(k, null, raw, ver);
+  }
+  return new Draft(filtered, at, tag);
+}
+
+function summarizeEntityForObserver(
+  roDraft: Draft,
+  worldSeed: string | number,
+  observerId: EntityId,
+  ent: EntityState
+): VisibleEntitySummary {
+  const localCode = deriveLocalCode(worldSeed, observerId, ent.id);
+  const onBases = roDraft.links('on', ent.id, null).map((r) => r.to);
+  const insideParent = roDraft.first('inside', ent.id);
+  const heldBy = roDraft.first('held', ent.id);
+  const owner = roDraft.first('owner', ent.id);
+  const isPerm = permitted(roDraft, observerId, ent.id);
+  const currentLoad = capable(ent, 'surface') ? weight(roDraft, ent.id) : null;
+
+  return {
+    id: ent.id,
+    localCode,
+    label: ent.label,
+    kind: ent.kind,
+    caps: [...ent.caps],
+    v: observerId === ent.id ? copy(ent.v) : sanitizePublicV(ent.v),
+    limits: copy(ent.limits),
+    tags: (ent.tags ?? []).filter((t) => !t.startsWith('secret:')),
+    heldBy,
+    onBases,
+    insideParent,
+    owner,
+    permittedToObserver: isPerm,
+    currentLoad,
+  };
+}
+
+/**
+ * `M2` Decision View Slicer:
+ * Exposes visible local entities with deterministic observer-local short codes,
+ * held items & accessible pouch contents, active loans, active promises with
+ * `deadlineTicks` countdown, and `actorId`'s own active observations — zero private info of others.
+ */
+export function sliceForDecision(
+  tables: Tables,
+  actorId: EntityId,
+  at: Tick,
+  options?: { worldSeed?: string | number; windowDeadlineTicks?: number | null }
+): DecisionViewSlice {
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  const seed = options?.worldSeed ?? (tables.getRecord<string>('meta:seed') ?? 'seed-default');
+  const roDraft = buildHistoricalReadDraft(tables, at, `view:decision:${actorId}`);
+  const actor = roDraft.entity(actorId);
+  const placeId = actor ? location(roDraft, actorId) : null;
+  const placeEnt = placeId ? roDraft.entity(placeId) : null;
+
+  const localCodeMap: Record<string, EntityId> = {};
+  const entityToLocalCode: Record<EntityId, string> = {};
+  const registerCode = (id: EntityId): string => {
+    const code = deriveLocalCode(seed, actorId, id);
+    localCodeMap[code] = id;
+    entityToLocalCode[id] = code;
+    return code;
+  };
+
+  if (placeId) registerCode(placeId);
+  registerCode(actorId);
+
+  const visibleEntities: VisibleEntitySummary[] = [];
+  const heldItems: VisibleEntitySummary[] = [];
+  const accessiblePouchContents: VisibleEntitySummary[] = [];
+
+  const allEntities = roDraft
+    .entries<EntityState>('entities:all')
+    .sort((a, b) => a.creationSeq - b.creationSeq || a.id.localeCompare(b.id));
+
+  for (const ent of allEntities) {
+    if (!capable(ent) || ent.id === actorId) continue;
+    const entLoc = location(roDraft, ent.id);
+    if (placeId && entLoc !== placeId) continue;
+    if (!visible(roDraft, actorId, ent.id)) continue;
+
+    registerCode(ent.id);
+    const summary = summarizeEntityForObserver(roDraft, seed, actorId, ent);
+    visibleEntities.push(summary);
+
+    if (summary.heldBy === actorId) {
+      heldItems.push(summary);
+    }
+    if (summary.insideParent) {
+      const parent = roDraft.entity(summary.insideParent);
+      if (
+        parent &&
+        (capable(parent, 'pouch') || capable(parent, 'catcher') || capable(parent, 'closable')) &&
+        (holderOf(roDraft, parent.id) === actorId || permitted(roDraft, actorId, parent.id))
+      ) {
+        accessiblePouchContents.push(summary);
+      }
+    }
+  }
+
+  // Active loans involving actorId (surviving even if lender retired/fossilized!)
+  const rawLoans = tables.listGroup<RelationEdge>('g:loan:*:*');
+  const activeLoans: ActiveLoanSummary[] = [];
+  for (const rel of rawLoans) {
+    if (rel.since > at) continue;
+    const metaStr = (k: string): EntityId | null =>
+      typeof rel.meta?.[k] === 'string' ? (rel.meta[k] as EntityId) : null;
+    const itemId = metaStr('item') ?? metaStr('itemId') ?? rel.from;
+    const lenderId = metaStr('lender') ?? metaStr('lenderId') ?? rel.to;
+    const borrowerId =
+      metaStr('borrower') ?? metaStr('borrowerId') ?? holderOf(roDraft, itemId);
+
+    if (borrowerId && (borrowerId === actorId || lenderId === actorId)) {
+      const localCode = registerCode(itemId);
+      registerCode(lenderId);
+      activeLoans.push({
+        itemId,
+        localCode,
+        lenderId,
+        borrowerId,
+        since: rel.since,
+      });
+    }
+  }
+
+  const bondedPeers = [
+    ...new Set([
+      ...roDraft.links('bonded', actorId, null).map((r) => r.to),
+      ...roDraft.links('bonded', null, actorId).map((r) => r.from),
+    ]),
+  ]
+    .filter((id) => id !== actorId)
+    .sort();
+  for (const p of bondedPeers) registerCode(p);
+
+  const acquaintedPeers = [
+    ...new Set([
+      ...roDraft.links('acquainted', actorId, null).map((r) => r.to),
+      ...roDraft.links('acquainted', null, actorId).map((r) => r.from),
+    ]),
+  ]
+    .filter((id) => id !== actorId)
+    .sort();
+  for (const p of acquaintedPeers) registerCode(p);
+
+  const activePromiseStages = new Set([
+    'proposed',
+    'acknowledged',
+    'agreed',
+    'due',
+    'rescheduled',
+  ]);
+  const activePromises: ActivePromiseSummary[] = listPromisesForActor(tables, actorId, at)
+    .filter((p) => activePromiseStages.has(p.stage))
+    .map((p) => ({
+      ...p,
+      deadlineTicks: p.dueAt !== null ? Math.max(0, p.dueAt - at) : null,
+    }));
+
+  const committedDeadlines = activePromises
+    .filter((p) => ['agreed', 'due', 'rescheduled'].includes(p.stage) && p.deadlineTicks !== null)
+    .map((p) => p.deadlineTicks as number);
+  if (
+    options?.windowDeadlineTicks !== null &&
+    options?.windowDeadlineTicks !== undefined
+  ) {
+    committedDeadlines.push(Math.max(0, options.windowDeadlineTicks));
+  }
+  const deadlineTicks =
+    committedDeadlines.length > 0 ? Math.min(...committedDeadlines) : null;
+
+  const readMessages = listReadableInbox(tables, actorId, at, { onlyRead: true });
+  const observations = queryObservationsAt(tables, actorId, at, {
+    applyMemoryDecay: true,
+  });
+
+  return {
+    actorId,
+    actorLabel: actor?.label ?? null,
+    at,
+    placeId,
+    placeLabel: placeEnt?.label ?? null,
+    distracted: Boolean(actor?.attention?.distracted),
+    ...(actor?.attention ? { attention: copy(actor.attention) } : {}),
+    bondedPeers,
+    acquaintedPeers,
+    visibleEntities,
+    heldItems,
+    accessiblePouchContents,
+    activeLoans,
+    activePromises,
+    readMessages,
+    observations,
+    deadlineTicks,
+    localCodeMap,
+    entityToLocalCode,
+  };
+}
+
+function isEntityPrivateToAudience(
+  roDraft: Draft,
+  tables: Tables,
+  subjectId: string,
+  speakerId: EntityId,
+  audienceIds: EntityId[]
+): boolean {
+  const ent = roDraft.entity(subjectId) ?? tables.getRecord<EntityState>(`e:${subjectId}`);
+  if (!ent) return false;
+  if (
+    ent.v.private === true ||
+    ent.v.secret === true ||
+    ent.tags?.some((t) => t === 'secret' || t === 'private' || t.startsWith('secret:'))
+  ) {
+    return !audienceIds.every((aud) => permitted(roDraft, aud, subjectId));
+  }
+
+  // Item inside a private pouch / catcher / closed container (e.g. Qingxi's paper-bag petal H08):
+  // Unless every audience member is permitted or can see inside that container, keep private!
+  const parentId = roDraft.first('inside', subjectId);
+  if (parentId) {
+    const parent = roDraft.entity(parentId);
+    if (
+      parent &&
+      (capable(parent, 'pouch') || capable(parent, 'catcher') || capable(parent, 'closable'))
+    ) {
+      const holder = holderOf(roDraft, parentId);
+      const owner = roDraft.first('owner', parentId);
+      const controller = holder ?? owner;
+      if (controller) {
+        const allPermitted = audienceIds.every(
+          (aud) =>
+            aud === controller ||
+            roDraft.links('permit', parentId, aud).length > 0
+        );
+        if (!allPermitted) return true;
+      }
+      if (capable(parent, 'closable') && parent.v.opened !== true && controller !== speakerId) {
+        return true;
+      }
+    }
+  }
+  return false;
+}
+
+function isObservationAuthorizedForAudience(
+  roDraft: Draft,
+  tables: Tables,
+  obs: ObservationRecord,
+  speakerId: EntityId,
+  audienceIds: EntityId[],
+  channel: MessageChannel
+): boolean {
+  const detail = obs.detail ?? {};
+
+  // Explicit audience allowlist check
+  if (Array.isArray(detail.authorizedAudience)) {
+    const allowed = new Set<string>([
+      speakerId,
+      ...(detail.authorizedAudience as string[]),
+    ]);
+    if (obs.viaActor) allowed.add(obs.viaActor);
+    return audienceIds.every((aud) => allowed.has(aud));
+  }
+
+  // Explicit secret / confidential flags
+  if (
+    detail.private === true ||
+    detail.secret === true ||
+    detail.confidential === true ||
+    detail.shareable === false ||
+    obs.topic.startsWith('secret') ||
+    obs.topic === 'private_keepsake'
+  ) {
+    const allowed = new Set<string>([speakerId]);
+    if (obs.viaActor) allowed.add(obs.viaActor);
+    return audienceIds.length > 0 && audienceIds.every((aud) => allowed.has(aud));
+  }
+
+  if (channel === 'board' && detail.privateDmOnly === true) {
+    return false;
+  }
+
+  // Subject entity privacy (e.g. item inside private paper bag or secret box)
+  if (isEntityPrivateToAudience(roDraft, tables, obs.subject, speakerId, audienceIds)) {
+    return false;
+  }
+
+  // Third-party private DM / letter stripping
+  if (obs.ref.startsWith('m:')) {
+    const msg = tables.getRecord<MessageRecord>(obs.ref);
+    if (msg && (msg.channel === 'dm' || msg.channel === 'letter')) {
+      const participants = new Set<EntityId>([msg.from, msg.to]);
+      const isSamePair =
+        audienceIds.length > 0 && audienceIds.every((aud) => participants.has(aud));
+      if (isSamePair) return true;
+
+      if (detail.shareable === true) return true;
+
+      // A DM citing a public (non-private) world observation/entity (e.g. Qingxi's H01 petal_raft report)
+      // may be relayed as `mode: 'heard'`, whereas uncited/personal third-party DMs stay private!
+      if (msg.citedRefs.length > 0) {
+        const allPublicCitations = msg.citedRefs.every((cRef) => {
+          if (tables.isRetiredAt(cRef, obs.at)) return false;
+          if (cRef.startsWith('m:')) {
+            const citedMsg = tables.getRecord<MessageRecord>(cRef);
+            return Boolean(citedMsg && citedMsg.channel !== 'dm' && citedMsg.channel !== 'letter');
+          }
+          const obsKey = cRef.startsWith('o:') ? cRef : `o:${cRef}`;
+          const citedObs = tables.getRecord<ObservationRecord>(obsKey);
+          if (citedObs) {
+            if (
+              citedObs.detail?.private === true ||
+              citedObs.detail?.secret === true ||
+              citedObs.detail?.confidential === true
+            ) {
+              return false;
+            }
+            return !isEntityPrivateToAudience(
+              roDraft,
+              tables,
+              citedObs.subject,
+              speakerId,
+              audienceIds
+            );
+          }
+          const entId = cRef.startsWith('e:') ? cRef.slice(2) : cRef;
+          return !isEntityPrivateToAudience(roDraft, tables, entId, speakerId, audienceIds);
+        });
+        if (allPublicCitations) return true;
+      }
+
+      return false;
+    }
+  }
+
+  return true;
+}
+
+/**
+ * `M5` Speech View Slicer:
+ * Partitions speaker's usable observations at `at` into `shareableWithAudience`
+ * vs `withheldPrivate`, stripping third-party private DMs and private secrets
+ * not authorized for `audienceIds`.
+ */
+export function sliceForSpeech(
+  tables: Tables,
+  speakerId: EntityId,
+  audienceIds: EntityId[],
+  channel: MessageChannel,
+  at: Tick
+): SpeechViewSlice {
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  const roDraft = buildHistoricalReadDraft(tables, at, `view:speech:${speakerId}`);
+  const speaker = roDraft.entity(speakerId);
+  const usable = queryObservationsAt(tables, speakerId, at, {
+    applyMemoryDecay: true,
+  });
+
+  const shareableWithAudience: ObservationRecord[] = [];
+  const withheldPrivate: ObservationRecord[] = [];
+
+  for (const obs of usable) {
+    if (
+      isObservationAuthorizedForAudience(
+        roDraft,
+        tables,
+        obs,
+        speakerId,
+        audienceIds,
+        channel
+      )
+    ) {
+      shareableWithAudience.push(obs);
+    } else {
+      withheldPrivate.push(obs);
+    }
+  }
+
+  const entityLabels: Record<EntityId, string> = {};
+  for (const [k, raw] of tables.records.entries()) {
+    if (k.startsWith('e:') && raw && typeof raw === 'object') {
+      const e = raw as EntityState;
+      entityLabels[e.id] = e.label;
+    }
+  }
+
+  const shareableSubjects = new Set<string>(shareableWithAudience.map((o) => o.subject));
+  const privateSubjectSet = new Set<string>();
+  for (const priv of withheldPrivate) {
+    if (!shareableSubjects.has(priv.subject)) {
+      privateSubjectSet.add(priv.subject);
+      const lbl = entityLabels[priv.subject];
+      if (lbl) privateSubjectSet.add(lbl);
+    }
+  }
+
+  return {
+    speakerId,
+    speakerLabel: speaker?.label ?? null,
+    audienceIds: [...audienceIds],
+    channel,
+    at,
+    shareableWithAudience,
+    withheldPrivate,
+    privateSubjectLabels: [...privateSubjectSet].sort(),
+    entityLabels,
+  };
+}
+
+/**
+ * `M3` Neutral Layout View Slicer (`F34`):
+ * Produces an objective physical/spatial place summary with strictly ZERO protagonist identity,
+ * ZERO search target, ZERO social/ownership graph, and ZERO user wish.
+ */
+export function sliceForNeutralLayout(
+  tables: Tables,
+  placeId: EntityId,
+  at: Tick
+): NeutralLayoutViewSlice {
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  const roDraft = buildHistoricalReadDraft(tables, at, `view:layout:${placeId}`);
+  const place = roDraft.entity(placeId);
+  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+
+  const adjacentIds = [
+    ...new Set([
+      ...roDraft.links('adjacent', placeId, null).map((r) => r.to),
+      ...roDraft.links('adjacent', null, placeId).map((r) => r.from),
+    ]),
+  ]
+    .filter((id) => id !== placeId)
+    .sort();
+
+  const adjacentPlaces = adjacentIds
+    .map((id) => roDraft.entity(id))
+    .filter((e): e is EntityState => e !== null && capable(e))
+    .map((e) => ({
+      id: e.id,
+      kind: e.kind,
+      caps: [...e.caps],
+    }));
+
+  const fixtures = roDraft
+    .entries<EntityState>('entities:all')
+    .filter((e) => {
+      if (!capable(e) || e.id === placeId) return false;
+      // Strip all people/residents from neutral spatial layout
+      if (capable(e, 'person')) return false;
+      if (location(roDraft, e.id) !== placeId) return false;
+      // Strip items hidden inside closed or private pouches
+      const insideId = roDraft.first('inside', e.id);
+      if (insideId) {
+        const container = roDraft.entity(insideId);
+        if (
+          container &&
+          ((capable(container, 'closable') && container.v.opened !== true) ||
+            capable(container, 'pouch') ||
+            capable(container, 'catcher'))
+        ) {
+          return false;
+        }
+      }
+      if (holderOf(roDraft, e.id) !== null) return false;
+      return true;
+    })
+    .sort((a, b) => a.creationSeq - b.creationSeq || a.id.localeCompare(b.id))
+    .map((e) => ({
+      id: e.id,
+      kind: e.kind,
+      caps: [...e.caps],
+      v: sanitizePublicV(e.v),
+      limits: copy(e.limits),
+      onBases: roDraft.links('on', e.id, null).map((r) => r.to),
+      insideParent: roDraft.first('inside', e.id),
+    }));
+
+  return {
+    placeId,
+    placeKind: place.kind,
+    placeCaps: [...place.caps],
+    placeTraits: sanitizePublicV(place.v),
+    at,
+    adjacentPlaces,
+    fixtures,
+  };
+}
+
+function inferSeasonAndWeather(
+  tables: Tables,
+  at: Tick
+): { season: Season; weather: WeatherCondition; ambientCrowd: Record<EntityId, number> } {
+  // Reads the L1 substrate data records by key (no code dependency on registry/)
+  const storedAmbient =
+    tables.getRecord<AmbientField>('substrate:ambient') ??
+    tables.getRecord<AmbientField>('ambient:current');
+  const substrateWeather = tables.getRecord<{
+    startSeason?: Season;
+    weather?: WeatherCondition;
+  }>('substrate:weather');
+  const substrateCrowd = tables.getRecord<Record<EntityId, number>>('substrate:crowd');
+  const startIdx = Math.max(0, SEASONS_ORDER.indexOf(substrateWeather?.startSeason ?? 'spring'));
+  const seasonIdx = (startIdx + Math.floor(at / (TICKS_PER_DAY * 30))) % 4;
+  const derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
+  return {
+    season: storedAmbient?.season ?? derivedSeason,
+    weather: storedAmbient?.weather ?? substrateWeather?.weather ?? 'clear',
+    ambientCrowd: storedAmbient?.crowdDensityByPlace ?? substrateCrowd ?? {},
+  };
+}
+
+/**
+ * `M4` Public Window View Slicer:
+ * Untargeted local venue, season, weather, and regional crowd slice — strictly zero
+ * knowledge of individual protagonist free times or personal wishes.
+ */
+export function sliceForPublicWindow(
+  tables: Tables,
+  placeId: EntityId,
+  at: Tick
+): PublicWindowViewSlice {
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  const roDraft = buildHistoricalReadDraft(tables, at, `view:public:${placeId}`);
+  const place = roDraft.entity(placeId);
+  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+
+  const { season, weather, ambientCrowd } = inferSeasonAndWeather(tables, at);
+  const placeCrowdVal =
+    typeof place.v.crowdDensity === 'number'
+      ? place.v.crowdDensity
+      : (ambientCrowd[placeId] ?? 0);
+
+  const localEntities = roDraft
+    .entries<EntityState>('entities:all')
+    .filter((e) => capable(e) && e.id !== placeId && location(roDraft, e.id) === placeId);
+
+  const publicVenues = localEntities
+    .filter(
+      (e) =>
+        !capable(e, 'person') &&
+        (capable(e, 'station') ||
+          capable(e, 'market') ||
+          Boolean(e.tags?.includes('community_venue')))
+    )
+    .sort((a, b) => a.id.localeCompare(b.id))
+    .map((e) => ({
+      id: e.id,
+      label: e.label,
+      kind: e.kind,
+      caps: [...e.caps],
+      tags: [...(e.tags ?? [])],
+      viability: typeof e.v.viability === 'number' ? e.v.viability : null,
+      services: Array.isArray(e.meta?.services)
+        ? (e.meta.services as string[]).map(String)
+        : capable(e, 'market')
+          ? ['browse', 'exchange']
+          : ['gather'],
+    }));
+
+  const publicSurfacesCount = localEntities.filter(
+    (e) => capable(e, 'surface') && roDraft.first('owner', e.id) === null
+  ).length;
+
+  return {
+    placeId,
+    placeLabel: place.label,
+    at,
+    season,
+    weather,
+    crowdDensity: placeCrowdVal,
+    publicVenues,
+    publicSurfacesCount,
+  };
+}
+
+/**
+ * `M6` / Atelier Shot POV View Slicer:
+ * Computes visible entities and confirmed visual facts from `observerId`'s POV at `at`.
+ * - In `first_person`, `observerId` is required and excluded from `mustShow` (`inFrame: false`).
+ * - Another character's private pouch/closed container contents (e.g. Qingxi's paper-bag petal E06/H08)
+ *   are strictly excluded by `visible(roDraft, effectiveObserver, entityId)`.
+ */
+export function sliceForShot(
+  tables: Tables,
+  params: {
+    observerId?: EntityId | null;
+    viewMode: 'first_person' | 'third_person';
+    placeId: EntityId;
+    at: Tick;
+  }
+): ShotViewSlice {
+  const { observerId = null, viewMode, placeId, at } = params;
+  demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
+  if (viewMode === 'first_person') {
+    demand(
+      typeof observerId === 'string' && observerId.length > 0,
+      'first-person-requires-observer'
+    );
+  }
+
+  const roDraft = buildHistoricalReadDraft(tables, at, `view:shot:${placeId}`);
+  const place = roDraft.entity(placeId);
+  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+
+  const effectiveObserver = observerId ?? '__public_third_person_camera__';
+  const entities: VisualEntityEntry[] = [];
+  const facts: VisualFact[] = [];
+  const mustShow: EntityId[] = [];
+  const mustNotShow: string[] = [];
+
+  if (viewMode === 'first_person' && observerId) {
+    mustNotShow.push(`observer_self_in_frame:${observerId}`);
+  }
+
+  const allAtPlace = roDraft
+    .entries<EntityState>('entities:all')
+    .filter((e) => capable(e) && e.id !== placeId && location(roDraft, e.id) === placeId)
+    .sort((a, b) => a.creationSeq - b.creationSeq || a.id.localeCompare(b.id));
+
+  for (const ent of allAtPlace) {
+    if (!visible(roDraft, effectiveObserver, ent.id)) {
+      continue;
+    }
+
+    const isSelfFirstPerson = viewMode === 'first_person' && ent.id === observerId;
+    const inFrame = !isSelfFirstPerson;
+
+    entities.push({
+      id: ent.id,
+      label: ent.label,
+      kind: ent.kind,
+      stateRevision: tables.rev(`e:${ent.id}`),
+      visible: true,
+      inFrame,
+    });
+
+    if (inFrame) {
+      mustShow.push(ent.id);
+    }
+
+    if (ent.profile?.standingHeightCm != null) {
+      facts.push({
+        id: `fact:${ent.id}:standingHeightCm`,
+        subject: ent.id,
+        property: 'standingHeightCm',
+        value: ent.profile.standingHeightCm,
+        unit: 'cm',
+        ...(ent.profile.heightBasis ? { basis: ent.profile.heightBasis } : {}),
+        status: 'confirmed',
+      });
+    }
+    if (ent.profile?.orientation != null) {
+      facts.push({
+        id: `fact:${ent.id}:orientation`,
+        subject: ent.id,
+        property: 'orientation',
+        value: ent.profile.orientation,
+        status: 'confirmed',
+      });
+    }
+    if (ent.profile?.heightAbovePlaneCm != null) {
+      facts.push({
+        id: `fact:${ent.id}:heightAbovePlaneCm`,
+        subject: ent.id,
+        property: 'heightAbovePlaneCm',
+        value: ent.profile.heightAbovePlaneCm,
+        unit: 'cm',
+        ...(ent.profile.referencePlane ? { referencePlane: ent.profile.referencePlane } : {}),
+        status: 'confirmed',
+      });
+    }
+    for (const feat of ent.profile?.features ?? []) {
+      if (feat.since <= at) {
+        facts.push({
+          id: `fact:${ent.id}:feature:${feat.name}`,
+          subject: ent.id,
+          property: `feature.${feat.name}`,
+          value: feat.detail,
+          basis: feat.basis,
+          status: 'confirmed',
+        });
+      }
+    }
+
+    const publicV = sanitizePublicV(ent.v);
+    for (const [prop, val] of Object.entries(publicV)) {
+      if (val === null) {
+        facts.push({
+          id: `fact:${ent.id}:v:${prop}`,
+          subject: ent.id,
+          property: prop,
+          status: 'unknown',
+        });
+      } else {
+        facts.push({
+          id: `fact:${ent.id}:v:${prop}`,
+          subject: ent.id,
+          property: prop,
+          value: val,
+          status: 'confirmed',
+        });
+      }
+    }
+  }
+
+  // Include hearsay-only observations of observer as `reported_only` (never `confirmed`!)
+  if (observerId) {
+    const confirmedSubjects = new Set(entities.map((e) => e.id));
+    const heardObs = queryObservationsAt(tables, observerId, at, { mode: 'heard' });
+    for (const h of heardObs) {
+      if (!confirmedSubjects.has(h.subject)) {
+        facts.push({
+          id: `fact:reported:${h.id}`,
+          subject: h.subject,
+          property: h.topic,
+          value: h.detail ?? h.subject,
+          basis: h.ref,
+          status: 'reported_only',
+        });
+      }
+    }
+  }
+
+  return {
+    observerId,
+    viewMode,
+    placeId,
+    placeLabel: place.label,
+    at,
+    entities,
+    facts,
+    mustShow,
+    mustNotShow,
+  };
+}

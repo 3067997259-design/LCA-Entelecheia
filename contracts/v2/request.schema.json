@@ -1,0 +1,276 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://lca.local/entelecheia/contracts/v2/request.schema.json",
+  "title": "Entelecheia HostRequestV2",
+  "type": "object",
+  "required": ["version", "id", "op", "at", "payload"],
+  "additionalProperties": false,
+  "properties": {
+    "version": {
+      "const": "2.0.0"
+    },
+    "id": {
+      "$ref": "#/$defs/reqId"
+    },
+    "op": {
+      "enum": ["advance", "input", "context", "attempt", "delivery", "page"]
+    },
+    "at": {
+      "$ref": "#/$defs/tick"
+    },
+    "payload": {
+      "type": "object"
+    }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "op": { "const": "advance" },
+        "payload": { "$ref": "#/$defs/advancePayload" }
+      }
+    },
+    {
+      "properties": {
+        "op": { "const": "input" },
+        "payload": { "$ref": "#/$defs/inputPayload" }
+      }
+    },
+    {
+      "properties": {
+        "op": { "const": "context" },
+        "payload": { "$ref": "#/$defs/contextPayload" }
+      }
+    },
+    {
+      "properties": {
+        "op": { "const": "attempt" },
+        "payload": { "$ref": "#/$defs/attemptPayload" }
+      }
+    },
+    {
+      "properties": {
+        "op": { "const": "delivery" },
+        "payload": { "$ref": "#/$defs/deliveryPayload" }
+      }
+    },
+    {
+      "properties": {
+        "op": { "const": "page" },
+        "payload": { "$ref": "#/$defs/pagePayload" }
+      }
+    }
+  ],
+  "$defs": {
+    "entityId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[^:\\s\\r\\n\\u0000]+$"
+    },
+    "reqId": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 128,
+      "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.:/-]{0,127}$"
+    },
+    "tick": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 9007199254740991
+    },
+    "positiveInt": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 9007199254740991
+    },
+    "scopeEnvelope": {
+      "type": "object",
+      "required": ["world", "branch", "epoch", "rulesVersion", "policyVersion"],
+      "additionalProperties": false,
+      "properties": {
+        "world": { "$ref": "#/$defs/entityId" },
+        "branch": { "$ref": "#/$defs/entityId" },
+        "epoch": { "$ref": "#/$defs/positiveInt" },
+        "rulesVersion": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "policyVersion": { "type": "integer", "minimum": 1, "maximum": 9007199254740991 }
+      }
+    },
+    "preReadTuple": {
+      "type": "array",
+      "prefixItems": [
+        { "type": "string", "minLength": 1, "maxLength": 256 },
+        { "$ref": "#/$defs/tick" }
+      ],
+      "minItems": 2,
+      "maxItems": 2
+    },
+    "advancePayload": {
+      "type": "object",
+      "required": ["continuity"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "from": { "$ref": "#/$defs/tick" },
+        "to": { "$ref": "#/$defs/tick" },
+        "until": { "$ref": "#/$defs/tick" },
+        "continuity": { "enum": ["trusted", "gap"] },
+        "paused": { "type": "boolean" },
+        "lightsOut": { "type": "boolean" },
+        "pomodoroPhase": { "enum": ["focus", "break", "idle"] },
+        "wallClockMs": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "expectedCursor": { "$ref": "#/$defs/tick" },
+        "expected": {
+          "type": "object",
+          "required": ["cursor"],
+          "additionalProperties": false,
+          "properties": {
+            "cursor": { "$ref": "#/$defs/tick" }
+          }
+        }
+      }
+    },
+    "inputPayload": {
+      "type": "object",
+      "required": ["type", "recipient", "source"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "type": { "enum": ["statement", "draft"] },
+        "recipient": { "$ref": "#/$defs/entityId" },
+        "recipients": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityId" },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "source": { "$ref": "#/$defs/entityId" },
+        "delivery": { "$ref": "#/$defs/entityId" },
+        "body": { "type": "string", "maxLength": 4096 },
+        "topic": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "citedRefs": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityId" },
+          "maxItems": 32,
+          "uniqueItems": true
+        },
+        "until": { "$ref": "#/$defs/tick" },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "address": { "$ref": "#/$defs/positiveInt" },
+            "source": { "$ref": "#/$defs/positiveInt" }
+          }
+        }
+      }
+    },
+    "contextPayload": {
+      "type": "object",
+      "required": ["subject", "materials"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "subject": { "$ref": "#/$defs/entityId" },
+        "materials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityId" },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "includePromises": { "type": "boolean" },
+        "includeInbox": { "type": "boolean" }
+      }
+    },
+    "attemptPayload": {
+      "type": "object",
+      "required": ["window", "action"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "window": { "$ref": "#/$defs/entityId" },
+        "action": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 64,
+          "pattern": "^[a-zA-Z0-9][a-zA-Z0-9_.-]{0,63}$"
+        },
+        "object": { "$ref": "#/$defs/entityId" },
+        "owner": { "$ref": "#/$defs/entityId" },
+        "args": { "type": "object" },
+        "preReads": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/preReadTuple" },
+          "maxItems": 128
+        },
+        "until": { "$ref": "#/$defs/tick" },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "object": { "$ref": "#/$defs/positiveInt" }
+          }
+        }
+      }
+    },
+    "deliveryPayload": {
+      "type": "object",
+      "required": ["delivery", "recipient", "stage", "evidenceAt"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "delivery": { "$ref": "#/$defs/entityId" },
+        "recipient": { "$ref": "#/$defs/entityId" },
+        "stage": {
+          "enum": ["sent", "unknown", "delivered", "read", "withdrawn"]
+        },
+        "evidenceAt": { "$ref": "#/$defs/tick" },
+        "until": { "$ref": "#/$defs/tick" },
+        "expected": {
+          "type": "object",
+          "additionalProperties": false,
+          "properties": {
+            "address": { "$ref": "#/$defs/positiveInt" },
+            "source": { "$ref": "#/$defs/positiveInt" }
+          }
+        }
+      }
+    },
+    "pagePayload": {
+      "type": "object",
+      "required": ["permit"],
+      "additionalProperties": false,
+      "properties": {
+        "scope": { "$ref": "#/$defs/scopeEnvelope" },
+        "observer": { "$ref": "#/$defs/entityId" },
+        "phase": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "materials": {
+          "type": "array",
+          "items": { "$ref": "#/$defs/entityId" },
+          "maxItems": 128,
+          "uniqueItems": true
+        },
+        "permit": { "enum": ["local", "external"] },
+        "format": {
+          "enum": ["slice", "visual-snapshot/1", "lca.scene/1"]
+        },
+        "viewMode": {
+          "enum": ["first_person", "third_person"]
+        },
+        "intent": {
+          "enum": ["event", "memory", "preview"]
+        },
+        "placeId": { "$ref": "#/$defs/entityId" },
+        "event": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "step": { "$ref": "#/$defs/tick" },
+        "request": { "type": "string", "maxLength": 1024 },
+        "workflow": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "pageId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "intentId": { "type": "string", "minLength": 1, "maxLength": 128 }
+      }
+    }
+  }
+}

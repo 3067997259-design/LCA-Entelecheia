@@ -1,0 +1,1180 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>隐德来希 · 河湾小镇双视角沙盒工作台</title>
+  <style>
+    :root {
+      --bg-page: #f1f5f9;
+      --bg-surface: #ffffff;
+      --bg-subtle: #f8fafc;
+      --text-main: #0f172a;
+      --text-muted: #334155;
+      --border-base: #cbd5e1;
+      --cobalt: #1d4ed8;
+      --cobalt-strong: #1e40af;
+      --cobalt-bg: #eff6ff;
+      --ochre: #b45309;
+      --ochre-strong: #92400e;
+      --ochre-bg: #fffbeb;
+      --charcoal: #334155;
+      --charcoal-bg: #f1f5f9;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      font-family: "Segoe UI", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+      background: var(--bg-page);
+      color: var(--text-main);
+      line-height: 1.5;
+    }
+
+    .topbar {
+      background: var(--bg-surface);
+      border-bottom: 2px solid var(--border-base);
+      padding: 14px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-title {
+      font-size: 18px;
+      font-weight: 700;
+      margin: 0;
+      color: var(--text-main);
+      letter-spacing: 0.2px;
+    }
+
+    .nav-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .tab-btn {
+      appearance: none;
+      border: 2px solid var(--charcoal);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .tab-btn[aria-selected="true"] {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn {
+      appearance: none;
+      border: 2px solid var(--charcoal);
+      background: var(--bg-surface);
+      color: var(--text-main);
+      padding: 6px 12px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      background: var(--bg-subtle);
+    }
+
+    .btn-primary {
+      background: var(--cobalt);
+      border-color: var(--cobalt);
+      color: #ffffff;
+    }
+
+    .btn-primary:hover {
+      background: var(--cobalt-strong);
+      border-color: var(--cobalt-strong);
+    }
+
+    .btn-ochre {
+      background: var(--ochre-bg);
+      border: 2px dashed var(--ochre);
+      color: var(--ochre-strong);
+    }
+
+    /* High-luminance, shape + border-style + Chinese label badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      padding: 2px 8px;
+      border-radius: 4px;
+      font-size: 12px;
+      font-weight: 700;
+      font-family: ui-monospace, "Cascadia Mono", Consolas, monospace;
+      white-space: nowrap;
+    }
+
+    .badge-cobalt {
+      background: var(--cobalt-bg);
+      color: var(--cobalt-strong);
+      border: 2px solid var(--cobalt);
+    }
+
+    .badge-ochre {
+      background: var(--ochre-bg);
+      color: var(--ochre-strong);
+      border: 2px dashed var(--ochre);
+    }
+
+    .badge-charcoal {
+      background: var(--charcoal-bg);
+      color: var(--charcoal);
+      border: 2px dotted var(--charcoal);
+    }
+
+    .container {
+      max-width: 1560px;
+      margin: 0 auto;
+      padding: 16px 20px 36px;
+    }
+
+    /* Cherry Studio Style Expandable Error Banner */
+    .error-banner {
+      display: none;
+      background: var(--ochre-bg);
+      border: 2px dashed var(--ochre);
+      border-radius: 8px;
+      padding: 12px 16px;
+      margin-bottom: 16px;
+      color: var(--text-main);
+    }
+
+    .error-banner.visible {
+      display: block;
+    }
+
+    .error-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      font-weight: 700;
+      color: var(--ochre-strong);
+    }
+
+    .error-banner details {
+      margin-top: 8px;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .error-banner summary {
+      cursor: pointer;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .error-banner pre {
+      margin: 8px 0 0;
+      padding: 10px;
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      overflow-x: auto;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 12px;
+      color: var(--text-main);
+    }
+
+    .panel {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 8px;
+      padding: 14px 16px;
+      margin-bottom: 14px;
+    }
+
+    .panel-title {
+      margin: 0 0 10px;
+      font-size: 15px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border-base);
+      padding-bottom: 8px;
+    }
+
+    .control-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .control-row + .control-row {
+      margin-top: 10px;
+    }
+
+    label.field-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    input[type="text"],
+    input[type="password"],
+    input[type="number"],
+    select {
+      border: 2px solid var(--border-base);
+      border-radius: 6px;
+      padding: 6px 10px;
+      font-size: 13px;
+      color: var(--text-main);
+      background: var(--bg-surface);
+    }
+
+    input[type="text"]:focus,
+    input[type="password"]:focus,
+    input[type="number"]:focus,
+    select:focus {
+      outline: 2px solid var(--cobalt);
+      border-color: var(--cobalt);
+    }
+
+    .inspector-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(280px, 1fr));
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    @media (max-width: 1280px) {
+      .inspector-grid {
+        grid-template-columns: repeat(2, minmax(280px, 1fr));
+      }
+    }
+
+    @media (max-width: 720px) {
+      .inspector-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .col-card {
+      background: var(--bg-surface);
+      border: 1px solid var(--border-base);
+      border-radius: 8px;
+      padding: 12px;
+      display: flex;
+      flex-direction: column;
+      max-height: 580px;
+    }
+
+    .col-scroll {
+      overflow-y: auto;
+      padding-right: 4px;
+      flex: 1;
+    }
+
+    .item-box {
+      border: 1px solid var(--border-base);
+      background: var(--bg-subtle);
+      border-radius: 6px;
+      padding: 8px 10px;
+      margin-bottom: 8px;
+      font-size: 12.5px;
+    }
+
+    .item-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .mono-pre {
+      background: var(--bg-subtle);
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      padding: 8px;
+      font-family: ui-monospace, Consolas, monospace;
+      font-size: 11.5px;
+      overflow-x: auto;
+      white-space: pre-wrap;
+      word-break: break-word;
+      margin: 6px 0 0;
+    }
+
+    .chat-list {
+      max-height: 280px;
+      overflow-y: auto;
+      margin-top: 10px;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .chat-card {
+      border: 1px solid var(--border-base);
+      border-radius: 6px;
+      padding: 10px 12px;
+      background: var(--bg-subtle);
+      font-size: 13px;
+    }
+
+    .tier-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(260px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    @media (max-width: 780px) {
+      .tier-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .tier-card {
+      border: 2px solid var(--border-base);
+      border-radius: 8px;
+      padding: 12px;
+      background: var(--bg-subtle);
+      cursor: pointer;
+    }
+
+    .tier-card.selected-cobalt {
+      border: 2px solid var(--cobalt);
+      background: var(--cobalt-bg);
+    }
+
+    .tier-card.selected-ochre {
+      border: 2px dashed var(--ochre);
+      background: var(--ochre-bg);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(240px, 1fr));
+      gap: 12px;
+      margin-top: 10px;
+    }
+
+    .form-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .hidden-page {
+      display: none;
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand-group">
+      <h1 class="brand-title">隐德来希 · 河湾小镇沙盒</h1>
+      <span id="clock-badge" class="badge badge-cobalt">[■ 春季第 13 天 13:00 · Tick 780]</span>
+      <span id="policy-badge" class="badge badge-cobalt">[L2 · 日用温暖保护封顶]</span>
+      <span id="gateway-badge" class="badge badge-charcoal">[■ 离线启发式零成本演练 $0.00]</span>
+    </div>
+    <nav class="nav-tabs" role="tablist" aria-label="工作台主页面切换">
+      <button id="tab-page-1" class="tab-btn" role="tab" aria-selected="true" onclick="switchPage('sandbox')">
+        ① 世界沙盒与双视角对照
+      </button>
+      <button id="tab-page-2" class="tab-btn" role="tab" aria-selected="false" onclick="switchPage('policy')">
+        ② 后果烈度 L1-L4 与模型网关预算
+      </button>
+      <button class="btn" onclick="resetWorld()">重置河湾初态</button>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Cherry Studio Expandable Error Banner -->
+    <section id="error-banner" class="error-banner" role="alert" aria-live="polite">
+      <div class="error-head">
+        <span id="error-summary">⚠ 请求执行异常</span>
+        <button class="btn" onclick="hideError()">关闭提示</button>
+      </div>
+      <details id="error-details">
+        <summary>展开原始诊断详情（HTTP 状态 / 错误码 / Request ID）</summary>
+        <pre id="error-raw"></pre>
+      </details>
+    </section>
+
+    <!-- PAGE 1: WORLD SANDBOX & DUAL-POV INSPECTOR -->
+    <div id="page-sandbox">
+      <section class="panel" aria-label="时令推进与角色移动">
+        <h2 class="panel-title">
+          <span>时令与节律推进栏</span>
+          <span id="ambient-label" class="badge badge-charcoal">[○ 微风 · 16°C]</span>
+        </h2>
+        <div class="control-row">
+          <span class="field-label">时间步进：</span>
+          <button class="btn btn-primary" onclick="advanceWorld({ minutes: 5 })">+5 分钟</button>
+          <button class="btn btn-primary" onclick="advanceWorld({ minutes: 20 })">+20 分钟（渡船周期）</button>
+          <button class="btn" onclick="advanceWorld({ minutes: 60 })">+1 小时</button>
+
+          <span class="field-label" style="margin-left: 10px;">切换季节：</span>
+          <button class="btn" onclick="advanceWorld({ toSeason: 'spring', minutes: 30 })">春</button>
+          <button class="btn" onclick="advanceWorld({ toSeason: 'summer', minutes: 30 })">夏</button>
+          <button class="btn" onclick="advanceWorld({ toSeason: 'autumn', minutes: 30 })">秋</button>
+          <button class="btn" onclick="advanceWorld({ toSeason: 'winter', minutes: 30 })">冬</button>
+
+          <span class="field-label" style="margin-left: 10px;">天气：</span>
+          <select id="weather-select" onchange="advanceWorld({ minutes: 5, weather: this.value })">
+            <option value="breeze">微风 (breeze)</option>
+            <option value="clear">晴朗 (clear)</option>
+            <option value="rain">阵雨 (rain)</option>
+            <option value="frost">霜寒 (frost)</option>
+            <option value="overcast">薄阴 (overcast)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <span class="field-label">居民动线演练：</span>
+          <button class="btn" onclick="advanceWorld({ minutes: 5, moveActor: { actorId: 't', toPlaceId: 'wood-bridge' } })">
+            桃子步行至下游木桥
+          </button>
+          <button class="btn" onclick="advanceWorld({ minutes: 5, moveActor: { actorId: 't', toPlaceId: 'west-bank' } })">
+            桃子前往河湾西岸（与晴汐同场）
+          </button>
+          <button class="btn" onclick="advanceWorld({ minutes: 5, moveActor: { actorId: 't', toPlaceId: 'tea-room' } })">
+            桃子返回临河茶室
+          </button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="落笔添元素画笔">
+        <h2 class="panel-title">
+          <span>落笔添元素（Runtime Potential Brush）</span>
+          <span class="badge badge-charcoal">[■ 因果白名单受控编译]</span>
+        </h2>
+        <div class="control-row">
+          <span class="field-label">快捷预设：</span>
+          <button class="btn btn-primary" onclick="drawPreset('winter-cherry', 'west-bank')">+ 冬日野樱树</button>
+          <button class="btn btn-primary" onclick="drawPreset('spring-cherry', 'west-bank')">+ 春日野樱树</button>
+          <button class="btn btn-primary" onclick="drawPreset('angler', 'west-bank')">+ 河边钓客</button>
+          <button class="btn btn-primary" onclick="drawPreset('bookshop', 'art-shop')">+ 街角新书店</button>
+        </div>
+        <div class="control-row">
+          <label class="field-label" for="brush-place">落笔地点：</label>
+          <select id="brush-place">
+            <option value="west-bank">河湾西岸 (west-bank)</option>
+            <option value="slow-bend">缓流回水弯 (slow-bend)</option>
+            <option value="wood-bridge">下游木桥 (wood-bridge)</option>
+            <option value="art-shop">街角画材铺 (art-shop)</option>
+            <option value="tea-room">临河茶室 (tea-room)</option>
+          </select>
+          <input
+            id="brush-text"
+            type="text"
+            style="flex: 1; min-width: 240px;"
+            placeholder="输入自然物或设施描述（例如：石阶边的青瓷水罐；试输“想念使书变干”观察因果拦截）"
+          />
+          <button class="btn btn-primary" onclick="drawCustom()">落笔写入账本</button>
+        </div>
+      </section>
+
+      <!-- 4-COLUMN SIDE-BY-SIDE INSPECTOR -->
+      <section class="inspector-grid" aria-label="四栏客观与双视角对照检视器">
+        <!-- Col 1: Objective World Ledger -->
+        <div class="col-card">
+          <h3 class="panel-title">
+            <span>① 客观世界账本</span>
+            <span id="ledger-count" class="badge badge-charcoal">[■ 0 实体]</span>
+          </h3>
+          <div id="col-ledger" class="col-scroll"></div>
+        </div>
+
+        <!-- Col 2: Qingxi Epistemic Slice -->
+        <div class="col-card">
+          <h3 class="panel-title">
+            <span>② 晴汐认知切片 (q)</span>
+            <span id="q-place-badge" class="badge badge-cobalt">[● 河湾西岸]</span>
+          </h3>
+          <div id="col-qingxi" class="col-scroll"></div>
+        </div>
+
+        <!-- Col 3: Taozi Epistemic Slice -->
+        <div class="col-card">
+          <h3 class="panel-title">
+            <span>③ 桃子认知切片 (t)</span>
+            <span id="t-place-badge" class="badge badge-cobalt">[● 临河茶室]</span>
+          </h3>
+          <div id="col-taozi" class="col-scroll"></div>
+        </div>
+
+        <!-- Col 4: Atelier Dual-POV Snapshot & RC1 Compiler -->
+        <div class="col-card">
+          <h3 class="panel-title">
+            <span>④ Atelier 双视角快照</span>
+            <select id="snap-place-select" onchange="refreshSnapshotPlace(this.value)">
+              <option value="west-bank">河湾西岸</option>
+              <option value="slow-bend">缓流回水弯</option>
+              <option value="wood-bridge">下游木桥</option>
+              <option value="tea-room">临河茶室</option>
+              <option value="art-shop">街角画材铺</option>
+            </select>
+          </h3>
+          <div class="control-row" style="margin-bottom: 8px;">
+            <button id="pov-btn-q" class="btn btn-primary" onclick="selectPovTab('q')">晴汐第一人称</button>
+            <button id="pov-btn-t" class="btn" onclick="selectPovTab('t')">桃子第一人称</button>
+            <button id="pov-btn-3" class="btn" onclick="selectPovTab('third')">第三人称</button>
+          </div>
+          <div id="col-snapshot" class="col-scroll"></div>
+        </div>
+      </section>
+
+      <!-- Live DM Chat Box -->
+      <section class="panel" aria-label="角色私信与投递阶段演练">
+        <h2 class="panel-title">
+          <span>私信交谈与投递阶段核验（H01 送达已读 vs H05 仅存草稿）</span>
+          <span class="badge badge-cobalt">[● 经 LcaHostBridge 核权投递]</span>
+        </h2>
+        <div class="control-row">
+          <label class="field-label" for="dm-target">收件人：</label>
+          <select id="dm-target">
+            <option value="t">致 桃子 (t)</option>
+            <option value="q">致 晴汐 (q)</option>
+          </select>
+          <label class="field-label" for="dm-mode">投递阶段：</label>
+          <select id="dm-mode">
+            <option value="deliver_and_read">正式送达并阅读 (H01 -> 记入 [◆ 听说 HEARD])</option>
+            <option value="draft_only">仅存个人草稿 (H05 -> 零投递 / 收件人零知情)</option>
+          </select>
+        </div>
+        <div class="control-row">
+          <span class="field-label">快捷语句：</span>
+          <button class="btn" onclick="fillDm('t', '回水弯聚起花筏了，快去下游木桥看看！')">报信：回水弯有花筏</button>
+          <button class="btn" onclick="fillDm('t', '你看到花筏了吗？晴汐牛皮纸袋里装着什么？')">追问桃子：花筏与纸袋</button>
+          <button class="btn" onclick="fillDm('q', '你的牛皮纸袋里收了什么？')">询问晴汐：纸袋物品</button>
+        </div>
+        <div class="control-row">
+          <input
+            id="dm-input"
+            type="text"
+            style="flex: 1; min-width: 240px;"
+            placeholder="输入发给桃子或晴汐的话..."
+            onkeydown="if(event.key==='Enter') sendDmMessage()"
+          />
+          <button class="btn btn-primary" onclick="sendDmMessage()">发送消息</button>
+        </div>
+        <div id="chat-list" class="chat-list"></div>
+      </section>
+    </div>
+
+    <!-- PAGE 2: CONSEQUENCE POLICY L1-L4 & MODEL GATEWAY BUDGET -->
+    <div id="page-policy" class="hidden-page">
+      <section class="panel" aria-label="单书后果烈度开关 L1 至 L4">
+        <h2 class="panel-title">
+          <span>单书后果烈度上限（L1 – L4）</span>
+          <span id="policy-active-pill" class="badge badge-cobalt">[L2 · 日用温暖保护封顶]</span>
+        </h2>
+        <p style="margin: 0 0 12px; font-size: 13px; color: var(--text-muted);">
+          已结缘保护角色：<strong>桃子 (t)</strong>、<strong>晴汐 (q)</strong> ｜ 安心栖息地点：<strong>临河茶室</strong>、<strong>街角画材铺</strong>。
+        </p>
+        <div class="tier-grid">
+          <div id="tier-card-L1" class="tier-card" onclick="pickTier('L1')">
+            <div class="item-head">
+              <span class="badge badge-cobalt">[L1 · 日常摩擦]</span>
+            </div>
+            <div style="font-size: 13px;">允许晚到五分钟错过花筏、冬樱遇霜敛瓣等轻度物性阻力，全部居民常驻不退场。</div>
+          </div>
+
+          <div id="tier-card-L2" class="tier-card selected-cobalt" onclick="pickTier('L2')">
+            <div class="item-head">
+              <span class="badge badge-cobalt">[L2 · 日用温暖保护封顶]</span>
+            </div>
+            <div style="font-size: 13px;">LCA 陪伴书默认上限：未结缘钓客可温和收竿退场、小店可盘点歇业；已结缘伙伴受温暖保护锁守护。</div>
+          </div>
+
+          <div id="tier-card-L3" class="tier-card" onclick="pickTier('L3')">
+            <div class="item-head">
+              <span class="badge badge-ochre">[L3 · 克制离别与转折]</span>
+            </div>
+            <div style="font-size: 13px;">独立群像创作档：允许长期积累的远行与疏远，须先发出可察觉征兆与回应窗口，禁止单步突袭。</div>
+          </div>
+
+          <div id="tier-card-L4" class="tier-card" onclick="pickTier('L4')">
+            <div class="item-head">
+              <span class="badge badge-ochre">[L4 · 不可逆重悲剧 · 需二次确认]</span>
+            </div>
+            <div style="font-size: 13px;">严肃戏剧创作档：开放不可逆失去，强制要求内生动机、征兆窗口与显式二次确认。</div>
+          </div>
+        </div>
+
+        <div class="control-row">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
+            <input id="l4-confirm-check" type="checkbox" />
+            我已知晓 L4 开放不可逆重悲剧走向，确认在本独立沙盒开启 L4
+          </label>
+          <button class="btn btn-primary" onclick="applyPolicySettings()">应用后果烈度设置</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="模型网关模式与硬预算上限">
+        <h2 class="panel-title">
+          <span>模型执行模式与硬预算账本</span>
+          <span id="usage-meter-badge" class="badge badge-charcoal">[■ 已用请求 0 / 10 · Token 0 / 8000]</span>
+        </h2>
+
+        <div class="control-row">
+          <button id="mode-btn-offline" class="btn btn-primary" onclick="pickModelMode('offline')">
+            [■ 离线启发式零成本演练 $0.00]
+          </button>
+          <button id="mode-btn-gateway" class="btn btn-ochre" onclick="pickModelMode('gateway')">
+            [◆ 真实 LLM 网关（会话内存密钥）]
+          </button>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="gw-protocol">协议类型 (ProviderProtocol)</label>
+            <select id="gw-protocol">
+              <option value="chat-completion">OpenAI Chat Completions (chat-completion)</option>
+              <option value="responses">OpenAI Responses API (responses)</option>
+              <option value="messages">Anthropic Messages (messages)</option>
+              <option value="gemini">Google Gemini Compatible (gemini)</option>
+            </select>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gw-model">模型名称 (Model)</label>
+            <input id="gw-model" type="text" value="gpt-4o-mini" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gw-url">网关 Endpoint URL</label>
+            <input id="gw-url" type="text" value="https://api.openai.com/v1/chat/completions" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gw-key">会话内存 API Key（仅存本页 JS 变量，经单次请求头发送，零落盘）</label>
+            <div style="display: flex; gap: 6px;">
+              <input
+                id="gw-key"
+                type="password"
+                autocomplete="off"
+                style="flex: 1;"
+                placeholder="填入临时 Key，刷新页面即销毁"
+                oninput="updateSessionKey(this.value)"
+              />
+              <button class="btn" onclick="clearSessionKey()">清空密钥</button>
+            </div>
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gw-max-req">硬请求次数上限 (maxRequests)</label>
+            <input id="gw-max-req" type="number" min="0" max="500" value="10" />
+          </div>
+
+          <div class="form-field">
+            <label class="field-label" for="gw-max-tok">硬总 Token 上限 (maxTotalTokens)</label>
+            <input id="gw-max-tok" type="number" min="0" max="500000" value="8000" />
+          </div>
+        </div>
+
+        <div class="control-row" style="margin-top: 14px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
+            <input id="gw-confirm-check" type="checkbox" />
+            本人确认启用外部付费模型网关调用，并受上方硬请求与硬 Token 预算上限约束
+          </label>
+          <button class="btn btn-primary" onclick="saveGatewaySettings()">保存网关与预算设置</button>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    // Ephemeral API key held strictly in browser JS closure memory; never persisted to Web Storage.
+    let sessionEphemeralKey = '';
+    let latestState = null;
+    let selectedPov = 'q';
+    let pendingTier = 'L2';
+    let pendingModelMode = 'offline';
+
+    function updateSessionKey(val) {
+      sessionEphemeralKey = (val || '').trim();
+    }
+
+    function clearSessionKey() {
+      sessionEphemeralKey = '';
+      const el = document.getElementById('gw-key');
+      if (el) el.value = '';
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function showError(errObj) {
+      const banner = document.getElementById('error-banner');
+      const summary = document.getElementById('error-summary');
+      const raw = document.getElementById('error-raw');
+      summary.textContent = '⚠ ' + (errObj.summary || '请求失败');
+      const diag = {
+        httpStatus: errObj.httpStatus ?? 500,
+        errorCode: errObj.errorCode ?? 'UNKNOWN_ERROR',
+        requestId: errObj.requestId ?? 'n/a',
+        protocol: errObj.protocol ?? undefined,
+        endpointHost: errObj.endpointHost ?? undefined,
+        timestampIso: errObj.timestampIso ?? new Date().toISOString()
+      };
+      raw.textContent = JSON.stringify(diag, null, 2);
+      banner.classList.add('visible');
+    }
+
+    function hideError() {
+      document.getElementById('error-banner').classList.remove('visible');
+    }
+
+    async function apiCall(path, method = 'GET', body = null, attachKey = false) {
+      const headers = { 'content-type': 'application/json' };
+      if (attachKey && sessionEphemeralKey) {
+        headers['x-lca-ephemeral-key'] = sessionEphemeralKey;
+      }
+      const res = await fetch(path, {
+        method,
+        headers,
+        body: body ? JSON.stringify(body) : undefined
+      });
+      const data = await res.json();
+      if (!res.ok || !data.ok) {
+        showError(data.error || { summary: 'HTTP ' + res.status, httpStatus: res.status });
+        return null;
+      }
+      hideError();
+      if (data.state) {
+        renderState(data.state);
+      }
+      return data;
+    }
+
+    function switchPage(page) {
+      const p1 = document.getElementById('page-sandbox');
+      const p2 = document.getElementById('page-policy');
+      const t1 = document.getElementById('tab-page-1');
+      const t2 = document.getElementById('tab-page-2');
+      if (page === 'sandbox') {
+        p1.classList.remove('hidden-page');
+        p2.classList.add('hidden-page');
+        t1.setAttribute('aria-selected', 'true');
+        t2.setAttribute('aria-selected', 'false');
+      } else {
+        p1.classList.add('hidden-page');
+        p2.classList.remove('hidden-page');
+        t1.setAttribute('aria-selected', 'false');
+        t2.setAttribute('aria-selected', 'true');
+      }
+    }
+
+    function lifecycleBadge(lifecycle) {
+      if (lifecycle === 'retired') {
+        return '<span class="badge badge-charcoal">[◇ 退场化石 RETIRED]</span>';
+      }
+      if (lifecycle === 'dormant') {
+        return '<span class="badge badge-charcoal">[◐ 休眠 DORMANT]</span>';
+      }
+      return '<span class="badge badge-cobalt">[■ 活跃 ACTIVE]</span>';
+    }
+
+    function modeBadge(mode) {
+      if (mode === 'seen') {
+        return '<span class="badge badge-cobalt">[● 亲见 SEEN]</span>';
+      }
+      if (mode === 'heard') {
+        return '<span class="badge badge-ochre">[◆ 听说 HEARD]</span>';
+      }
+      return '<span class="badge badge-charcoal">[▲ 本人行动 SELF]</span>';
+    }
+
+    function policyLabelText(tier) {
+      if (tier === 'L1') return '[L1 · 日常摩擦]';
+      if (tier === 'L2') return '[L2 · 日用温暖保护封顶]';
+      if (tier === 'L3') return '[L3 · 克制离别与转折]';
+      return '[L4 · 不可逆重悲剧 · 需二次确认]';
+    }
+
+    function renderEpistemicColumn(containerId, placeBadgeId, slice) {
+      const badgeEl = document.getElementById(placeBadgeId);
+      badgeEl.textContent = '[● ' + slice.placeLabel + ']';
+
+      const parts = [];
+      parts.push(
+        '<div class="item-box">' +
+          '<div class="item-head"><span>注意力偏向</span><span class="badge badge-charcoal">[○ 身高 ' +
+          (slice.standingHeightCm || '--') + 'cm]</span></div>' +
+          '<div>' + escapeHtml(slice.attentionInterests.join(' / ') || '日常感知') + '</div>' +
+        '</div>'
+      );
+
+      parts.push('<div style="font-size:12px;font-weight:700;margin:8px 0 4px;">视线内可见物（含本人私袋）：</div>');
+      if (slice.visibleEntities.length === 0) {
+        parts.push('<div class="item-box">场内无额外便携物件</div>');
+      } else {
+        for (const ve of slice.visibleEntities) {
+          parts.push(
+            '<div class="item-box">' +
+              '<div class="item-head"><span>' + escapeHtml(ve.label) + ' <code>(' + escapeHtml(ve.id) + ')</code></span>' +
+              lifecycleBadge(ve.lifecycle) + '</div>' +
+              '<div>' + escapeHtml(ve.containment) + (ve.stateSummary ? ' · ' + escapeHtml(ve.stateSummary) : '') + '</div>' +
+            '</div>'
+          );
+        }
+      }
+
+      parts.push('<div style="font-size:12px;font-weight:700;margin:8px 0 4px;">有源见闻账本：</div>');
+      for (const obs of slice.observations) {
+        parts.push(
+          '<div class="item-box">' +
+            '<div class="item-head">' + modeBadge(obs.mode) +
+            '<span>' + escapeHtml(obs.timeLabel) + '</span></div>' +
+            '<div>' + escapeHtml(obs.topic) + '</div>' +
+            '<div style="color:var(--text-muted);font-size:11px;margin-top:2px;">来源引用 ref: <code>' +
+            escapeHtml(obs.ref) + '</code></div>' +
+          '</div>'
+        );
+      }
+
+      document.getElementById(containerId).innerHTML = parts.join('');
+    }
+
+    function renderSnapshotColumn(snapshots) {
+      const selectEl = document.getElementById('snap-place-select');
+      if (selectEl && snapshots.placeId) {
+        selectEl.value = snapshots.placeId;
+      }
+
+      ['q', 't', 'third'].forEach((k) => {
+        const btn = document.getElementById('pov-btn-' + (k === 'third' ? '3' : k));
+        if (btn) {
+          btn.className = selectedPov === k ? 'btn btn-primary' : 'btn';
+        }
+      });
+
+      const target =
+        selectedPov === 'q'
+          ? snapshots.qingxiFirstPerson
+          : selectedPov === 't'
+            ? snapshots.taoziFirstPerson
+            : snapshots.thirdPerson;
+
+      const el = document.getElementById('col-snapshot');
+      if (!target || !target.snapshot) {
+        el.innerHTML =
+          '<div class="item-box">' +
+            '<div class="item-head"><span class="badge badge-ochre">[◆ 不在现场 OUT_OF_SCENE]</span></div>' +
+            '<div>' + escapeHtml(target?.note || '该观察者不在所选地点，禁止跨地点伪造第一人称镜头。') + '</div>' +
+          '</div>';
+        return;
+      }
+
+      const rc1 = target.rc1;
+      let rc1Html = '';
+      if (rc1 && rc1.status === 'compiled') {
+        rc1Html =
+          '<div class="item-box">' +
+            '<div class="item-head"><span class="badge badge-cobalt">[● 可无损编译 lca.scene/1]</span></div>' +
+            '<pre class="mono-pre">' + escapeHtml(JSON.stringify(rc1.payload, null, 2)) + '</pre>' +
+          '</div>';
+      } else if (rc1) {
+        rc1Html =
+          '<div class="item-box">' +
+            '<div class="item-head"><span class="badge badge-ochre">[◆ 本地保留 refused_local_only]</span></div>' +
+            '<div>' + escapeHtml(rc1.reason) + '</div>' +
+            '<div style="font-size:11.5px;margin-top:4px;">保留快照号: <code>' + escapeHtml(rc1.preservedSnapshotId) + '</code></div>' +
+          '</div>';
+      }
+
+      el.innerHTML =
+        rc1Html +
+        '<div class="item-box">' +
+          '<div class="item-head"><span class="badge badge-charcoal">[■ visual-snapshot/1]</span></div>' +
+          '<pre class="mono-pre">' + escapeHtml(JSON.stringify(target.snapshot, null, 2)) + '</pre>' +
+        '</div>';
+    }
+
+    function renderState(state) {
+      latestState = state;
+
+      document.getElementById('clock-badge').textContent =
+        '[■ ' + state.calendar.formatted + ' · Tick ' + state.calendar.tick + ']';
+
+      const pBadge = document.getElementById('policy-badge');
+      const pPill = document.getElementById('policy-active-pill');
+      const tierText = policyLabelText(state.policy.ceiling);
+      const isHighTier = state.policy.ceiling === 'L3' || state.policy.ceiling === 'L4';
+      pBadge.textContent = tierText;
+      pBadge.className = isHighTier ? 'badge badge-ochre' : 'badge badge-cobalt';
+      pPill.textContent = tierText;
+      pPill.className = isHighTier ? 'badge badge-ochre' : 'badge badge-cobalt';
+
+      const gwBadge = document.getElementById('gateway-badge');
+      if (state.modelGateway.mode === 'gateway') {
+        gwBadge.textContent = '[◆ 真实 LLM 网关 · ' + state.modelGateway.model + ']';
+        gwBadge.className = 'badge badge-ochre';
+      } else {
+        gwBadge.textContent = '[■ 离线启发式零成本演练 $0.00]';
+        gwBadge.className = 'badge badge-charcoal';
+      }
+
+      document.getElementById('ambient-label').textContent =
+        '[○ 天气 ' + state.ambient.weather + ' · ' + state.ambient.temperatureC + '°C]';
+      const wSel = document.getElementById('weather-select');
+      if (wSel) wSel.value = state.ambient.weather;
+
+      // Column 1: Objective Ledger
+      document.getElementById('ledger-count').textContent =
+        '[■ ' + state.ledgerEntities.length + ' 实体]';
+
+      const ledgerHtml = [];
+      const bend = state.places.find((p) => p.id === 'slow-bend');
+      if (bend) {
+        const raftOn = Boolean(bend.traits.raftFormed);
+        ledgerHtml.push(
+          '<div class="item-box">' +
+            '<div class="item-head"><span>缓流回水弯水况</span>' +
+            (raftOn
+              ? '<span class="badge badge-cobalt">[● 花筏成形]</span>'
+              : '<span class="badge badge-charcoal">[○ 清亮缓流]</span>') +
+            '</div>' +
+            '<div>水面花瓣存量: <strong>' + escapeHtml(bend.traits.petals) + '</strong> · ' +
+            escapeHtml(bend.traits.waterSurface) + '</div>' +
+          '</div>'
+        );
+      }
+
+      for (const ent of state.ledgerEntities) {
+        const kv = Object.entries(ent.v)
+          .filter(([k]) => !['stateRevision', 'lastBasis', 'privateTo'].includes(k))
+          .slice(0, 3)
+          .map(([k, v]) => k + '=' + String(v))
+          .join(' · ');
+        ledgerHtml.push(
+          '<div class="item-box">' +
+            '<div class="item-head">' +
+              '<span>' + escapeHtml(ent.label) + ' <code>(' + escapeHtml(ent.id) + ')</code></span>' +
+              lifecycleBadge(ent.lifecycle) +
+            '</div>' +
+            '<div>位置: ' + escapeHtml(ent.placeLabel) +
+            (ent.holderId ? ' (握持: ' + escapeHtml(ent.holderId) + ')' : '') +
+            ' · 精度 ' + escapeHtml(ent.precision) + ' · rev ' + ent.stateRevision + '</div>' +
+            (kv ? '<div style="color:var(--text-muted);font-size:11.5px;">' + escapeHtml(kv) + '</div>' : '') +
+          '</div>'
+        );
+      }
+
+      ledgerHtml.push('<div style="font-size:12px;font-weight:700;margin:8px 0 4px;">最近账本提交 (Append-Only WAL)：</div>');
+      for (const row of state.recentJournal) {
+        ledgerHtml.push(
+          '<div class="item-box">' +
+            '<div class="item-head"><span>#' + row.seq + ' · ' + escapeHtml(row.domain) + '</span>' +
+            '<span>' + escapeHtml(row.timeLabel) + '</span></div>' +
+            '<div>' + escapeHtml(row.summary) + '（变更键 ' + row.changesCount + '）</div>' +
+          '</div>'
+        );
+      }
+      document.getElementById('col-ledger').innerHTML = ledgerHtml.join('');
+
+      // Columns 2 & 3
+      renderEpistemicColumn('col-qingxi', 'q-place-badge', state.qingxiSlice);
+      renderEpistemicColumn('col-taozi', 't-place-badge', state.taoziSlice);
+
+      // Column 4
+      renderSnapshotColumn(state.snapshots);
+
+      // Chat log
+      const chatEl = document.getElementById('chat-list');
+      if (state.chatLog.length === 0) {
+        chatEl.innerHTML = '<div class="chat-card">暂无私信记录。可点击上方快捷语句测试 H01（正式送达）与 H05（仅存草稿）的认知差异。</div>';
+      } else {
+        chatEl.innerHTML = [...state.chatLog]
+          .reverse()
+          .map((c) => {
+            const stageBadge =
+              c.stage === 'draft'
+                ? '<span class="badge badge-charcoal">[◇ 草稿留存 DRAFT · 收件人零知情]</span>'
+                : '<span class="badge badge-cobalt">[● 已送达并读到 READ]</span>';
+            return (
+              '<div class="chat-card">' +
+                '<div class="item-head">' +
+                  '<span>' + escapeHtml(c.formattedTime) + ' · 发往 <strong>' + escapeHtml(c.toLabel) + '</strong></span>' +
+                  stageBadge +
+                '</div>' +
+                '<div><strong>来信：</strong>' + escapeHtml(c.userText) + '</div>' +
+                (c.replyText
+                  ? '<div style="margin-top:6px;"><strong>' + escapeHtml(c.toLabel) + ' 回复：</strong>' +
+                    escapeHtml(c.replyText) + '</div>'
+                  : '') +
+                (c.citedRefs.length > 0
+                  ? '<div style="margin-top:4px;font-size:11.5px;color:var(--text-muted);">引用依据 refs: <code>' +
+                    escapeHtml(c.citedRefs.join(', ')) + '</code></div>'
+                  : '') +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      // Sync Page 2 controls
+      pendingTier = state.policy.ceiling;
+      highlightTierCards(pendingTier);
+      document.getElementById('l4-confirm-check').checked = Boolean(state.policy.l4Confirmed);
+
+      pendingModelMode = state.modelGateway.mode;
+      highlightModelModeButtons(pendingModelMode);
+      document.getElementById('usage-meter-badge').textContent =
+        '[■ 已用请求 ' +
+        state.modelGateway.usage.requestsUsed + ' / ' + state.modelGateway.budget.maxRequests +
+        ' · Token ' +
+        state.modelGateway.usage.tokensUsed + ' / ' + state.modelGateway.budget.maxTotalTokens + ']';
+    }
+
+    function selectPovTab(pov) {
+      selectedPov = pov;
+      if (latestState) {
+        renderSnapshotColumn(latestState.snapshots);
+      }
+    }
+
+    async function refreshSnapshotPlace(placeId) {
+      await apiCall('/api/snapshot', 'POST', { placeId });
+    }
+
+    async function advanceWorld(payload) {
+      await apiCall('/api/advance', 'POST', payload);
+    }
+
+    async function drawPreset(presetKey, placeId) {
+      await apiCall('/api/draw', 'POST', { presetKey, placeId }, true);
+    }
+
+    async function drawCustom() {
+      const placeId = document.getElementById('brush-place').value;
+      const description = document.getElementById('brush-text').value;
+      const res = await apiCall('/api/draw', 'POST', { placeId, description }, true);
+      if (res) {
+        document.getElementById('brush-text').value = '';
+      }
+    }
+
+    function fillDm(target, text) {
+      document.getElementById('dm-target').value = target;
+      document.getElementById('dm-input').value = text;
+    }
+
+    async function sendDmMessage() {
+      const to = document.getElementById('dm-target').value;
+      const deliveryMode = document.getElementById('dm-mode').value;
+      const inputEl = document.getElementById('dm-input');
+      const text = inputEl.value;
+      const useGateway = pendingModelMode === 'gateway';
+      const runtimeModel = {
+        useGateway,
+        protocol: document.getElementById('gw-protocol').value,
+        endpointUrl: document.getElementById('gw-url').value,
+        model: document.getElementById('gw-model').value,
+        confirmedByUser: document.getElementById('gw-confirm-check').checked
+      };
+      const res = await apiCall(
+        '/api/dm',
+        'POST',
+        { to, text, deliveryMode, runtimeModel },
+        useGateway
+      );
+      if (res) {
+        inputEl.value = '';
+      }
+    }
+
+    function highlightTierCards(tier) {
+      ['L1', 'L2', 'L3', 'L4'].forEach((t) => {
+        const card = document.getElementById('tier-card-' + t);
+        if (!card) return;
+        if (t !== tier) {
+          card.className = 'tier-card';
+        } else {
+          card.className = t === 'L3' || t === 'L4' ? 'tier-card selected-ochre' : 'tier-card selected-cobalt';
+        }
+      });
+    }
+
+    function pickTier(tier) {
+      pendingTier = tier;
+      highlightTierCards(tier);
+    }
+
+    async function applyPolicySettings() {
+      const l4Confirmed = document.getElementById('l4-confirm-check').checked;
+      await apiCall('/api/policy', 'POST', {
+        ceiling: pendingTier,
+        l4Confirmed
+      });
+    }
+
+    function highlightModelModeButtons(mode) {
+      const bOff = document.getElementById('mode-btn-offline');
+      const bGw = document.getElementById('mode-btn-gateway');
+      if (mode === 'offline') {
+        bOff.className = 'btn btn-primary';
+        bGw.className = 'btn';
+      } else {
+        bOff.className = 'btn';
+        bGw.className = 'btn btn-ochre';
+      }
+    }
+
+    function pickModelMode(mode) {
+      pendingModelMode = mode;
+      highlightModelModeButtons(mode);
+    }
+
+    async function saveGatewaySettings() {
+      await apiCall('/api/policy', 'POST', {
+        modelMode: pendingModelMode,
+        protocol: document.getElementById('gw-protocol').value,
+        endpointUrl: document.getElementById('gw-url').value,
+        model: document.getElementById('gw-model').value,
+        maxRequests: Number(document.getElementById('gw-max-req').value),
+        maxTotalTokens: Number(document.getElementById('gw-max-tok').value),
+        confirmedByUser: document.getElementById('gw-confirm-check').checked
+      });
+    }
+
+    async function resetWorld() {
+      await apiCall('/api/reset', 'POST', {});
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      void apiCall('/api/state', 'GET');
+    });
+  </script>
+</body>
+</html>
