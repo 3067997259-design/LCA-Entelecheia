@@ -2051,19 +2051,34 @@ export function verifyLateRenderDelivery(
     };
   }
 
-  if (activeSlot && activeSlot.sceneId === deliveryMeta.sceneId) {
-    if (
-      deliveryMeta.sceneRevision < activeSlot.currentSceneRevision ||
-      deliveryMeta.intentId !== activeSlot.activeIntentId
-    ) {
-      return {
-        disposition: 'archived_superseded_intent',
-        applyToCurrentView: false,
-        archiveToHistoricalPage: true,
-        worldHistoryMutated: false,
-        reason: `场景修订或意图已推进，旧图仅归档原页而不覆盖新意图 ${activeSlot.activeIntentId}`,
-      };
-    }
+  if (deliveryMeta.epoch > currentScope.epoch) {
+    return {
+      disposition: 'rejected_wrong_world',
+      applyToCurrentView: false,
+      archiveToHistoricalPage: false,
+      worldHistoryMutated: false,
+      reason: `回执世代超前 (${deliveryMeta.epoch} > ${currentScope.epoch})，已拒绝`,
+    };
+  }
+
+  if (
+    !activeSlot ||
+    activeSlot.sceneId !== deliveryMeta.sceneId ||
+    deliveryMeta.sceneRevision !== activeSlot.currentSceneRevision ||
+    deliveryMeta.intentId !== activeSlot.activeIntentId
+  ) {
+    const detail = !activeSlot
+      ? '缺少活跃画页槽位，回执仅归档历史页'
+      : activeSlot.sceneId !== deliveryMeta.sceneId
+        ? `画页已切至场景 ${activeSlot.sceneId}，旧场景 ${deliveryMeta.sceneId} 回执仅归档原页`
+        : `场景修订或意图不一致（目标 r${activeSlot.currentSceneRevision}/${activeSlot.activeIntentId}，回执 r${deliveryMeta.sceneRevision}/${deliveryMeta.intentId}），回执仅归档原页`;
+    return {
+      disposition: 'archived_superseded_intent',
+      applyToCurrentView: false,
+      archiveToHistoricalPage: true,
+      worldHistoryMutated: false,
+      reason: detail,
+    };
   }
 
   return {
@@ -2071,7 +2086,7 @@ export function verifyLateRenderDelivery(
     applyToCurrentView: true,
     archiveToHistoricalPage: true,
     worldHistoryMutated: false,
-    reason: '原单核对一致，归入目标画页槽位',
+    reason: '原单与活跃画页槽位完全一致，归入目标画页槽位',
   };
 }
 

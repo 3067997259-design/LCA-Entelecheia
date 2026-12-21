@@ -17,8 +17,34 @@ export interface InterruptCooldownState {
   pairReplyCounts: Record<string, { windowStart: Tick; count: number }>;
 }
 
+export interface InterruptPairCooldownState {
+  pairKey: string;
+  replyTicks: Tick[];
+}
+
 export function interruptCooldownKey(actorId: EntityId): string {
   return `interrupt:cooldown:${actorId}`;
+}
+
+export function interruptPairKey(actorA: EntityId, actorB: EntityId): string {
+  return `interrupt:pair:${[actorA, actorB].sort().join('<->')}`;
+}
+
+export function getInterruptPairCooldownState(
+  tablesOrDraft: Tables | Draft,
+  actorA: EntityId,
+  actorB: EntityId
+): InterruptPairCooldownState {
+  const key = interruptPairKey(actorA, actorB);
+  const pairKey = [actorA, actorB].sort().join('<->');
+  const raw =
+    tablesOrDraft instanceof Draft
+      ? tablesOrDraft.read<InterruptPairCooldownState>(key)
+      : tablesOrDraft.getRecord<InterruptPairCooldownState>(key);
+  if (!raw || !Array.isArray(raw.replyTicks)) {
+    return { pairKey, replyTicks: [] };
+  }
+  return copy(raw);
 }
 
 export function getInterruptCooldownState(
@@ -87,14 +113,14 @@ export function tryAcquireReactiveInterruptSlot(
   }
 
   let pairKey: string | null = null;
+  let activePairTicks: Tick[] = [];
   if (params.fromActorId && params.fromActorId !== actorId) {
     pairKey = [actorId, params.fromActorId].sort().join('<->');
-    const existingPair = state.pairReplyCounts[pairKey];
-    if (
-      existingPair &&
-      now - existingPair.windowStart < INTERRUPT_PAIR_WINDOW_TICKS &&
-      existingPair.count >= INTERRUPT_PAIR_MAX
-    ) {
+    const sharedPair = getInterruptPairCooldownState(draft, actorId, params.fromActorId);
+    activePairTicks = sharedPair.replyTicks.filter(
+      (t) => t > now - INTERRUPT_PAIR_WINDOW_TICKS && t <= now
+    );
+    if (activePairTicks.length >= INTERRUPT_PAIR_MAX) {
       return { allowed: false, reason: 'ping-pong-throttled' };
     }
   }
@@ -112,16 +138,16 @@ export function tryAcquireReactiveInterruptSlot(
       nextPairs[pk] = entry;
     }
   }
-  if (pairKey) {
-    const prevPair = nextPairs[pairKey];
-    if (prevPair && now - prevPair.windowStart < INTERRUPT_PAIR_WINDOW_TICKS) {
-      nextPairs[pairKey] = {
-        windowStart: prevPair.windowStart,
-        count: prevPair.count + 1,
-      };
-    } else {
-      nextPairs[pairKey] = { windowStart: now, count: 1 };
-    }
+  if (pairKey && params.fromActorId) {
+    const nextPairTicks = [...activePairTicks, now];
+    draft.write(interruptPairKey(actorId, params.fromActorId), {
+      pairKey,
+      replyTicks: nextPairTicks,
+    } satisfies InterruptPairCooldownState);
+    nextPairs[pairKey] = {
+      windowStart: nextPairTicks[0] ?? now,
+      count: nextPairTicks.length,
+    };
   }
 
   draft.write(interruptCooldownKey(actorId), {

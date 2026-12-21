@@ -761,6 +761,103 @@ describe('Atelier Multi-POV Snapshot, RC1 Compiler & Visual Proposals (E01-E12)'
     assert.equal(prevEpochVerdict.applyToCurrentView, false);
     assert.equal(prevEpochVerdict.archiveToHistoricalPage, true);
 
+    // 3. Same world/branch/epoch but missing activeSlot -> archived only, never applied to active view
+    const noSlotVerdict = verifyLateRenderDelivery(
+      scopeB,
+      tablesB,
+      {
+        world: 'river-bend',
+        branch: 'branch-b',
+        epoch: 2,
+        sceneId: 'west-bank-scene',
+        sceneRevision: 2,
+        intentId: 'intent-b2',
+        snapshotId: 'snap-b2',
+        imageRef: 'img-b2.png',
+        deliveredAtTick: 126,
+      }
+    );
+    assert.equal(noSlotVerdict.disposition, 'archived_superseded_intent');
+    assert.equal(noSlotVerdict.applyToCurrentView, false);
+    assert.equal(noSlotVerdict.archiveToHistoricalPage, true);
+
+    // 4. Same world/branch/epoch but activeSlot points to a different scene -> archived only
+    const otherSceneVerdict = verifyLateRenderDelivery(
+      scopeB,
+      tablesB,
+      {
+        world: 'river-bend',
+        branch: 'branch-b',
+        epoch: 2,
+        sceneId: 'west-bank-scene',
+        sceneRevision: 2,
+        intentId: 'intent-b2',
+        snapshotId: 'snap-b2',
+        imageRef: 'img-b2.png',
+        deliveredAtTick: 127,
+      },
+      {
+        sceneId: 'wood-bridge-scene',
+        currentSceneRevision: 1,
+        activeIntentId: 'intent-bridge-1',
+      }
+    );
+    assert.equal(otherSceneVerdict.disposition, 'archived_superseded_intent');
+    assert.equal(otherSceneVerdict.applyToCurrentView, false);
+    assert.equal(otherSceneVerdict.archiveToHistoricalPage, true);
+
+    // 5. Same sceneId with revision mismatch (both older and newer) -> archived only
+    for (const badRev of [1, 3]) {
+      const revMismatch = verifyLateRenderDelivery(
+        scopeB,
+        tablesB,
+        {
+          world: 'river-bend',
+          branch: 'branch-b',
+          epoch: 2,
+          sceneId: 'west-bank-scene',
+          sceneRevision: badRev,
+          intentId: 'intent-b2',
+          snapshotId: `snap-b2-r${badRev}`,
+          imageRef: `img-b2-r${badRev}.png`,
+          deliveredAtTick: 128,
+        },
+        {
+          sceneId: 'west-bank-scene',
+          currentSceneRevision: 2,
+          activeIntentId: 'intent-b2',
+        }
+      );
+      assert.equal(revMismatch.disposition, 'archived_superseded_intent');
+      assert.equal(revMismatch.applyToCurrentView, false);
+      assert.equal(revMismatch.archiveToHistoricalPage, true);
+    }
+
+    // 6. Exact match on (world, branch, epoch, sceneId, currentSceneRevision, activeIntentId) -> accepted_current
+    const exactVerdict = verifyLateRenderDelivery(
+      scopeB,
+      tablesB,
+      {
+        world: 'river-bend',
+        branch: 'branch-b',
+        epoch: 2,
+        sceneId: 'west-bank-scene',
+        sceneRevision: 2,
+        intentId: 'intent-b2',
+        snapshotId: 'snap-b2',
+        imageRef: 'img-b2.png',
+        deliveredAtTick: 129,
+      },
+      {
+        sceneId: 'west-bank-scene',
+        currentSceneRevision: 2,
+        activeIntentId: 'intent-b2',
+      }
+    );
+    assert.equal(exactVerdict.disposition, 'accepted_current');
+    assert.equal(exactVerdict.applyToCurrentView, true);
+    assert.equal(exactVerdict.archiveToHistoricalPage, true);
+
     // World history and storeB remain 100% identical (E09)
     assert.equal(JSON.stringify(tablesB.toSnapshot()), snapshotDigestBefore);
     assert.equal(storeB.getLatestSeq(), 0);

@@ -529,6 +529,49 @@ test('Phase 0.3: salience>=2 reactive_interrupt triggers on sudden weather, proc
     assert.equal(burst4.allowed, false);
     assert.equal(burst4.reason, 'burst-throttled');
   });
+
+  // 5. Issue #3: Alternating A -> B -> A ping-pong shares ONE unordered-pair bucket (max 2 per 15 ticks)
+  world.stepUntilDecision(700);
+  world.mutate('verify-pair-pingpong-shared-1', (d) => {
+    const ab1 = tryAcquireReactiveInterruptSlot(d, 'actor_out', {
+      dedupeKey: 'pp:ab:1',
+      fromActorId: 'actor_in',
+    });
+    assert.equal(ab1.allowed, true);
+  });
+  world.stepUntilDecision(702);
+  world.mutate('verify-pair-pingpong-shared-2', (d) => {
+    const ba2 = tryAcquireReactiveInterruptSlot(d, 'actor_in', {
+      dedupeKey: 'pp:ba:2',
+      fromActorId: 'actor_out',
+    });
+    assert.equal(ba2.allowed, true);
+  });
+  world.stepUntilDecision(704);
+  world.mutate('verify-pair-pingpong-shared-3', (d) => {
+    // 3rd alternating trigger for pair (actor_in <-> actor_out) within 15 ticks must be blocked!
+    const ab3 = tryAcquireReactiveInterruptSlot(d, 'actor_out', {
+      dedupeKey: 'pp:ab:3',
+      fromActorId: 'actor_in',
+    });
+    assert.equal(ab3.allowed, false);
+    assert.equal(ab3.reason, 'ping-pong-throttled');
+
+    // Unrelated third actor -> actor_out is still allowed (recipient burst cap is independent)
+    const cb = tryAcquireReactiveInterruptSlot(d, 'actor_out', {
+      dedupeKey: 'pp:cb:1',
+      fromActorId: 'actor_third',
+    });
+    assert.equal(cb.allowed, true);
+  });
+  world.stepUntilDecision(716);
+  world.mutate('verify-pair-pingpong-window-expired', (d) => {
+    const abAfterWindow = tryAcquireReactiveInterruptSlot(d, 'actor_out', {
+      dedupeKey: 'pp:ab:after',
+      fromActorId: 'actor_in',
+    });
+    assert.equal(abAfterWindow.allowed, true);
+  });
 });
 
 test('Phase 0.4A: Tier-1 extended physics operators (coupled_exchange, spatial_diffusion, wave_cycle, versioned upgrade) and Tier-2 custom_ast sandbox + SQLite WAL replay', () => {
