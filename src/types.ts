@@ -1,0 +1,833 @@
+// Shared erasable TypeScript contracts across L0-L7 of LCA-Entelecheia v1.
+// Compatible with Node.js v24+ native type stripping (no enums or parameter properties).
+
+export type EntityId = string;
+export type BookId = string;
+export type BranchId = string;
+export type Tick = number;
+
+export type LifecycleState = 'active' | 'dormant' | 'retired';
+export type PrecisionLevel = 'P0' | 'P1' | 'P2' | 'P3' | 'P4';
+export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
+export type WeatherCondition = 'clear' | 'breeze' | 'rain' | 'frost' | 'overcast';
+export type TimeGranularity = 'minute' | 'hour' | 'day' | 'season';
+
+export type CapabilityName =
+  | 'place'
+  | 'person'
+  | 'portable'
+  | 'surface'
+  | 'anchor'
+  | 'rigid'
+  | 'closable'
+  | 'pouch'
+  | 'catcher'
+  | 'liquid'
+  | 'flora'
+  | 'station'
+  | 'market'
+  | 'routine'
+  | 'vessel'
+  | 'shelter'
+  | 'connector'
+  | 'material'
+  | 'organic'
+  | (string & {});
+
+export type RelationKind =
+  | 'at'
+  | 'on'
+  | 'inside'
+  | 'held'
+  | 'fixed'
+  | 'landing'
+  | 'adjacent'
+  | 'path'
+  | 'owner'
+  | 'permit'
+  | 'loan'
+  | 'bonded'
+  | 'acquainted'
+  | 'omen'
+  | (string & {});
+
+export interface WorldScope {
+  world: BookId;
+  branch: BranchId;
+  epoch: number;
+  rulesVersion: string;
+  policyVersion: number;
+}
+
+export type QuantityKind = 'stock' | 'intensity' | 'counter' | 'categorical';
+
+export interface QuantitySpec {
+  name: string;
+  unit: string;
+  kind: QuantityKind;
+  conserved: boolean;
+  min: number;
+  max?: number;
+  carrier?: string;
+  defaultLimit?: number;
+  description?: string;
+}
+
+export interface PhysicalFeature {
+  name: string;
+  side?: string;
+  detail: string;
+  since: Tick;
+  basis: string;
+}
+
+export interface PhysicalProfile {
+  standingHeightCm?: number | null;
+  heightBasis?: string;
+  dominantHand?: 'left' | 'right' | 'ambidextrous' | null;
+  reachCm?: number | null;
+  referencePlane?: string;
+  heightAbovePlaneCm?: number | null;
+  orientation?: 'north' | 'south' | 'east' | 'west' | null;
+  features?: PhysicalFeature[];
+}
+
+export interface AttentionProfile {
+  interests: string[];
+  blindspots?: string[];
+  distracted?: boolean;
+  bandwidth?: number;
+}
+
+export type ScalarValue = number | string | boolean | null;
+
+export interface EntityState {
+  id: EntityId;
+  label: string;
+  kind: string;
+  caps: CapabilityName[];
+  lifecycle: LifecycleState;
+  precision: PrecisionLevel;
+  creationSeq: number;
+  createdAt: Tick;
+  retiredAt?: Tick | null;
+  v: Record<string, ScalarValue>;
+  limits: Record<string, number>;
+  tags?: string[];
+  profile?: PhysicalProfile;
+  attention?: AttentionProfile;
+  meta?: Record<string, unknown>;
+}
+
+export interface RelationEdge {
+  kind: RelationKind;
+  from: EntityId;
+  to: EntityId;
+  since: Tick;
+  via: string;
+  meta?: Record<string, unknown>;
+}
+
+export interface ScheduledTask {
+  key: string;
+  kind: string;
+  subject: EntityId;
+  due: Tick | null;
+  earliest?: Tick;
+  watch: string[];
+  params?: Record<string, unknown>;
+}
+
+export interface RetirementStamp {
+  target: string;
+  retiredAt: Tick;
+  by: string;
+  reason?: string;
+}
+
+export type JournalChange = [key: string, before: unknown, after: unknown];
+export type JournalRead = [key: string, version: number];
+
+export interface JournalRow {
+  seq: number;
+  id: string;
+  at: Tick;
+  domain: string;
+  actor?: string | null;
+  summary?: string;
+  reads: JournalRead[];
+  changes: JournalChange[];
+  meta?: Record<string, unknown>;
+}
+
+export interface SerializedTablesSnapshot {
+  records: Array<[string, unknown]>;
+  versions: Array<[string, number]>;
+}
+
+export interface WorldPersistenceAdapter {
+  readonly epoch: number;
+  appendRow(row: JournalRow, tablesAfter: SerializedTablesSnapshot): void;
+  advanceIdleCursor(at: Tick): void;
+  loadSnapshotAt(at: Tick): { checkpointSeq: number; snapshot: SerializedTablesSnapshot; tailRows: JournalRow[] };
+  loadSnapshotAtSeq(seq: number): { checkpointSeq: number; snapshot: SerializedTablesSnapshot; tailRows: JournalRow[] };
+  getCursor(): Tick;
+  getLatestSeq(): number;
+  listRows(fromSeq?: number, toSeq?: number): JournalRow[];
+  close(): void;
+}
+
+export type OutcomeStatus = 'ok' | 'blocked' | 'pending' | 'rejected';
+
+export interface ActionOutcome<T = Record<string, unknown>> {
+  status: OutcomeStatus;
+  code: string;
+  detail?: string;
+  data?: T;
+}
+
+// --- L1: Consequence Policy (L1-L4), Declarative Processes & Thin Substrate ---
+
+export type ConsequenceTier = 'L1' | 'L2' | 'L3' | 'L4';
+
+export interface ConsequencePolicy {
+  ceiling: ConsequenceTier;
+  version: number;
+  effectiveAt: Tick;
+  bondedEntities: EntityId[];
+  havenPlaces: EntityId[];
+  offlineCatchupSafe: boolean;
+  l4Confirmed?: boolean;
+}
+
+export interface OmenRecord {
+  id: string;
+  target: EntityId;
+  tier: ConsequenceTier;
+  issuedAt: Tick;
+  reason: string;
+  notifiedActors: EntityId[];
+  windowClosesAt: Tick;
+  acknowledgedBy: EntityId[];
+  resolvedAt?: Tick | null;
+  resolution?: 'averted' | 'accepted' | 'expired';
+}
+
+export interface ConsequenceAuditResult {
+  allowed: boolean;
+  effectiveTier: ConsequenceTier;
+  reasonCode: string;
+  degradedAlternative?: {
+    patchV?: Record<string, ScalarValue>;
+    addTags?: string[];
+    setLifecycle?: LifecycleState;
+    emitTopic?: string;
+  } | null;
+  affectedBonded: EntityId[];
+  cumulativeLossCount: number;
+}
+
+export type DeclarativeProcessKind = 'flow' | 'equilibrate' | 'metabolism' | 'bifurcate';
+
+export interface ProcessSpawnSpec {
+  targetRelation?: RelationKind;
+  targetEntity?: EntityId;
+  spawnKind: string;
+  spawnLabel: string;
+  spawnCaps: CapabilityName[];
+  spawnV: Record<string, ScalarValue>;
+  spawnLimits?: Record<string, number>;
+  costQuantity: string;
+  costAmount: number;
+  minSourceAmount: number;
+  mergeIntoExistingKind?: boolean;
+}
+
+export interface ProcessTransitionSpec {
+  setLifecycle?: LifecycleState;
+  addCaps?: CapabilityName[];
+  removeCaps?: CapabilityName[];
+  patchV?: Record<string, ScalarValue>;
+  addTags?: string[];
+  retireSupport?: boolean;
+  fossilize?: boolean;
+  emitTopic?: string;
+}
+
+export interface ProcessSpec {
+  id: string;
+  kind: DeclarativeProcessKind;
+  subjectCap?: CapabilityName;
+  subjectId?: EntityId;
+  intervalTicks?: number;
+  // flow
+  quantity?: string;
+  ratePerStep?: number;
+  viaRelation?: RelationKind;
+  overflowToRelation?: RelationKind;
+  gate?: {
+    field?: string;
+    equals?: ScalarValue;
+    min?: number;
+    max?: number;
+    weatherIn?: WeatherCondition[];
+    seasonIn?: Season[];
+  };
+  // equilibrate
+  ambientField?: string;
+  targetValue?: number;
+  // metabolism
+  deltaPerCycle?: number;
+  seasonFilter?: Season[];
+  weatherFilter?: WeatherCondition[];
+  clampToLimits?: boolean;
+  spawn?: ProcessSpawnSpec;
+  // bifurcate
+  watchQuantity?: string;
+  operator?: '<=' | '>=' | '==' | '<' | '>';
+  threshold?: number;
+  consequenceTier?: ConsequenceTier;
+  transition?: ProcessTransitionSpec;
+  fallbackL2Transition?: ProcessTransitionSpec;
+}
+
+export interface CalendarTime {
+  tick: Tick;
+  day: number;
+  minuteOfDay: number;
+  hour: number;
+  minute: number;
+  season: Season;
+  dayOfSeason: number;
+  formatted: string;
+}
+
+export interface AmbientField {
+  season: Season;
+  weather: WeatherCondition;
+  temperatureC: number;
+  humidity: number;
+  windLevel: number;
+  crowdDensityByPlace: Record<EntityId, number>;
+}
+
+export interface RouteSpec {
+  id: string;
+  from: EntityId;
+  to: EntityId;
+  travelTicks: number;
+  mode?: string;
+  blocked?: boolean;
+}
+
+export interface RoutineWindow {
+  id: string;
+  actorId: EntityId;
+  startMinuteOfDay: number;
+  endMinuteOfDay: number;
+  targetPlaceId?: EntityId;
+  preferredOps?: string[];
+  seasonFilter?: Season[];
+  intervalTicks?: number;
+}
+
+// --- L2: Simulation, Two-Phase Non-Blocking Scheduler & Expansion ---
+
+export type WindowKind = 'actor_decision' | 'public_opportunity' | 'station_arbitration';
+
+export interface AffordanceVerb {
+  op: string;
+  requiredFields: string[];
+  optionalFields?: string[];
+  description?: string;
+  targets?: string[];
+}
+
+export interface PendingWindow {
+  windowId: string;
+  at: Tick;
+  kind: WindowKind;
+  actorId?: EntityId;
+  placeId: EntityId;
+  snapshotSeq: number;
+  deadlineTicks?: number | null;
+  availableVerbs: AffordanceVerb[];
+  viewSlice: Record<string, unknown>;
+}
+
+export interface ConditionalPlan {
+  ifGranted?: {
+    op: string;
+    args?: Record<string, unknown>;
+  };
+  stopOn?: string[];
+}
+
+export interface ActionProposal {
+  windowId: string;
+  actorId: EntityId;
+  op: string;
+  args?: Record<string, unknown>;
+  reason?: string;
+  preReads?: JournalRead[];
+  conditionalPlan?: ConditionalPlan;
+}
+
+export type DecisionDriver = (
+  windows: PendingWindow[]
+) => Promise<ActionProposal[]> | ActionProposal[];
+
+export interface ExpansionTemplate {
+  id: string;
+  triggerPlace?: EntityId;
+  triggerPredicate?: {
+    ambientWeather?: WeatherCondition;
+    seasonIn?: Season[];
+    minCrowd?: number;
+    onInspectTarget?: EntityId;
+    quantityThreshold?: { entityId: EntityId; quantity: string; min?: number; max?: number };
+  };
+  entities: Array<{
+    localKey: string;
+    label: string;
+    kind: string;
+    caps: CapabilityName[];
+    precision?: PrecisionLevel;
+    v?: Record<string, ScalarValue>;
+    limits?: Record<string, number>;
+    tags?: string[];
+    profile?: PhysicalProfile;
+    attention?: AttentionProfile;
+  }>;
+  relations?: Array<{
+    kind: RelationKind;
+    from: string;
+    to: string;
+  }>;
+  processes?: ProcessSpec[];
+  once?: boolean;
+}
+
+// --- L3: Epistemic Ledger (B), Multi-Contact Inbox & Promises (D), View Slicers (V) ---
+
+export type ObservationMode = 'seen' | 'heard' | 'inferred' | 'self';
+
+export interface ObservationRecord {
+  id: string;
+  who: EntityId;
+  at: Tick;
+  placeId?: EntityId;
+  mode: ObservationMode;
+  topic: string;
+  subject: string;
+  detail?: Record<string, unknown>;
+  aspect?: string;
+  ref: string;
+  rootSourceId: string;
+  viaActor?: EntityId | null;
+  precision: TimeGranularity;
+  salience: number;
+  retiredAt?: Tick | null;
+  supersededBy?: string | null;
+}
+
+export type DeliveryStage =
+  | 'draft'
+  | 'accepted'
+  | 'sent'
+  | 'unknown'
+  | 'delivered'
+  | 'read'
+  | 'withdrawn';
+
+export type MessageChannel = 'dm' | 'say' | 'letter' | 'board';
+
+export interface MessageRecord {
+  id: string;
+  book: BookId;
+  branch: BranchId;
+  channel: MessageChannel;
+  from: EntityId;
+  to: EntityId;
+  body: string;
+  citedRefs: string[];
+  createdAt: Tick;
+  updatedAt: Tick;
+  stage: DeliveryStage;
+  deliveredAt?: Tick | null;
+  readAt?: Tick | null;
+  withdrawnAt?: Tick | null;
+  revision: number;
+  addressVersion: number;
+  sourceId?: string;
+}
+
+export type PromiseStage =
+  | 'proposed'
+  | 'acknowledged'
+  | 'agreed'
+  | 'due'
+  | 'fulfilled'
+  | 'missed'
+  | 'rescheduled'
+  | 'cancelled';
+
+export interface PromiseRecord {
+  id: string;
+  proposer: EntityId;
+  counterparty: EntityId;
+  content: string;
+  placeId?: EntityId;
+  createdAt: Tick;
+  dueAt: Tick | null;
+  stage: PromiseStage;
+  updatedAt: Tick;
+  sourceRef: string;
+  history: Array<{
+    at: Tick;
+    stage: PromiseStage;
+    by: EntityId;
+    note?: string;
+  }>;
+}
+
+// --- L4: Runtime Potential Compiler ---
+
+export interface CompileInput {
+  elementDescription: string;
+  placeId: EntityId;
+  placeLabel?: string;
+  placeTraits?: Record<string, ScalarValue>;
+  adjacentPlaces: Array<{
+    id: EntityId;
+    label: string;
+    traits: Record<string, ScalarValue>;
+  }>;
+  calendar: CalendarTime;
+  ambient: AmbientField;
+  registeredQuantities: QuantitySpec[];
+  consequenceCeiling: ConsequenceTier;
+  causalWhitelist: string[];
+}
+
+export interface PotentialBlueprint {
+  blueprintId: string;
+  sourceDescription: string;
+  entities: Array<{
+    localKey: string;
+    label: string;
+    kind: string;
+    caps: CapabilityName[];
+    precision?: PrecisionLevel;
+    v: Record<string, ScalarValue>;
+    limits: Record<string, number>;
+    tags?: string[];
+    profile?: PhysicalProfile;
+    attention?: AttentionProfile;
+  }>;
+  relations: Array<{
+    kind: RelationKind;
+    from: string;
+    to: string;
+  }>;
+  processes: ProcessSpec[];
+  routines?: RoutineWindow[];
+  newAffordances: string[];
+  gaps: Array<{
+    field: string;
+    reason: string;
+  }>;
+  compilerMode: 'llm' | 'template';
+}
+
+export interface BlueprintValidationResult {
+  valid: boolean;
+  errors: string[];
+  warnings: string[];
+  sanitizedBlueprint?: PotentialBlueprint;
+}
+
+// --- L5: Model Gateway, M1-M6 Tasks & Anti-Cliche Guards ---
+
+export type ProviderProtocol =
+  | 'chat'
+  | 'chat-completion'
+  | 'responses'
+  | 'gemini'
+  | 'messages'
+  | 'delegate'
+  | 'offline';
+
+export interface ModelEndpointConfig {
+  mode: ProviderProtocol;
+  url?: string;
+  model?: string;
+  apiKey?: string;
+  maxOutputTokens?: number;
+  effort?: 'low' | 'medium' | 'high' | 'default';
+  timeoutMs?: number;
+}
+
+export interface ModelBudgetPolicy {
+  maxRequests: number;
+  maxTotalTokens: number;
+  requireExplicitConfirmation?: boolean;
+  confirmedByUser?: boolean;
+}
+
+export interface ModelUsageReceipt {
+  task: 'M1' | 'M2' | 'M3' | 'M4' | 'M5' | 'M6' | 'COMPILE';
+  mode: ProviderProtocol;
+  model: string;
+  inputTokens: number | null;
+  outputTokens: number | null;
+  totalTokens: number | null;
+  reasoningTokens: number | null;
+  latencyMs: number;
+  fallbackUsed: boolean;
+  requestId?: string;
+}
+
+export interface M1SpeechActOutput {
+  intent: 'inform' | 'ask' | 'propose_promise' | 'request_borrow' | 'greet' | 'chat';
+  topics: string[];
+  claims: Array<{ subject: string; predicate: string; value?: ScalarValue }>;
+  questionTarget?: string | null;
+  proposedDueOffsetTicks?: number | null;
+}
+
+export interface M2DecisionOutput {
+  op: string;
+  args: Record<string, unknown>;
+  reason?: string;
+  conditionalPlan?: ConditionalPlan;
+}
+
+export interface M3NeutralLayoutOutput {
+  items: Array<{
+    localKey: string;
+    label: string;
+    kind: string;
+    caps: CapabilityName[];
+    onOrInside?: string;
+    v?: Record<string, ScalarValue>;
+    limits?: Record<string, number>;
+  }>;
+}
+
+export interface M4PublicOpportunityOutput {
+  kind: string;
+  title: string;
+  placeId: EntityId;
+  durationTicks: number;
+  services: string[];
+  requiresHostEntityId?: EntityId;
+}
+
+export interface SpeechCitation {
+  ref: string;
+  mode: 'seen' | 'heard' | 'self';
+  claim: string;
+}
+
+export interface M5SpeechOutput {
+  text: string;
+  citations: SpeechCitation[];
+  suppressedTopics?: string[];
+}
+
+export interface M6ShotCandidate {
+  momentAt: Tick;
+  placeId: EntityId;
+  observerId?: EntityId | null;
+  viewMode: 'first_person' | 'third_person';
+  motifKey: string;
+  requestSummary: string;
+  mustShow: EntityId[];
+  mustNotShow: string[];
+  performanceNotes: string[];
+}
+
+export interface M6NarrationOutput {
+  chapterTitle: string;
+  summaryLines: string[];
+  shotCandidates: M6ShotCandidate[];
+}
+
+// --- L6: Host Bridge (contracts/v2) & Atelier Multi-POV Snapshot ---
+
+export type HostOperationName =
+  | 'advance'
+  | 'input'
+  | 'context'
+  | 'attempt'
+  | 'delivery'
+  | 'page';
+
+export interface HostGrantV2 {
+  scope: WorldScope;
+  actor: EntityId | 'host' | 'clock';
+  channel: 'clock' | 'dm' | 'say' | 'self' | 'local' | 'page';
+  audience: EntityId[];
+  purpose: 'settle' | 'say' | 'decide' | 'act' | 'verify' | 'display';
+  materials?: string[];
+  display?: boolean;
+  trustedClock?: boolean;
+  paused?: boolean;
+  until?: Tick;
+}
+
+export interface HostRequestV2 {
+  version: '2.0.0';
+  id: string;
+  op: HostOperationName;
+  at: Tick;
+  payload: Record<string, unknown>;
+}
+
+export interface HostResultV2 {
+  version: '2.0.0';
+  id: string;
+  op: HostOperationName | null;
+  status: 'ok' | 'blocked' | 'pending' | 'unavailable' | 'rejected';
+  code: string;
+  cursor: Tick;
+  data: Record<string, unknown> | null;
+}
+
+export type FactStatus =
+  | 'confirmed'
+  | 'explicitly_absent'
+  | 'unknown'
+  | 'reported_only'
+  | 'conflict'
+  | 'unavailable';
+
+export interface VisualFact {
+  id: string;
+  subject: EntityId;
+  property: string;
+  value?: unknown;
+  unit?: string;
+  referencePlane?: string;
+  basis?: string;
+  status: FactStatus;
+}
+
+export interface VisualEntityEntry {
+  id: EntityId;
+  label: string;
+  kind: string;
+  stateRevision: number;
+  visible: boolean;
+  inFrame: boolean;
+}
+
+export interface VisualSnapshotV1 {
+  format: 'visual-snapshot/1';
+  snapshot_id: string;
+  scope: {
+    world: BookId;
+    branch: BranchId;
+    epoch: number;
+  };
+  moment: {
+    event: string;
+    step: number;
+    at: Tick;
+    day: number;
+    local_time: string;
+    history_revision: number;
+  };
+  scene: {
+    id: string;
+    revision: number;
+    place: EntityId;
+    orientation?: Record<string, string>;
+  };
+  view: {
+    mode: 'first_person' | 'third_person';
+    observer?: EntityId;
+    intent: 'event' | 'memory' | 'preview';
+  };
+  request: string;
+  entities: VisualEntityEntry[];
+  facts: VisualFact[];
+  shot: {
+    must_show: EntityId[];
+    must_not_show: string[];
+    performance: string[];
+    artistic_freedom: string[];
+    hard_constraints?: string[];
+  };
+  continuity?: {
+    previous?: string;
+    same_instances: EntityId[];
+  };
+  distribution: 'local_only' | 'atelier_rc1_eligible';
+}
+
+export interface Rc1ScenePayload {
+  schema: 'lca.scene/1';
+  workflow: string;
+  target: {
+    world: string;
+    branch: string;
+    pageId: string;
+    intentId: string;
+  };
+  request: string;
+  scene: {
+    placeId: string;
+    timeOfDay: string;
+  };
+  camera: {
+    mode: 'first_person' | 'third_person';
+    observerId?: string;
+  };
+  characters: Array<{
+    id: string;
+    inFrame: boolean;
+    action: string;
+    outfit?: string;
+  }>;
+}
+
+export type Rc1CompileResult =
+  | {
+      status: 'compiled';
+      payload: Rc1ScenePayload;
+      snapshotId: string;
+    }
+  | {
+      status: 'refused_local_only';
+      missingCapabilities: string[];
+      reason: string;
+      preservedSnapshotId: string;
+    };
+
+export interface VisualDetailProposal {
+  proposalId: string;
+  scope: { world: BookId; branch: BranchId };
+  targetEntityId?: EntityId;
+  createEntitySpec?: {
+    label: string;
+    kind: string;
+    caps: CapabilityName[];
+  };
+  property?: string;
+  value?: ScalarValue;
+  unit?: string;
+  basisSnapshotId: string;
+  basisRevision: number;
+  imageRef: string;
+  effectiveAt: Tick;
+  mode: 'fill_unknown' | 'new_change' | 'correction';
+}
+
+export interface VisualProposalReceipt {
+  proposalId: string;
+  status: 'approved' | 'rejected' | 'stale' | 'duplicate' | 'disabled';
+  reason: string;
+  appliedSeq?: number;
+}
