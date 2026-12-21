@@ -321,7 +321,14 @@ export async function runM2Decision(
     const { data, receipt } = await gateway.callJson<M2DecisionOutput>({
       task: 'M2',
       systemPrompt: buildSystemPrompt(
-        '你是 M2 居民行动决策器。只输出一个合法 JSON 对象 {op, args, reason?, conditionalPlan?}。op 必须来自 availableVerbs，引用实体必须来自当前可见切片。',
+        [
+          '你是 M2 居民行动决策器。只输出一个合法 JSON 对象 {op, args, reason?, conditionalPlan?}。op 必须来自 availableVerbs，引用实体必须来自当前可见切片。',
+          ...(input.slice.actorPersona
+            ? [
+                `角色行为指纹：社交温度=${input.slice.actorPersona.socialTemperature}，行事节奏=${input.slice.actorPersona.actionTempo}，风格=${input.slice.actorPersona.speechCadence}。决策与理由须贴合其脾气与节奏，避免同质化客套。`,
+              ]
+            : []),
+        ].join('\n'),
         options.ceiling
       ),
       userPayload: {
@@ -584,12 +591,20 @@ export async function runM5GroundedSpeech(
           '2. 每条 citation.ref 必须来自 shareableWithAudience，严禁泄露任何未授权私密信息。',
           '3. 若对方陈述与已知 seen/heard 记录矛盾，应自然指出并纠正，严禁顺从迎合错误前提。',
           '4. 严禁追加“总而言之”“这大概就是青春吧”“让人不禁感叹”“我们要珍惜当下”等点题升华套话。',
+          ...(input.speechSlice.speakerPersona
+            ? [
+                `5. 角色说话指纹：社交温度=${input.speechSlice.speakerPersona.socialTemperature}，节奏=${input.speechSlice.speakerPersona.actionTempo}，腔调=${input.speechSlice.speakerPersona.speechCadence}；严禁使用该角色禁词：${input.speechSlice.speakerPersona.bannedPhrases.join('、')}。`,
+              ]
+            : []),
         ].join('\n'),
         options.ceiling
       ),
       userPayload: {
         speakerId: input.speechSlice.speakerId,
         speakerLabel: input.speechSlice.speakerLabel,
+        ...(input.speechSlice.speakerPersona
+          ? { speakerPersona: input.speechSlice.speakerPersona }
+          : {}),
         audienceIds: input.speechSlice.audienceIds,
         channel: input.speechSlice.channel,
         at: input.speechSlice.at,

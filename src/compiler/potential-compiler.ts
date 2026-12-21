@@ -7,6 +7,11 @@ import type {
 } from '../types.ts';
 import { assertNeutralCompileInput, compileWithTemplates } from './templates.ts';
 import { validateBlueprint } from './validator.ts';
+import {
+  DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+  isPersonElementDescription,
+  sampleOrthogonalLifeAnchor,
+} from './character-bandpass.ts';
 
 export interface CompilerModelGateway {
   readonly mode: ProviderProtocol;
@@ -58,6 +63,8 @@ export const COMPILER_SYSTEM_PROMPT = [
   '2. 严禁凭空创造守恒存量（conserved: true）；若下雨积水等需声明 conservationSource: "ambient_rain"。',
   '3. 固定地标、长椅、桥梁、小径绝不可赋予 portable；可通行路径须输出 place/trail 与 routes；活体动物须赋予 creature + routine 而非死物。',
   '4. 严禁引入主角心愿、标签化宿命规则或超限 consequenceTier；描述未给定的尺寸与历史记入 gaps。',
+  '5. 世界本体论硬规则（现代无超自然沿海大学城日常番）：严禁真魔法、超自然异能、异世界贵族或赛博义体；严禁无日常由头的奇幻礼服穿越，但完全放行有现实由头的鲜活装扮（如动漫社大学生穿自己缝的布料三角帽/披风在海堤漫展外拍且要赶早八）。',
+  '6. 若生成 P2+ 人物（caps 含 person），必须在实体上填写完整 identityAnchor（含 livelihoodId/livelihoodLabel/appearanceReason/ageCohort/ageYears/genderPresentation/personaFingerprint/visual 四维骨相五官+生物力学体态+三层衣着明度块），禁止使用“清秀/好看/精致”空洞形容词替代几何特征，严禁滑向“安静温柔+披肩发+白衬衫/开衫+百褶裙”大众模板，并优先落入输入提供的 sampledLifeAnchor 稀缺象限。',
 ].join('\n');
 
 /**
@@ -75,8 +82,23 @@ export class PotentialCompiler {
 
   compileSync(input: CompileInput): CompileResult {
     assertNeutralCompileInput(input);
-    const raw = compileWithTemplates(input);
-    const validation = validateBlueprint(raw, input);
+    const enrichedInput: CompileInput = {
+      ...input,
+      ontology: input.ontology ?? DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+      ...(isPersonElementDescription(input.elementDescription) && !input.sampledLifeAnchor
+        ? {
+            sampledLifeAnchor: sampleOrthogonalLifeAnchor(input.existingCharacters ?? [], {
+              seed: `${input.placeId}:${input.calendar.tick}`,
+              placeId: input.placeId,
+              placeTraits: input.placeTraits,
+              season: input.calendar.season,
+              description: input.elementDescription,
+            }),
+          }
+        : {}),
+    };
+    const raw = compileWithTemplates(enrichedInput);
+    const validation = validateBlueprint(raw, enrichedInput);
     return {
       blueprint: validation.sanitizedBlueprint ?? raw,
       validation,
@@ -86,6 +108,22 @@ export class PotentialCompiler {
   async compile(input: CompileInput, options: CompileOptions = {}): Promise<CompileResult> {
     assertNeutralCompileInput(input);
 
+    const enrichedInput: CompileInput = {
+      ...input,
+      ontology: input.ontology ?? DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+      ...(isPersonElementDescription(input.elementDescription) && !input.sampledLifeAnchor
+        ? {
+            sampledLifeAnchor: sampleOrthogonalLifeAnchor(input.existingCharacters ?? [], {
+              seed: `${input.placeId}:${input.calendar.tick}`,
+              placeId: input.placeId,
+              placeTraits: input.placeTraits,
+              season: input.calendar.season,
+              description: input.elementDescription,
+            }),
+          }
+        : {}),
+    };
+
     const useLlm =
       this.gateway !== undefined &&
       this.gateway.mode !== 'offline' &&
@@ -93,16 +131,30 @@ export class PotentialCompiler {
 
     if (useLlm && this.gateway) {
       const neutralPayload = {
-        elementDescription: input.elementDescription,
-        placeId: input.placeId,
-        placeLabel: input.placeLabel ?? null,
-        placeTraits: input.placeTraits ?? {},
-        adjacentPlaces: input.adjacentPlaces,
-        calendar: input.calendar,
-        ambient: input.ambient,
-        registeredQuantities: input.registeredQuantities,
-        consequenceCeiling: input.consequenceCeiling,
-        causalWhitelist: input.causalWhitelist,
+        elementDescription: enrichedInput.elementDescription,
+        placeId: enrichedInput.placeId,
+        placeLabel: enrichedInput.placeLabel ?? null,
+        placeTraits: enrichedInput.placeTraits ?? {},
+        adjacentPlaces: enrichedInput.adjacentPlaces,
+        calendar: enrichedInput.calendar,
+        ambient: enrichedInput.ambient,
+        registeredQuantities: enrichedInput.registeredQuantities,
+        consequenceCeiling: enrichedInput.consequenceCeiling,
+        causalWhitelist: enrichedInput.causalWhitelist,
+        ontology: enrichedInput.ontology,
+        ...(enrichedInput.sampledLifeAnchor
+          ? { sampledLifeAnchor: enrichedInput.sampledLifeAnchor }
+          : {}),
+        ...(enrichedInput.existingCharacters && enrichedInput.existingCharacters.length > 0
+          ? {
+              existingCharacterFeatureCodes: enrichedInput.existingCharacters.map(
+                (c) => c.featureCode12
+              ),
+            }
+          : {}),
+        ...(enrichedInput.allowCustomPhysicsAst
+          ? { allowCustomPhysicsAst: true }
+          : {}),
       };
 
       const { data, receipt } = await this.gateway.callJson<PotentialBlueprint>({
@@ -117,10 +169,10 @@ export class PotentialCompiler {
 
       const candidate: PotentialBlueprint = {
         ...data,
-        sourceDescription: input.elementDescription,
+        sourceDescription: enrichedInput.elementDescription,
         compilerMode: 'llm',
       };
-      const validation = validateBlueprint(candidate, input);
+      const validation = validateBlueprint(candidate, enrichedInput);
       if (validation.valid && validation.sanitizedBlueprint) {
         return {
           blueprint: validation.sanitizedBlueprint,
@@ -137,7 +189,7 @@ export class PotentialCompiler {
         };
       }
 
-      const fallback = this.compileSync(input);
+      const fallback = this.compileSync(enrichedInput);
       return {
         blueprint: fallback.blueprint,
         validation: fallback.validation,
@@ -148,6 +200,6 @@ export class PotentialCompiler {
       };
     }
 
-    return this.compileSync(input);
+    return this.compileSync(enrichedInput);
   }
 }

@@ -1992,6 +1992,66 @@ export function executeAction(
       return ok('draft-saved', { messageId: draftId, to, channel, stage: 'draft' });
     }
 
+    case 'exploreFrontier': {
+      if (!actorPlace) return blocked('no-origin-place');
+      const requestedId = asEntityId(args.frontierId ?? args.targetId);
+      const frontier = requestedId
+        ? draft.entity(requestedId)
+        : draft
+            .entries<EntityState>('entities:all')
+            .find(
+              (e) =>
+                e.lifecycle === 'active' &&
+                e.tags?.includes('frontier_anchor') &&
+                e.v.expanded !== true &&
+                location(draft, e.id) === actorPlace
+            ) ?? null;
+
+      if (
+        !frontier ||
+        frontier.lifecycle !== 'active' ||
+        !frontier.tags?.includes('frontier_anchor') ||
+        location(draft, frontier.id) !== actorPlace
+      ) {
+        return blocked('no-frontier-anchor', 'No unexpanded frontier anchor at current place');
+      }
+      if (frontier.v.expanded === true) {
+        return blocked('frontier-already-expanded', `Frontier ${frontier.id} is already expanded`);
+      }
+
+      const threshold =
+        typeof frontier.v.discoveryThreshold === 'number' ? frontier.v.discoveryThreshold : 3;
+      const prevFootfall =
+        typeof frontier.v.discoveryFootfall === 'number' ? frontier.v.discoveryFootfall : 0;
+      const nextFootfall = Math.max(threshold, prevFootfall + 1);
+      draft.alter(frontier.id, { discoveryFootfall: nextFootfall });
+      draft.write(`ecology:pendingFrontier:${frontier.id}`, {
+        frontierId: frontier.id,
+        anchorPlaceId: actorPlace,
+        triggeredAt: draft.at,
+        triggeredBy: actorId,
+      });
+      draft.schedule('p:ecology:heartbeat', draft.at + 1, [], {
+        kind: 'ecology_heartbeat',
+        subject: 'world',
+        params: { intervalTicks: 360, triggeredByFrontier: frontier.id },
+      });
+      draft.notice({
+        who: actorId,
+        placeId: actorPlace,
+        mode: 'self',
+        topic: 'explore_frontier',
+        subject: frontier.id,
+        detail: { label: frontier.label, anchorPlaceId: actorPlace },
+        salience: 2,
+      });
+      return ok('frontier-marked', {
+        frontierId: frontier.id,
+        anchorPlaceId: actorPlace,
+        discoveryFootfall: nextFootfall,
+      });
+    }
+
     default:
       return rejected('unknown-op', `Unknown action verb: ${op}`);
   }
@@ -2045,6 +2105,17 @@ export function listAvailableVerbsForActor(draft: Draft, actorId: EntityId): Aff
       optionalFields: ['aspect', 'topic'],
       targets: ids,
     });
+    const unexpandedFrontiers = localVisible.filter(
+      (e) => e.tags?.includes('frontier_anchor') && e.v.expanded !== true
+    );
+    if (unexpandedFrontiers.length > 0) {
+      verbs.push({
+        op: 'exploreFrontier',
+        requiredFields: [],
+        optionalFields: ['frontierId', 'targetId'],
+        targets: unexpandedFrontiers.map((f) => f.id),
+      });
+    }
   }
 
   const takable = localVisible.filter(

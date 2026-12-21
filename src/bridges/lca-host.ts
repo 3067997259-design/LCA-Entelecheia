@@ -35,6 +35,7 @@ import {
   isValidEntityId,
   location,
   ok,
+  scheduleReactiveInterruptTask,
   Tables,
 } from '../kernel/index.ts';
 import {
@@ -1256,6 +1257,25 @@ export class LcaHostBridge {
       } else if (stage === 'withdrawn') {
         draft.retireRecord(`source:${sourceRef}`, `withdrawn:${deliveryId}`);
         draft.retireRecord(`o:heard:${recipient}:${deliveryId}:${sourceRef}`, `withdrawn:${deliveryId}`);
+      }
+
+      if (stage === 'delivered' || stage === 'read') {
+        scheduleReactiveInterruptTask(
+          draft,
+          recipient,
+          req.at + 1,
+          {
+            source: 'message',
+            ref: `m:${deliveryId}`,
+            topic: `message_${stage}`,
+            salience: 2,
+            fromActorId: msg.from,
+          },
+          {
+            dedupeKey: `message:${deliveryId}`,
+            windowId: `interrupt_msg_${recipient}_${deliveryId}`,
+          }
+        );
       }
     }
 

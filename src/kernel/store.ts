@@ -3,6 +3,7 @@ import { isDeepStrictEqual } from 'node:util';
 import type {
   AttentionProfile,
   CapabilityName,
+  CharacterIdentityAnchor,
   EntityId,
   EntityState,
   JournalChange,
@@ -372,6 +373,7 @@ export interface SpawnEntityInput {
   tags?: string[];
   profile?: PhysicalProfile;
   attention?: AttentionProfile;
+  identityAnchor?: CharacterIdentityAnchor;
   meta?: Record<string, unknown>;
 }
 
@@ -512,6 +514,7 @@ export class Draft {
       ...(spec.tags ? { tags: [...new Set(spec.tags)] } : {}),
       ...(spec.profile ? { profile: copy(spec.profile) } : {}),
       ...(spec.attention ? { attention: copy(spec.attention) } : {}),
+      ...(spec.identityAnchor ? { identityAnchor: copy(spec.identityAnchor) } : {}),
       ...(spec.meta ? { meta: copy(spec.meta) } : {}),
     };
     this.write(`e:${id}`, state);
@@ -548,6 +551,7 @@ export class Draft {
         'limits',
         'tags',
         'profile',
+        'identityAnchor',
         'occupation',
       ];
       for (const k of publicTopKeys) {

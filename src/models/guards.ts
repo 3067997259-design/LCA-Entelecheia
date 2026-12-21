@@ -224,10 +224,26 @@ export function validateM5Speech(
     }
   }
 
-  const { cleanedText, matchedCliches } = stripMoralizingCliches(output.text);
+  const { cleanedText: clicheCleaned, matchedCliches } = stripMoralizingCliches(output.text);
   if (matchedCliches.length > 0 && !options?.allowStripCliches) {
     for (const c of matchedCliches) {
       violations.push(`rlhf-cliche:${c}`);
+    }
+  }
+
+  let cleanedText = clicheCleaned;
+  const personaBanned = speechSlice.speakerPersona?.bannedPhrases ?? [];
+  for (const phrase of personaBanned) {
+    if (!phrase || phrase.length < 2) continue;
+    if (output.text.includes(phrase)) {
+      if (!matchedCliches.includes(phrase)) {
+        matchedCliches.push(phrase);
+      }
+      if (!options?.allowStripCliches) {
+        violations.push(`persona-banned-phrase:${phrase}`);
+      } else {
+        cleanedText = cleanedText.split(phrase).join('').trim();
+      }
     }
   }
 

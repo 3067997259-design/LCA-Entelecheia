@@ -1,18 +1,31 @@
 import type {
   BlueprintValidationResult,
+  CharacterIdentityAnchor,
   ConsequenceTier,
   DeclarativeProcessKind,
   PotentialBlueprint,
   ProcessSpec,
   QuantitySpec,
   ScalarValue,
+  SliceOfLifeOntology,
 } from '../types.ts';
 import { copy } from '../kernel/index.ts';
+import { validateCustomOperatorAst } from '../registry/index.ts';
+import {
+  auditSliceOfLifeOntology,
+  buildCharacterFeatureCode12,
+  deriveHeightBucket,
+  validateCharacterBandpass,
+} from './character-bandpass.ts';
 
 export interface BlueprintValidationContext {
   registeredQuantities: QuantitySpec[];
   consequenceCeiling: ConsequenceTier;
   causalWhitelist: string[];
+  existingCharacters?: CharacterIdentityAnchor[];
+  ontology?: SliceOfLifeOntology;
+  requireCharacterIdentityAnchor?: boolean;
+  allowCustomPhysicsAst?: boolean;
 }
 
 const TIER_RANK: Record<ConsequenceTier, number> = {
@@ -27,6 +40,10 @@ const VALID_PROCESS_KINDS = new Set<DeclarativeProcessKind>([
   'equilibrate',
   'metabolism',
   'bifurcate',
+  'coupled_exchange',
+  'spatial_diffusion',
+  'wave_cycle',
+  'custom_ast',
 ]);
 
 // Non-conserved mechanical & categorical fields permitted on `entity.v` without QuantityRegistry entry
@@ -87,6 +104,18 @@ const FORBIDDEN_CAUSAL_TOKENS = [
 ];
 
 function inferProcessDomainMechanisms(proc: ProcessSpec): string[] {
+  if (proc.kind === 'coupled_exchange') {
+    return ['coupled_exchange', 'thermal_equilibration', 'flow', 'mechanical'];
+  }
+  if (proc.kind === 'spatial_diffusion') {
+    return ['spatial_diffusion', 'dispersion', 'water_current', 'flow'];
+  }
+  if (proc.kind === 'wave_cycle') {
+    return ['wave_cycle', 'water_current', 'thermal_equilibration'];
+  }
+  if (proc.kind === 'custom_ast') {
+    return ['mechanical', 'flow', 'dispersion', 'thermal_equilibration'];
+  }
   const q = proc.quantity ?? proc.watchQuantity ?? '';
   if (q === 'bud_vitality' || q === 'petals') {
     return ['botanical', 'flora_metabolism', 'seasonal_bloom', 'petal_drift', 'frost_chill', 'threshold_bifurcation'];
@@ -256,6 +285,12 @@ export function validateBlueprint(
 
   const sanitized = copy(blueprint);
 
+  // Layer 0: Modern Slice-of-Life Ontology gate (reject supernatural / ungrounded costume crossover)
+  const ontologyAudit = auditSliceOfLifeOntology(sanitized.sourceDescription ?? '', sanitized);
+  if (!ontologyAudit.valid) {
+    errors.push(...ontologyAudit.violations);
+  }
+
   // P2-2: Validate and register blueprint-declared `customQuantities`
   if (sanitized.customQuantities !== undefined) {
     if (!Array.isArray(sanitized.customQuantities)) {
@@ -293,6 +328,7 @@ export function validateBlueprint(
   }
 
   const localKeys = new Set<string>();
+  const castSoFar: CharacterIdentityAnchor[] = [...(context.existingCharacters ?? [])];
 
   for (const ent of sanitized.entities ?? []) {
     if (!ent.localKey || typeof ent.localKey !== 'string') {
@@ -343,6 +379,39 @@ export function validateBlueprint(
         }
       }
     }
+
+    // Layer 2 & 3: Anti-character-homogeneity bandpass validation for P2+ persons
+    const isPersonEnt = Array.isArray(ent.caps) && ent.caps.includes('person');
+    if (isPersonEnt && ent.precision !== 'P0') {
+      if (ent.identityAnchor) {
+        const anchor = ent.identityAnchor;
+        if (anchor.visual?.somaticAndPose && !anchor.visual.somaticAndPose.heightBucket) {
+          anchor.visual.somaticAndPose.heightBucket = deriveHeightBucket(
+            anchor.visual.somaticAndPose.standingHeightCm
+          );
+        }
+        if (
+          anchor.personaFingerprint &&
+          anchor.visual?.facialBoneAndFeatures &&
+          anchor.visual?.somaticAndPose &&
+          anchor.visual?.layeredAttireAndValueBlock
+        ) {
+          anchor.featureCode12 = buildCharacterFeatureCode12(anchor);
+        }
+        const bpCheck = validateCharacterBandpass(anchor, castSoFar, {
+          description: sanitized.sourceDescription ?? ent.label,
+        });
+        if (!bpCheck.valid) {
+          for (const err of bpCheck.errors) {
+            errors.push(`character-bandpass:${ent.localKey}:${err}`);
+          }
+        } else {
+          castSoFar.push(anchor);
+        }
+      } else if (context.requireCharacterIdentityAnchor || sanitized.compilerMode === 'llm') {
+        errors.push(`missing-character-identity-anchor:${ent.localKey}`);
+      }
+    }
   }
 
   // Validate processes: quantities, conservation, causal whitelist, and consequence ceiling
@@ -363,13 +432,55 @@ export function validateBlueprint(
 
     if (whitelistSet.size > 0) {
       if (whitelistHasProcessKinds) {
-        if (!whitelistSet.has(proc.kind)) {
+        const tier1Extended =
+          proc.kind === 'coupled_exchange' ||
+          proc.kind === 'spatial_diffusion' ||
+          proc.kind === 'wave_cycle';
+        const allowedCustom = proc.kind === 'custom_ast' && context.allowCustomPhysicsAst === true;
+        if (!whitelistSet.has(proc.kind) && !tier1Extended && !allowedCustom) {
           errors.push(`causal-whitelist-rejected:${proc.id}:${proc.kind}`);
         }
       } else {
         const candidates = inferProcessDomainMechanisms(proc);
         if (!candidates.some((d) => whitelistSet.has(d))) {
           errors.push(`causal-whitelist-rejected:${proc.id}:${candidates[0]}`);
+        }
+      }
+    }
+
+    if (proc.kind === 'spatial_diffusion') {
+      const rate = proc.diffusionRate ?? 0.2;
+      if (typeof rate !== 'number' || !Number.isFinite(rate) || rate <= 0 || rate > 0.5) {
+        errors.push(`invalid-diffusion-rate:${proc.id}:${String(rate)}`);
+      }
+    }
+
+    if (proc.kind === 'wave_cycle') {
+      const period = proc.periodTicks ?? 720;
+      if (typeof period !== 'number' || !Number.isFinite(period) || period < 2) {
+        errors.push(`invalid-wave-period:${proc.id}:${String(period)}`);
+      }
+      if (proc.quantity && quantityMap.get(proc.quantity)?.conserved) {
+        errors.push(`conservation:wave-cycle-conserved:${proc.id}:${proc.quantity}`);
+      }
+    }
+
+    if (proc.kind === 'coupled_exchange') {
+      const qSpec = proc.quantity ? quantityMap.get(proc.quantity) : undefined;
+      if (qSpec?.conserved && proc.couplingMode && proc.couplingMode !== 'conserved_transfer') {
+        errors.push(`conservation:coupled-exchange-mode:${proc.id}:${proc.quantity}`);
+      }
+    }
+
+    if (proc.kind === 'custom_ast') {
+      if (context.allowCustomPhysicsAst !== true) {
+        errors.push(`custom-physics-ast-disabled:${proc.id}`);
+      } else {
+        const astAudit = validateCustomOperatorAst(proc.customAst, quantityMap);
+        if (!astAudit.valid) {
+          for (const err of astAudit.errors) {
+            errors.push(`${proc.id}:${err}`);
+          }
         }
       }
     }

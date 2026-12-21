@@ -38,6 +38,12 @@ import {
   resolveOmen,
   tierRank,
 } from './consequence-policy.ts';
+import {
+  executeExtendedProcessTask,
+  isExtendedProcessKind,
+  PHYSICS_OPERATOR_POLICY_KEY,
+  resolveProcessSpecAt,
+} from './extended-operators.ts';
 
 export const PROCESS_IDS_KEY = 'registry:processIds';
 
@@ -81,6 +87,15 @@ function buildProcessWatches(spec: ProcessSpec, subjectId: EntityId): string[] {
     watches.add(CONSEQUENCE_POLICY_KEY);
     watches.add(`omen:latest:${subjectId}`);
   }
+  if (spec.kind === 'coupled_exchange' && spec.viaRelation) {
+    watches.add(range(spec.viaRelation, subjectId, null));
+  }
+  if (spec.kind === 'spatial_diffusion') {
+    watches.add(range(spec.viaRelation ?? 'adjacent', subjectId, null));
+  }
+  if (spec.kind === 'custom_ast') {
+    watches.add(PHYSICS_OPERATOR_POLICY_KEY);
+  }
   return [...watches];
 }
 
@@ -119,7 +134,8 @@ export function registerProcess(
     spec.kind === 'flow' ||
       spec.kind === 'equilibrate' ||
       spec.kind === 'metabolism' ||
-      spec.kind === 'bifurcate',
+      spec.kind === 'bifurcate' ||
+      isExtendedProcessKind(spec.kind),
     `invalid-process-kind:${String(spec.kind)}`
   );
 
@@ -1358,7 +1374,7 @@ export function executeDueProcesses(
       typeof task.params?.specId === 'string'
         ? task.params.specId
         : key.split(':')[2];
-    const spec = draft.read<ProcessSpec>(`proc:${specId}`);
+    const spec = resolveProcessSpecAt(draft, specId, draft.at);
     if (!spec) {
       draft.unschedule(key);
       continue;
@@ -1387,6 +1403,17 @@ export function executeDueProcesses(
       if (r) reports.push(r);
     } else if (spec.kind === 'metabolism') {
       const r = executeMetabolismTask(draft, task, spec, ambient, quantityRegistry, steps);
+      if (r) reports.push(r);
+    } else if (isExtendedProcessKind(spec.kind)) {
+      const r = executeExtendedProcessTask(
+        draft,
+        task,
+        spec,
+        ambient,
+        quantityRegistry,
+        buildProcessWatches(spec, task.subject),
+        { isOfflineCatchup: options.isOfflineCatchup }
+      );
       if (r) reports.push(r);
     }
   }

@@ -37,6 +37,7 @@ import {
   visible,
 } from '../kernel/index.ts';
 import { resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
+import { buildVisualConstraintsFromAnchor } from '../compiler/character-bandpass.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
 const EXT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/;
@@ -1199,6 +1200,8 @@ export function exportVisualSnapshotV2(
   const entities: VisualSnapshotV2Entity[] = [];
   const seenIds = new Set<string>();
   const factByKey = new Map<string, VisualFact>();
+  const anchorMustConstraints: string[] = [];
+  const anchorAntiClicheForbid: string[] = [];
   for (const f of base.facts) {
     factByKey.set(`${f.subject}:${f.property}`, f);
   }
@@ -1256,6 +1259,23 @@ export function exportVisualSnapshotV2(
       }
       if (typeof entState.profile.reachCm === 'number' && entState.profile.reachCm >= 0) {
         record.reachCm = entState.profile.reachCm;
+      }
+    }
+    if (role === 'person' && entState?.identityAnchor?.visual) {
+      record.visualIdentityAnchor = copy(entState.identityAnchor.visual);
+      if (
+        record.standingHeightCm === undefined &&
+        typeof entState.identityAnchor.visual.somaticAndPose.standingHeightCm === 'number'
+      ) {
+        record.standingHeightCm = entState.identityAnchor.visual.somaticAndPose.standingHeightCm;
+      }
+      if (record.visible !== false) {
+        const compiled = buildVisualConstraintsFromAnchor(
+          record.name ?? record.id,
+          entState.identityAnchor.visual
+        );
+        anchorMustConstraints.push(...compiled.must);
+        anchorAntiClicheForbid.push(...compiled.forbid);
       }
     }
 
@@ -1389,6 +1409,11 @@ export function exportVisualSnapshotV2(
     .map((id) => sanitizeExtId(id, 'ent'))
     .filter((id) => seenIds.has(id) && id !== (observer ? sanitizeExtId(observer, 'obs') : undefined));
 
+  const mergedMustNotShow = [
+    ...new Set([...base.shot.must_not_show, ...anchorAntiClicheForbid]),
+  ].slice(0, 48);
+  const mergedMustConstraints = [...new Set(anchorMustConstraints)].slice(0, 32);
+
   return {
     format: 'visual-snapshot/2',
     snapshot_id: sanitizeExtId(base.snapshot_id, 'snap'),
@@ -1421,7 +1446,8 @@ export function exportVisualSnapshotV2(
     facts: factsV2,
     shot: {
       must_show: cleanMustShow,
-      must_not_show: base.shot.must_not_show.slice(0, 32),
+      must_not_show: mergedMustNotShow,
+      ...(mergedMustConstraints.length > 0 ? { must_constraints: mergedMustConstraints } : {}),
       ...(base.shot.may_occlude && base.shot.may_occlude.length > 0
         ? { may_occlude: base.shot.may_occlude.slice(0, 32) }
         : {}),
