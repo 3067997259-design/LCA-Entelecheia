@@ -944,6 +944,75 @@ export interface VisualSnapshotV1 {
   distribution: 'local_only' | 'atelier_rc1_eligible';
 }
 
+export type VisualSnapshotV2Role = 'place' | 'person' | 'prop' | 'phenomenon';
+
+export interface VisualSnapshotV2Entity {
+  id: EntityId;
+  role: VisualSnapshotV2Role;
+  archetype: string;
+  state: number;
+  name?: string;
+  visible?: boolean;
+  standingHeightCm?: number;
+  reachCm?: number;
+  surfaces?: Record<string, number | string>;
+  holder?: EntityId;
+  location?: string;
+  owner?: EntityId;
+  onSupport?: string;
+  opacity?: 'opaque' | 'open';
+  continuity?: 'same' | 'different' | 'unknown';
+  visualTraits?: string[];
+}
+
+export interface VisualSnapshotV2 {
+  format: 'visual-snapshot/2';
+  snapshot_id: string;
+  scope: {
+    world: BookId;
+    branch: BranchId;
+    epoch?: number;
+  };
+  moment: {
+    event: string;
+    step: number;
+    day: number;
+    local_time: string;
+    history_revision: number;
+  };
+  scene: {
+    id: string;
+    revision: number;
+    place: EntityId;
+    weather?: string;
+    daypart?: string;
+  };
+  view: {
+    mode: 'first_person' | 'third_person';
+    observer?: EntityId;
+    intent: 'event' | 'memory' | 'preview';
+  };
+  request: string;
+  entities: VisualSnapshotV2Entity[];
+  facts: Array<{
+    id: string;
+    subject: EntityId;
+    property: string;
+    status: 'confirmed' | 'absent' | 'unknown' | 'estimated' | 'conflict' | 'unavailable';
+    basis?: string;
+    value?: ScalarValue;
+    use?: 'local_only' | 'visible';
+  }>;
+  shot: {
+    must_show: EntityId[];
+    must_not_show: string[];
+    may_occlude?: string[];
+    performance: string[];
+    artistic_freedom: string[];
+  };
+  distribution: 'local_only' | 'atelier_rc1_eligible';
+}
+
 export interface AtelierW1DraftSnapshot {
   format: 'visual-snapshot-draft/0';
   snapshot_id: string;

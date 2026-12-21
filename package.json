@@ -24,7 +24,7 @@
   "scripts": {
     "typecheck": "node tools/build-dist.mjs --typecheck",
     "build": "node tools/build-dist.mjs",
-    "test": "node --test src/kernel/kernel.test.ts src/simulation/simulation.test.ts src/epistemic/epistemic.test.ts src/models/models.test.ts src/bridges/bridges.test.ts src/e2e/entelecheia-e2e.test.ts src/e2e/remediation-regression.test.ts",
+    "test": "node --test src/kernel/kernel.test.ts src/simulation/simulation.test.ts src/epistemic/epistemic.test.ts src/models/models.test.ts src/bridges/bridges.test.ts src/e2e/entelecheia-e2e.test.ts src/e2e/remediation-regression.test.ts src/__tests__/triparty-hanaikada.test.ts",
     "probe": "node src/workbench/cli.ts --probe",
     "workbench": "node src/workbench/cli.ts"
   },

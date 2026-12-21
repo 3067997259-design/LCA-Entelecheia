@@ -303,6 +303,15 @@
         },
         {
           "type": "object",
+          "required": ["format", "snapshot"],
+          "additionalProperties": false,
+          "properties": {
+            "format": { "const": "visual-snapshot/2" },
+            "snapshot": { "type": "object" }
+          }
+        },
+        {
+          "type": "object",
           "required": ["format", "scene", "snapshotId"],
           "additionalProperties": false,
           "properties": {

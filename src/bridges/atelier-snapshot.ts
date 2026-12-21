@@ -16,6 +16,9 @@ import type {
   VisualFact,
   VisualProposalReceipt,
   VisualSnapshotV1,
+  VisualSnapshotV2,
+  VisualSnapshotV2Entity,
+  VisualSnapshotV2Role,
   WorldPersistenceAdapter,
   WorldScope,
 } from '../types.ts';
@@ -1134,6 +1137,299 @@ export function exportVisualSnapshot(
   };
 
   return snapshot;
+}
+
+function mapEntityToV2Role(
+  entry: VisualEntityEntry,
+  scenePlaceId: EntityId
+): VisualSnapshotV2Role {
+  if (entry.id === scenePlaceId || entry.kind === 'place') return 'place';
+  if (
+    entry.isPerson === true ||
+    entry.kind === 'person' ||
+    entry.kind === 'resident' ||
+    entry.kind === 'angler' ||
+    entry.kind === 'passerby' ||
+    entry.kind === 'sketch_painter'
+  ) {
+    return 'person';
+  }
+  if (
+    entry.kind === 'petal_raft' ||
+    entry.kind === 'scattered_petals' ||
+    entry.kind === 'puddle' ||
+    entry.kind === 'footprint' ||
+    entry.kind === 'footprints' ||
+    entry.kind === 'wake' ||
+    entry.kind === 'phenomenon'
+  ) {
+    return 'phenomenon';
+  }
+  return 'prop';
+}
+
+/**
+ * Exports an open-world `visual-snapshot/2` payload built strictly on top of the
+ * four-gate zero-leakage `exportVisualSnapshot` pipeline:
+ * - Closed structural roles: `place | person | prop | phenomenon`
+ * - Open `archetype` string preserved without enum lock-in
+ * - Opaque containers (`pouch`, `closable`) never leak enclosed contents to non-holders (H08)
+ */
+export function exportVisualSnapshotV2(
+  tables: Tables,
+  params: ExportVisualSnapshotParams & {
+    weather?: string;
+    daypart?: string;
+    phenomena?: Array<{
+      id: EntityId;
+      archetype: string;
+      name: string;
+      visible: boolean;
+      state?: number;
+      visualTraits?: string[];
+    }>;
+  }
+): VisualSnapshotV2 {
+  const base = exportVisualSnapshot(tables, params);
+  const atTablesSnapshot = resolveTablesAtTick(tables, params.at);
+  const draft = new Draft(atTablesSnapshot, params.at, `visual-v2-probe:${params.at}`);
+  const observer =
+    base.view.mode === 'first_person' ? base.view.observer : undefined;
+
+  const entities: VisualSnapshotV2Entity[] = [];
+  const seenIds = new Set<string>();
+  const factByKey = new Map<string, VisualFact>();
+  for (const f of base.facts) {
+    factByKey.set(`${f.subject}:${f.property}`, f);
+  }
+
+  for (const e of base.entities) {
+    const cleanId = sanitizeExtId(e.id, 'ent');
+    if (seenIds.has(cleanId)) continue;
+    seenIds.add(cleanId);
+    const entState = draft.entity(e.id);
+    const role = mapEntityToV2Role(e, base.scene.place);
+    const isObs = observer !== undefined && e.id === observer;
+    const traits: string[] = [];
+    if (entState && typeof entState.v.appearance === 'string' && entState.v.appearance.trim()) {
+      traits.push(sanitizeSingleLine(entState.v.appearance, 110, ''));
+    }
+    if (entState && typeof entState.v.material === 'string' && entState.v.material.trim()) {
+      traits.push(sanitizeSingleLine(entState.v.material, 110, ''));
+    }
+    if (
+      entState &&
+      (entState.v.state === 'dried' ||
+        entState.v.dried === true ||
+        (typeof entState.v.moisture === 'number' && entState.v.moisture <= 0))
+    ) {
+      traits.push('已干枯');
+    } else if (
+      entState &&
+      (entState.v.state === 'fresh' ||
+        (typeof entState.v.moisture === 'number' && entState.v.moisture > 0))
+    ) {
+      traits.push('尚带潮润');
+    }
+    if (entState && entState.v.cornerFolded === true) {
+      traits.push('折角');
+    }
+    if (entState && entState.v.creased === true) {
+      traits.push('折痕');
+    }
+    if (role === 'place' && entState && entState.v.raftFormed === true) {
+      traits.push('回水聚集樱花花筏');
+    }
+
+    const record: VisualSnapshotV2Entity = {
+      id: cleanId,
+      role,
+      archetype: sanitizeSingleLine(e.kind || role, 64, role),
+      state: Math.max(1, Math.floor(e.stateRevision || 1)),
+      ...(e.label ? { name: sanitizeSingleLine(e.label, 96, cleanId) } : {}),
+      visible: role === 'person' && isObs ? false : Boolean(e.visible),
+    };
+
+    if (role === 'person' && entState?.profile) {
+      if (typeof entState.profile.standingHeightCm === 'number' && entState.profile.standingHeightCm >= 10) {
+        record.standingHeightCm = entState.profile.standingHeightCm;
+      }
+      if (typeof entState.profile.reachCm === 'number' && entState.profile.reachCm >= 0) {
+        record.reachCm = entState.profile.reachCm;
+      }
+    }
+
+    if (role === 'place' && entState) {
+      const surfaces: Record<string, number | string> = {};
+      const rail =
+        typeof entState.v.railingHeightCm === 'number'
+          ? entState.v.railingHeightCm
+          : typeof entState.v.rail_top_cm === 'number'
+            ? entState.v.rail_top_cm
+            : undefined;
+      if (typeof rail === 'number' && rail > 0 && rail <= 3000) {
+        surfaces.railingHeightCm = rail;
+      }
+      if (typeof entState.v.waterSurface === 'string' && entState.v.waterSurface.trim()) {
+        surfaces.waterSurface = sanitizeSingleLine(entState.v.waterSurface, 96, 'water');
+      }
+      if (Object.keys(surfaces).length > 0) {
+        record.surfaces = surfaces;
+      }
+    }
+
+    if (role === 'prop' && entState) {
+      if (entState.caps.includes('pouch') || entState.caps.includes('closable')) {
+        record.opacity = 'opaque';
+      } else {
+        record.opacity = 'open';
+      }
+      const holderFact = factByKey.get(`${e.id}:held_by`);
+      if (holderFact?.status === 'confirmed' && typeof holderFact.value === 'string') {
+        record.holder = sanitizeExtId(holderFact.value, 'actor');
+      }
+      const ownerFact = factByKey.get(`${e.id}:owner`);
+      if (ownerFact?.status === 'confirmed' && typeof ownerFact.value === 'string') {
+        record.owner = sanitizeExtId(ownerFact.value, 'actor');
+      }
+      const locFact = factByKey.get(`${e.id}:location`);
+      if (!record.holder && locFact?.status === 'confirmed' && typeof locFact.value === 'string') {
+        record.location = sanitizeSingleLine(locFact.value, 96, '');
+      }
+      if (base.continuity?.same_instances?.includes(e.id)) {
+        record.continuity = 'same';
+      } else if (base.continuity?.different_instances?.includes(e.id)) {
+        record.continuity = 'different';
+      } else if (base.continuity?.unknown_instances?.includes(e.id)) {
+        record.continuity = 'unknown';
+      }
+    }
+
+    if (traits.length > 0) {
+      record.visualTraits = traits.filter(Boolean).slice(0, 16);
+    }
+    entities.push(record);
+  }
+
+  for (const ph of params.phenomena ?? []) {
+    const cleanId = sanitizeExtId(ph.id, 'phenom');
+    if (seenIds.has(cleanId)) continue;
+    seenIds.add(cleanId);
+    entities.push({
+      id: cleanId,
+      role: 'phenomenon',
+      archetype: sanitizeSingleLine(ph.archetype, 64, 'phenomenon'),
+      state: Math.max(1, Math.floor(ph.state ?? 1)),
+      name: sanitizeSingleLine(ph.name, 96, cleanId),
+      visible: Boolean(ph.visible),
+      ...(ph.visualTraits && ph.visualTraits.length > 0
+        ? { visualTraits: ph.visualTraits.map((t) => sanitizeSingleLine(t, 120, '')).filter(Boolean).slice(0, 16) }
+        : {}),
+    });
+  }
+
+  const placeEnt = draft.entity(base.scene.place);
+  const ambientWeather =
+    params.weather ??
+    (typeof draft.read<Record<string, unknown>>('substrate:weather')?.weather === 'string'
+      ? String(draft.read<Record<string, unknown>>('substrate:weather')?.weather)
+      : undefined);
+
+  // Also ensure any visible place-bound raft or scattered-petal phenomenon is surfaced declaratively.
+  if (placeEnt && placeEnt.v.raftFormed === true && !seenIds.has(`petal_raft_${sanitizeExtId(placeEnt.id, 'place')}`)) {
+    entities.push({
+      id: `petal_raft_${sanitizeExtId(placeEnt.id, 'place')}`,
+      role: 'phenomenon',
+      archetype: 'petal_raft',
+      state: publicEntityStateRev(placeEnt),
+      name: `${placeEnt.label}花筏`,
+      visible: true,
+      visualTraits: ['浅粉樱花瓣贴水聚拢成筏'],
+    });
+  } else if (
+    placeEnt &&
+    typeof placeEnt.v.scatteredPetals === 'number' &&
+    placeEnt.v.scatteredPetals > 0 &&
+    !seenIds.has(`scattered_petals_${sanitizeExtId(placeEnt.id, 'place')}`)
+  ) {
+    entities.push({
+      id: `scattered_petals_${sanitizeExtId(placeEnt.id, 'place')}`,
+      role: 'phenomenon',
+      archetype: 'scattered_petals',
+      state: publicEntityStateRev(placeEnt),
+      name: `${placeEnt.label}水面散花`,
+      visible: true,
+      visualTraits: ['水面漂散着几片零星樱花瓣'],
+    });
+  }
+
+  const factsV2: VisualSnapshotV2['facts'] = [];
+  for (const f of base.facts) {
+    const cleanSub = sanitizeExtId(f.subject, 'ent');
+    if (!seenIds.has(cleanSub)) continue;
+    const isScalar =
+      f.value === null ||
+      typeof f.value === 'string' ||
+      typeof f.value === 'number' ||
+      typeof f.value === 'boolean';
+    factsV2.push({
+      id: sanitizeExtId(f.id, 'fact'),
+      subject: cleanSub,
+      property: sanitizeSingleLine(f.property, 80, 'prop'),
+      status: mapStatusToW1(f.status),
+      ...(f.basis ? { basis: sanitizeSingleLine(f.basis, 256, 'ledger') } : {}),
+      ...(isScalar && (f.status === 'confirmed' || f.status === 'reported_only')
+        ? { value: f.value as ScalarValue }
+        : {}),
+      use: f.use === 'local_only' ? 'local_only' : 'visible',
+    });
+  }
+
+  const cleanMustShow = base.shot.must_show
+    .map((id) => sanitizeExtId(id, 'ent'))
+    .filter((id) => seenIds.has(id) && id !== (observer ? sanitizeExtId(observer, 'obs') : undefined));
+
+  return {
+    format: 'visual-snapshot/2',
+    snapshot_id: sanitizeExtId(base.snapshot_id, 'snap'),
+    scope: {
+      world: sanitizeExtId(base.scope.world, 'world'),
+      branch: sanitizeExtId(base.scope.branch, 'branch'),
+      ...(base.scope.epoch ? { epoch: base.scope.epoch } : {}),
+    },
+    moment: {
+      event: sanitizeExtId(base.moment.event, 'event'),
+      step: Math.max(1, Math.floor(base.moment.step || 1)),
+      day: Math.max(1, Math.floor(base.moment.day || 1)),
+      local_time: LOCAL_TIME_RE.test(base.moment.local_time) ? base.moment.local_time : '12:00',
+      history_revision: Math.max(1, Math.floor(base.moment.history_revision || 1)),
+    },
+    scene: {
+      id: sanitizeExtId(base.scene.id, 'scene'),
+      revision: Math.max(1, Math.floor(base.scene.revision || 1)),
+      place: sanitizeExtId(base.scene.place, 'place'),
+      ...(ambientWeather ? { weather: sanitizeSingleLine(ambientWeather, 48, 'clear') } : {}),
+      ...(params.daypart ? { daypart: sanitizeSingleLine(params.daypart, 32, 'day') } : {}),
+    },
+    view: {
+      mode: base.view.mode,
+      ...(observer ? { observer: sanitizeExtId(observer, 'obs') } : {}),
+      intent: base.view.intent,
+    },
+    request: sanitizeSingleLine(base.request, 4096, 'scene'),
+    entities,
+    facts: factsV2,
+    shot: {
+      must_show: cleanMustShow,
+      must_not_show: base.shot.must_not_show.slice(0, 32),
+      ...(base.shot.may_occlude && base.shot.may_occlude.length > 0
+        ? { may_occlude: base.shot.may_occlude.slice(0, 32) }
+        : {}),
+      performance: base.shot.performance.slice(0, 32),
+      artistic_freedom: base.shot.artistic_freedom.slice(0, 32),
+    },
+    distribution: base.distribution,
+  };
 }
 
 const W1_ALLOWED_FACT_SUBJECTS: Record<

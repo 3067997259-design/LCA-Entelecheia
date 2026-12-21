@@ -255,7 +255,7 @@
         },
         "permit": { "enum": ["local", "external"] },
         "format": {
-          "enum": ["slice", "visual-snapshot/1", "lca.scene/1"]
+          "enum": ["slice", "visual-snapshot/1", "visual-snapshot/2", "lca.scene/1"]
         },
         "viewMode": {
           "enum": ["first_person", "third_person"]
@@ -266,10 +266,30 @@
         "placeId": { "$ref": "#/$defs/entityId" },
         "event": { "type": "string", "minLength": 1, "maxLength": 128 },
         "step": { "$ref": "#/$defs/tick" },
-        "request": { "type": "string", "maxLength": 1024 },
+        "request": { "type": "string", "maxLength": 8192 },
         "workflow": { "type": "string", "minLength": 1, "maxLength": 128 },
         "pageId": { "type": "string", "minLength": 1, "maxLength": 128 },
-        "intentId": { "type": "string", "minLength": 1, "maxLength": 128 }
+        "intentId": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "encounter": { "$ref": "#/$defs/positiveInt" },
+        "target": {
+          "type": "object",
+          "additionalProperties": false,
+          "required": ["workspace_id", "release", "epoch", "mode"],
+          "properties": {
+            "workspace_id": { "type": "string", "pattern": "^[0-9a-f]{32}$" },
+            "release": { "type": "string", "pattern": "^V[1-9][0-9]{0,9}$" },
+            "epoch": { "$ref": "#/$defs/positiveInt" },
+            "mode": { "enum": ["local", "external"] }
+          }
+        },
+        "characterActions": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "maxLength": 240 }
+        },
+        "characterOutfits": {
+          "type": "object",
+          "additionalProperties": { "type": "string", "maxLength": 240 }
+        }
       }
     }
   }

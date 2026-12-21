@@ -935,21 +935,28 @@ export class ModelGateway {
       this.requestsUsed += 1;
       const model = this.config.model ?? 'delegate-mock';
 
-      const rawResult = await this.delegateHandler({
-        task: request.task,
-        systemPrompt: request.systemPrompt,
-        userPayload: request.userPayload,
-        model,
-        ...(request.signal ? { signal: request.signal } : {}),
-        ...(request.maxOutputTokens !== undefined || this.config.maxOutputTokens !== undefined
-          ? { maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens }
-          : {}),
-        ...(request.actorId ? { actorId: request.actorId } : {}),
-        ...(request.bucket ? { bucket: request.bucket } : {}),
-        ...(request.purpose ? { purpose: request.purpose } : {}),
-      });
+      let rawResult: unknown;
+      try {
+        rawResult = await this.delegateHandler({
+          task: request.task,
+          systemPrompt: request.systemPrompt,
+          userPayload: request.userPayload,
+          model,
+          ...(request.signal ? { signal: request.signal } : {}),
+          ...(request.maxOutputTokens !== undefined || this.config.maxOutputTokens !== undefined
+            ? { maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens }
+            : {}),
+          ...(request.actorId ? { actorId: request.actorId } : {}),
+          ...(request.bucket ? { bucket: request.bucket } : {}),
+          ...(request.purpose ? { purpose: request.purpose } : {}),
+        });
+      } catch (err) {
+        this.requestsUsed = Math.max(0, this.requestsUsed - 1);
+        throw err;
+      }
 
       if (request.signal?.aborted) {
+        this.requestsUsed = Math.max(0, this.requestsUsed - 1);
         throw new ModelCallError({
           code: 'cancelled',
           reason: '⚠ 请求在返回前已取消',

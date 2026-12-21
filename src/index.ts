@@ -59,13 +59,17 @@ export * from './models/index.ts';
 export * from './bridges/index.ts';
 export {
   RIVER_BEND_BRUSH_PRESETS,
+  HANAIKADA_DAY13_1300,
   WorkbenchApiError,
   createRiverBendSession,
+  createRiverBendHanaikadaWorld,
   buildWorkbenchStateView,
   startWorkbenchServer,
   runWorkbenchProbe,
 } from './workbench/index.ts';
 export type {
+  HanaikadaWorldOptions,
+  HanaikadaWorldHandle,
   WorkbenchSession,
   WorkbenchHooks,
   WorkbenchStateView,

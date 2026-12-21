@@ -1014,7 +1014,7 @@
   "snapshots": [
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/1/copy-a/1/1/1/taozi",
+      "snapshot_id": "snap_eebf05b7dc205db9dea3e943",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1024,8 +1024,7 @@
         "step": 1,
         "day": 13,
         "local_time": "16:02",
-        "history_revision": 1,
-        "effectiveRevision": 1
+        "history_revision": 1
       },
       "scene": {
         "id": "aisle-handoff",
@@ -1040,87 +1039,93 @@
       "request": "晴汐踮脚伸手，书仍在架上。",
       "entities": [
         {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 1,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
+        {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": false
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 1
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "slot-1",
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-1",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": null,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "absent",
+          "basis": "visit-1"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "qingxi",
-          "copy-a"
+          "copy-a",
+          "qingxi"
         ],
         "must_not_show": [
-          "手中出现同一册"
+          "手中提前出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
-        ]
+        "performance": [
+          "晴汐伸手朝向甲册，物品位于library-a"
+        ],
+        "artistic_freedom": []
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/1/copy-a/1/1/1/qingxi",
+      "snapshot_id": "snap_a645c65329bff708312bed0e",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1130,8 +1135,7 @@
         "step": 1,
         "day": 13,
         "local_time": "16:02",
-        "history_revision": 1,
-        "effectiveRevision": 1
+        "history_revision": 1
       },
       "scene": {
         "id": "aisle-handoff",
@@ -1146,87 +1150,93 @@
       "request": "晴汐踮脚伸手，书仍在架上。",
       "entities": [
         {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 1,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
+        {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": false
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 1
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "slot-1",
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-1",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": null,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "absent",
+          "basis": "visit-1"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "taozi",
-          "copy-a"
+          "copy-a",
+          "taozi"
         ],
         "must_not_show": [
-          "手中出现同一册"
+          "手中提前出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
-        ]
+        "performance": [
+          "晴汐伸手朝向甲册，物品位于library-a"
+        ],
+        "artistic_freedom": []
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/1/copy-a/1/1/1/public",
+      "snapshot_id": "snap_df674dc074aa46f17dfa0d80",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1236,8 +1246,7 @@
         "step": 1,
         "day": 13,
         "local_time": "16:02",
-        "history_revision": 1,
-        "effectiveRevision": 1
+        "history_revision": 1
       },
       "scene": {
         "id": "aisle-handoff",
@@ -1251,88 +1260,94 @@
       "request": "晴汐踮脚伸手，书仍在架上。",
       "entities": [
         {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 1,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
+        {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 1
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "slot-1",
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-1",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": null,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "status": "absent",
+          "basis": "visit-1"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
+          "copy-a",
           "qingxi",
-          "taozi",
-          "copy-a"
+          "taozi"
         ],
         "must_not_show": [
-          "手中出现同一册"
+          "手中提前出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
-        ]
+        "performance": [
+          "晴汐伸手朝向甲册，物品位于library-a"
+        ],
+        "artistic_freedom": []
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/2/copy-a/2/2/1/taozi",
+      "snapshot_id": "snap_b335d8f3a569a2dff51c918d",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1342,12 +1357,11 @@
         "step": 2,
         "day": 13,
         "local_time": "16:03",
-        "history_revision": 2,
-        "effectiveRevision": 2
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 2,
         "place": "library-a"
       },
       "view": {
@@ -1355,90 +1369,101 @@
         "observer": "taozi",
         "intent": "event"
       },
-      "request": "晴汐从架上取下这册书，书在她手中。",
+      "request": "晴汐取下甲册，准备递出。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": false
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "qingxi",
-          "copy-a"
+          "copy-a",
+          "qingxi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_eebf05b7dc205db9dea3e943",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/2/copy-a/2/2/1/qingxi",
+      "snapshot_id": "snap_774781d404ac9a120fad9465",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1448,12 +1473,11 @@
         "step": 2,
         "day": 13,
         "local_time": "16:03",
-        "history_revision": 2,
-        "effectiveRevision": 2
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 2,
         "place": "library-a"
       },
       "view": {
@@ -1461,90 +1485,101 @@
         "observer": "qingxi",
         "intent": "event"
       },
-      "request": "晴汐从架上取下这册书，书在她手中。",
+      "request": "晴汐取下甲册，准备递出。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": false
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "taozi",
-          "copy-a"
+          "copy-a",
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_a645c65329bff708312bed0e",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/2/copy-a/2/2/1/public",
+      "snapshot_id": "snap_58f8599a43903a07a970d557",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1554,103 +1589,113 @@
         "step": 2,
         "day": 13,
         "local_time": "16:03",
-        "history_revision": 2,
-        "effectiveRevision": 2
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 2,
         "place": "library-a"
       },
       "view": {
         "mode": "third_person",
         "intent": "event"
       },
-      "request": "晴汐从架上取下这册书，书在她手中。",
+      "request": "晴汐取下甲册，准备递出。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
+          "status": "confirmed",
           "basis": "visit-2",
-          "status": "confirmed"
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
+          "copy-a",
           "qingxi",
-          "taozi",
-          "copy-a"
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_df674dc074aa46f17dfa0d80",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/3/copy-a/2/3/1/taozi",
+      "snapshot_id": "snap_c9ee1560a24a338085c99c87",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1660,12 +1705,11 @@
         "step": 3,
         "day": 13,
         "local_time": "16:04",
-        "history_revision": 3,
-        "effectiveRevision": 3
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 3,
         "place": "library-a"
       },
       "view": {
@@ -1673,91 +1717,104 @@
         "observer": "taozi",
         "intent": "event"
       },
-      "request": "晴汐把书递向桃子，此刻仍由晴汐拿着。",
+      "request": "晴汐将甲册递向桃子，尚未交接完毕。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": false
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "qingxi",
-          "copy-a"
+          "copy-a",
+          "qingxi"
         ],
         "must_not_show": [
-          "架上复制同一册",
-          "桃子已接稳"
+          "原架位重复出现同一实例(copy-a)",
+          "桃子已接稳(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [
+          "晴汐将甲册递向桃子，由晴汐握持"
+        ],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_b335d8f3a569a2dff51c918d",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/3/copy-a/2/3/1/qingxi",
+      "snapshot_id": "snap_4e54e390985aef64a6223b40",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1767,12 +1824,11 @@
         "step": 3,
         "day": 13,
         "local_time": "16:04",
-        "history_revision": 3,
-        "effectiveRevision": 3
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 3,
         "place": "library-a"
       },
       "view": {
@@ -1780,91 +1836,104 @@
         "observer": "qingxi",
         "intent": "event"
       },
-      "request": "晴汐把书递向桃子，此刻仍由晴汐拿着。",
+      "request": "晴汐将甲册递向桃子，尚未交接完毕。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": false
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "taozi",
-          "copy-a"
+          "copy-a",
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册",
-          "桃子已接稳"
+          "原架位重复出现同一实例(copy-a)",
+          "桃子已接稳(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [
+          "晴汐将甲册递向桃子，由晴汐握持"
+        ],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_774781d404ac9a120fad9465",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/3/copy-a/2/3/1/public",
+      "snapshot_id": "snap_df949216dbb8e8e3844297b4",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1874,104 +1943,116 @@
         "step": 3,
         "day": 13,
         "local_time": "16:04",
-        "history_revision": 3,
-        "effectiveRevision": 3
+        "history_revision": 2
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 3,
         "place": "library-a"
       },
       "view": {
         "mode": "third_person",
         "intent": "event"
       },
-      "request": "晴汐把书递向桃子，此刻仍由晴汐拿着。",
+      "request": "晴汐将甲册递向桃子，尚未交接完毕。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 2,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 2
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "qingxi",
-          "basis": "visit-2",
-          "status": "confirmed"
+          "status": "confirmed",
+          "basis": "visit-3",
+          "value": "qingxi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-2",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
+          "copy-a",
           "qingxi",
-          "taozi",
-          "copy-a"
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册",
-          "桃子已接稳"
+          "原架位重复出现同一实例(copy-a)",
+          "桃子已接稳(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [
+          "晴汐将甲册递向桃子，由晴汐握持"
+        ],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_58f8599a43903a07a970d557",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/4/copy-a/3/4/1/taozi",
+      "snapshot_id": "snap_4ec05d6fe15ecabc32fb09e7",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -1981,12 +2062,11 @@
         "step": 4,
         "day": 13,
         "local_time": "16:05",
-        "history_revision": 4,
-        "effectiveRevision": 4
+        "history_revision": 3
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 4,
         "place": "library-a"
       },
       "view": {
@@ -1994,90 +2074,102 @@
         "observer": "taozi",
         "intent": "event"
       },
-      "request": "桃子接稳这册书，书在桃子手中。",
+      "request": "桃子接稳甲册，原架位已空。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 3,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": false
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 3
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-4",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "qingxi",
-          "copy-a"
+          "copy-a",
+          "qingxi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)",
+          "递出方继续握持同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_c9ee1560a24a338085c99c87",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/4/copy-a/3/4/1/qingxi",
+      "snapshot_id": "snap_506e2f0055ae00f853ecf052",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -2087,12 +2179,11 @@
         "step": 4,
         "day": 13,
         "local_time": "16:05",
-        "history_revision": 4,
-        "effectiveRevision": 4
+        "history_revision": 3
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 4,
         "place": "library-a"
       },
       "view": {
@@ -2100,90 +2191,102 @@
         "observer": "qingxi",
         "intent": "event"
       },
-      "request": "桃子接稳这册书，书在桃子手中。",
+      "request": "桃子接稳甲册，原架位已空。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 3,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": false
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 3
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-4",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
-          "taozi",
-          "copy-a"
+          "copy-a",
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)",
+          "递出方继续握持同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_4e54e390985aef64a6223b40",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"
     },
     {
       "format": "visual-snapshot-draft/0",
-      "snapshot_id": "synthetic-library/trial/visit-02/4/copy-a/3/4/1/public",
+      "snapshot_id": "snap_f73ebebdbc9328e314df307c",
       "scope": {
         "world": "synthetic-library",
         "branch": "trial"
@@ -2193,96 +2296,107 @@
         "step": 4,
         "day": 13,
         "local_time": "16:05",
-        "history_revision": 4,
-        "effectiveRevision": 4
+        "history_revision": 3
       },
       "scene": {
         "id": "aisle-handoff",
-        "revision": 1,
+        "revision": 4,
         "place": "library-a"
       },
       "view": {
         "mode": "third_person",
         "intent": "event"
       },
-      "request": "桃子接稳这册书，书在桃子手中。",
+      "request": "桃子接稳甲册，原架位已空。",
       "entities": [
+        {
+          "id": "copy-a",
+          "kind": "book_copy",
+          "state": 3,
+          "name": "甲册",
+          "visible": true
+        },
+        {
+          "id": "library-a",
+          "kind": "place",
+          "state": 1,
+          "name": "图书馆书架区",
+          "visible": true
+        },
         {
           "id": "qingxi",
           "kind": "person",
           "state": 1,
+          "name": "晴汐",
           "visible": true
         },
         {
           "id": "taozi",
           "kind": "person",
           "state": 1,
+          "name": "桃子",
           "visible": true
-        },
-        {
-          "id": "library-a",
-          "kind": "place",
-          "state": 1
-        },
-        {
-          "id": "copy-a",
-          "kind": "book_copy",
-          "state": 3
         }
       ],
       "facts": [
         {
+          "id": "fact:copy-a:location",
           "subject": "copy-a",
           "property": "location",
-          "value": "hand-taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
-          "subject": "copy-a",
-          "property": "owner",
-          "value": "library-a",
-          "basis": "catalog-01",
-          "status": "confirmed"
-        },
-        {
+          "id": "fact:copy-a:held_by",
           "subject": "copy-a",
           "property": "held_by",
-          "value": "taozi",
+          "status": "confirmed",
           "basis": "visit-4",
-          "status": "confirmed"
+          "value": "taozi"
         },
         {
+          "id": "fact:copy-a:owner",
           "subject": "copy-a",
-          "property": "folded_corner",
-          "value": true,
-          "basis": "catalog-01",
-          "status": "confirmed"
+          "property": "owner",
+          "status": "confirmed",
+          "basis": "ownership-ledger",
+          "value": "library-a"
         },
         {
-          "subject": "copy-a",
-          "property": "crease",
-          "value": false,
-          "basis": "visit-4",
-          "status": "confirmed"
+          "id": "fact:qingxi:standing_height_cm",
+          "subject": "qingxi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 155
         },
         {
-          "subject": "copy-a",
-          "property": "cover_color",
-          "status": "unknown"
+          "id": "fact:taozi:standing_height_cm",
+          "subject": "taozi",
+          "property": "standing_height_cm",
+          "status": "confirmed",
+          "basis": "rev:1",
+          "value": 161
         }
       ],
       "shot": {
         "must_show": [
+          "copy-a",
           "qingxi",
-          "taozi",
-          "copy-a"
+          "taozi"
         ],
         "must_not_show": [
-          "架上复制同一册"
+          "原架位重复出现同一实例(copy-a)",
+          "递出方继续握持同一实例(copy-a)"
         ],
-        "artistic_freedom": [
-          "临时封面配色"
+        "performance": [],
+        "artistic_freedom": []
+      },
+      "continuity": {
+        "previous": "snap_df949216dbb8e8e3844297b4",
+        "same_instances": [
+          "copy-a"
         ]
       },
       "distribution": "local_only"

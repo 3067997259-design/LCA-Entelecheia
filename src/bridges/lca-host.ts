@@ -41,6 +41,7 @@ import {
   applyHandoffAction,
   compileToRc1Scene,
   exportVisualSnapshot,
+  exportVisualSnapshotV2,
 } from './atelier-snapshot.ts';
 import { saveDraftMessage } from '../epistemic/index.ts';
 
@@ -1804,6 +1805,39 @@ export class LcaHostBridge {
       step: typeof payload.step === 'number' ? payload.step : undefined,
       request: typeof payload.request === 'string' ? payload.request : undefined,
     });
+
+    if (format === 'visual-snapshot/2') {
+      const snapshotV2 = exportVisualSnapshotV2(tablesAt, {
+        scope: {
+          world: this.scope.world,
+          branch: this.scope.branch,
+          epoch: this.scope.epoch,
+        },
+        at: req.at,
+        placeId,
+        viewMode,
+        observer,
+        intent:
+          payload.intent === 'memory' || payload.intent === 'preview'
+            ? payload.intent
+            : 'event',
+        event: typeof payload.event === 'string' ? payload.event : undefined,
+        step: typeof payload.step === 'number' ? payload.step : undefined,
+        request: typeof payload.request === 'string' ? payload.request : undefined,
+      });
+      return {
+        version: '2.0.0',
+        id: req.id,
+        op: 'page',
+        status: 'ok',
+        code: 'snapshot',
+        cursor: this.store.getCursor(),
+        data: {
+          format: 'visual-snapshot/2',
+          snapshot: snapshotV2 as unknown as Record<string, unknown>,
+        },
+      };
+    }
 
     if (format === 'visual-snapshot/1') {
       return {
