@@ -24,6 +24,7 @@ import {
   Draft,
   isNonNegativeInt,
   isValidEntityId,
+  scheduleReactiveInterruptTask,
   Tables,
 } from '../kernel/index.ts';
 
@@ -559,6 +560,29 @@ export function advanceMessageDelivery(
         precision: options?.precision ?? 'minute',
         salience: options?.salience ?? 1,
       });
+    }
+  }
+
+  if (nextStage === 'delivered' || nextStage === 'read') {
+    const interruptTargets =
+      nextStage === 'read' && options?.readerId ? [options.readerId] : allRecipients;
+    for (const recipient of interruptTargets) {
+      scheduleReactiveInterruptTask(
+        draft,
+        recipient,
+        draft.at + 1,
+        {
+          source: 'message',
+          ref: `m:${updated.id}`,
+          topic: `message_${nextStage}`,
+          salience: Math.max(2, options?.salience ?? 2),
+          fromActorId: updated.from,
+        },
+        {
+          dedupeKey: `message:${updated.id}`,
+          windowId: `interrupt_msg_${recipient}_${updated.id}`,
+        }
+      );
     }
   }
 

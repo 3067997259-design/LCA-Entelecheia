@@ -9,6 +9,10 @@ import type {
   ScalarValue,
 } from '../types.ts';
 import { copy, demand, hash } from '../kernel/index.ts';
+import {
+  isPersonElementDescription,
+  sampleOrthogonalLifeAnchor,
+} from './character-bandpass.ts';
 
 const FORBIDDEN_BIAS_KEYS = [
   'userWish',
@@ -747,14 +751,31 @@ function compileMatchedArchetype(
     };
   }
 
-  // 4. Angler / Passerby / Resident (`钓` / `渔` / `画师` / `旅人` / `angler` / `fisherman`)
-  if (/钓|渔|画师|旅人|游人|行人|老伯|摊主|angler|fisherman|painter|traveler|passerby/i.test(target)) {
+  // 4. Angler / Passerby / Modern Coastal University-Town Resident
+  if (
+    isPersonElementDescription(target) ||
+    /钓|渔|画师|旅人|游人|行人|老伯|摊主|angler|fisherman|painter|traveler|passerby/i.test(target)
+  ) {
     const isAngler = /钓|渔|angler|fisherman/i.test(target);
+    const isPainter = /画师|painter/i.test(target);
+    const isLegacyPasserby = isAngler || isPainter || /旅人|游人|行人|老伯|摊主|passerby|traveler/i.test(target);
+    const identityAnchor =
+      input.sampledLifeAnchor ??
+      sampleOrthogonalLifeAnchor(input.existingCharacters ?? [], {
+        seed: bpId,
+        placeId: input.placeId,
+        placeTraits: input.placeTraits,
+        season: input.calendar.season,
+        description: desc,
+      });
+
     const kind = isAngler
       ? 'angler'
-      : /画师|painter/i.test(target)
+      : isPainter
         ? 'sketch_painter'
-        : 'passerby';
+        : isLegacyPasserby
+          ? 'passerby'
+          : identityAnchor.livelihoodId;
     const routines: RoutineWindow[] = [
       {
         id: `${bpId}_routine`,
@@ -767,52 +788,69 @@ function compileMatchedArchetype(
       },
     ];
 
+    const residentEntity: PotentialBlueprint['entities'][number] = {
+      localKey: 'resident_1',
+      label: desc,
+      kind,
+      caps: ['person', 'routine'],
+      precision: 'P2',
+      v: {
+        enthusiasm: 50,
+      },
+      limits: {
+        enthusiasm: 100,
+      },
+      tags: isAngler
+        ? ['skill:fishing', `livelihood:${identityAnchor.livelihoodId}`]
+        : isLegacyPasserby
+          ? ['skill:sketching', 'skill:fishing', `livelihood:${identityAnchor.livelihoodId}`]
+          : [`livelihood:${identityAnchor.livelihoodId}`, `cohort:${identityAnchor.ageCohort}`],
+      profile: {
+        standingHeightCm: identityAnchor.visual.somaticAndPose.standingHeightCm,
+        heightBasis: `anchor:${identityAnchor.livelihoodId}`,
+      },
+      attention: {
+        interests: isAngler
+          ? ['water_surface', 'fish', 'weather']
+          : ['weather', 'local_craft', 'water_surface'],
+        bandwidth: 2,
+      },
+      identityAnchor,
+    };
+
+    const entities: PotentialBlueprint['entities'] = [residentEntity];
+    const relations: PotentialBlueprint['relations'] = [
+      { kind: 'at', from: 'resident_1', to: input.placeId },
+    ];
+
+    if (isLegacyPasserby) {
+      entities.push({
+        localKey: 'folding_stool_1',
+        label: '折凳',
+        kind: 'folding_stool',
+        caps: ['portable', 'surface', 'rigid'],
+        precision: 'P2',
+        v: {
+          mass: 1,
+          area: 2,
+          limit: 15,
+          seat: 'flat',
+        },
+        limits: {
+          load: 15,
+        },
+      });
+      relations.push(
+        { kind: 'at', from: 'folding_stool_1', to: input.placeId },
+        { kind: 'owner', from: 'folding_stool_1', to: 'resident_1' }
+      );
+    }
+
     return {
       blueprintId: bpId,
       sourceDescription: desc,
-      entities: [
-        {
-          localKey: 'resident_1',
-          label: desc,
-          kind,
-          caps: ['person', 'routine'],
-          precision: 'P2',
-          v: {
-            enthusiasm: 50,
-          },
-          limits: {
-            enthusiasm: 100,
-          },
-          tags: isAngler ? ['skill:fishing'] : ['skill:sketching', 'skill:fishing'],
-          attention: {
-            interests: isAngler
-              ? ['water_surface', 'fish', 'weather']
-              : ['color', 'flora', 'water_surface'],
-            bandwidth: 2,
-          },
-        },
-        {
-          localKey: 'folding_stool_1',
-          label: '折凳',
-          kind: 'folding_stool',
-          caps: ['portable', 'surface', 'rigid'],
-          precision: 'P2',
-          v: {
-            mass: 1,
-            area: 2,
-            limit: 15,
-            seat: 'flat',
-          },
-          limits: {
-            load: 15,
-          },
-        },
-      ],
-      relations: [
-        { kind: 'at', from: 'resident_1', to: input.placeId },
-        { kind: 'at', from: 'folding_stool_1', to: input.placeId },
-        { kind: 'owner', from: 'folding_stool_1', to: 'resident_1' },
-      ],
+      entities,
+      relations,
       processes: [
         {
           id: `${bpId}_enthusiasm_drift`,
@@ -846,9 +884,11 @@ function compileMatchedArchetype(
         },
       ],
       routines,
-      newAffordances: ['chat', 'borrow', 'giveBack', 'teach_fishing', 'teach'],
+      newAffordances: isLegacyPasserby
+        ? ['chat', 'borrow', 'giveBack', 'teach_fishing', 'teach']
+        : ['chat', 'observe', 'borrow', 'giveBack'],
       gaps: [
-        { field: 'profile.standingHeightCm', reason: '描述未指定人物身高与惯用手，保留未知' },
+        { field: 'profile.dominantHand', reason: '描述未指定惯用手细节，保留未知' },
         { field: 'homePlaceId', reason: '描述未指定该居民常住点，仅登记日常出没点' },
       ],
       compilerMode: 'template',

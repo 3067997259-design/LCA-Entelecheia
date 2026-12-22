@@ -17,8 +17,11 @@ import {
   copy,
   demand,
   Draft,
+  isActorEligibleForReactiveInterrupt,
   isValidEntityId,
+  location,
   ok,
+  scheduleReactiveInterruptTask,
   Tables,
 } from '../kernel/index.ts';
 
@@ -83,6 +86,9 @@ export const DEFAULT_CAUSAL_WHITELIST: readonly string[] = [
   'petal_drift',
   'water_current',
   'dispersion',
+  'coupled_exchange',
+  'spatial_diffusion',
+  'wave_cycle',
   'flora_metabolism',
   'footfall_viability',
   'upkeep_drain',
@@ -244,6 +250,7 @@ export interface WeatherPatch {
 
 export function setWeather(draft: Draft, weatherPatch: WeatherPatch): AmbientField {
   const prev = draft.read<StoredWeatherRecord>(SUBSTRATE_WEATHER_KEY) ?? {};
+  const prevAmbient = getAmbientField(draft, draft.at);
   const next: StoredWeatherRecord = { ...copy(prev) };
 
   if (weatherPatch.startSeason !== undefined) {
@@ -303,7 +310,48 @@ export function setWeather(draft: Draft, weatherPatch: WeatherPatch): AmbientFie
   }
 
   draft.write(SUBSTRATE_WEATHER_KEY, next);
-  return getAmbientField(draft, draft.at);
+  const nextAmbient = getAmbientField(draft, draft.at);
+
+  // Phase 0.3: Sudden rain / frost transition interrupts outdoor P2-P4 residents immediately
+  const isSuddenSevereShift =
+    (nextAmbient.weather === 'rain' || nextAmbient.weather === 'frost') &&
+    prevAmbient.weather !== nextAmbient.weather &&
+    (draft.at > 0 || prev.weather !== undefined);
+  if (isSuddenSevereShift) {
+    for (const person of draft.byCap('person')) {
+      if (!isActorEligibleForReactiveInterrupt(draft, person.id)) continue;
+      const placeId = location(draft, person.id);
+      if (!placeId) continue;
+      const placeEnt = draft.entity(placeId);
+      if (!placeEnt || placeEnt.v.outdoor === false || placeEnt.caps.includes('shelter')) {
+        continue;
+      }
+      const obs = draft.notice({
+        who: person.id,
+        placeId,
+        mode: 'seen',
+        topic: 'weather_shift',
+        subject: placeId,
+        aspect: 'weather',
+        detail: { from: prevAmbient.weather, to: nextAmbient.weather, temperatureC: nextAmbient.temperatureC },
+        salience: 2,
+      });
+      scheduleReactiveInterruptTask(
+        draft,
+        person.id,
+        draft.at + 1,
+        {
+          source: 'weather',
+          ref: `o:${obs.id}`,
+          topic: 'weather_shift',
+          salience: 2,
+        },
+        { dedupeKey: `seen:weather_shift:${nextAmbient.weather}` }
+      );
+    }
+  }
+
+  return nextAmbient;
 }
 
 export function setPlaceCrowd(draft: Draft, placeId: EntityId, density: number): number {

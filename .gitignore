@@ -1,5 +1,6 @@
 /backups/
 /dist/
+/.local/
 /runs/
 /scratch/
 /private/
@@ -8,6 +9,7 @@
 /node_modules/
 *.sqlite*
 *.db*
+*.dpapi
 *.tmp
 *.log
 *.key

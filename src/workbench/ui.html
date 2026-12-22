@@ -406,9 +406,10 @@
         ① 世界沙盒与双视角对照
       </button>
       <button id="tab-page-2" class="tab-btn" role="tab" aria-selected="false" onclick="switchPage('policy')">
-        ② 后果烈度 L1-L4 与模型网关预算
+        ② 后果烈度、三槽模型与物理沙盒
       </button>
-      <button class="btn" onclick="resetWorld()">重置河湾初态</button>
+      <button class="btn" onclick="resetWorld('minimal')">切入极简创世</button>
+      <button class="btn" onclick="resetWorld('hanaikada')">重置河湾初态</button>
     </nav>
   </header>
 
@@ -703,6 +704,118 @@
             本人确认启用外部付费模型网关调用，并受上方硬请求与硬 Token 预算上限约束
           </label>
           <button class="btn btn-primary" onclick="saveGatewaySettings()">保存网关与预算设置</button>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Windows DPAPI 本机加密连接库">
+        <h2 class="panel-title">
+          <span>画室同款连接库（Windows DPAPI 本机用户加密）</span>
+          <span id="vault-backend-badge" class="badge badge-cobalt">[● DPAPI 本机隔离存储]</span>
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="vault-conn-name">连接名称</label>
+            <input id="vault-conn-name" type="text" placeholder="例如：主站 OpenAI / DeepSeek / 本地 Ollama" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-conn-protocol">协议类型</label>
+            <select id="vault-conn-protocol">
+              <option value="chat-completion">OpenAI Chat Completions (chat-completion)</option>
+              <option value="responses">OpenAI Responses API (responses)</option>
+              <option value="messages">Anthropic Messages (messages)</option>
+              <option value="gemini">Google Gemini (gemini)</option>
+            </select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-conn-url">Base URL（远端须 HTTPS，本机允许 HTTP）</label>
+            <input id="vault-conn-url" type="text" placeholder="https://api.openai.com/v1" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-conn-model">默认模型标识</label>
+            <input id="vault-conn-model" type="text" placeholder="gpt-4o-mini / deepseek-chat" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-conn-key">API Key（仅写不回显，保存后立即密文落盘）</label>
+            <input id="vault-conn-key" type="password" autocomplete="off" placeholder="留空表示仅更新元数据或使用本机免密端点" />
+          </div>
+          <div class="form-field" style="justify-content: flex-end;">
+            <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
+              <input id="vault-conn-local" type="checkbox" />
+              本机免密端点（Ollama / LM Studio）
+            </label>
+          </div>
+        </div>
+        <div class="control-row" style="margin-top: 10px;">
+          <button class="btn btn-primary" onclick="saveVaultConnection()">加密保存连接</button>
+          <button class="btn" onclick="refreshVault()">刷新连接库</button>
+        </div>
+        <div id="vault-conn-list" style="margin-top: 10px;"></div>
+      </section>
+
+      <section class="panel" aria-label="三槽任务路由与安全阀">
+        <h2 class="panel-title">
+          <span>三槽模型路由、并发安全阀与扩展物理算子开关</span>
+          <span id="vault-valve-badge" class="badge badge-charcoal">[■ 离线零消耗 $0.00]</span>
+        </h2>
+        <div class="form-grid">
+          <div class="form-field">
+            <label class="field-label" for="slot-compile-conn">① 创世与潜质编译槽 (COMPILE / M3) 连接</label>
+            <select id="slot-compile-conn"></select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="slot-compile-model">① 创世与潜质编译槽 模型</label>
+            <input id="slot-compile-model" type="text" placeholder="留空沿用连接默认模型" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="slot-mind-conn">② 居民心智与对话槽 (M1 / M2 / M4 / M5) 连接</label>
+            <select id="slot-mind-conn"></select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="slot-mind-model">② 居民心智与对话槽 模型</label>
+            <input id="slot-mind-model" type="text" placeholder="留空沿用连接默认模型" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="slot-narration-conn">③ 离线结算与旁白槽 (M6) 连接</label>
+            <select id="slot-narration-conn"></select>
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="slot-narration-model">③ 离线结算与旁白槽 模型</label>
+            <input id="slot-narration-model" type="text" placeholder="留空沿用连接默认模型" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-max-req">三槽总请求硬上限 (maxRequests)</label>
+            <input id="vault-max-req" type="number" min="0" max="500" value="24" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-max-tok">三槽总 Token 硬上限 (maxTotalTokens)</label>
+            <input id="vault-max-tok" type="number" min="0" max="1000000" value="32000" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-max-parallel">最大并发槽数 (maxParallel)</label>
+            <input id="vault-max-parallel" type="number" min="1" max="8" value="2" />
+          </div>
+          <div class="form-field">
+            <label class="field-label" for="vault-valve-mode">执行模式</label>
+            <select id="vault-valve-mode">
+              <option value="offline">离线零消耗 ($0.00)</option>
+              <option value="live">真实三槽网关调用</option>
+            </select>
+          </div>
+        </div>
+        <div class="control-row" style="margin-top: 12px;">
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
+            <input id="vault-confirm-check" type="checkbox" />
+            确认开放真实模型外发（受预算硬上限约束）
+          </label>
+          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
+            <input id="vault-custom-ast-check" type="checkbox" />
+            允许受限自定义物理算子 AST（默认关闭，步数与守恒审计兜底）
+          </label>
+        </div>
+        <div class="control-row" style="margin-top: 10px;">
+          <button class="btn btn-primary" onclick="saveVaultRouting()">保存三槽路由与安全阀</button>
+          <button id="vault-pause-btn" class="btn btn-ochre" onclick="toggleVaultPause()">一键暂停外发</button>
+          <span id="vault-slot-usage" class="badge badge-charcoal">[■ 槽位消耗 C:0 / M:0 / N:0]</span>
         </div>
       </section>
     </div>
@@ -1168,12 +1281,211 @@
       });
     }
 
-    async function resetWorld() {
-      await apiCall('/api/reset', 'POST', {});
+    async function resetWorld(cartridge) {
+      await apiCall('/api/reset', 'POST', cartridge ? { cartridge } : {});
+    }
+
+    let latestVault = null;
+
+    function renderVault(vault, slotUsage) {
+      if (!vault) return;
+      latestVault = vault;
+      const badge = document.getElementById('vault-backend-badge');
+      if (badge) {
+        badge.textContent =
+          vault.storageBackend === 'windows-dpapi'
+            ? '[● Windows DPAPI 密文存储 · rev ' + vault.rev + ']'
+            : '[● 受保护加密存储 · rev ' + vault.rev + ']';
+      }
+
+      const valveBadge = document.getElementById('vault-valve-badge');
+      const pauseBtn = document.getElementById('vault-pause-btn');
+      if (valveBadge) {
+        if (vault.safetyValve.paused) {
+          valveBadge.textContent = '[◆ 安全阀已暂停外发 PAUSED]';
+          valveBadge.className = 'badge badge-ochre';
+        } else if (vault.safetyValve.mode === 'live') {
+          valveBadge.textContent = '[◆ 三槽真实网关就绪 · 上限 ' + vault.safetyValve.maxRequests + ' 次]';
+          valveBadge.className = 'badge badge-ochre';
+        } else {
+          valveBadge.textContent = '[■ 离线零消耗 $0.00]';
+          valveBadge.className = 'badge badge-charcoal';
+        }
+      }
+      if (pauseBtn) {
+        pauseBtn.textContent = vault.safetyValve.paused ? '恢复外发请求' : '一键暂停外发';
+      }
+
+      const listEl = document.getElementById('vault-conn-list');
+      if (listEl) {
+        if (!vault.connections || vault.connections.length === 0) {
+          listEl.innerHTML = '<div class="item-box">连接库为空。填写上方表单并点击“加密保存连接”可写入本机 DPAPI 密文。</div>';
+        } else {
+          listEl.innerHTML = vault.connections
+            .map((c) => {
+              const keyTag = c.hasSavedKey
+                ? '<span class="badge badge-cobalt">[● 已加密保存密钥]</span>'
+                : c.localEndpoint
+                  ? '<span class="badge badge-charcoal">[○ 本机免密端点]</span>'
+                  : '<span class="badge badge-ochre">[◆ 未保存密钥]</span>';
+              const modelsNote =
+                c.discoveredModels && c.discoveredModels.length > 0
+                  ? '已发现模型 (' + c.discoveredModels.length + '): ' + escapeHtml(c.discoveredModels.slice(0, 6).join(', '))
+                  : '默认模型: ' + escapeHtml(c.defaultModel || '未填');
+              return (
+                '<div class="item-box">' +
+                  '<div class="item-head">' +
+                    '<span>' + escapeHtml(c.name) + ' <code>(' + escapeHtml(c.id) + ' · ' + escapeHtml(c.protocol) + ')</code></span>' +
+                    keyTag +
+                  '</div>' +
+                  '<div style="font-size:12px;">' + escapeHtml(c.baseUrl) + '</div>' +
+                  '<div style="font-size:11.5px;color:var(--text-muted);margin-top:2px;">' + modelsNote + '</div>' +
+                  '<div class="control-row" style="margin-top:6px;">' +
+                    '<button class="btn" onclick="syncVaultModels(\'' + escapeHtml(c.id) + '\')">拉取模型列表</button>' +
+                    '<button class="btn btn-ochre" onclick="forgetVaultConnection(\'' + escapeHtml(c.id) + '\')">彻底忘却密钥</button>' +
+                  '</div>' +
+                '</div>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      const optsHtml =
+        '<option value="">（未绑定 · 走离线启发式）</option>' +
+        (vault.connections || [])
+          .map((c) => '<option value="' + escapeHtml(c.id) + '">' + escapeHtml(c.name) + ' (' + escapeHtml(c.protocol) + ')</option>')
+          .join('');
+
+      [
+        ['slot-compile-conn', 'slot-compile-model', vault.slots.compileSlot],
+        ['slot-mind-conn', 'slot-mind-model', vault.slots.mindSlot],
+        ['slot-narration-conn', 'slot-narration-model', vault.slots.narrationSlot],
+      ].forEach(([selId, modId, slot]) => {
+        const sel = document.getElementById(selId);
+        const inp = document.getElementById(modId);
+        if (sel) {
+          sel.innerHTML = optsHtml;
+          sel.value = slot.connectionId || '';
+        }
+        if (inp) {
+          inp.value = slot.model || '';
+        }
+      });
+
+      const rEl = document.getElementById('vault-max-req');
+      const tEl = document.getElementById('vault-max-tok');
+      const pEl = document.getElementById('vault-max-parallel');
+      const mEl = document.getElementById('vault-valve-mode');
+      const cEl = document.getElementById('vault-confirm-check');
+      const aEl = document.getElementById('vault-custom-ast-check');
+      if (rEl) rEl.value = String(vault.safetyValve.maxRequests);
+      if (tEl) tEl.value = String(vault.safetyValve.maxTotalTokens);
+      if (pEl) pEl.value = String(vault.safetyValve.maxParallel);
+      if (mEl) mEl.value = vault.safetyValve.mode;
+      if (cEl) cEl.checked = Boolean(vault.safetyValve.confirmedByUser);
+      if (aEl) aEl.checked = Boolean(vault.allowCustomPhysicsAst);
+
+      if (slotUsage) {
+        const uEl = document.getElementById('vault-slot-usage');
+        if (uEl) {
+          uEl.textContent =
+            '[■ 槽位消耗 C:' + slotUsage.compile.requests +
+            ' / M:' + slotUsage.mind.requests +
+            ' / N:' + slotUsage.narration.requests + ']';
+        }
+      }
+    }
+
+    async function refreshVault() {
+      const data = await apiCall('/api/routing', 'GET');
+      if (data && data.vault) {
+        renderVault(data.vault, data.slotUsage);
+      }
+    }
+
+    async function saveVaultConnection() {
+      const payload = {
+        action: 'upsert',
+        name: document.getElementById('vault-conn-name').value,
+        protocol: document.getElementById('vault-conn-protocol').value,
+        baseUrl: document.getElementById('vault-conn-url').value,
+        defaultModel: document.getElementById('vault-conn-model').value,
+        apiKey: document.getElementById('vault-conn-key').value,
+        localEndpoint: document.getElementById('vault-conn-local').checked,
+        expectedRev: latestVault ? latestVault.rev : undefined
+      };
+      const data = await apiCall('/api/providers', 'POST', payload);
+      if (data && data.vault) {
+        document.getElementById('vault-conn-key').value = '';
+        renderVault(data.vault);
+      }
+    }
+
+    async function syncVaultModels(id) {
+      const data = await apiCall('/api/providers', 'POST', { action: 'sync_models', id });
+      if (data && data.vault) {
+        renderVault(data.vault);
+      }
+    }
+
+    async function forgetVaultConnection(id) {
+      const data = await apiCall('/api/providers', 'POST', {
+        action: 'forget',
+        id,
+        expectedRev: latestVault ? latestVault.rev : undefined
+      });
+      if (data && data.vault) {
+        renderVault(data.vault);
+      }
+    }
+
+    async function saveVaultRouting() {
+      const payload = {
+        slots: {
+          compileSlot: {
+            connectionId: document.getElementById('slot-compile-conn').value || null,
+            model: document.getElementById('slot-compile-model').value
+          },
+          mindSlot: {
+            connectionId: document.getElementById('slot-mind-conn').value || null,
+            model: document.getElementById('slot-mind-model').value
+          },
+          narrationSlot: {
+            connectionId: document.getElementById('slot-narration-conn').value || null,
+            model: document.getElementById('slot-narration-model').value
+          }
+        },
+        safetyValve: {
+          mode: document.getElementById('vault-valve-mode').value,
+          maxRequests: Number(document.getElementById('vault-max-req').value),
+          maxTotalTokens: Number(document.getElementById('vault-max-tok').value),
+          maxParallel: Number(document.getElementById('vault-max-parallel').value),
+          confirmedByUser: document.getElementById('vault-confirm-check').checked
+        },
+        allowCustomPhysicsAst: document.getElementById('vault-custom-ast-check').checked,
+        expectedRev: latestVault ? latestVault.rev : undefined
+      };
+      const data = await apiCall('/api/routing', 'POST', payload);
+      if (data && data.vault) {
+        renderVault(data.vault, data.slotUsage);
+      }
+    }
+
+    async function toggleVaultPause() {
+      if (!latestVault) return;
+      const data = await apiCall('/api/routing', 'POST', {
+        safetyValve: { paused: !latestVault.safetyValve.paused },
+        expectedRev: latestVault.rev
+      });
+      if (data && data.vault) {
+        renderVault(data.vault, data.slotUsage);
+      }
     }
 
     window.addEventListener('DOMContentLoaded', () => {
       void apiCall('/api/state', 'GET');
+      void refreshVault();
     });
   </script>
 </body>

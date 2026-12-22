@@ -37,6 +37,10 @@ import {
   visible,
 } from '../kernel/index.ts';
 import { resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
+import {
+  buildVisualConstraintsFromAnchor,
+  VISUAL_MUST_CONSTRAINT_MAX_ITEMS,
+} from '../compiler/character-bandpass.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
 const EXT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/;
@@ -1199,6 +1203,8 @@ export function exportVisualSnapshotV2(
   const entities: VisualSnapshotV2Entity[] = [];
   const seenIds = new Set<string>();
   const factByKey = new Map<string, VisualFact>();
+  const anchorMustConstraints: string[] = [];
+  const anchorAntiClicheForbid: string[] = [];
   for (const f of base.facts) {
     factByKey.set(`${f.subject}:${f.property}`, f);
   }
@@ -1256,6 +1262,23 @@ export function exportVisualSnapshotV2(
       }
       if (typeof entState.profile.reachCm === 'number' && entState.profile.reachCm >= 0) {
         record.reachCm = entState.profile.reachCm;
+      }
+    }
+    if (role === 'person' && entState?.identityAnchor?.visual) {
+      record.visualIdentityAnchor = copy(entState.identityAnchor.visual);
+      if (
+        record.standingHeightCm === undefined &&
+        typeof entState.identityAnchor.visual.somaticAndPose.standingHeightCm === 'number'
+      ) {
+        record.standingHeightCm = entState.identityAnchor.visual.somaticAndPose.standingHeightCm;
+      }
+      if (record.visible !== false) {
+        const compiled = buildVisualConstraintsFromAnchor(
+          record.name ?? record.id,
+          entState.identityAnchor.visual
+        );
+        anchorMustConstraints.push(...compiled.must);
+        anchorAntiClicheForbid.push(...compiled.forbid);
       }
     }
 
@@ -1389,6 +1412,16 @@ export function exportVisualSnapshotV2(
     .map((id) => sanitizeExtId(id, 'ent'))
     .filter((id) => seenIds.has(id) && id !== (observer ? sanitizeExtId(observer, 'obs') : undefined));
 
+  const mergedMustNotShow = [
+    ...new Set([...base.shot.must_not_show, ...anchorAntiClicheForbid]),
+  ].slice(0, 48);
+  const mergedMustConstraints = [...new Set(anchorMustConstraints)];
+  if (mergedMustConstraints.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
+    throw new RangeError(
+      `visual-snapshot/2: 当前镜头有 ${mergedMustConstraints.length} 条必画约束，超过 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条；请缩小镜头范围或拆成多个镜头，不可截断。`
+    );
+  }
+
   return {
     format: 'visual-snapshot/2',
     snapshot_id: sanitizeExtId(base.snapshot_id, 'snap'),
@@ -1421,7 +1454,8 @@ export function exportVisualSnapshotV2(
     facts: factsV2,
     shot: {
       must_show: cleanMustShow,
-      must_not_show: base.shot.must_not_show.slice(0, 32),
+      must_not_show: mergedMustNotShow,
+      ...(mergedMustConstraints.length > 0 ? { must_constraints: mergedMustConstraints } : {}),
       ...(base.shot.may_occlude && base.shot.may_occlude.length > 0
         ? { may_occlude: base.shot.may_occlude.slice(0, 32) }
         : {}),
@@ -2025,19 +2059,34 @@ export function verifyLateRenderDelivery(
     };
   }
 
-  if (activeSlot && activeSlot.sceneId === deliveryMeta.sceneId) {
-    if (
-      deliveryMeta.sceneRevision < activeSlot.currentSceneRevision ||
-      deliveryMeta.intentId !== activeSlot.activeIntentId
-    ) {
-      return {
-        disposition: 'archived_superseded_intent',
-        applyToCurrentView: false,
-        archiveToHistoricalPage: true,
-        worldHistoryMutated: false,
-        reason: `场景修订或意图已推进，旧图仅归档原页而不覆盖新意图 ${activeSlot.activeIntentId}`,
-      };
-    }
+  if (deliveryMeta.epoch > currentScope.epoch) {
+    return {
+      disposition: 'rejected_wrong_world',
+      applyToCurrentView: false,
+      archiveToHistoricalPage: false,
+      worldHistoryMutated: false,
+      reason: `回执世代超前 (${deliveryMeta.epoch} > ${currentScope.epoch})，已拒绝`,
+    };
+  }
+
+  if (
+    !activeSlot ||
+    activeSlot.sceneId !== deliveryMeta.sceneId ||
+    deliveryMeta.sceneRevision !== activeSlot.currentSceneRevision ||
+    deliveryMeta.intentId !== activeSlot.activeIntentId
+  ) {
+    const detail = !activeSlot
+      ? '缺少活跃画页槽位，回执仅归档历史页'
+      : activeSlot.sceneId !== deliveryMeta.sceneId
+        ? `画页已切至场景 ${activeSlot.sceneId}，旧场景 ${deliveryMeta.sceneId} 回执仅归档原页`
+        : `场景修订或意图不一致（目标 r${activeSlot.currentSceneRevision}/${activeSlot.activeIntentId}，回执 r${deliveryMeta.sceneRevision}/${deliveryMeta.intentId}），回执仅归档原页`;
+    return {
+      disposition: 'archived_superseded_intent',
+      applyToCurrentView: false,
+      archiveToHistoricalPage: true,
+      worldHistoryMutated: false,
+      reason: detail,
+    };
   }
 
   return {
@@ -2045,7 +2094,7 @@ export function verifyLateRenderDelivery(
     applyToCurrentView: true,
     archiveToHistoricalPage: true,
     worldHistoryMutated: false,
-    reason: '原单核对一致，归入目标画页槽位',
+    reason: '原单与活跃画页槽位完全一致，归入目标画页槽位',
   };
 }
 

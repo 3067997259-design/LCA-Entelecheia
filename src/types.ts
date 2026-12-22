@@ -141,6 +141,152 @@ export interface CrossWallState {
   willingToTalkToWriter?: boolean;
 }
 
+export type AgeCohort = 'college_18_23' | 'young_adult_24_35' | 'midlife_36_55';
+export type GenderPresentation = 'female' | 'male' | 'neutral';
+export type SocialTemperature =
+  | 'blunt_warm'
+  | 'pragmatic_terse'
+  | 'absorbed_delayed'
+  | 'formal_bounded';
+export type ActionTempo =
+  | 'brisk_staccato'
+  | 'methodical_strict'
+  | 'absentminded_loose'
+  | 'steady_unhurried';
+export type HairStyleCategory =
+  | 'clipped_short_crop'
+  | 'pencil_loose_bun'
+  | 'coarse_curly_high_pony'
+  | 'crew_or_buzzed'
+  | 'braided_practical'
+  | 'windswept_bob'
+  | 'soft_loose_long';
+export type JawContour =
+  | 'square_round_jaw'
+  | 'short_round_face'
+  | 'gaunt_cheekbones'
+  | 'narrow_long_face'
+  | 'broad_angular_jaw';
+export type BrowEyeSlope =
+  | 'droopy_tired_under_eye'
+  | 'flat_thick_monolid'
+  | 'upturned_narrow_eyes'
+  | 'thick_glasses_round_eyes'
+  | 'creased_squint_outdoor';
+export type HeightBucket = 'petite_150_158' | 'medium_159_169' | 'tall_170_188';
+export type BuildArchetype =
+  | 'compact_sturdy'
+  | 'broad_shouldered_working'
+  | 'lanky_tall'
+  | 'soft_round_shouldered'
+  | 'wiry_lean';
+export type PoseArchetypeCode =
+  | 'A1'
+  | 'A2'
+  | 'A3'
+  | 'A4'
+  | 'B1'
+  | 'B2'
+  | 'B3'
+  | 'C1'
+  | 'C2'
+  | 'C3'
+  | 'D1';
+export type SilhouetteGeometry =
+  | 'top_wide_bottom_narrow'
+  | 'fitted_top_wide_overalls'
+  | 'waist_tied_flannel_layered'
+  | 'long_apron_over_workshirt'
+  | 'cropped_vest_wide_trousers'
+  | 'structured_coat_straight_trousers'
+  | 'grounded_cosplay_craft';
+export type LuminancePattern =
+  | 'dark_body_bright_collar'
+  | 'high_value_linen_dark_belt'
+  | 'split_light_top_charcoal_bottom'
+  | 'charcoal_workwear_ochre_trim'
+  | 'mid_denim_chalk_apron';
+
+export interface SliceOfLifeOntology {
+  setting: 'modern_coastal_university_town';
+  allowSupernatural: false;
+  allowGroundedCostume: true;
+  groundedCostumeOccasions: string[];
+}
+
+export interface PersonaFingerprint {
+  socialTemperature: SocialTemperature;
+  actionTempo: ActionTempo;
+  speechCadence: string;
+  bannedPhrases: string[];
+}
+
+export interface FacialBoneAndFeatures {
+  jawContour: JawContour;
+  jawDescription: string;
+  browEyeSlope: BrowEyeSlope;
+  browEyeDescription: string;
+  skinAndLocalMark: string;
+  hairStyleCategory: HairStyleCategory;
+  hairFunctionalReason: string;
+}
+
+export interface SomaticAndPoseAnchor {
+  standingHeightCm: number;
+  heightBucket: HeightBucket;
+  buildArchetype: BuildArchetype;
+  buildDescription: string;
+  staticWeightBias: string;
+  handHabit: string;
+  recommendedPoseArchetype: PoseArchetypeCode;
+}
+
+export interface LayeredAttireAndValueBlock {
+  silhouetteGeometry: SilhouetteGeometry;
+  outerLayer: string;
+  midOrBaseLayer: string;
+  footwearAndLower: string;
+  weatheredMarks: string[];
+  luminancePattern: LuminancePattern;
+  luminanceDescription: string;
+  groundedCostumeNote?: string | null;
+}
+
+export interface CharacterFeatureCode12 {
+  ageCohort: AgeCohort;
+  genderPresentation: GenderPresentation;
+  livelihood: string;
+  socialTemperature: SocialTemperature;
+  actionTempo: ActionTempo;
+  jawContour: JawContour;
+  browEyeSlope: BrowEyeSlope;
+  hairStyleCategory: HairStyleCategory;
+  heightBucket: HeightBucket;
+  buildArchetype: BuildArchetype;
+  silhouetteGeometry: SilhouetteGeometry;
+  luminancePattern: LuminancePattern;
+}
+
+export interface VisualIdentityAnchor {
+  facialBoneAndFeatures: FacialBoneAndFeatures;
+  somaticAndPose: SomaticAndPoseAnchor;
+  layeredAttireAndValueBlock: LayeredAttireAndValueBlock;
+  antiClicheForbid: string[];
+  modernSliceOfLifeTag: 'modern_coastal_university_town';
+}
+
+export interface CharacterIdentityAnchor {
+  livelihoodId: string;
+  livelihoodLabel: string;
+  appearanceReason: string;
+  ageCohort: AgeCohort;
+  ageYears: number;
+  genderPresentation: GenderPresentation;
+  personaFingerprint: PersonaFingerprint;
+  visual: VisualIdentityAnchor;
+  featureCode12: CharacterFeatureCode12;
+}
+
 export interface EntityState {
   id: EntityId;
   label: string;
@@ -159,6 +305,7 @@ export interface EntityState {
   tags?: string[];
   profile?: PhysicalProfile;
   attention?: AttentionProfile;
+  identityAnchor?: CharacterIdentityAnchor;
   meta?: Record<string, unknown>;
 }
 
@@ -277,7 +424,77 @@ export interface ConsequenceAuditResult {
   cumulativeLossCount: number;
 }
 
-export type DeclarativeProcessKind = 'flow' | 'equilibrate' | 'metabolism' | 'bifurcate';
+export type CoreProcessKind = 'flow' | 'equilibrate' | 'metabolism' | 'bifurcate';
+
+export type ExtendedProcessKind =
+  | 'coupled_exchange'
+  | 'spatial_diffusion'
+  | 'wave_cycle'
+  | 'custom_ast';
+
+export type DeclarativeProcessKind = CoreProcessKind | ExtendedProcessKind;
+
+export interface PhysicsOperatorPolicy {
+  allowCustomPhysicsAst: boolean;
+  version: number;
+  updatedAt: Tick;
+}
+
+export type CustomOperatorAstExpr =
+  | { op: 'const'; value: number }
+  | { op: 'get_v'; field: string; target?: 'subject' | 'neighbor' }
+  | { op: 'get_limit'; field: string; target?: 'subject' | 'neighbor' }
+  | { op: 'get_ambient'; field: 'temperatureC' | 'humidity' | 'windLevel' | 'tick' }
+  | { op: 'var'; name: string }
+  | {
+      op: 'binary';
+      fn: '+' | '-' | '*' | '/' | 'min' | 'max';
+      left: CustomOperatorAstExpr;
+      right: CustomOperatorAstExpr;
+    }
+  | {
+      op: 'unary';
+      fn: 'abs' | 'neg' | 'sin' | 'cos';
+      arg: CustomOperatorAstExpr;
+    }
+  | {
+      op: 'clamp';
+      value: CustomOperatorAstExpr;
+      min: CustomOperatorAstExpr;
+      max: CustomOperatorAstExpr;
+    }
+  | {
+      op: 'compare';
+      cmp: '<' | '<=' | '==' | '>=' | '>';
+      left: CustomOperatorAstExpr;
+      right: CustomOperatorAstExpr;
+    }
+  | {
+      op: 'if';
+      cond: CustomOperatorAstExpr;
+      then: CustomOperatorAstExpr;
+      else: CustomOperatorAstExpr;
+    };
+
+export type CustomOperatorAstEffect =
+  | {
+      kind: 'set_delta';
+      quantity: string;
+      delta: CustomOperatorAstExpr;
+    }
+  | {
+      kind: 'transfer_conserved';
+      quantity: string;
+      viaRelation?: RelationKind;
+      amount: CustomOperatorAstExpr;
+    };
+
+export interface CustomOperatorAstSpec {
+  astVersion: 1;
+  bindings?: Array<{ name: string; expr: CustomOperatorAstExpr }>;
+  effects: CustomOperatorAstEffect[];
+  maxSteps?: number;
+}
 
 export interface ProcessSpawnSpec {
   targetRelation?: RelationKind;
@@ -357,6 +574,22 @@ export interface ProcessSpec {
   fallbackL2Transition?: ProcessTransitionSpec;
   oncePerThreshold?: boolean;
   latchField?: string;
+  // versioned evolution (Phase 0.4)
+  version?: number;
+  effectiveAt?: Tick;
+  // coupled_exchange (Tier 1)
+  secondaryQuantity?: string;
+  exchangeRatio?: number;
+  couplingMode?: 'conserved_transfer' | 'opposing_delta' | 'proportional_sync';
+  // spatial_diffusion (Tier 1)
+  diffusionRate?: number;
+  // wave_cycle (Tier 1)
+  periodTicks?: number;
+  amplitude?: number;
+  baseline?: number;
+  phaseTicks?: number;
+  // custom_ast (Tier 2 opt-in sandbox)
+  customAst?: CustomOperatorAstSpec;
 }
 
 export interface CalendarTime {
@@ -401,7 +634,19 @@ export interface RoutineWindow {
 
 // --- L2: Simulation, Two-Phase Non-Blocking Scheduler & Expansion ---
 
-export type WindowKind = 'actor_decision' | 'public_opportunity' | 'station_arbitration';
+export type WindowKind =
+  | 'actor_decision'
+  | 'public_opportunity'
+  | 'station_arbitration'
+  | 'reactive_interrupt';
+
+export interface ReactiveInterruptTrigger {
+  source: 'observation' | 'message' | 'weather' | 'promise';
+  ref: string;
+  topic: string;
+  salience: number;
+  fromActorId?: EntityId;
+}
 
 export interface AffordanceVerb {
   op: string;
@@ -419,6 +664,7 @@ export interface PendingWindow {
   placeId: EntityId;
   snapshotSeq: number;
   deadlineTicks?: number | null;
+  interruptTrigger?: ReactiveInterruptTrigger;
   availableVerbs: AffordanceVerb[];
   viewSlice: Record<string, unknown>;
 }
@@ -466,6 +712,8 @@ export interface ExpansionTemplate {
     tags?: string[];
     profile?: PhysicalProfile;
     attention?: AttentionProfile;
+    identityAnchor?: CharacterIdentityAnchor;
+    meta?: Record<string, unknown>;
   }>;
   relations?: Array<{
     kind: RelationKind;
@@ -664,6 +912,10 @@ export interface CompileInput {
   registeredQuantities: QuantitySpec[];
   consequenceCeiling: ConsequenceTier;
   causalWhitelist: string[];
+  existingCharacters?: CharacterIdentityAnchor[];
+  sampledLifeAnchor?: CharacterIdentityAnchor;
+  ontology?: SliceOfLifeOntology;
+  allowCustomPhysicsAst?: boolean;
 }
 
 export interface TraceEmitterSpec {
@@ -691,6 +943,8 @@ export interface PotentialBlueprint {
     tags?: string[];
     profile?: PhysicalProfile;
     attention?: AttentionProfile;
+    identityAnchor?: CharacterIdentityAnchor;
+    meta?: Record<string, unknown>;
   }>;
   relations: Array<{
     kind: RelationKind;
@@ -963,6 +1217,7 @@ export interface VisualSnapshotV2Entity {
   opacity?: 'opaque' | 'open';
   continuity?: 'same' | 'different' | 'unknown';
   visualTraits?: string[];
+  visualIdentityAnchor?: VisualIdentityAnchor;
 }
 
 export interface VisualSnapshotV2 {
@@ -1006,6 +1261,7 @@ export interface VisualSnapshotV2 {
   shot: {
     must_show: EntityId[];
     must_not_show: string[];
+    must_constraints?: string[];
     may_occlude?: string[];
     performance: string[];
     artistic_freedom: string[];

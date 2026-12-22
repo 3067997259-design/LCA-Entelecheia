@@ -7,6 +7,7 @@ import type {
   MessageChannel,
   MessageRecord,
   ObservationRecord,
+  PersonaFingerprint,
   PromiseRecord,
   RelationEdge,
   ResolvedAppellation,
@@ -74,6 +75,7 @@ export interface DecisionViewSlice {
   placeLabel: string | null;
   distracted: boolean;
   attention?: AttentionProfile;
+  actorPersona?: PersonaFingerprint;
   bondedPeers: EntityId[];
   acquaintedPeers: EntityId[];
   visibleEntities: VisibleEntitySummary[];
@@ -91,6 +93,7 @@ export interface DecisionViewSlice {
 export interface SpeechViewSlice {
   speakerId: EntityId;
   speakerLabel: string | null;
+  speakerPersona?: PersonaFingerprint;
   audienceIds: EntityId[];
   channel: MessageChannel;
   at: Tick;
@@ -422,6 +425,9 @@ export function sliceForDecision(
     placeLabel: placeEnt?.label ?? null,
     distracted: Boolean(actor?.attention?.distracted),
     ...(actor?.attention ? { attention: copy(actor.attention) } : {}),
+    ...(actor?.identityAnchor?.personaFingerprint
+      ? { actorPersona: copy(actor.identityAnchor.personaFingerprint) }
+      : {}),
     bondedPeers,
     acquaintedPeers,
     visibleEntities,
@@ -667,6 +673,9 @@ export function sliceForSpeech(
   return {
     speakerId,
     speakerLabel: entityLabels[speakerId] ?? speaker?.label ?? null,
+    ...(speaker?.identityAnchor?.personaFingerprint
+      ? { speakerPersona: copy(speaker.identityAnchor.personaFingerprint) }
+      : {}),
     audienceIds: [...audienceIds],
     channel,
     at,

@@ -87,6 +87,7 @@ const ALLOWED_ERROR_CODES = new Set([
   'configuration',
   'offline_mode',
   'delegate_missing',
+  'paused',
 ]);
 
 const ALLOWED_ERROR_PARAMS = new Set([
@@ -165,6 +166,8 @@ function humanReasonForCode(code: string, status: number | null): string {
       return '⚠ 离线启发式模式不发起外部模型请求';
     case 'delegate_missing':
       return '⚠ 托管调用模式缺少已注入的执行函数';
+    case 'paused':
+      return '⚠ 模型安全阀已暂停外发请求';
     default:
       if (status === 401 || status === 403) {
         return '⚠ 模型接口鉴权被拒绝';
@@ -786,20 +789,43 @@ export function wrapDelegateResponse(
   };
 }
 
+export type GatewaySlotName = 'compile' | 'mind' | 'narration';
+
+export type GatewaySlotResolver = (task: ModelTaskName) => {
+  slot: GatewaySlotName;
+  config: ModelEndpointConfig;
+} | null;
+
+export interface PerSlotUsageBucket {
+  requests: number;
+  tokens: number;
+}
+
 /**
  * Multi-protocol TypeScript `ModelGateway` (`L5`):
  * Supports `'chat'`, `'chat-completion'`, `'responses'`, `'gemini'`, `'messages'`,
- * `'delegate'`, and `'offline'`, with hard `ModelBudgetPolicy` enforcement and
- * mandatory `confirmedByUser: true` gating on real HTTP calls.
+ * `'delegate'`, and `'offline'`, with hard `ModelBudgetPolicy` enforcement, optional
+ * 3-slot task routing (`slotResolver`), `maxParallel` concurrency semaphore, `paused`
+ * circuit breaker, and mandatory `confirmedByUser: true` gating on real HTTP calls.
  */
 export class ModelGateway {
   private config: ModelEndpointConfig;
   private budget: ModelBudgetPolicy;
   private delegateHandler?: DelegateHandler;
+  private slotResolver?: GatewaySlotResolver;
+  private isPausedCheck?: () => boolean;
+  private maxParallel: number;
+  private activeInFlight = 0;
+  private waitQueue: Array<() => void> = [];
   private readonly nowMs: () => number;
   private requestsUsed = 0;
   private totalTokensUsed = 0;
   private receipts: ModelUsageReceipt[] = [];
+  private readonly slotUsage: Record<GatewaySlotName, PerSlotUsageBucket> = {
+    compile: { requests: 0, tokens: 0 },
+    mind: { requests: 0, tokens: 0 },
+    narration: { requests: 0, tokens: 0 },
+  };
 
   constructor(
     config: ModelEndpointConfig = { mode: 'offline' },
@@ -807,6 +833,9 @@ export class ModelGateway {
       budget?: ModelBudgetPolicy;
       delegate?: DelegateHandler;
       nowMs?: () => number;
+      slotResolver?: GatewaySlotResolver;
+      maxParallel?: number;
+      isPaused?: () => boolean;
     }
   ) {
     checkConfig(ALL_PROTOCOLS.includes(config.mode), 'configuration', config.apiKey);
@@ -819,10 +848,24 @@ export class ModelGateway {
       confirmedByUser: options?.budget?.confirmedByUser ?? false,
     };
     this.delegateHandler = options?.delegate;
+    this.slotResolver = options?.slotResolver;
+    this.isPausedCheck = options?.isPaused;
+    this.maxParallel =
+      typeof options?.maxParallel === 'number' && options.maxParallel >= 1
+        ? Math.floor(options.maxParallel)
+        : 0;
     this.nowMs = options?.nowMs ?? (() => Date.now());
   }
 
   get mode(): ProviderProtocol {
+    if (this.slotResolver && this.config.mode !== 'delegate') {
+      try {
+        const probe = this.slotResolver('M2');
+        if (probe) return probe.config.mode;
+      } catch {
+        return this.config.mode;
+      }
+    }
     return this.config.mode;
   }
 
@@ -836,6 +879,53 @@ export class ModelGateway {
     if (delegate !== undefined) {
       this.delegateHandler = delegate;
     }
+  }
+
+  setSlotResolver(resolver?: GatewaySlotResolver): void {
+    this.slotResolver = resolver;
+  }
+
+  setMaxParallel(limit: number): void {
+    this.maxParallel = Number.isFinite(limit) && limit >= 1 ? Math.floor(limit) : 0;
+  }
+
+  setPausedCheck(check?: () => boolean): void {
+    this.isPausedCheck = check;
+  }
+
+  getPerSlotUsage(): Record<GatewaySlotName, PerSlotUsageBucket> {
+    return {
+      compile: { ...this.slotUsage.compile },
+      mind: { ...this.slotUsage.mind },
+      narration: { ...this.slotUsage.narration },
+    };
+  }
+
+  private async acquireSlot(): Promise<void> {
+    if (this.maxParallel <= 0) return;
+    if (this.activeInFlight < this.maxParallel) {
+      this.activeInFlight += 1;
+      return;
+    }
+    await new Promise<void>((resolveWait) => {
+      this.waitQueue.push(() => {
+        this.activeInFlight += 1;
+        resolveWait();
+      });
+    });
+  }
+
+  private releaseSlot(): void {
+    if (this.maxParallel <= 0) return;
+    this.activeInFlight = Math.max(0, this.activeInFlight - 1);
+    const next = this.waitQueue.shift();
+    if (next) next();
+  }
+
+  private static inferSlotForTask(task: ModelTaskName): GatewaySlotName {
+    if (task === 'COMPILE' || task === 'M3') return 'compile';
+    if (task === 'M6') return 'narration';
+    return 'mind';
   }
 
   updateBudget(patch: Partial<ModelBudgetPolicy>): void {
@@ -864,12 +954,16 @@ export class ModelGateway {
     return this.receipts.map((r) => ({ ...r }));
   }
 
-  private assertWithinBudget(isRealHttp: boolean, callConfirmed?: boolean): void {
-    if (isRealHttp && this.config.disallowNativeNetwork) {
+  private assertWithinBudget(
+    isRealHttp: boolean,
+    callConfirmed?: boolean,
+    activeConfig: ModelEndpointConfig = this.config
+  ): void {
+    if (isRealHttp && activeConfig.disallowNativeNetwork) {
       throw new ModelCallError({
         code: 'configuration',
         reason: '⚠ 原生网络调用已被宿主禁用，请改走 delegate 通道',
-        secretToScrub: this.config.apiKey,
+        secretToScrub: activeConfig.apiKey,
       });
     }
 
@@ -880,25 +974,25 @@ export class ModelGateway {
       if (!confirmed) {
         throw new ModelCallError({
           code: 'unconfirmed_paid_call',
-          secretToScrub: this.config.apiKey,
+          secretToScrub: activeConfig.apiKey,
         });
       }
     }
 
-    if (this.config.disableBuiltinBudget === true) {
+    if (activeConfig.disableBuiltinBudget === true) {
       return;
     }
 
     if (this.requestsUsed >= this.budget.maxRequests) {
       throw new ModelCallError({
         code: 'budget_requests_exceeded',
-        secretToScrub: this.config.apiKey,
+        secretToScrub: activeConfig.apiKey,
       });
     }
     if (this.totalTokensUsed >= this.budget.maxTotalTokens) {
       throw new ModelCallError({
         code: 'budget_tokens_exceeded',
-        secretToScrub: this.config.apiKey,
+        secretToScrub: activeConfig.apiKey,
       });
     }
   }
@@ -915,7 +1009,21 @@ export class ModelGateway {
     bucket?: 'work' | 'autonomous';
     purpose?: string;
   }): Promise<{ data: T; receipt: ModelUsageReceipt }> {
-    const mode = this.config.mode;
+    if (this.isPausedCheck?.()) {
+      throw new ModelCallError({ code: 'paused' });
+    }
+
+    let activeConfig = this.config;
+    let slotName: GatewaySlotName = ModelGateway.inferSlotForTask(request.task);
+    if (this.config.mode !== 'delegate' && this.slotResolver) {
+      const resolved = this.slotResolver(request.task);
+      if (resolved) {
+        slotName = resolved.slot;
+        activeConfig = resolved.config;
+      }
+    }
+
+    const mode = activeConfig.mode;
     if (mode === 'offline') {
       throw new ModelCallError({ code: 'offline_mode' });
     }
@@ -930,10 +1038,11 @@ export class ModelGateway {
           reason: '⚠ 请求在发起前已取消',
         });
       }
-      this.assertWithinBudget(false, request.confirmedByUser);
+      this.assertWithinBudget(false, request.confirmedByUser, activeConfig);
+      await this.acquireSlot();
       const started = this.nowMs();
       this.requestsUsed += 1;
-      const model = this.config.model ?? 'delegate-mock';
+      const model = activeConfig.model ?? 'delegate-mock';
 
       let rawResult: unknown;
       try {
@@ -943,8 +1052,8 @@ export class ModelGateway {
           userPayload: request.userPayload,
           model,
           ...(request.signal ? { signal: request.signal } : {}),
-          ...(request.maxOutputTokens !== undefined || this.config.maxOutputTokens !== undefined
-            ? { maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens }
+          ...(request.maxOutputTokens !== undefined || activeConfig.maxOutputTokens !== undefined
+            ? { maxOutputTokens: request.maxOutputTokens ?? activeConfig.maxOutputTokens }
             : {}),
           ...(request.actorId ? { actorId: request.actorId } : {}),
           ...(request.bucket ? { bucket: request.bucket } : {}),
@@ -953,6 +1062,8 @@ export class ModelGateway {
       } catch (err) {
         this.requestsUsed = Math.max(0, this.requestsUsed - 1);
         throw err;
+      } finally {
+        this.releaseSlot();
       }
 
       if (request.signal?.aborted) {
@@ -981,7 +1092,9 @@ export class ModelGateway {
 
       if (typeof totalTokens === 'number') {
         this.totalTokensUsed += totalTokens;
+        this.slotUsage[slotName].tokens += totalTokens;
       }
+      this.slotUsage[slotName].requests += 1;
 
       const receipt: ModelUsageReceipt = {
         task: request.task,
@@ -1002,32 +1115,43 @@ export class ModelGateway {
     }
 
     // Real HTTP protocols (`chat` | `chat-completion` | `responses` | `gemini` | `messages`)
-    this.assertWithinBudget(true, request.confirmedByUser);
-    const routed = routeEndpoint(this.config);
-    const apiKey = this.config.apiKey ?? '';
+    this.assertWithinBudget(true, request.confirmedByUser, activeConfig);
+    const routed = routeEndpoint(activeConfig);
+    const apiKey = activeConfig.apiKey ?? '';
     validateApiKey(routed, apiKey);
 
+    await this.acquireSlot();
     const started = this.nowMs();
     this.requestsUsed += 1;
 
-    const { body, requestId } = await exchangeHttp({
-      target: routed.target,
-      mode,
-      model: routed.model,
-      maxOutputTokens: request.maxOutputTokens ?? this.config.maxOutputTokens ?? 512,
-      effort: this.config.effort,
-      apiKey,
-      systemPrompt: request.systemPrompt,
-      userPayload: request.userPayload,
-      timeoutMs: this.config.timeoutMs ?? 60_000,
-      signal: request.signal,
-    });
+    let body: Record<string, unknown>;
+    let requestId: string | null;
+    try {
+      const resp = await exchangeHttp({
+        target: routed.target,
+        mode,
+        model: routed.model,
+        maxOutputTokens: request.maxOutputTokens ?? activeConfig.maxOutputTokens ?? 512,
+        effort: activeConfig.effort,
+        apiKey,
+        systemPrompt: request.systemPrompt,
+        userPayload: request.userPayload,
+        timeoutMs: activeConfig.timeoutMs ?? 60_000,
+        signal: request.signal,
+      });
+      body = resp.body;
+      requestId = resp.requestId;
+    } finally {
+      this.releaseSlot();
+    }
 
     const latencyMs = Math.max(0, this.nowMs() - started);
     const usage = extractProviderUsage(body);
     if (typeof usage.totalTokens === 'number') {
       this.totalTokensUsed += usage.totalTokens;
+      this.slotUsage[slotName].tokens += usage.totalTokens;
     }
+    this.slotUsage[slotName].requests += 1;
 
     const parsed = parseProviderJsonOutput(
       mode,

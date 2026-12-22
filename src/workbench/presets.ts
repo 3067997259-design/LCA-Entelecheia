@@ -43,7 +43,11 @@ import {
   setConsequencePolicy,
   setWeather,
 } from '../registry/index.ts';
-import { World } from '../simulation/index.ts';
+import {
+  createMinimalLivingGenesis,
+  stepAutonomousEcology,
+  World,
+} from '../simulation/index.ts';
 import { PotentialCompiler } from '../compiler/index.ts';
 import { ModelCallError, ModelGateway } from '../models/index.ts';
 import {
@@ -178,7 +182,10 @@ export interface WorkbenchSnapshotBundle {
   };
 }
 
+export type WorkbenchCartridge = 'minimal' | 'hanaikada';
+
 export interface WorkbenchStateView {
+  cartridge?: WorkbenchCartridge;
   scope: WorldScope;
   calendar: CalendarTime;
   ambient: AmbientField;
@@ -230,6 +237,7 @@ export interface WorkbenchStateView {
 }
 
 export interface WorkbenchSession {
+  cartridge?: WorkbenchCartridge;
   scope: WorldScope;
   world: World;
   compiler: PotentialCompiler;
@@ -713,6 +721,7 @@ export function createRiverBendSession(): WorkbenchSession {
   const compiler = new PotentialCompiler();
 
   return {
+    cartridge: 'hanaikada',
     scope,
     world,
     compiler,
@@ -742,6 +751,115 @@ export function createRiverBendSession(): WorkbenchSession {
     chatLog: [],
     selectedSnapshotPlaceId: 'west-bank',
   };
+}
+
+/**
+ * Preloads the pure Minimal Living-World Genesis (`Phase 0.1`):
+ * ONLY `room`, `coast`, `swing`, 3 frontier anchors, P0 regional crowd, and `taozi` (`P3`).
+ */
+export function createMinimalWorkbenchSession(): WorkbenchSession {
+  const initialTick = 480;
+  const world = createMinimalLivingGenesis({
+    scope: {
+      world: 'minimal-living-world',
+      branch: 'main',
+      epoch: 1,
+      rulesVersion: '2.0.0',
+    },
+    seed: 'minimal-living-world',
+    initialAt: initialTick,
+    startSeason: 'spring',
+    includeTaoziRoutine: true,
+  });
+
+  const tables = world.tables;
+  const store = world.store as InMemoryCheckpointStore;
+  const policy = getConsequencePolicy(tables);
+  const scope = world.scope;
+
+  const clockMapper = new WallClockMapper({
+    anchorWallMs: Date.UTC(2026, 3, 13, 0, 0, 0),
+    anchorTick: initialTick,
+  });
+
+  const bridge = new LcaHostBridge({
+    scope,
+    tables,
+    store,
+    clockMapper,
+    externalExportAllowed: true,
+  });
+
+  const ambient: AmbientField = {
+    ...getAmbientField(tables, initialTick),
+  };
+
+  const budget: ModelBudgetPolicy = {
+    maxRequests: 10,
+    maxTotalTokens: 8000,
+    requireExplicitConfirmation: true,
+    confirmedByUser: false,
+  };
+
+  const gateway = new ModelGateway({ mode: 'offline' }, { budget });
+  const compiler = new PotentialCompiler();
+
+  return {
+    cartridge: 'minimal',
+    scope,
+    world,
+    compiler,
+    gateway,
+    tables,
+    store,
+    bridge,
+    clockMapper,
+    proposalRegistry: new VisualProposalRegistry({ enabled: false }),
+    policy,
+    ambient,
+    seasonIndex: 0,
+    modelMode: 'offline',
+    gatewayEndpoint: {
+      mode: 'chat-completion',
+      url: 'https://api.openai.com/v1/chat/completions',
+      model: 'gpt-4o-mini',
+      maxOutputTokens: 256,
+      timeoutMs: 12_000,
+    },
+    budget,
+    usage: {
+      requestsUsed: 0,
+      tokensUsed: 0,
+      receipts: [],
+    },
+    chatLog: [],
+    selectedSnapshotPlaceId: 'coast',
+  };
+}
+
+/**
+ * Triggers autonomous ecology heartbeat in minimal cartridge mode when due or when a frontier is ready.
+ */
+export async function advanceMinimalEcologyIfDue(session: WorkbenchSession): Promise<void> {
+  if (session.cartridge !== 'minimal') return;
+  const pendingHb = session.tables.getRecord<Tick>('meta:ecologyHeartbeatPendingAt');
+  const hasReadyFrontier = session.tables
+    .listGroup<EntityState>('entities:all')
+    .some((e) => {
+      if (e.lifecycle !== 'active' || !e.tags?.includes('frontier_anchor') || e.v.expanded === true) {
+        return false;
+      }
+      if (session.tables.getRecord(`ecology:pendingFrontier:${e.id}`) !== null) return true;
+      const footfall = typeof e.v.discoveryFootfall === 'number' ? e.v.discoveryFootfall : 0;
+      const threshold = typeof e.v.discoveryThreshold === 'number' ? e.v.discoveryThreshold : 3;
+      return footfall >= threshold;
+    });
+
+  if (pendingHb !== null || hasReadyFrontier) {
+    await stepAutonomousEcology(session.world, session.compiler, {
+      allowLlmCompile: false,
+    });
+  }
 }
 
 /**
@@ -972,7 +1090,7 @@ export function defaultAdvanceTime(
   }
 
   // 4. Shopkeeper asymmetric drainage / stock check
-  if (session.ambient.weather === 'rain') {
+  if (session.ambient.weather === 'rain' && d.entity('art-shop') && d.entity('k')) {
     d.alter('art-shop', { drainage: '雨天落水口微堵，店主已清扫' });
     d.notice({
       id: `obs-k-rain-${targetTick}`,
@@ -1407,7 +1525,9 @@ export async function defaultSendDm(
   session: WorkbenchSession,
   input: WorkbenchDmInput
 ): Promise<WorkbenchChatEntry> {
-  const recipient = session.tables.getRecord<EntityState>(`e:${input.to}`);
+  const taoziId: EntityId = session.tables.getRecord('e:t') ? 't' : 'taozi';
+  const rawTo = input.to === 't' && !session.tables.getRecord('e:t') ? taoziId : input.to;
+  const recipient = session.tables.getRecord<EntityState>(`e:${rawTo}`);
   if (!recipient || !capable(recipient, 'person')) {
     throw new WorkbenchApiError({
       summary: `收件角色不存在：${input.to}`,
@@ -1436,7 +1556,9 @@ export async function defaultSendDm(
   const deliveryId = `dlv-dm-${seqSuffix}`;
   const deliveryMode = input.deliveryMode ?? 'deliver_and_read';
 
-  const senderActor = input.to === 't' ? 'q' : 't';
+  const hasQingxi = session.tables.getRecord('e:q') !== null;
+  const senderActor =
+    recipient.id === taoziId ? (hasQingxi ? 'q' : 'host') : taoziId;
   session.bridge.registerSource({
     ref: sourceRef,
     revision: 1,
@@ -1636,7 +1758,19 @@ export function buildEpistemicSlice(
   const now = session.store.getCursor();
   const draft = new Draft(session.tables, now, `slice-${actorId}`);
   const actor = draft.entity(actorId);
-  const actorPlaceId = actor ? location(draft, actorId) : null;
+  if (!actor) {
+    return {
+      actorId,
+      label: actorId === 'q' ? '未预置配角' : actorId,
+      placeId: null,
+      placeLabel: '未入场',
+      standingHeightCm: null,
+      attentionInterests: [],
+      visibleEntities: [],
+      observations: [],
+    };
+  }
+  const actorPlaceId = location(draft, actorId);
   const placeEnt = actorPlaceId ? draft.entity(actorPlaceId) : null;
 
   const visibleEntities: EpistemicSliceView['visibleEntities'] = [];
@@ -1716,11 +1850,14 @@ export function defaultExportSnapshots(
 ): WorkbenchSnapshotBundle {
   const at = input.at ?? session.store.getCursor();
   const draft = new Draft(session.tables, at, 'wb-snap-read');
+  const taoziId: EntityId = draft.entity('t') ? 't' : 'taozi';
+  const hasQingxi = draft.entity('q') !== null;
   const placeId =
     input.placeId ??
     session.selectedSnapshotPlaceId ??
-    location(draft, 'q') ??
-    'west-bank';
+    (hasQingxi ? location(draft, 'q') : null) ??
+    location(draft, taoziId) ??
+    (draft.entity('west-bank') ? 'west-bank' : 'coast');
   session.selectedSnapshotPlaceId = placeId;
 
   const placeEnt = draft.entity(placeId);
@@ -1738,8 +1875,8 @@ export function defaultExportSnapshots(
     return { day: c.day, localTime: `${hh}:${mm}` };
   };
 
-  const qAtPlace = location(draft, 'q') === placeId;
-  const tAtPlace = location(draft, 't') === placeId;
+  const qAtPlace = hasQingxi && location(draft, 'q') === placeId;
+  const tAtPlace = location(draft, taoziId) === placeId;
 
   const qSnap = qAtPlace
     ? exportVisualSnapshot(session.tables, {
@@ -1758,7 +1895,7 @@ export function defaultExportSnapshots(
         at,
         placeId,
         viewMode: 'first_person',
-        observer: 't',
+        observer: taoziId,
         calendarResolver: calResolver,
       })
     : null;
@@ -1788,7 +1925,9 @@ export function defaultExportSnapshots(
       ...(qAtPlace
         ? {}
         : {
-            note: `晴汐身处「${draft.entity(location(draft, 'q') ?? '')?.label ?? '别处'}」，不在「${placeLabel}」现场，拒绝越界伪造第一人称镜头`,
+            note: hasQingxi
+              ? `晴汐身处「${draft.entity(location(draft, 'q') ?? '')?.label ?? '别处'}」，不在「${placeLabel}」现场，拒绝越界伪造第一人称镜头`
+              : '极简创世未预置晴汐',
           }),
     },
     taoziFirstPerson: {
@@ -1797,7 +1936,7 @@ export function defaultExportSnapshots(
       ...(tAtPlace
         ? {}
         : {
-            note: `桃子身处「${draft.entity(location(draft, 't') ?? '')?.label ?? '别处'}」，不在「${placeLabel}」现场，拒绝越界伪造第一人称镜头`,
+            note: `桃子身处「${draft.entity(location(draft, taoziId) ?? '')?.label ?? '别处'}」，不在「${placeLabel}」现场，拒绝越界伪造第一人称镜头`,
           }),
     },
     thirdPerson: {
@@ -1885,7 +2024,9 @@ export function buildWorkbenchStateView(
   });
   void hooks;
 
+  const taoziId: EntityId = session.tables.getRecord('e:t') ? 't' : 'taozi';
   return {
+    cartridge: session.cartridge ?? 'hanaikada',
     scope: copy(session.scope),
     calendar: cal,
     ambient: copy(session.ambient),
@@ -1903,7 +2044,7 @@ export function buildWorkbenchStateView(
     ledgerEntities,
     recentJournal,
     qingxiSlice: buildEpistemicSlice(session, 'q'),
-    taoziSlice: buildEpistemicSlice(session, 't'),
+    taoziSlice: buildEpistemicSlice(session, taoziId),
     snapshots,
     chatLog: copy(session.chatLog),
   };

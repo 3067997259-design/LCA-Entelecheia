@@ -1,5 +1,6 @@
 import type {
   CapabilityName,
+  CharacterIdentityAnchor,
   EntityId,
   EntityState,
   ExpansionTemplate,
@@ -195,6 +196,8 @@ export function expandSubgraph(
       ...(eSpec.tags ? { tags: [...eSpec.tags] } : {}),
       ...(eSpec.profile ? { profile: copy(eSpec.profile) } : {}),
       ...(eSpec.attention ? { attention: copy(eSpec.attention) } : {}),
+      ...(eSpec.identityAnchor ? { identityAnchor: copy(eSpec.identityAnchor) } : {}),
+      ...(eSpec.meta ? { meta: copy(eSpec.meta) } : {}),
     });
 
     entityMap[eSpec.localKey] = spawned.id;
@@ -462,6 +465,8 @@ export interface IndividuateResidentSpec {
   tags?: string[];
   profile?: PhysicalProfile;
   attention?: AttentionProfile;
+  identityAnchor?: CharacterIdentityAnchor;
+  meta?: Record<string, unknown>;
   routine?: Omit<RoutineWindow, 'actorId'>;
 }
 
@@ -508,6 +513,8 @@ export function individuateResidentFromCrowd(
     ...(spec.tags ? { tags: [...spec.tags] } : {}),
     ...(spec.profile ? { profile: copy(spec.profile) } : {}),
     ...(spec.attention ? { attention: copy(spec.attention) } : {}),
+    ...(spec.identityAnchor ? { identityAnchor: copy(spec.identityAnchor) } : {}),
+    ...(spec.meta ? { meta: copy(spec.meta) } : {}),
   });
 
   draft.link('at', entity.id, placeId);

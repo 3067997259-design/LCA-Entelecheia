@@ -11,10 +11,12 @@ import type {
   InterludeDelta,
   JournalRead,
   JournalRow,
+  ObservationRecord,
   PendingWindow,
   PotentialBlueprint,
   PrecisionLevel,
   ProcessSpec,
+  ReactiveInterruptTrigger,
   RoutineWindow,
   ScheduledTask,
   SerializedTablesSnapshot,
@@ -31,12 +33,14 @@ import {
   deterministicTieBreak,
   Draft,
   InMemoryCheckpointStore,
+  isActorEligibleForReactiveInterrupt,
   isNonNegativeInt,
   isValidEntityId,
   location,
   pending,
   rejected,
   Tables,
+  tryAcquireReactiveInterruptSlot,
   validateSupports,
   visible,
 } from '../kernel/index.ts';
@@ -123,6 +127,7 @@ export interface ScheduleWindowInput {
   actorId?: EntityId;
   placeId?: EntityId;
   deadlineTicks?: number | null;
+  interruptTrigger?: ReactiveInterruptTrigger;
 }
 
 interface ActiveOpenWindowMeta {
@@ -137,6 +142,14 @@ function isAutonomousDecisionPrecision(p: PrecisionLevel): boolean {
   return p === 'P2' || p === 'P3' || p === 'P4';
 }
 
+const EXCLUDED_REACTIVE_INTERRUPT_TOPICS = new Set<string>([
+  'arrival',
+  'scene_presence',
+  'grant',
+  'inspect',
+  'observe',
+]);
+
 export class World {
   private _now: Tick;
   private _seq: number;
@@ -147,6 +160,7 @@ export class World {
   readonly quantityRegistry: QuantityRegistry;
 
   private activeWindowsAt: Tick | null = null;
+  private activeWindowsDelivered = false;
   private activeWindows = new Map<string, ActiveOpenWindowMeta>();
 
   constructor(options: WorldOptions = {}) {
@@ -301,9 +315,11 @@ export class World {
         actorId: input.actorId,
         placeId: input.placeId,
         deadlineTicks: input.deadlineTicks ?? null,
+        interruptTrigger: input.interruptTrigger,
       });
       if (pw) {
         this.activeWindowsAt = this._now;
+        this.activeWindowsDelivered = false;
         this.activeWindows.set(pw.windowId, { window: pw });
       }
       return id;
@@ -320,6 +336,7 @@ export class World {
           ...(input.actorId ? { actorId: input.actorId } : {}),
           ...(input.placeId ? { placeId: input.placeId } : {}),
           deadlineTicks: input.deadlineTicks ?? null,
+          ...(input.interruptTrigger ? { interruptTrigger: copy(input.interruptTrigger) } : {}),
         },
       });
     });
@@ -335,6 +352,7 @@ export class World {
       actorId?: EntityId;
       placeId?: EntityId;
       deadlineTicks?: number | null;
+      interruptTrigger?: ReactiveInterruptTrigger;
     }
   ): PendingWindow | null {
     let placeId = spec.placeId ?? null;
@@ -343,6 +361,8 @@ export class World {
       const actor = draft.entity(spec.actorId);
       if (!actor || !canAcceptExternalAction(actor)) return null;
       if (!isAutonomousDecisionPrecision(actor.precision)) return null;
+      if (actor.occupation?.lockAutonomousMove === true) return null;
+      if (spec.kind === 'reactive_interrupt' && actor.v.dshManaged === true) return null;
       if (typeof actor.v.enrouteTo === 'string' && actor.v.enrouteTo.length > 0) return null;
       placeId = placeId ?? location(draft, spec.actorId);
     }
@@ -382,6 +402,7 @@ export class World {
       placeId,
       snapshotSeq: this._seq,
       deadlineTicks: spec.deadlineTicks ?? null,
+      ...(spec.interruptTrigger ? { interruptTrigger: copy(spec.interruptTrigger) } : {}),
       availableVerbs,
       viewSlice: {
         calendar,
@@ -483,18 +504,50 @@ export class World {
     const settledEvents: SettledEventSummary[] = [];
     const interludeDeltas: InterludeDelta[] = [];
 
-    if (
-      !options.fastForwardQuietIntervals &&
-      this.activeWindows.size > 0 &&
-      this.activeWindowsAt === this._now
-    ) {
-      return {
-        cursor: this._now,
-        settledEvents,
-        interludeDeltas,
-        pendingWindows: [...this.activeWindows.values()].map((w) => copy(w.window)),
-        reachedTarget: this._now === targetAt,
-      };
+    if (options.fastForwardQuietIntervals) {
+      this.activeWindows.clear();
+      this.activeWindowsAt = null;
+      this.activeWindowsDelivered = false;
+    } else if (this.activeWindows.size > 0 && this.activeWindowsAt === this._now) {
+      if (!this.activeWindowsDelivered || targetAt === this._now) {
+        this.activeWindowsDelivered = true;
+        return {
+          cursor: this._now,
+          settledEvents,
+          interludeDeltas,
+          pendingWindows: [...this.activeWindows.values()].map((w) => copy(w.window)),
+          reachedTarget: this._now === targetAt,
+        };
+      }
+      // Caller intentionally stepped past previously delivered unanswered windows without adjudicating:
+      // auto-close/reschedule those tasks at `this._now` so raw stepUntilDecision callers never stall.
+      const toClose = [...this.activeWindows.values()];
+      this.activeWindows.clear();
+      this.activeWindowsAt = null;
+      this.activeWindowsDelivered = false;
+      this.mutate('expire-unanswered-windows', (d) => {
+        for (const meta of toClose) {
+          if (meta.windowTaskKey) d.unschedule(meta.windowTaskKey);
+          if (meta.routineKey) {
+            const rTask = d.read<ScheduledTask>(meta.routineKey);
+            const rId =
+              typeof rTask?.params?.routineId === 'string'
+                ? rTask.params.routineId
+                : meta.routineKey.slice(10);
+            const routine = d.read<RoutineWindow>(`routine:${rId}`);
+            if (routine && rTask) {
+              const nextDue = computeNextRoutineDue(d, routine, this._now);
+              d.schedule(meta.routineKey, nextDue, rTask.watch, {
+                kind: rTask.kind,
+                subject: rTask.subject,
+                params: rTask.params,
+              });
+            } else {
+              d.unschedule(meta.routineKey);
+            }
+          }
+        }
+      });
     }
 
     const fastForward = Boolean(options.fastForwardQuietIntervals);
@@ -502,6 +555,37 @@ export class World {
 
     while (true) {
       const nextDue = this.tables.nextDue();
+      if (nextDue !== null && nextDue < this._now) {
+        this.mutate('drain-overdue-tasks', (d) => {
+          for (const k of this.tables.dueKeysAt(nextDue)) {
+            const task = d.read<ScheduledTask>(k);
+            if (!task) continue;
+            if (k.startsWith('p:window:')) {
+              d.unschedule(k);
+            } else if (k.startsWith('p:routine:')) {
+              const rId =
+                typeof task.params?.routineId === 'string' ? task.params.routineId : k.slice(10);
+              const routine = d.read<RoutineWindow>(`routine:${rId}`);
+              if (routine) {
+                d.schedule(k, computeNextRoutineDue(d, routine, this._now), task.watch, {
+                  kind: task.kind,
+                  subject: task.subject,
+                  params: task.params,
+                });
+              } else {
+                d.unschedule(k);
+              }
+            } else {
+              d.schedule(k, this._now, task.watch, {
+                kind: task.kind,
+                subject: task.subject,
+                params: task.params,
+              });
+            }
+          }
+        });
+        continue;
+      }
       const nextSeasonExp = this.nextExpansionSeasonBoundary(targetAt);
 
       let candidateTick: Tick | null = null;
@@ -546,6 +630,7 @@ export class World {
           }
 
           if (targetWindows.length > 0) {
+            this.activeWindowsDelivered = true;
             return {
               cursor: targetAt,
               settledEvents,
@@ -574,13 +659,15 @@ export class World {
       const procKeys = dueKeys.filter((k) => k.startsWith('p:proc:'));
       const routineKeys = dueKeys.filter((k) => k.startsWith('p:routine:'));
       const windowKeys = dueKeys.filter((k) => k.startsWith('p:window:'));
+      const ecologyKeys = dueKeys.filter((k) => k.startsWith('p:ecology:'));
       const otherDueKeys = dueKeys.filter(
         (k) =>
           !k.startsWith('p:enroute:') &&
           !k.startsWith('p:promise:') &&
           !k.startsWith('p:proc:') &&
           !k.startsWith('p:routine:') &&
-          !k.startsWith('p:window:')
+          !k.startsWith('p:window:') &&
+          !k.startsWith('p:ecology:')
       );
 
       let effectiveTick = candidateTick;
@@ -591,6 +678,7 @@ export class World {
         promiseKeys.length === 0 &&
         routineKeys.length === 0 &&
         windowKeys.length === 0 &&
+        ecologyKeys.length === 0 &&
         otherDueKeys.length === 0 &&
         procKeys.length > 0
       ) {
@@ -700,6 +788,22 @@ export class World {
         }
       }
 
+      for (const ek of ecologyKeys) {
+        const eTask = settleDraft.read<ScheduledTask>(ek);
+        const interval =
+          typeof eTask?.params?.intervalTicks === 'number' && eTask.params.intervalTicks >= 1
+            ? Math.round(eTask.params.intervalTicks)
+            : 360;
+        const nextDue = fastForward ? Math.max(effectiveTick + interval, targetAt + 1) : effectiveTick + interval;
+        settleDraft.write('meta:ecologyHeartbeatPendingAt', effectiveTick);
+        settleDraft.schedule(ek, nextDue, [], {
+          kind: 'ecology_heartbeat',
+          subject: 'world',
+          params: { intervalTicks: interval },
+        });
+        summaryParts.push(`ecology-heartbeat@${effectiveTick}`);
+      }
+
       for (const k of otherDueKeys) {
         settleDraft.unschedule(k);
       }
@@ -754,6 +858,46 @@ export class World {
         }
       }
 
+      // Phase 0.3: Collect high-salience (`salience >= 2`) seen/promise observations written in this settleDraft
+      // without mutating the 4 frozen physical primitives in `registry/processes.ts`.
+      const triggeredReactiveInterrupts: Array<{
+        actorId: EntityId;
+        placeId?: EntityId;
+        trigger: ReactiveInterruptTrigger;
+      }> = [];
+      if (!fastForward) {
+        const obsKeys = [...settleDraft.pending.keys()]
+          .filter((k) => k.startsWith('o:'))
+          .sort();
+        for (const okKey of obsKeys) {
+          const rawObs = settleDraft.pending.get(okKey) as ObservationRecord | null | undefined;
+          if (!rawObs || rawObs.at !== effectiveTick) continue;
+          if (typeof rawObs.salience !== 'number' || rawObs.salience < 2) continue;
+          const isPromiseDue = rawObs.topic === 'promise_due';
+          const isSalientSeen =
+            rawObs.mode === 'seen' && !EXCLUDED_REACTIVE_INTERRUPT_TOPICS.has(rawObs.topic);
+          if (!isPromiseDue && !isSalientSeen) continue;
+          if (!isActorEligibleForReactiveInterrupt(settleDraft, rawObs.who)) continue;
+          if (triggeredReactiveInterrupts.some((t) => t.actorId === rawObs.who)) continue;
+
+          const slot = tryAcquireReactiveInterruptSlot(settleDraft, rawObs.who, {
+            dedupeKey: `${rawObs.mode}:${rawObs.topic}:${rawObs.subject}`,
+          });
+          if (!slot.allowed) continue;
+
+          triggeredReactiveInterrupts.push({
+            actorId: rawObs.who,
+            ...(rawObs.placeId ? { placeId: rawObs.placeId } : {}),
+            trigger: {
+              source: isPromiseDue ? 'promise' : 'observation',
+              ref: rawObs.ref || `o:${rawObs.id}`,
+              topic: rawObs.topic,
+              salience: rawObs.salience,
+            },
+          });
+        }
+      }
+
       const settledSummary = summaryParts.join('; ') || `tick:${effectiveTick}`;
       const row = this.commitDraft(settleDraft, 'settle', null, settledSummary);
       if (row) {
@@ -788,6 +932,9 @@ export class World {
             typeof task.params?.placeId === 'string' ? task.params.placeId : undefined;
           const deadlineTicks =
             typeof task.params?.deadlineTicks === 'number' ? task.params.deadlineTicks : null;
+          const interruptTrigger = task.params?.interruptTrigger as
+            | ReactiveInterruptTrigger
+            | undefined;
 
           const pw = this.buildPendingWindow(probe, {
             windowId,
@@ -796,6 +943,7 @@ export class World {
             actorId,
             placeId,
             deadlineTicks,
+            interruptTrigger,
           });
           if (pw) {
             opened.push({ window: pw, windowTaskKey: wk });
@@ -859,9 +1007,23 @@ export class World {
           }
         }
 
+        for (const trig of triggeredReactiveInterrupts) {
+          if (opened.some((o) => o.window.actorId === trig.actorId)) continue;
+          const pw = this.buildPendingWindow(probe, {
+            windowId: `interrupt_${trig.trigger.source}_${trig.actorId}_${effectiveTick}`,
+            at: effectiveTick,
+            kind: 'reactive_interrupt',
+            actorId: trig.actorId,
+            placeId: trig.placeId,
+            interruptTrigger: trig.trigger,
+          });
+          if (pw) opened.push({ window: pw });
+        }
+
         if (opened.length > 0) {
           this.activeWindows.clear();
           this.activeWindowsAt = effectiveTick;
+          this.activeWindowsDelivered = true;
           for (const meta of opened) {
             this.activeWindows.set(meta.window.windowId, meta);
           }
@@ -986,6 +1148,7 @@ export class World {
     }
     this.activeWindows.clear();
     this.activeWindowsAt = null;
+    this.activeWindowsDelivered = false;
 
     const outcomesByIndex = new Array<AdjudicatedProposalOutcome>(proposals.length);
 

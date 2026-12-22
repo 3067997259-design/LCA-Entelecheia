@@ -1,12 +1,25 @@
 import { createServer } from 'node:http';
 import type { IncomingMessage, Server, ServerResponse } from 'node:http';
-import { readFileSync } from 'node:fs';
+import { mkdtempSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
 import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
+import type { ProviderProtocol } from '../types.ts';
+import { setPhysicsOperatorPolicy } from '../registry/index.ts';
 import {
+  EntelecheiaProviderVault,
+  slotKeyToName,
+  taskToSlotKey,
+  type ModelSlotKey,
+  type UpdateRoutingInput,
+  type UpsertConnectionInput,
+} from '../models/index.ts';
+import {
+  advanceMinimalEcologyIfDue,
   buildWorkbenchStateView,
+  createMinimalWorkbenchSession,
   createRiverBendSession,
   defaultAdvanceTime,
   defaultDrawElement,
@@ -18,6 +31,7 @@ import {
 } from './presets.ts';
 import type {
   WorkbenchAdvanceInput,
+  WorkbenchCartridge,
   WorkbenchDmInput,
   WorkbenchDrawInput,
   WorkbenchErrorDetail,
@@ -50,7 +64,10 @@ export interface StartWorkbenchServerOptions {
   port?: number;
   host?: string;
   hooks?: WorkbenchHooks;
+  cartridge?: WorkbenchCartridge;
   sessionFactory?: () => WorkbenchSession;
+  vault?: EntelecheiaProviderVault;
+  vaultDir?: string;
 }
 
 export interface RunningWorkbenchServer {
@@ -58,6 +75,7 @@ export interface RunningWorkbenchServer {
   readonly port: number;
   readonly host: string;
   readonly url: string;
+  readonly vault: EntelecheiaProviderVault;
   getSession(): WorkbenchSession;
   close(): Promise<void>;
 }
@@ -180,7 +198,66 @@ export async function startWorkbenchServer(
   const host = options.host ?? '127.0.0.1';
   const requestedPort = options.port ?? 0;
   const hooks = options.hooks ?? {};
-  const makeSession = options.sessionFactory ?? createRiverBendSession;
+  let ephemeralTempVaultDir: string | null = null;
+  const vault =
+    options.vault ??
+    (() => {
+      if (options.vaultDir) {
+        return new EntelecheiaProviderVault({ vaultDir: options.vaultDir });
+      }
+      if (requestedPort === 0) {
+        ephemeralTempVaultDir = mkdtempSync(join(tmpdir(), 'entelecheia-wb-vault-'));
+        return new EntelecheiaProviderVault({ vaultDir: ephemeralTempVaultDir });
+      }
+      return new EntelecheiaProviderVault({
+        vaultDir: join(process.cwd(), '.local', 'entelecheia-workbench', 'vault'),
+      });
+    })();
+
+  const syncVaultIntoSession = (targetSession: WorkbenchSession): void => {
+    const pub = vault.getPublicView();
+    targetSession.modelMode = pub.safetyValve.mode === 'live' ? 'gateway' : 'offline';
+    targetSession.budget = {
+      maxRequests: pub.safetyValve.maxRequests,
+      maxTotalTokens: pub.safetyValve.maxTotalTokens,
+      requireExplicitConfirmation: true,
+      confirmedByUser: pub.safetyValve.confirmedByUser,
+    };
+    targetSession.gateway.updateBudget(targetSession.budget);
+    targetSession.gateway.setMaxParallel(pub.safetyValve.maxParallel);
+    targetSession.gateway.setPausedCheck(() => vault.getPublicView().safetyValve.paused);
+    targetSession.gateway.setSlotResolver((task) => {
+      const latest = vault.getPublicView();
+      if (latest.safetyValve.mode === 'offline') {
+        return { slot: slotKeyToName(taskToSlotKey(task)), config: { mode: 'offline' } };
+      }
+      return vault.resolveTaskEndpoint(task);
+    });
+    targetSession.world.mutate(
+      'policy-physics',
+      (d) => {
+        setPhysicsOperatorPolicy(d, {
+          allowCustomPhysicsAst: pub.allowCustomPhysicsAst,
+        });
+      },
+      { actor: 'host', summary: `扩展物理算子 AST 开关：${pub.allowCustomPhysicsAst ? '开' : '关'}` }
+    );
+  };
+
+  const makeSession = (cartridge?: WorkbenchCartridge): WorkbenchSession => {
+    const created =
+      cartridge === 'minimal'
+        ? createMinimalWorkbenchSession()
+        : cartridge === 'hanaikada'
+          ? createRiverBendSession()
+          : options.sessionFactory
+            ? options.sessionFactory()
+            : options.cartridge === 'minimal'
+              ? createMinimalWorkbenchSession()
+              : createRiverBendSession();
+    syncVaultIntoSession(created);
+    return created;
+  };
 
   let session = makeSession();
 
@@ -254,6 +331,7 @@ export async function startWorkbenchServer(
         };
         const advancer = hooks.advanceTime ?? defaultAdvanceTime;
         const rows = await advancer(session, input);
+        await advanceMinimalEcologyIfDue(session);
         sendJson(res, 200, {
           ok: true,
           rowsCount: rows.length,
@@ -337,8 +415,187 @@ export async function startWorkbenchServer(
         return;
       }
 
+      if (method === 'GET' && pathname === '/api/providers') {
+        sendJson(res, 200, {
+          ok: true,
+          vault: vault.getPublicView(),
+        });
+        return;
+      }
+
+      if (method === 'POST' && pathname === '/api/providers') {
+        const body = await readJsonBody(req);
+        if (typeof body.apiKey === 'string' && body.apiKey.trim()) {
+          ephemeralKey = body.apiKey.trim();
+        }
+        const action = typeof body.action === 'string' ? body.action : 'upsert';
+        try {
+          if (action === 'forget') {
+            const id = typeof body.id === 'string' ? body.id.trim() : '';
+            if (!id) {
+              throw new WorkbenchApiError({
+                summary: '缺少待忘却的连接 ID',
+                httpStatus: 400,
+                errorCode: 'MISSING_CONNECTION_ID',
+                requestId: `req_${randomUUID().slice(0, 8)}`,
+                timestampIso: new Date().toISOString(),
+              });
+            }
+            const view = vault.forgetConnection(
+              id,
+              typeof body.expectedRev === 'number' ? body.expectedRev : undefined
+            );
+            syncVaultIntoSession(session);
+            sendJson(res, 200, { ok: true, vault: view });
+            return;
+          }
+
+          if (action === 'sync_models') {
+            const id = typeof body.id === 'string' ? body.id.trim() : '';
+            if (!id) {
+              throw new WorkbenchApiError({
+                summary: '缺少待拉取模型列表的连接 ID',
+                httpStatus: 400,
+                errorCode: 'MISSING_CONNECTION_ID',
+                requestId: `req_${randomUUID().slice(0, 8)}`,
+                timestampIso: new Date().toISOString(),
+              });
+            }
+            const synced = await vault.syncModels(id);
+            sendJson(res, 200, {
+              ok: true,
+              models: synced.models,
+              vault: synced.view,
+            });
+            return;
+          }
+
+          const input: UpsertConnectionInput = {
+            ...(typeof body.id === 'string' && body.id.trim() ? { id: body.id.trim() } : {}),
+            name: typeof body.name === 'string' ? body.name : '',
+            protocol: (typeof body.protocol === 'string'
+              ? body.protocol
+              : 'chat-completion') as ProviderProtocol,
+            baseUrl: typeof body.baseUrl === 'string' ? body.baseUrl : '',
+            ...(typeof body.localEndpoint === 'boolean'
+              ? { localEndpoint: body.localEndpoint }
+              : {}),
+            ...(typeof body.apiKey === 'string' && body.apiKey.trim()
+              ? { apiKey: body.apiKey.trim() }
+              : {}),
+            ...(typeof body.defaultModel === 'string'
+              ? { defaultModel: body.defaultModel }
+              : {}),
+            ...(typeof body.expectedRev === 'number' ? { expectedRev: body.expectedRev } : {}),
+          };
+          const view = vault.upsertConnection(input);
+          syncVaultIntoSession(session);
+          sendJson(res, 200, { ok: true, vault: view });
+          return;
+        } catch (vaultErr) {
+          if (vaultErr instanceof WorkbenchApiError) throw vaultErr;
+          const msg = vaultErr instanceof Error ? vaultErr.message : String(vaultErr);
+          const [codePart, ...rest] = msg.split(':');
+          const httpStatus = codePart === 'VAULT_REV_CONFLICT' ? 409 : 400;
+          throw new WorkbenchApiError({
+            summary: scrubSecrets(rest.join(':') || msg, ephemeralKey),
+            httpStatus,
+            errorCode: scrubSecrets(codePart || 'VAULT_ERROR', ephemeralKey),
+            requestId: `req_${randomUUID().slice(0, 8)}`,
+            timestampIso: new Date().toISOString(),
+          });
+        }
+      }
+
+      if (method === 'GET' && pathname === '/api/routing') {
+        sendJson(res, 200, {
+          ok: true,
+          vault: vault.getPublicView(),
+          slotUsage: session.gateway.getPerSlotUsage(),
+        });
+        return;
+      }
+
+      if (method === 'POST' && pathname === '/api/routing') {
+        const body = await readJsonBody(req);
+        try {
+          const slotsPatch: UpdateRoutingInput['slots'] = {};
+          if (body.slots && typeof body.slots === 'object' && !Array.isArray(body.slots)) {
+            const rawSlots = body.slots as Record<string, unknown>;
+            for (const slotKey of ['compileSlot', 'mindSlot', 'narrationSlot'] as ModelSlotKey[]) {
+              const s = rawSlots[slotKey];
+              if (s && typeof s === 'object' && !Array.isArray(s)) {
+                const so = s as Record<string, unknown>;
+                slotsPatch[slotKey] = {
+                  ...(so.connectionId === null || typeof so.connectionId === 'string'
+                    ? { connectionId: so.connectionId }
+                    : {}),
+                  ...(typeof so.model === 'string' ? { model: so.model } : {}),
+                  ...(typeof so.effort === 'string'
+                    ? { effort: so.effort as 'low' | 'medium' | 'high' | 'default' }
+                    : {}),
+                };
+              }
+            }
+          }
+
+          const svPatch: UpdateRoutingInput['safetyValve'] = {};
+          if (
+            body.safetyValve &&
+            typeof body.safetyValve === 'object' &&
+            !Array.isArray(body.safetyValve)
+          ) {
+            const rawSv = body.safetyValve as Record<string, unknown>;
+            if (rawSv.mode === 'offline' || rawSv.mode === 'live') svPatch.mode = rawSv.mode;
+            if (typeof rawSv.paused === 'boolean') svPatch.paused = rawSv.paused;
+            if (typeof rawSv.maxRequests === 'number') svPatch.maxRequests = rawSv.maxRequests;
+            if (typeof rawSv.maxTotalTokens === 'number') {
+              svPatch.maxTotalTokens = rawSv.maxTotalTokens;
+            }
+            if (typeof rawSv.maxParallel === 'number') svPatch.maxParallel = rawSv.maxParallel;
+            if (typeof rawSv.confirmedByUser === 'boolean') {
+              svPatch.confirmedByUser = rawSv.confirmedByUser;
+            }
+          }
+
+          const view = vault.updateRouting({
+            ...(Object.keys(slotsPatch).length > 0 ? { slots: slotsPatch } : {}),
+            ...(Object.keys(svPatch).length > 0 ? { safetyValve: svPatch } : {}),
+            ...(typeof body.allowCustomPhysicsAst === 'boolean'
+              ? { allowCustomPhysicsAst: body.allowCustomPhysicsAst }
+              : {}),
+            ...(typeof body.expectedRev === 'number' ? { expectedRev: body.expectedRev } : {}),
+          });
+          syncVaultIntoSession(session);
+          sendJson(res, 200, {
+            ok: true,
+            vault: view,
+            slotUsage: session.gateway.getPerSlotUsage(),
+            state: buildWorkbenchStateView(session, hooks),
+          });
+          return;
+        } catch (vaultErr) {
+          if (vaultErr instanceof WorkbenchApiError) throw vaultErr;
+          const msg = vaultErr instanceof Error ? vaultErr.message : String(vaultErr);
+          const [codePart, ...rest] = msg.split(':');
+          const httpStatus = codePart === 'VAULT_REV_CONFLICT' ? 409 : 400;
+          throw new WorkbenchApiError({
+            summary: scrubSecrets(rest.join(':') || msg, ephemeralKey),
+            httpStatus,
+            errorCode: scrubSecrets(codePart || 'ROUTING_ERROR', ephemeralKey),
+            requestId: `req_${randomUUID().slice(0, 8)}`,
+            timestampIso: new Date().toISOString(),
+          });
+        }
+      }
+
       if (method === 'POST' && pathname === '/api/reset') {
-        session = makeSession();
+        const body = await readJsonBody(req);
+        const requestedCartridge =
+          body.cartridge === 'minimal' || body.cartridge === 'hanaikada'
+            ? (body.cartridge as WorkbenchCartridge)
+            : undefined;
+        session = makeSession(requestedCartridge);
         sendJson(res, 200, {
           ok: true,
           state: buildWorkbenchStateView(session, hooks),
@@ -383,10 +640,18 @@ export async function startWorkbenchServer(
     port: actualPort,
     host,
     url,
+    vault,
     getSession: () => session,
     close: () =>
       new Promise<void>((resolve, reject) => {
         server.close((err) => {
+          if (ephemeralTempVaultDir) {
+            try {
+              rmSync(ephemeralTempVaultDir, { recursive: true, force: true });
+            } catch {
+              // ignore cleanup errors on Windows handle delay
+            }
+          }
           if (err) reject(err);
           else resolve();
         });

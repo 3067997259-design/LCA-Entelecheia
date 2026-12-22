@@ -62,6 +62,7 @@ export {
   HANAIKADA_DAY13_1300,
   WorkbenchApiError,
   createRiverBendSession,
+  createMinimalWorkbenchSession,
   createRiverBendHanaikadaWorld,
   buildWorkbenchStateView,
   startWorkbenchServer,
@@ -70,6 +71,7 @@ export {
 export type {
   HanaikadaWorldOptions,
   HanaikadaWorldHandle,
+  WorkbenchCartridge,
   WorkbenchSession,
   WorkbenchHooks,
   WorkbenchStateView,
@@ -81,6 +83,7 @@ import type {
   EntityId,
   PendingWindow,
   ScalarValue,
+  ScheduledTask,
   Season,
   Tick,
 } from './types.ts';
@@ -90,11 +93,23 @@ import {
   getAmbientField,
   getCalendarAt,
   getConsequencePolicy,
+  getPhysicsOperatorPolicy,
   setWeather,
 } from './registry/index.ts';
-import { World, type WorldOptions } from './simulation/index.ts';
+import {
+  ECOLOGY_HEARTBEAT_KEY,
+  stepAutonomousEcology,
+  World,
+  type WorldOptions,
+} from './simulation/index.ts';
 import { sliceForDecision } from './epistemic/index.ts';
-import { PotentialCompiler, type CompileOptions, type CompileResult } from './compiler/index.ts';
+import {
+  collectExistingCharacterAnchors,
+  DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+  PotentialCompiler,
+  type CompileOptions,
+  type CompileResult,
+} from './compiler/index.ts';
 import { ModelGateway, runM2Decision } from './models/index.ts';
 
 export interface EntelecheiaRuntimeOptions extends WorldOptions {
@@ -155,6 +170,9 @@ export class EntelecheiaRuntime {
       registeredQuantities: this.world.quantityRegistry.list(),
       consequenceCeiling: getConsequencePolicy(tables).ceiling,
       causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
+      existingCharacters: collectExistingCharacterAnchors(tables),
+      ontology: DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+      allowCustomPhysicsAst: getPhysicsOperatorPolicy(tables).allowCustomPhysicsAst,
     };
   }
 
@@ -217,14 +235,67 @@ export class EntelecheiaRuntime {
       confirmedByUser?: boolean;
     } = {}
   ) {
-    return this.world.advance(
-      targetAt,
-      this.createM2Driver({ confirmedByUser: options.confirmedByUser }),
-      {
+    const driver = this.createM2Driver({ confirmedByUser: options.confirmedByUser });
+    const hasEcology =
+      this.world.tables.getRecord(ECOLOGY_HEARTBEAT_KEY) !== null ||
+      this.world.tables.getRecord('meta:ecologyHeartbeatPendingAt') !== null;
+
+    if (!hasEcology) {
+      return this.world.advance(targetAt, driver, {
         fastForwardQuietIntervals: options.fastForwardQuietIntervals,
         isOfflineCatchup: options.isOfflineCatchup,
+      });
+    }
+
+    const settledEvents: Awaited<ReturnType<World['advance']>>['settledEvents'] = [];
+    const interludeDeltas: Awaited<ReturnType<World['advance']>>['interludeDeltas'] = [];
+    const adjudications: Awaited<ReturnType<World['advance']>>['adjudications'] = [];
+
+    let guard = 0;
+    while (guard < 4096) {
+      guard += 1;
+      const hb = this.world.tables.getRecord<ScheduledTask>(ECOLOGY_HEARTBEAT_KEY);
+      const chunkTarget =
+        hb && typeof hb.due === 'number' && hb.due > this.world.now && hb.due <= targetAt
+          ? hb.due
+          : targetAt;
+
+      const stepRes = await this.world.advance(chunkTarget, driver, {
+        fastForwardQuietIntervals: options.fastForwardQuietIntervals,
+        isOfflineCatchup: options.isOfflineCatchup,
+      });
+      settledEvents.push(...stepRes.settledEvents);
+      interludeDeltas.push(...stepRes.interludeDeltas);
+      adjudications.push(...stepRes.adjudications);
+
+      const pendingHb = this.world.tables.getRecord<Tick>('meta:ecologyHeartbeatPendingAt');
+      const hasPendingFrontier = this.world.tables
+        .listGroup<{ id: EntityId; tags?: string[]; v: Record<string, unknown> }>('entities:all')
+        .some(
+          (e) =>
+            e.tags?.includes('frontier_anchor') &&
+            e.v.expanded !== true &&
+            this.world.tables.getRecord(`ecology:pendingFrontier:${e.id}`) !== null
+        );
+
+      if (pendingHb !== null || hasPendingFrontier) {
+        await stepAutonomousEcology(this.world, this.compiler, {
+          allowLlmCompile: this.gateway.mode !== 'offline',
+          confirmedByUser: options.confirmedByUser,
+        });
       }
-    );
+
+      if (this.world.now >= targetAt && chunkTarget >= targetAt) {
+        break;
+      }
+    }
+
+    return {
+      cursor: this.world.now,
+      settledEvents,
+      interludeDeltas,
+      adjudications,
+    };
   }
 
   actorLocation(actorId: EntityId): EntityId | null {

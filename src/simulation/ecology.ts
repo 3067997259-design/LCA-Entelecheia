@@ -1,0 +1,727 @@
+import type {
+  CompileInput,
+  EntityId,
+  EntityState,
+  PotentialBlueprint,
+  ScalarValue,
+  Season,
+  Tick,
+  WorldPersistenceAdapter,
+  WorldScope,
+} from '../types.ts';
+import {
+  capable,
+  copy,
+  Draft,
+  hash,
+  location,
+} from '../kernel/index.ts';
+import {
+  attachProcessesForEntity,
+  connectPlaces,
+  DEFAULT_CAUSAL_WHITELIST,
+  ensurePlace,
+  getAmbientField,
+  getCalendarAt,
+  getConsequencePolicy,
+  getPlaceCrowd,
+  registerProcess,
+  setConsequencePolicy,
+  setPlaceCrowd,
+  setWeather,
+} from '../registry/index.ts';
+import {
+  collectExistingCharacterAnchors,
+  DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+  PotentialCompiler,
+  sampleOrthogonalLifeAnchor,
+  TAOZI_BASELINE_ANCHOR,
+} from '../compiler/index.ts';
+import {
+  expandSubgraph,
+  individuateResidentFromCrowd,
+  registerRoutineInDraft,
+} from './expansion.ts';
+import { World } from './world.ts';
+
+export const ECOLOGY_HEARTBEAT_KEY = 'p:ecology:heartbeat';
+export const ECOLOGY_HEARTBEAT_INTERVAL = 360;
+
+export interface MinimalGenesisOptions {
+  scope?: Partial<WorldScope>;
+  seed?: string | number;
+  initialAt?: Tick;
+  startSeason?: Season;
+  store?: WorldPersistenceAdapter;
+  includeTaoziRoutine?: boolean;
+  dshManagedTaozi?: boolean;
+}
+
+export interface MinimalFrontierSeed {
+  id: EntityId;
+  anchorPlaceId: EntityId;
+  label: string;
+  terrainHint: string;
+  candidateDesc: string;
+  travelTicks: number;
+  placeKind: string;
+  placeLabel: string;
+  placeTraits: Record<string, ScalarValue>;
+  discoveryThreshold: number;
+}
+
+export const MINIMAL_FRONTIER_SEEDS: readonly MinimalFrontierSeed[] = [
+  {
+    id: 'frontier_north_seawall',
+    anchorPlaceId: 'coast',
+    label: '北延海堤石阶',
+    terrainHint: 'coastal_seawall_north',
+    candidateDesc: '海堤北段旧石砌灯塔',
+    travelTicks: 7,
+    placeKind: 'coastal_promontory',
+    placeLabel: '北海堤灯塔岬角',
+    placeTraits: { outdoor: true, water: true, coastal: true },
+    discoveryThreshold: 3,
+  },
+  {
+    id: 'frontier_old_lane',
+    anchorPlaceId: 'coast',
+    label: '海堤旁旧街巷口',
+    terrainHint: 'coastal_old_lane',
+    candidateDesc: '街角旧书店',
+    travelTicks: 6,
+    placeKind: 'old_street',
+    placeLabel: '大学城旧街巷',
+    placeTraits: { outdoor: true, street: true, market_corridor: true },
+    discoveryThreshold: 3,
+  },
+  {
+    id: 'frontier_upstream_path',
+    anchorPlaceId: 'swing',
+    label: '河湾上游林荫小径',
+    terrainHint: 'river_upstream_trail',
+    candidateDesc: '河湾上游海岸小径',
+    travelTicks: 5,
+    placeKind: 'river_trail',
+    placeLabel: '河湾上游林荫道',
+    placeTraits: { outdoor: true, water: true, trail: true },
+    discoveryThreshold: 3,
+  },
+];
+
+const SEASONAL_FLORA_OR_STALL_DESCS: Record<Season, readonly string[]> = {
+  spring: ['河岸春日野樱树', '临水石阶木长椅'],
+  summer: ['防波堤遮阳木长椅', '巷口旧书店'],
+  autumn: ['河湾秋日木长椅', '旧街角画材铺'],
+  winter: ['海堤冬日野樱树', '防霜护树草帘'],
+};
+
+/**
+ * Seeds a pure minimal living-world genesis (`Phase 0.1`):
+ * - ONLY `room`, `coast`, `swing`, bidirectional routes, 3 unexpanded frontier anchors,
+ *   regional `P0` crowd, `taozi` (`P3`, bonded), and `L2` consequence ceiling.
+ * - ZERO preset side characters (`linwan`, `qingxi`, `shopkeeper` absent) and ZERO preset hidden shops.
+ */
+export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}): World {
+  const initialAt = options.initialAt ?? 480; // Day 1 08:00
+  const startSeason = options.startSeason ?? 'spring';
+  const world = new World({
+    scope: {
+      world: options.scope?.world ?? 'minimal-living-world',
+      branch: options.scope?.branch ?? 'main',
+      epoch: options.scope?.epoch ?? 1,
+      rulesVersion: options.scope?.rulesVersion ?? '2.0.0',
+    },
+    seed: options.seed ?? 'minimal-living-seed-1',
+    initialAt,
+    store: options.store,
+  });
+
+  world.mutate(
+    'genesis-minimal',
+    (d) => {
+      setWeather(d, {
+        startSeason,
+        season: startSeason,
+      });
+
+      ensurePlace(d, {
+        id: 'room',
+        label: '房间',
+        kind: 'room',
+        caps: ['place', 'anchor', 'surface', 'shelter'],
+        traits: { outdoor: false, indoor: true, haven: true },
+        crowdDensity: 0,
+      });
+      ensurePlace(d, {
+        id: 'coast',
+        label: '海堤',
+        kind: 'coastal_seawall',
+        caps: ['place', 'anchor', 'surface'],
+        traits: { outdoor: true, water: true, coastal: true },
+        crowdDensity: 4,
+      });
+      ensurePlace(d, {
+        id: 'swing',
+        label: '河湾秋千',
+        kind: 'river_swing',
+        caps: ['place', 'anchor', 'surface'],
+        traits: { outdoor: true, water: true, river: true },
+        crowdDensity: 3,
+      });
+
+      // Desk inside room
+      d.spawnEntity({
+        id: 'room_desk',
+        label: '窗边书桌',
+        kind: 'desk',
+        caps: ['surface', 'anchor', 'rigid'],
+        precision: 'P2',
+        v: { seat: 'flat', area: 6, limit: 30 },
+        limits: { load: 30 },
+      });
+      d.link('at', 'room_desk', 'room');
+
+      // Non-zero real travel routes
+      connectPlaces(d, { from: 'room', to: 'coast', travelTicks: 8, bidirectional: true, mode: 'walk' });
+      connectPlaces(d, { from: 'coast', to: 'swing', travelTicks: 6, bidirectional: true, mode: 'walk' });
+      connectPlaces(d, { from: 'room', to: 'swing', travelTicks: 10, bidirectional: true, mode: 'walk' });
+
+      // 3 unexpanded Frontier Anchors
+      for (const f of MINIMAL_FRONTIER_SEEDS) {
+        d.spawnEntity({
+          id: f.id,
+          label: f.label,
+          kind: 'frontier_anchor',
+          caps: ['anchor', 'landmark'],
+          precision: 'P1',
+          tags: ['frontier_anchor'],
+          v: {
+            expanded: false,
+            discoveryFootfall: 0,
+            discoveryThreshold: f.discoveryThreshold,
+            terrainHint: f.terrainHint,
+            candidateDesc: f.candidateDesc,
+            travelTicks: f.travelTicks,
+            placeKind: f.placeKind,
+            placeLabel: f.placeLabel,
+          },
+          meta: {
+            placeTraits: copy(f.placeTraits),
+          },
+        });
+        d.link('at', f.id, f.anchorPlaceId);
+      }
+
+      // Sole protagonist: Taozi (zero preset side characters!)
+      d.spawnEntity({
+        id: 'taozi',
+        label: '桃子',
+        kind: 'resident',
+        caps: ['person', 'routine'],
+        precision: 'P3',
+        tags: ['bonded'],
+        v: {
+          mood: '平静',
+          ...(options.dshManagedTaozi ? { dshManaged: true } : {}),
+        },
+        profile: {
+          standingHeightCm: 161,
+          heightBasis: 'character-profile',
+          dominantHand: 'right',
+          reachCm: 196,
+          referencePlane: 'floor_0',
+        },
+        attention: {
+          interests: ['weather', 'water_surface', 'flora', 'local_craft'],
+          bandwidth: 3,
+        },
+        identityAnchor: copy(TAOZI_BASELINE_ANCHOR),
+      });
+      d.link('at', 'taozi', 'room');
+
+      if (options.includeTaoziRoutine !== false && !options.dshManagedTaozi) {
+        registerRoutineInDraft(
+          d,
+          {
+            id: 'taozi_daily_walk',
+            actorId: 'taozi',
+            startMinuteOfDay: 540,
+            endMinuteOfDay: 1080,
+            targetPlaceId: 'coast',
+            preferredOps: ['move', 'observe', 'exploreFrontier', 'chat'],
+            intervalTicks: 240,
+          },
+          initialAt
+        );
+      }
+
+      setConsequencePolicy(d, {
+        ceiling: 'L2',
+        bondedEntities: ['taozi'],
+        havenPlaces: ['room'],
+        offlineCatchupSafe: true,
+        l4Confirmed: false,
+      });
+
+      d.write('meta:ecologyLastSeason', startSeason);
+      d.write('meta:ecologyCycleCount', 0);
+      d.write('meta:scenarioCartridge', 'minimal');
+      d.schedule(ECOLOGY_HEARTBEAT_KEY, initialAt + ECOLOGY_HEARTBEAT_INTERVAL, [], {
+        kind: 'ecology_heartbeat',
+        subject: 'world',
+        params: { intervalTicks: ECOLOGY_HEARTBEAT_INTERVAL },
+      });
+    },
+    { at: initialAt, actor: 'host', summary: '初始化极简创世世界（房间/海堤/河湾秋千 + 未展开边疆 + P0人流 + 桃子）' }
+  );
+
+  return world;
+}
+
+export interface AutonomousEcologyOptions {
+  maxActivePlaces?: number;
+  maxActiveResidents?: number;
+  allowLlmCompile?: boolean;
+  confirmedByUser?: boolean;
+  signal?: AbortSignal;
+  forceFrontierCheck?: boolean;
+}
+
+export interface AutonomousEcologyStepReport {
+  at: Tick;
+  seasonChanged: boolean;
+  discoveredPlaces: EntityId[];
+  emergedResidents: EntityId[];
+  emergedEntities: EntityId[];
+  retiredEntities: EntityId[];
+  replenishedCrowdPlaces: EntityId[];
+}
+
+function buildNeutralFrontierCompileInput(
+  world: World,
+  anchorPlaceId: EntityId,
+  elementDescription: string
+): CompileInput {
+  const now = world.now;
+  const probe = new Draft(world.tables, now, `eco-compile-probe:${now}`);
+  const place = probe.entity(anchorPlaceId);
+  const adjIds = new Set<EntityId>();
+  for (const r of probe.links('adjacent', anchorPlaceId, null)) adjIds.add(r.to);
+  for (const r of probe.links('adjacent', null, anchorPlaceId)) adjIds.add(r.from);
+
+  return {
+    elementDescription,
+    placeId: anchorPlaceId,
+    placeLabel: place?.label ?? anchorPlaceId,
+    placeTraits: copy((place?.v ?? {}) as Record<string, ScalarValue>),
+    adjacentPlaces: [...adjIds]
+      .filter((id) => id !== anchorPlaceId)
+      .map((id) => {
+        const adjEnt = probe.entity(id);
+        return {
+          id,
+          label: adjEnt?.label ?? id,
+          traits: copy((adjEnt?.v ?? {}) as Record<string, ScalarValue>),
+        };
+      }),
+    calendar: getCalendarAt(world.tables, now),
+    ambient: getAmbientField(world.tables, now),
+    registeredQuantities: world.quantityRegistry.list(),
+    consequenceCeiling: getConsequencePolicy(world.tables).ceiling,
+    causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
+    existingCharacters: collectExistingCharacterAnchors(world.tables),
+    ontology: DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+  };
+}
+
+/**
+ * Active Autonomous Ecosystem Step (`Phase 0.1`):
+ * 1. Seasonal P0 crowd replenishment & natural frontier footfall drift.
+ * 2. Frontier Discovery via neutral `PotentialCompiler` -> new connected `place` (`travelTicks >= 4`) + local entity.
+ * 3. Autonomous `P0 -> P2` orthogonal resident individuation + seasonal flora/stall emergence,
+ *    ALWAYS attaching maintenance processes (`metabolism` + `L2` `bifurcate` into `dormant`/`retired` fossilization).
+ */
+export async function stepAutonomousEcology(
+  world: World,
+  compiler: PotentialCompiler = new PotentialCompiler(),
+  options: AutonomousEcologyOptions = {}
+): Promise<AutonomousEcologyStepReport> {
+  const maxActivePlaces = options.maxActivePlaces ?? 9;
+  const maxActiveResidents = options.maxActiveResidents ?? 6;
+  const now = world.now;
+  const cal = getCalendarAt(world.tables, now);
+  const ambient = getAmbientField(world.tables, now);
+
+  const report: AutonomousEcologyStepReport = {
+    at: now,
+    seasonChanged: false,
+    discoveredPlaces: [],
+    emergedResidents: [],
+    emergedEntities: [],
+    retiredEntities: [],
+    replenishedCrowdPlaces: [],
+  };
+
+  // Phase 1: Seasonal P0 replenishment & natural frontier footfall accumulation
+  world.mutate(
+    'ecology-season-tick',
+    (d) => {
+      const cycleCount = (d.read<number>('meta:ecologyCycleCount') ?? 0) + 1;
+      d.write('meta:ecologyCycleCount', cycleCount);
+
+      const prevSeason = d.read<Season>('meta:ecologyLastSeason');
+      if (prevSeason && prevSeason !== cal.season) {
+        report.seasonChanged = true;
+      }
+      d.write('meta:ecologyLastSeason', cal.season);
+
+      const activePlaces = d
+        .byCap('place')
+        .filter((p) => p.lifecycle === 'active' && p.v.outdoor !== false && p.id !== 'room');
+
+      for (const place of activePlaces) {
+        const curCrowd = getPlaceCrowd(d, place.id);
+        if ((report.seasonChanged || cycleCount % 4 === 0) && curCrowd < 5) {
+          const add = report.seasonChanged ? 2 : 1;
+          setPlaceCrowd(d, place.id, Math.min(6, curCrowd + add));
+          report.replenishedCrowdPlaces.push(place.id);
+        }
+      }
+
+      // Natural ambient footfall nudges unexpanded frontiers gradually so long runs self-expand even with 0 player input
+      const frontiers = d
+        .entries<EntityState>('entities:all')
+        .filter(
+          (e) =>
+            e.lifecycle === 'active' &&
+            e.tags?.includes('frontier_anchor') &&
+            e.v.expanded !== true
+        );
+      for (const f of frontiers) {
+        const anchorPlaceId = location(d, f.id);
+        if (!anchorPlaceId) continue;
+        const crowd = getPlaceCrowd(d, anchorPlaceId);
+        if (crowd >= 2 && (report.seasonChanged || cycleCount % 6 === 0 || options.forceFrontierCheck)) {
+          const curFootfall = typeof f.v.discoveryFootfall === 'number' ? f.v.discoveryFootfall : 0;
+          const inc = options.forceFrontierCheck ? 3 : 1;
+          d.alter(f.id, { discoveryFootfall: curFootfall + inc });
+        }
+      }
+
+      // Reschedule next ecology heartbeat cleanly & consume pending trigger
+      d.write('meta:ecologyHeartbeatPendingAt', null);
+      d.schedule(ECOLOGY_HEARTBEAT_KEY, now + ECOLOGY_HEARTBEAT_INTERVAL, [], {
+        kind: 'ecology_heartbeat',
+        subject: 'world',
+        params: { intervalTicks: ECOLOGY_HEARTBEAT_INTERVAL },
+      });
+    },
+    { at: now, actor: 'ecology', summary: `生态心跳 @ ${cal.formatted}` }
+  );
+
+  // Phase 2: Frontier Discovery (at most 1 frontier expanded per heartbeat to prevent terrain explosion)
+  const activePlacesNow = world.tables
+    .listGroup<EntityState>('cap:place')
+    .filter((p) => p.lifecycle === 'active');
+
+  if (activePlacesNow.length < maxActivePlaces) {
+    const readyFrontiers = world.tables
+      .listGroup<EntityState>('entities:all')
+      .filter((e) => {
+        if (e.lifecycle !== 'active' || !e.tags?.includes('frontier_anchor') || e.v.expanded === true) {
+          return false;
+        }
+        const pendingKey = `ecology:pendingFrontier:${e.id}`;
+        if (world.tables.getRecord(pendingKey) !== null) return true;
+        const footfall = typeof e.v.discoveryFootfall === 'number' ? e.v.discoveryFootfall : 0;
+        const threshold = typeof e.v.discoveryThreshold === 'number' ? e.v.discoveryThreshold : 3;
+        return footfall >= threshold;
+      })
+      .sort((a, b) => a.creationSeq - b.creationSeq);
+
+    if (readyFrontiers.length > 0) {
+      const frontier = readyFrontiers[0];
+      const probe = new Draft(world.tables, now, `eco-frontier-loc:${frontier.id}`);
+      const anchorPlaceId = location(probe, frontier.id) ?? 'coast';
+      const candidateDesc =
+        typeof frontier.v.candidateDesc === 'string' && frontier.v.candidateDesc.trim()
+          ? frontier.v.candidateDesc.trim()
+          : `${frontier.label}尽头的临海小径`;
+
+      const compileInput = buildNeutralFrontierCompileInput(world, anchorPlaceId, candidateDesc);
+      const compiled = await compiler.compile(compileInput, {
+        preferLlm: options.allowLlmCompile ?? false,
+        confirmedByUser: options.confirmedByUser,
+        signal: options.signal,
+      });
+
+      const bp: PotentialBlueprint = compiled.blueprint;
+      const travelTicks = Math.max(
+        4,
+        typeof frontier.v.travelTicks === 'number' ? Math.round(frontier.v.travelTicks) : 6
+      );
+      const placeIdCandidate = `discovered_${frontier.id.replace(/^frontier_/, '')}`;
+      const newPlaceLabel =
+        typeof frontier.v.placeLabel === 'string' && frontier.v.placeLabel.trim()
+          ? frontier.v.placeLabel.trim()
+          : `${frontier.label}外侧`;
+      const newPlaceKind =
+        typeof frontier.v.placeKind === 'string' ? frontier.v.placeKind : 'discovered_place';
+      const newPlaceTraits =
+        frontier.meta?.placeTraits && typeof frontier.meta.placeTraits === 'object'
+          ? (frontier.meta.placeTraits as Record<string, ScalarValue>)
+          : { outdoor: true };
+
+      world.mutate(
+        'ecology-frontier-discovery',
+        (d) => {
+          const liveFrontier = d.entity(frontier.id);
+          if (!liveFrontier || liveFrontier.v.expanded === true) return;
+
+          // Ensure a distinct traversable place exists for the discovered frontier
+          const bpHasPlace = bp.entities.some((e) => e.caps.includes('place'));
+          let targetPlaceId: EntityId = anchorPlaceId;
+
+          if (!bpHasPlace) {
+            const placeEnt = ensurePlace(d, {
+              id: d.entity(placeIdCandidate) ? `${placeIdCandidate}_${d.at}` : placeIdCandidate,
+              label: newPlaceLabel,
+              kind: newPlaceKind,
+              caps: ['place', 'anchor', 'surface'],
+              traits: { ...newPlaceTraits, discoveredFrom: frontier.id },
+              crowdDensity: 3,
+            });
+            targetPlaceId = placeEnt.id;
+            connectPlaces(d, {
+              from: anchorPlaceId,
+              to: targetPlaceId,
+              travelTicks,
+              bidirectional: true,
+              mode: 'walk',
+            });
+            report.discoveredPlaces.push(targetPlaceId);
+          }
+
+          const expanded = expandSubgraph(d, bp, targetPlaceId);
+          for (const sid of expanded.spawnedIds) {
+            const sEnt = d.entity(sid);
+            if (!sEnt) continue;
+            if (capable(sEnt, 'place') && !report.discoveredPlaces.includes(sid)) {
+              report.discoveredPlaces.push(sid);
+              if (getPlaceCrowd(d, sid) < 2) {
+                setPlaceCrowd(d, sid, 3);
+              }
+              connectPlaces(d, {
+                from: anchorPlaceId,
+                to: sid,
+                travelTicks,
+                bidirectional: true,
+                mode: 'walk',
+              });
+            } else {
+              report.emergedEntities.push(sid);
+            }
+          }
+
+          d.alter(frontier.id, {
+            expanded: true,
+            expandedPlaceId: report.discoveredPlaces[0] ?? targetPlaceId,
+          });
+          d.write(`ecology:pendingFrontier:${frontier.id}`, null);
+
+          // Notify any co-present person at anchorPlaceId (non-omniscient local awareness only!)
+          for (const person of d.byCap('person')) {
+            if (person.lifecycle !== 'active' || location(d, person.id) !== anchorPlaceId) continue;
+            d.notice({
+              who: person.id,
+              placeId: anchorPlaceId,
+              mode: 'seen',
+              topic: 'frontier_discovered',
+              subject: report.discoveredPlaces[0] ?? targetPlaceId,
+              detail: { frontierId: frontier.id, placeLabel: newPlaceLabel },
+              salience: 2,
+            });
+          }
+        },
+        { at: now, actor: 'ecology', summary: `边疆展开：${frontier.label} -> ${newPlaceLabel}` }
+      );
+    }
+  }
+
+  // Phase 3: Autonomous P0 -> P2 Orthogonal Resident Emergence with Mandatory Maintenance & Retirement Processes
+  const activeNonTaoziResidents = world.tables
+    .listGroup<EntityState>('cap:person')
+    .filter((e) => e.lifecycle === 'active' && e.id !== 'taozi' && e.id !== 't');
+
+  if (activeNonTaoziResidents.length < maxActiveResidents) {
+    const candidatePlaces = world.tables
+      .listGroup<EntityState>('cap:place')
+      .filter(
+        (p) =>
+          p.lifecycle === 'active' &&
+          p.id !== 'room' &&
+          p.v.outdoor !== false &&
+          getPlaceCrowd(world.tables, p.id) >= 2
+      )
+      .sort((a, b) => a.creationSeq - b.creationSeq);
+
+    if (candidatePlaces.length > 0) {
+      const cycleCount = world.tables.getRecord<number>('meta:ecologyCycleCount') ?? 0;
+      const pickIdx =
+        parseInt(hash([String(world.seed), now, cycleCount, activeNonTaoziResidents.length]).slice(0, 8), 16) %
+        candidatePlaces.length;
+      const chosenPlace = candidatePlaces[pickIdx];
+
+      const existingCast = collectExistingCharacterAnchors(world.tables);
+      const anchor = sampleOrthogonalLifeAnchor(existingCast, {
+        seed: `${String(world.seed)}:eco:${now}:${existingCast.length}`,
+        placeId: chosenPlace.id,
+        placeTraits: chosenPlace.v,
+        season: cal.season,
+      });
+
+      world.mutate(
+        'ecology-emerge-resident',
+        (d) => {
+          const ind = individuateResidentFromCrowd(d, chosenPlace.id, {
+            label: anchor.livelihoodLabel,
+            kind: anchor.livelihoodId,
+            precision: 'P2',
+            v: {
+              enthusiasm: 55,
+              livelihood: anchor.livelihoodId,
+            },
+            limits: {
+              enthusiasm: 100,
+            },
+            tags: ['emerged_resident', `livelihood:${anchor.livelihoodId}`, `cohort:${anchor.ageCohort}`],
+            profile: {
+              standingHeightCm: anchor.visual.somaticAndPose.standingHeightCm,
+              heightBasis: `anchor:${anchor.livelihoodId}`,
+            },
+            attention: {
+              interests: ['weather', 'water_surface', 'local_craft'],
+              bandwidth: 2,
+            },
+            identityAnchor: anchor,
+            routine: {
+              id: `routine_${anchor.livelihoodId}_${d.at}`,
+              startMinuteOfDay: 420,
+              endMinuteOfDay: 1080,
+              targetPlaceId: chosenPlace.id,
+              preferredOps: ['observe', 'chat', 'wait'],
+              intervalTicks: 180,
+            },
+          });
+
+          if (ind.status === 'ok' && ind.data?.entity) {
+            const resEnt = ind.data.entity;
+            report.emergedResidents.push(resEnt.id);
+
+            // Spawn 1 small personal portable prop owned by the emerged resident (can outlive fossilization if lent!)
+            const prop = d.spawnEntity({
+              prefix: 'prop',
+              label: `${anchor.livelihoodLabel}的随身小折凳`,
+              kind: 'folding_stool',
+              caps: ['portable', 'surface', 'rigid'],
+              precision: 'P2',
+              v: { mass: 1, area: 2, limit: 15, seat: 'flat' },
+              limits: { load: 15 },
+              tags: ['resident_gear'],
+            });
+            d.link('at', prop.id, chosenPlace.id);
+            d.link('owner', prop.id, resEnt.id);
+
+            // Mandatory maintenance metabolism + L2 retirement/fossilization process
+            const drainId = `eco_enthusiasm_${resEnt.id}`;
+            registerProcess(
+              d,
+              {
+                id: drainId,
+                kind: 'metabolism',
+                subjectId: resEnt.id,
+                quantity: 'enthusiasm',
+                deltaPerCycle: -6,
+                intervalTicks: 2880, // every 2 days
+                clampToLimits: true,
+              },
+              [resEnt.id]
+            );
+            const retireId = `eco_depart_${resEnt.id}`;
+            registerProcess(
+              d,
+              {
+                id: retireId,
+                kind: 'bifurcate',
+                subjectId: resEnt.id,
+                watchQuantity: 'enthusiasm',
+                operator: '<=',
+                threshold: 10,
+                consequenceTier: 'L2',
+                oncePerThreshold: true,
+                transition: {
+                  setLifecycle: 'retired',
+                  fossilize: true,
+                  addTags: ['left_spot', 'fossilized_resident'],
+                  emitTopic: 'resident_departed',
+                },
+                fallbackL2Transition: {
+                  setLifecycle: 'dormant',
+                  addTags: ['paused_visits'],
+                  emitTopic: 'resident_paused',
+                },
+              },
+              [resEnt.id]
+            );
+            attachProcessesForEntity(d, resEnt.id);
+          }
+        },
+        {
+          at: now,
+          actor: 'ecology',
+          summary: `P0->P2 自然涌现：${anchor.livelihoodLabel} @ ${chosenPlace.label}`,
+        }
+      );
+    }
+  }
+
+  // Phase 4: Occasional seasonal flora / local stall emergence on discovered outdoor places
+  const nonPlaceNonPersonActive = world.tables
+    .listGroup<EntityState>('entities:all')
+    .filter(
+      (e) =>
+        e.lifecycle === 'active' &&
+        !e.caps.includes('place') &&
+        !e.caps.includes('person') &&
+        !e.tags?.includes('frontier_anchor')
+    );
+
+  if (report.seasonChanged && nonPlaceNonPersonActive.length < activePlacesNow.length * 2) {
+    const outdoor = activePlacesNow.filter((p) => p.id !== 'room' && p.v.outdoor !== false);
+    if (outdoor.length > 0) {
+      const targetPlace = outdoor[now % outdoor.length];
+      const seasonPool = SEASONAL_FLORA_OR_STALL_DESCS[ambient.season];
+      const desc = seasonPool[now % seasonPool.length];
+      const compiled = await compiler.compile(
+        buildNeutralFrontierCompileInput(world, targetPlace.id, desc),
+        {
+          preferLlm: options.allowLlmCompile ?? false,
+          confirmedByUser: options.confirmedByUser,
+          signal: options.signal,
+        }
+      );
+      const granted = world.grantBlueprint(compiled.blueprint, targetPlace.id);
+      report.emergedEntities.push(...granted.spawnedIds);
+    }
+  }
+
+  // Collect any entities currently retired/dormant for telemetry
+  for (const e of world.tables.listGroup<EntityState>('entities:all')) {
+    if (e.lifecycle === 'retired' || e.lifecycle === 'dormant') {
+      report.retiredEntities.push(e.id);
+    }
+  }
+
+  return report;
+}
