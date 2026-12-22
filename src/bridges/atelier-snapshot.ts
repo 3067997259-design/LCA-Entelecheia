@@ -1729,19 +1729,19 @@ export function verifyLateRenderDelivery(
     };
   }
 
-  if (activeSlot && activeSlot.sceneId === deliveryMeta.sceneId) {
-    if (
-      deliveryMeta.sceneRevision < activeSlot.currentSceneRevision ||
-      deliveryMeta.intentId !== activeSlot.activeIntentId
-    ) {
-      return {
-        disposition: 'archived_superseded_intent',
-        applyToCurrentView: false,
-        archiveToHistoricalPage: true,
-        worldHistoryMutated: false,
-        reason: `场景修订或意图已推进，旧图仅归档原页而不覆盖新意图 ${activeSlot.activeIntentId}`,
-      };
-    }
+  if (
+    !activeSlot ||
+    activeSlot.sceneId !== deliveryMeta.sceneId ||
+    deliveryMeta.sceneRevision !== activeSlot.currentSceneRevision ||
+    deliveryMeta.intentId !== activeSlot.activeIntentId
+  ) {
+    return {
+      disposition: 'archived_superseded_intent',
+      applyToCurrentView: false,
+      archiveToHistoricalPage: true,
+      worldHistoryMutated: false,
+      reason: '当前画页槽位、场景修订或意图与回执不匹配，回执仅归档原历史页',
+    };
   }
 
   return {

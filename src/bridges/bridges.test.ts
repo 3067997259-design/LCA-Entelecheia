@@ -766,6 +766,36 @@ describe('Atelier Multi-POV Snapshot, RC1 Compiler & Visual Proposals (E01-E12)'
     assert.equal(storeB.getLatestSeq(), 0);
   });
 
+  it('only applies a late render to the exact active scene slot', () => {
+    const tables = new Tables();
+    const scope = makeScope({ world: 'river-bend', branch: 'main', epoch: 1 });
+    const receipt = {
+      ...scope,
+      sceneId: 'bend',
+      sceneRevision: 2,
+      intentId: 'intent-2',
+      snapshotId: 'snap-2',
+      imageRef: 'image-2.png',
+      deliveredAtTick: 125,
+    };
+    const slot = { sceneId: 'bend', currentSceneRevision: 2, activeIntentId: 'intent-2' };
+
+    assert.equal(verifyLateRenderDelivery(scope, tables, receipt, slot).applyToCurrentView, true);
+    for (const otherSlot of [
+      undefined,
+      { ...slot, sceneId: 'bridge' },
+      { ...slot, currentSceneRevision: 3 },
+      { ...slot, currentSceneRevision: 1 },
+      { ...slot, activeIntentId: 'intent-3' },
+    ]) {
+      const result = verifyLateRenderDelivery(scope, tables, receipt, otherSlot);
+      assert.equal(result.disposition, 'archived_superseded_intent');
+      assert.equal(result.applyToCurrentView, false);
+      assert.equal(result.archiveToHistoricalPage, true);
+      assert.equal(result.worldHistoryMutated, false);
+    }
+  });
+
   it('E05: distinguishes all 6 FactStatus categories without fabricating substitutes', () => {
     const tables = new Tables();
     const d = new Draft(tables, 50, 'seed-e05');
