@@ -37,7 +37,10 @@ import {
   visible,
 } from '../kernel/index.ts';
 import { resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
-import { buildVisualConstraintsFromAnchor } from '../compiler/character-bandpass.ts';
+import {
+  buildVisualConstraintsFromAnchor,
+  VISUAL_MUST_CONSTRAINT_MAX_ITEMS,
+} from '../compiler/character-bandpass.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
 const EXT_ID_RE = /^[A-Za-z0-9][A-Za-z0-9._:-]{0,95}$/;
@@ -1412,7 +1415,12 @@ export function exportVisualSnapshotV2(
   const mergedMustNotShow = [
     ...new Set([...base.shot.must_not_show, ...anchorAntiClicheForbid]),
   ].slice(0, 48);
-  const mergedMustConstraints = [...new Set(anchorMustConstraints)].slice(0, 32);
+  const mergedMustConstraints = [...new Set(anchorMustConstraints)];
+  if (mergedMustConstraints.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
+    throw new RangeError(
+      `visual-snapshot/2: 当前镜头有 ${mergedMustConstraints.length} 条必画约束，超过 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条；请缩小镜头范围或拆成多个镜头，不可截断。`
+    );
+  }
 
   return {
     format: 'visual-snapshot/2',

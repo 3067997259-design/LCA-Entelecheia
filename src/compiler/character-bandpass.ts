@@ -1795,6 +1795,30 @@ export function sampleOrthogonalLifeAnchor(
   return bestFallback;
 }
 
+// visual-snapshot/2 receiver limits; count Unicode code points as Atelier's Python len does.
+export const VISUAL_MUST_CONSTRAINT_MAX_CHARS = 320;
+export const VISUAL_MUST_CONSTRAINT_MAX_ITEMS = 32;
+
+function fitsVisualConstraint(value: string): boolean {
+  return Array.from(value).length <= VISUAL_MUST_CONSTRAINT_MAX_CHARS;
+}
+
+function packAttireConstraints(prefix: string, clauses: string[]): string[] {
+  const packed: string[] = [];
+  let current = '';
+  for (const clause of clauses) {
+    const next = current ? `${current}；${clause}` : `${prefix}${clause}`;
+    if (current && !fitsVisualConstraint(next)) {
+      packed.push(current);
+      current = `${prefix}${clause}`;
+    } else {
+      current = next;
+    }
+  }
+  if (current) packed.push(current);
+  return packed;
+}
+
 /**
  * Layer 4 helper: compiles a person's `VisualIdentityAnchor` into concise concrete geometric &
  * biomechanical `must` constraints for `visual-snapshot/2` -> Atelier Director & VisionJudge.
@@ -1807,15 +1831,31 @@ export function buildVisualConstraintsFromAnchor(
   const s = anchor.somaticAndPose;
   const a = anchor.layeredAttireAndValueBlock;
 
+  const attirePrefix = `${entityName}衣着廓形与明度块：`;
+  const attire = `${attirePrefix}外层${a.outerLayer}，内层${a.midOrBaseLayer}，下装鞋履${a.footwearAndLower}；生活旧化：${a.weatheredMarks.join('、')}；明度对比：${a.luminanceDescription}`;
   const must: string[] = [
     `${entityName}骨相与五官：${f.jawDescription}；${f.browEyeDescription}；细节：${f.skinAndLocalMark}`,
     `${entityName}功能发型：${f.hairFunctionalReason}（${f.hairStyleCategory}）`,
     `${entityName}体格与体态（${s.standingHeightCm}cm / 姿态原语${s.recommendedPoseArchetype}）：${s.buildDescription}；重心：${s.staticWeightBias}；手部动作：${s.handHabit}`,
-    `${entityName}衣着廓形与明度块：外层${a.outerLayer}，内层${a.midOrBaseLayer}，下装鞋履${a.footwearAndLower}；生活旧化：${a.weatheredMarks.join('、')}；明度对比：${a.luminanceDescription}`,
+    ...(fitsVisualConstraint(attire)
+      ? [attire]
+      : packAttireConstraints(attirePrefix, [
+          `外层：${a.outerLayer}`,
+          `内层：${a.midOrBaseLayer}`,
+          `下装鞋履：${a.footwearAndLower}`,
+          ...a.weatheredMarks.map((mark) => `生活旧化：${mark}`),
+          `明度对比：${a.luminanceDescription}`,
+        ])),
     a.groundedCostumeNote
       ? `${entityName}现代日常番自洽语境：${a.groundedCostumeNote}`
       : `${entityName}现代沿海大学城日常番写实语境（无超自然与奇幻特效）`,
   ];
+
+  for (const [i, constraint] of must.entries()) {
+    if (!fitsVisualConstraint(constraint)) {
+      throw new RangeError(`visual-snapshot/2: ${entityName}的必画约束 #${i + 1} 超过 ${VISUAL_MUST_CONSTRAINT_MAX_CHARS} 字；请缩短该描述，不可截断。`);
+    }
+  }
 
   const forbid = [
     ...anchor.antiClicheForbid,

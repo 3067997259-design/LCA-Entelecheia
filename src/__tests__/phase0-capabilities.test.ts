@@ -9,6 +9,7 @@ import {
   advanceMessageDelivery,
   auditSliceOfLifeOntology,
   buildCharacterFeatureCode12,
+  buildVisualConstraintsFromAnchor,
   collectExistingCharacterAnchors,
   computeFeatureCodeOverlap,
   connectPlaces,
@@ -341,6 +342,64 @@ test('Phase 0.2: modern slice-of-life ontology & 4-layer anti-homogeneity bandpa
   assert.ok(!rawSnapJson.includes('绝密私藏账本XYZ'), 'H08 private pouch item must never leak');
   void compiler;
   void baseContext;
+});
+
+test('Phase 0.2: VisualSnapshotV2 keeps all hard attire constraints within Atelier wire limits', () => {
+  const anchor = structuredClone(TAOZI_BASELINE_ANCHOR);
+  const short = buildVisualConstraintsFromAnchor('长衣角色', anchor.visual);
+  assert.equal(short.must.filter((line) => line.includes('衣着廓形与明度块')).length, 1);
+
+  const outfit = anchor.visual.layeredAttireAndValueBlock;
+  outfit.outerLayer = '外层边缘的缝线'.repeat(12) + '外末';
+  outfit.midOrBaseLayer = '内侧织物的褶皱'.repeat(12) + '内末';
+  outfit.footwearAndLower = '裤脚和鞋履的轮廓'.repeat(11) + '鞋末';
+  outfit.weatheredMarks = ['旧化斑点和磨痕'.repeat(3) + '旧末', '肩部磨白'];
+  outfit.luminanceDescription = '强光下暗部保持边缘'.repeat(4) + '光末';
+  const world = createMinimalLivingGenesis({ seed: 'phase02-wire-budget', initialAt: 500 });
+  const params = {
+    scope: { world: 'phase02', branch: 'main', epoch: 1 },
+    at: world.now,
+    placeId: 'coast',
+    viewMode: 'first_person' as const,
+    observer: 'taozi',
+  };
+  function addCast(from: number, to: number) {
+    world.mutate('spawn-wire-cast', (draft) => {
+      draft.unlink('at', 'taozi', null);
+      draft.link('at', 'taozi', 'coast');
+      for (let i = from; i < to; i += 1) {
+        draft.spawnEntity({
+          id: `wire_actor_${i}`,
+          label: `长衣角色${i}`,
+          kind: 'person',
+          caps: ['person'],
+          precision: 'P3',
+          v: {},
+          identityAnchor: anchor,
+        });
+        draft.link('at', `wire_actor_${i}`, 'coast');
+      }
+    });
+  }
+  addCast(0, 1);
+  const snapshot = exportVisualSnapshotV2(world.tables, params);
+  const constraints = snapshot.shot.must_constraints ?? [];
+  assert.ok(constraints.length > 0 && constraints.length <= 32);
+  assert.ok(constraints.every((line) => Array.from(line).length <= 320));
+  const attire = constraints.filter((line) => line.startsWith('长衣角色0衣着廓形与明度块：'));
+  assert.ok(attire.length > 1);
+  for (const value of [
+    outfit.outerLayer, outfit.midOrBaseLayer, outfit.footwearAndLower,
+    ...outfit.weatheredMarks, outfit.luminanceDescription,
+  ]) {
+    assert.ok(attire.some((line) => line.includes(value)), `missing complete clause: ${value}`);
+  }
+  const tooLong = structuredClone(anchor.visual);
+  tooLong.layeredAttireAndValueBlock.outerLayer = '布'.repeat(321);
+  assert.throws(() => buildVisualConstraintsFromAnchor('长衣角色', tooLong), /超过 320 字/);
+
+  addCast(1, 7);
+  assert.throws(() => exportVisualSnapshotV2(world.tables, params), /超过 32 条/);
 });
 
 test('Phase 0.3: salience>=2 reactive_interrupt triggers on sudden weather, process observation, promise_due, and message delivery with cooldown/dedupe and non-stalling', () => {
