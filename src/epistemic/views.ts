@@ -215,7 +215,7 @@ function sanitizePublicV(v: Record<string, ScalarValue>): Record<string, ScalarV
  * 2. Caps projected count to `maxCount` (retaining the latest half by recency plus highest-salience
  *    and `heard` items), while never mutating or deleting raw history in `Tables`/`SQLite`.
  */
-function projectObservationWindow(
+export function projectObservationWindow(
   records: ObservationRecord[],
   maxCount: number
 ): ObservationRecord[] {
