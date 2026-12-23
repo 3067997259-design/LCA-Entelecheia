@@ -1449,7 +1449,11 @@ test('Stage 1 Prep: 7-resident cast bandpass overlap<=3, conserved counter valid
   const m2Wire = capturedPayloads.M2 as { slice: Record<string, unknown> };
   assert.equal('entityToLocalCode' in m2Wire.slice, false, 'M2 wire payload must omit duplicate entityToLocalCode');
   const m2WireObs = m2Wire.slice.observations as Array<Record<string, unknown>>;
-  assert.ok(m2WireObs.length <= 12);
+  assert.ok(m2WireObs.length <= 8);
+  assert.ok(
+    m2WireObs.some((o) => o.topic === 'distinct_event_2' && o.salience === 3),
+    'the M2 wire cap must retain the older high-salience observation'
+  );
   assert.ok(
     m2WireObs.every((o) => !('id' in o) && !('retiredAt' in o) && !('supersededBy' in o)),
     'M2 wire observations must strip redundant metadata'
