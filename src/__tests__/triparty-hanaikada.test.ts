@@ -108,6 +108,16 @@ describe('Triparty contracts v2, visual-snapshot/2, and declarative Hanaikada', 
       step: 2,
     });
     assert.ok(snapV2Qingxi.entities.some((e) => e.role === 'phenomenon' && e.archetype === 'petal_raft'));
+    assert.ok(snapV2Qingxi.shot.must_show.includes('petal_raft_slow-bend'));
+    assert.ok(snapV2Qingxi.entities.some((e) => e.id === 'paper-bag' && e.opacity === 'opaque'));
+    // H08/H10: Even in Qingxi's own first-person scene camera, an unopened opaque pouch NEVER exposes enclosed petals outside the bag
+    assert.equal(
+      snapV2Qingxi.entities.some((e) => e.id === petalId),
+      false
+    );
+    const qingxiSerial = JSON.stringify(snapV2Qingxi);
+    assert.equal(qingxiSerial.includes(petalId), false);
+    assert.equal(qingxiSerial.includes('捞起的樱花瓣'), false);
 
     // 13:20 Ferry passage disperses raft downstream to wood-bridge
     await h.world.advance(HANAIKADA_DAY13_1300 + 20);

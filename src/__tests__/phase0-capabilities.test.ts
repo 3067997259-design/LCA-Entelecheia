@@ -18,11 +18,13 @@ import {
   createWindowsDpapiAdapter,
   DEFAULT_CAUSAL_WHITELIST,
   DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+  detectCodeProseContradictions,
   Draft,
   ensurePlace,
   EntelecheiaProviderVault,
   EntelecheiaRuntime,
   executeAction,
+  explainM2Validation,
   exportVisualSnapshotV2,
   getAmbientField,
   getCalendarAt,
@@ -35,15 +37,18 @@ import {
   ModelGateway,
   PotentialCompiler,
   proposePromise,
+  queryObservationsAt,
   agreePromise,
   registerProcess,
   resolveProcessSpecAt,
+  runM2Decision,
   runM5GroundedSpeech,
   sampleOrthogonalLifeAnchor,
   saveDraftMessage,
   setConsequencePolicy,
   setPhysicsOperatorPolicy,
   setWeather,
+  sliceForDecision,
   sliceForSpeech,
   SqliteWorldStore,
   startWorkbenchServer,
@@ -1158,4 +1163,423 @@ test('Phase 0.1+Runtime: EntelecheiaRuntime.advanceWithAgents steps minimal ecol
   void getAmbientField;
   void getCalendarAt;
   void setConsequencePolicy;
+});
+
+test('Stage 1 Prep: 7-resident cast bandpass overlap<=3, conserved counter validation, and ecology pacing/no-fallback guards', async () => {
+  // 1. TAOZI_BASELINE_ANCHOR + 7 emerged orthogonal residents -> all pairwise overlaps <= 3 & soft_loose_long <= 25%
+  const cast: CharacterIdentityAnchor[] = [TAOZI_BASELINE_ANCHOR];
+  for (let i = 0; i < 7; i++) {
+    const sampled = sampleOrthogonalLifeAnchor(cast, {
+      seed: `stage1-7cast-${i}`,
+      placeId: i % 2 === 0 ? 'coast' : 'swing',
+      season: (['spring', 'summer', 'autumn', 'winter'] as const)[i % 4],
+    });
+    const check = validateCharacterBandpass(sampled, cast, { description: sampled.livelihoodLabel });
+    assert.equal(check.valid, true, `7-cast resident #${i} failed bandpass: ${check.errors.join('; ')}`);
+    assert.deepEqual(
+      detectCodeProseContradictions(sampled),
+      [],
+      `7-cast resident #${i} must have zero enum-vs-prose contradictions`
+    );
+    const visConstraints = buildVisualConstraintsFromAnchor(sampled.livelihoodLabel, sampled.visual);
+    assert.ok(visConstraints.must.length >= 4);
+    for (const prev of cast) {
+      const ov = computeFeatureCodeOverlap(sampled.featureCode12, prev.featureCode12);
+      assert.ok(ov.overlapCount <= 3, `pairwise overlap ${ov.overlapCount} > 3 (${sampled.livelihoodId} vs ${prev.livelihoodId})`);
+    }
+    cast.push(sampled);
+  }
+  const softLongRatio =
+    cast.filter((c) => c.visual.facialBoneAndFeatures.hairStyleCategory === 'soft_loose_long').length / cast.length;
+  assert.ok(softLongRatio <= 0.25, `soft_loose_long ratio ${softLongRatio} > 0.25`);
+
+  // Verify validateCharacterBandpass rejects explicit enum-vs-prose contradictions
+  const contradictedAnchor = structuredClone(cast[1]);
+  contradictedAnchor.visual.facialBoneAndFeatures.jawContour = 'broad_angular_jaw';
+  contradictedAnchor.visual.facialBoneAndFeatures.jawDescription = '清瘦窄长脸，略高的眉弓';
+  contradictedAnchor.visual.facialBoneAndFeatures.hairStyleCategory = 'coarse_curly_high_pony';
+  contradictedAnchor.visual.facialBoneAndFeatures.hairFunctionalReason = '脑后用一根旧木簪松散扎起低髻';
+  contradictedAnchor.featureCode12 = buildCharacterFeatureCode12(contradictedAnchor);
+  const contradictedCheck = validateCharacterBandpass(contradictedAnchor, [], { includeTaoziBaseline: false });
+  assert.equal(contradictedCheck.valid, false);
+  assert.ok(
+    contradictedCheck.errors.some((e) => e.includes('code-prose-contradiction:jaw:broad_angular_jaw')),
+    `expected jaw contradiction, got ${contradictedCheck.errors.join(',')}`
+  );
+  assert.ok(
+    contradictedCheck.errors.some((e) => e.includes('code-prose-contradiction:hair:coarse_curly_high_pony')),
+    `expected hair contradiction, got ${contradictedCheck.errors.join(',')}`
+  );
+
+  // 2. validateBlueprint cleanly rejects conserved: true on kind: 'counter'
+  const badCounterBp: PotentialBlueprint = {
+    blueprintId: 'bp-bad-conserved-counter',
+    sourceDescription: '测试非守恒计数器错误声明为守恒量',
+    entities: [
+      {
+        localKey: 'meter',
+        label: '计数器',
+        kind: 'device',
+        caps: ['anchor', 'rigid'],
+        precision: 'P2',
+        v: { clicks: 0, footfall: 0 },
+        limits: { clicks: 10 },
+      },
+    ],
+    relations: [],
+    customQuantities: [
+      { name: 'clicks', unit: 'times', kind: 'counter', conserved: true, min: 0, max: 10 },
+    ],
+    processes: [],
+    newAffordances: [],
+    gaps: [],
+    compilerMode: 'llm',
+  };
+  const badVal = validateBlueprint(badCounterBp, {
+    registeredQuantities: new World().quantityRegistry.list(),
+    consequenceCeiling: 'L2',
+    causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
+  });
+  assert.equal(badVal.valid, false);
+  assert.ok(badVal.errors.some((e) => e.includes('conservation:conserved-must-be-stock:clicks')));
+
+  // 3. stepAutonomousEcology respects maxTotalEmergedResidents, residentEmergenceMinIntervalTicks, and fallbackToTemplateOnInvalid: false
+  const world = createMinimalLivingGenesis({ seed: 'eco-pacing-test', initialAt: 480 });
+  const badGw = new ModelGateway(
+    { mode: 'delegate', model: 'bad-compiler' },
+    { delegate: async () => ({ blueprintId: 'bad', entities: [], relations: [], processes: [], newAffordances: [], gaps: [] }) }
+  );
+  const badCompiler = new PotentialCompiler({ gateway: badGw });
+  world.mutate('mark-frontier-pending', (d) => {
+    d.alter('frontier_north_seawall', { discoveryFootfall: 3 });
+  });
+  let compileHookCalled = false;
+  const r1 = await stepAutonomousEcology(world, badCompiler, {
+    allowLlmCompile: true,
+    fallbackToTemplateOnInvalid: false,
+    confirmedByUser: true,
+    maxTotalEmergedResidents: 1,
+    residentEmergenceMinIntervalTicks: 10_000,
+    onCompileResult: (info) => {
+      compileHookCalled = true;
+      assert.equal(info.phase, 'frontier');
+      assert.equal(info.result.validation.valid, false);
+    },
+  });
+  assert.equal(compileHookCalled, true);
+  assert.equal(r1.discoveredPlaces.length, 0, 'invalid LLM blueprint must not expand when fallbackToTemplateOnInvalid=false');
+  assert.equal(r1.emergedResidents.length, 1);
+
+  // Second heartbeat within interval & at total cap must NOT spawn a second resident
+  const r2 = await stepAutonomousEcology(world, new PotentialCompiler(), {
+    allowLlmCompile: false,
+    maxTotalEmergedResidents: 1,
+    residentEmergenceMinIntervalTicks: 10_000,
+  });
+  assert.equal(r2.emergedResidents.length, 0);
+
+  // 4. Stage 1C regression: grantBlueprint syncs customQuantities to World.quantityRegistry & custom_ast watches AST get_v fields
+  const astWorld = createMinimalLivingGenesis({ seed: 'stage1c-ast-sync', initialAt: 840, includeTaoziRoutine: false });
+  astWorld.mutate('ast-on', (d) => setPhysicsOperatorPolicy(d, { allowCustomPhysicsAst: true }));
+  const astBp: PotentialBlueprint = {
+    blueprintId: 'bp-ast-paid-sync',
+    sourceDescription: '投币望远镜',
+    entities: [
+      {
+        localKey: 'scope_1',
+        label: '小望远镜',
+        kind: 'telescope',
+        caps: ['anchor', 'rigid', 'station'],
+        precision: 'P2',
+        v: { battery_charge: 100, paid_request: 0 },
+        limits: { battery_charge: 100, paid_request: 1 },
+      },
+    ],
+    relations: [{ kind: 'at', from: 'scope_1', to: 'coast' }],
+    customQuantities: [
+      { name: 'battery_charge', unit: 'pct', kind: 'counter', conserved: false, min: 0, max: 100 },
+      { name: 'paid_request', unit: 'req', kind: 'counter', conserved: false, min: 0, max: 1 },
+    ],
+    processes: [
+      {
+        id: 'scope_drain',
+        kind: 'custom_ast',
+        subjectId: 'scope_1',
+        quantity: 'battery_charge',
+        intervalTicks: 1,
+        customAst: {
+          astVersion: 1,
+          effects: [
+            {
+              kind: 'set_delta',
+              quantity: 'battery_charge',
+              delta: { op: 'binary', fn: '*', left: { op: 'get_v', field: 'paid_request' }, right: { op: 'const', value: -5 } },
+            },
+            {
+              kind: 'set_delta',
+              quantity: 'paid_request',
+              delta: { op: 'unary', fn: 'neg', arg: { op: 'get_v', field: 'paid_request' } },
+            },
+          ],
+        },
+      },
+    ],
+    newAffordances: [],
+    gaps: [],
+    compilerMode: 'llm',
+  };
+  astWorld.grantBlueprint(astBp, 'coast');
+  assert.equal(astWorld.quantityRegistry.has('battery_charge'), true, 'grantBlueprint must sync customQuantities to quantityRegistry');
+  // Let initial idle tick park the task (paid_request=0 -> appliedCount=0 -> due=null), then alter paid_request=1 -> MUST wake via watch!
+  astWorld.stepUntilDecision(845, { fastForwardQuietIntervals: true });
+  astWorld.mutate('insert-coin', (d) => d.alter('scope_1', { paid_request: 1 }));
+  astWorld.stepUntilDecision(848, { fastForwardQuietIntervals: true });
+  const scopeAfter = astWorld.tables.getRecord<EntityState>('e:scope_1')!;
+  assert.equal(scopeAfter.v.battery_charge, 95, 'custom_ast must wake on get_v field paid_request change and deduct charge');
+  assert.equal(scopeAfter.v.paid_request, 0);
+
+  // 5. Stage 1A-C4 regression: validateBlueprint rejects `on` relation targeting non-surface person
+  const badOnBp: PotentialBlueprint = {
+    blueprintId: 'bp-bad-on-person',
+    sourceDescription: '测试人物穿戴用错 on 关系',
+    entities: [
+      { localKey: 'student_1', label: '学生', kind: 'resident', caps: ['person'], precision: 'P2', v: {}, limits: {}, identityAnchor: cast[1] },
+      { localKey: 'cape_1', label: '布披风', kind: 'cape', caps: ['portable'], precision: 'P2', v: {}, limits: {} },
+    ],
+    relations: [{ kind: 'on', from: 'cape_1', to: 'student_1' }],
+    processes: [],
+    newAffordances: [],
+    gaps: [],
+    compilerMode: 'llm',
+  };
+  const badOnVal = validateBlueprint(badOnBp, {
+    registeredQuantities: astWorld.quantityRegistry.list(),
+    consequenceCeiling: 'L2',
+    causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
+  });
+  assert.equal(badOnVal.valid, false);
+  assert.ok(badOnVal.errors.some((e) => e.includes('invalid-on-relation-non-surface:cape_1->student_1')));
+
+  // 6. Stage 1D regression: bounded epistemic view projection (<= 12) + wire-only prompt compaction
+  // preserves 200+ raw records in Tables while keeping M2/M5 wire payloads compact & validator-compatible
+  const longWorld = createMinimalLivingGenesis({ seed: 'stage1d-bounded-slice', initialAt: 480, includeTaoziRoutine: false });
+  longWorld.mutate('seed-200-obs', (d) => {
+    for (let i = 0; i < 180; i++) {
+      d.notice({
+        who: 'taozi',
+        at: 480 + i * 10,
+        placeId: 'coast',
+        mode: 'seen',
+        topic: 'scene_presence',
+        subject: 'coast',
+        detail: {
+          presentEntityIds: ['e1', 'e2', 'e3', 'e4', 'e5', 'e6', 'e7', 'e8', 'e9', 'e10'],
+          note: 'routine',
+        },
+        ref: `scene-ev-${i}`,
+        salience: 1,
+      });
+    }
+    for (let j = 0; j < 35; j++) {
+      d.notice({
+        who: 'taozi',
+        at: 500 + j * 10,
+        placeId: 'coast',
+        mode: j % 3 === 0 ? 'heard' : 'seen',
+        topic: `distinct_event_${j}`,
+        subject: `subj_${j}`,
+        detail: { items: ['a', 'b', 'c', 'd', 'e', 'f', 'g', 'h'] },
+        ref: `distinct-ev-${j}`,
+        salience: j === 2 ? 3 : 1,
+      });
+    }
+    d.notice({
+      who: 'taozi',
+      at: 600,
+      placeId: 'room',
+      mode: 'seen',
+      topic: 'secret_note',
+      subject: 'private_diary',
+      detail: { private: true, secretText: '绝密不外泄' },
+      salience: 2,
+    });
+  });
+  const queryTick = 480 + 180 * 10 + 100;
+  const rawAll = queryObservationsAt(longWorld.tables, 'taozi', queryTick, { applyMemoryDecay: false });
+  assert.ok(rawAll.length >= 216, `append-only raw ledger must stay intact, got ${rawAll.length}`);
+
+  const dec = sliceForDecision(longWorld.tables, 'taozi', queryTick);
+  assert.ok(dec.observations.length <= 12, `decision slice must cap observations <= 12, got ${dec.observations.length}`);
+  assert.ok(
+    dec.observations.some((o) => o.topic === 'distinct_event_2' && o.salience === 3),
+    'high-salience observation must be retained in bounded projection'
+  );
+
+  const sp = sliceForSpeech(longWorld.tables, 'taozi', ['w'], 'say', queryTick);
+  assert.ok(sp.shareableWithAudience.length <= 12, `speech slice shareable must cap <= 12, got ${sp.shareableWithAudience.length}`);
+  assert.ok(sp.withheldPrivate.some((o) => o.topic === 'secret_note'), 'withheldPrivate must remain untruncated');
+
+  // Verify wire-only compaction in runM2Decision and runM5GroundedSpeech via spy ModelGateway
+  const capturedPayloads: Record<string, unknown> = {};
+  const spyGateway = new ModelGateway(
+    { mode: 'delegate', model: 'mock-spy' },
+    {
+      delegate: async (req) => {
+        capturedPayloads[req.task] = req.userPayload;
+        if (req.task === 'M2') {
+          return { op: 'wait', args: {}, reason: 'stay_calm' };
+        }
+        const firstShareable = sp.shareableWithAudience[0];
+        return {
+          text: '刚才在海堤边记下了一点动静。',
+          citations: firstShareable
+            ? [{ ref: firstShareable.ref, mode: firstShareable.mode, claim: firstShareable.topic }]
+            : [],
+        };
+      },
+    }
+  );
+
+  const m2SpyRes = await runM2Decision(
+    { slice: dec, availableVerbs: [{ op: 'wait', requiredFields: [] }], season: 'spring' },
+    spyGateway,
+    { confirmedByUser: true, fallbackToOffline: false }
+  );
+  assert.equal(m2SpyRes.output.op, 'wait');
+  const m2Wire = capturedPayloads.M2 as { slice: Record<string, unknown> };
+  assert.equal('entityToLocalCode' in m2Wire.slice, false, 'M2 wire payload must omit duplicate entityToLocalCode');
+  const m2WireObs = m2Wire.slice.observations as Array<Record<string, unknown>>;
+  assert.ok(m2WireObs.length <= 12);
+  assert.ok(
+    m2WireObs.every((o) => !('id' in o) && !('retiredAt' in o) && !('supersededBy' in o)),
+    'M2 wire observations must strip redundant metadata'
+  );
+  const sceneObsWire = m2WireObs.find((o) => o.topic === 'scene_presence');
+  if (sceneObsWire?.detail && typeof sceneObsWire.detail === 'object') {
+    assert.equal(
+      'presentEntityIds' in (sceneObsWire.detail as Record<string, unknown>),
+      false,
+      'routine scene_presence wire detail must omit presentEntityIds'
+    );
+  }
+  const m2WireChars = JSON.stringify(capturedPayloads.M2).length;
+  assert.ok(m2WireChars < 4000, `compacted M2 wire payload must stay < 4000 chars, got ${m2WireChars}`);
+
+  const m5SpyRes = await runM5GroundedSpeech(
+    { speechSlice: sp, promptOrQuestion: '海堤刚才有什么动静？' },
+    spyGateway,
+    { confirmedByUser: true, fallbackToOffline: false }
+  );
+  assert.equal(m5SpyRes.guard.valid, true, 'validateM5Speech must pass when citing compact wire ref');
+  const m5WireChars = JSON.stringify(capturedPayloads.M5).length;
+  assert.ok(m5WireChars < 4000, `compacted M5 wire payload must stay < 4000 chars, got ${m5WireChars}`);
+
+  // 7. M2 diagnostic telemetry, deterministic alias normalization, inCurrentPlace: false & exact verb.targets guard
+  assert.ok(
+    m2WireObs.some((o) => o.placeId === 'coast' && o.inCurrentPlace === false),
+    'cross-place observation must be explicitly marked inCurrentPlace: false in M2 wire payload'
+  );
+
+  const aliasVerbs = [
+    { op: 'chat', requiredFields: ['targetActorId'], targets: ['peer_1'] },
+    { op: 'visitStation', requiredFields: ['stationId'], targets: ['corner_bookshop'] },
+    { op: 'move', requiredFields: ['toPlaceId'], targets: ['coast', 'swing'] },
+    { op: 'inspect', requiredFields: ['targetId'], targets: ['room', 'room_desk'] },
+  ];
+  const chatNorm = explainM2Validation(
+    { op: 'chat', args: { targetId: 'peer_1' }, reason: '打招呼' },
+    dec,
+    aliasVerbs
+  );
+  assert.equal(chatNorm.valid, true);
+  assert.equal(chatNorm.output?.args.targetActorId, 'peer_1');
+  assert.equal('targetId' in (chatNorm.output?.args ?? {}), false);
+
+  const stationNorm = explainM2Validation(
+    { op: 'visitStation', args: { targetId: 'corner_bookshop' } },
+    dec,
+    aliasVerbs
+  );
+  assert.equal(stationNorm.valid, true);
+  assert.equal(stationNorm.output?.args.stationId, 'corner_bookshop');
+
+  const moveNorm = explainM2Validation(
+    { op: 'move', args: { placeId: 'coast' } },
+    dec,
+    aliasVerbs
+  );
+  assert.equal(moveNorm.valid, true);
+  assert.equal(moveNorm.output?.args.toPlaceId, 'coast');
+
+  const flattenedNorm = explainM2Validation(
+    { op: 'inspect', targetId: 'room_desk' },
+    dec,
+    aliasVerbs
+  );
+  assert.equal(flattenedNorm.valid, true);
+  assert.equal(flattenedNorm.output?.args.targetId, 'room_desk');
+
+  // Exact verb.targets enforcement blocks filtered 'room' and cross-place observations
+  const badRoomMove = explainM2Validation(
+    { op: 'move', args: { toPlaceId: 'room' } },
+    dec,
+    aliasVerbs
+  );
+  assert.equal(badRoomMove.valid, false);
+  assert.ok(
+    badRoomMove.violations.some((v) => v.includes('target-not-in-verb-targets:move.toPlaceId=room')),
+    `expected filtered room target rejection, got ${badRoomMove.violations.join(',')}`
+  );
+
+  // Add a cross-place prop observation and verify rejection retains receipt + violations + scrubbed candidate
+  longWorld.mutate('cross-place-prop-obs', (d) => {
+    d.notice({
+      who: 'taozi',
+      at: queryTick,
+      placeId: 'coast',
+      mode: 'seen',
+      topic: 'phenomenon',
+      subject: 'prop_27',
+      salience: 3,
+      ref: 'cross-prop-27',
+    });
+  });
+  const decCross = sliceForDecision(longWorld.tables, 'taozi', queryTick);
+  const rejectGateway = new ModelGateway(
+    { mode: 'delegate', model: 'mock-reject' },
+    {
+      delegate: async () => ({
+        __entelecheiaDelegateEnvelope: true as const,
+        data: {
+          op: 'inspect',
+          args: { targetId: 'prop_27' },
+          reason: '试探引用异地旧物 sk-secretleak1234567890',
+        },
+        usage: { inputTokens: 900, outputTokens: 334, totalTokens: 1234 },
+      }),
+    }
+  );
+  let caughtErr: unknown = null;
+  try {
+    await runM2Decision(
+      { slice: decCross, availableVerbs: aliasVerbs, season: 'spring' },
+      rejectGateway,
+      { confirmedByUser: true, fallbackToOffline: false }
+    );
+  } catch (err) {
+    caughtErr = err;
+  }
+  assert.ok(caughtErr instanceof ModelCallError, 'expected ModelCallError on rejected M2');
+  assert.equal(caughtErr.code, 'format');
+  assert.equal(caughtErr.receipt?.totalTokens, 1234, 'rejected M2 must retain billed receipt');
+  assert.ok(
+    caughtErr.validationErrors.some((v) => v.includes('target-not-in-verb-targets:inspect.targetId=prop_27(at_other_place)')),
+    `expected at_other_place violation, got ${caughtErr.validationErrors.join(',')}`
+  );
+  assert.equal(caughtErr.rejectedCandidate?.op, 'inspect');
+  assert.equal(
+    JSON.stringify(caughtErr.rejectedCandidate).includes('sk-secretleak1234567890'),
+    false,
+    'rejectedCandidate must scrub secret-like tokens'
+  );
 });

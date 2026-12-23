@@ -11,6 +11,7 @@ import type {
   M6NarrationOutput,
   M6ShotCandidate,
   ModelUsageReceipt,
+  ObservationRecord,
 } from '../types.ts';
 import type {
   DecisionViewSlice,
@@ -71,6 +72,81 @@ const RETHROW_GATEWAY_CODES = new Set([
   'PERMISSION_DENIED',
   'UNAVAILABLE',
 ]);
+
+const ROUTINE_MOVEMENT_TOPICS = new Set(['arrive', 'depart', 'scene_presence']);
+
+function compactObservationDetailForPrompt(
+  topic: string,
+  detail: Record<string, unknown> | undefined
+): Record<string, unknown> | undefined {
+  if (!detail) return undefined;
+  const out: Record<string, unknown> = {};
+  for (const [k, v] of Object.entries(detail)) {
+    if (v === undefined || v === null) continue;
+    if (k === 'presentEntityIds' && ROUTINE_MOVEMENT_TOPICS.has(topic)) {
+      continue;
+    }
+    if (k === 'v' && topic === 'scene_presence') {
+      continue;
+    }
+    if (k === 'v' && typeof v === 'object' && !Array.isArray(v)) {
+      const compactV: Record<string, string | number | boolean> = {};
+      let count = 0;
+      for (const [vk, vv] of Object.entries(v as Record<string, unknown>)) {
+        if (typeof vv === 'string' || typeof vv === 'number' || typeof vv === 'boolean') {
+          compactV[vk] = vv;
+          count += 1;
+          if (count >= 5) break;
+        }
+      }
+      if (count > 0) out[k] = compactV;
+      continue;
+    }
+    if (Array.isArray(v)) {
+      out[k] = v.length > 6 ? v.slice(0, 6) : v;
+    } else {
+      out[k] = v;
+    }
+  }
+  return Object.keys(out).length > 0 ? out : undefined;
+}
+
+/**
+ * Wire-only compaction for M2/M5 prompt serialization.
+ * Preserves epistemic provenance (`ref`, `at`, `placeId`, `mode`, `topic`, `subject`,
+ * `aspect`, `viaActor`, `salience`, compact `detail`) while omitting redundant metadata
+ * and routine `presentEntityIds` lists. Never mutates `Tables`, SQLite, or validator inputs.
+ */
+export function compactObservationForPrompt(
+  obs: ObservationRecord,
+  currentPlaceId?: EntityId | null
+): Record<string, unknown> {
+  const compactDetail = compactObservationDetailForPrompt(obs.topic, obs.detail);
+  const crossPlace = Boolean(currentPlaceId && obs.placeId && obs.placeId !== currentPlaceId);
+  return {
+    ref: obs.ref,
+    at: obs.at,
+    ...(obs.placeId ? { placeId: obs.placeId } : {}),
+    ...(crossPlace ? { inCurrentPlace: false } : {}),
+    mode: obs.mode,
+    topic: obs.topic,
+    subject: obs.subject,
+    ...(obs.aspect ? { aspect: obs.aspect } : {}),
+    ...(obs.viaActor ? { viaActor: obs.viaActor } : {}),
+    salience: obs.salience,
+    ...(compactDetail ? { detail: compactDetail } : {}),
+  };
+}
+
+export function compactDecisionSliceForPrompt(slice: DecisionViewSlice): Record<string, unknown> {
+  const { entityToLocalCode: _omitted, observations, ...rest } = slice;
+  return {
+    ...rest,
+    observations: observations
+      .slice(-8)
+      .map((obs) => compactObservationForPrompt(obs, slice.placeId)),
+  };
+}
 
 function shouldRethrowGatewayError(err: unknown, gateway?: ModelGateway): boolean {
   if (err instanceof Error && err.name === 'AbortError') {
@@ -177,7 +253,11 @@ export async function runM1SpeechAct(
     const { data, receipt } = await gateway.callJson<M1SpeechActOutput>({
       task: 'M1',
       systemPrompt: buildSystemPrompt(
-        '你是 M1 话语意图拆解器。只输出合法 JSON 对象 {intent, topics, claims, questionTarget, proposedDueOffsetTicks}。严禁把听说升级为亲见事实。',
+        [
+          '你是 M1 话语意图拆解器。只输出合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+          '{ "intent": "inform"|"ask"|"propose_promise"|"request_borrow"|"greet"|"chat", "topics": ["string"], "claims": [{ "subject": "string", "predicate": "string", "value"?: string|number|boolean|null }], "questionTarget": string|null, "proposedDueOffsetTicks": number|null }。',
+          '若输入包含 allowedTopics，topics 每项都必须严格取自 allowedTopics。严禁把听说升级为亲见事实。',
+        ].join('\n'),
         options.ceiling
       ),
       userPayload: input,
@@ -193,7 +273,13 @@ export async function runM1SpeechAct(
       return { output: validated, receipt };
     }
     if (options.fallbackToOffline === false) {
-      throw new ModelCallError({ code: 'format', reason: '⚠ M1 输出未通过意图与主题白名单校验' });
+      throw new ModelCallError({
+        code: 'format',
+        reason: '⚠ M1 输出未通过意图与主题白名单校验',
+        receipt,
+        validationErrors: ['invalid-m1-output'],
+        rejectedCandidate: data,
+      });
     }
     return {
       output: solveM1Offline(input),
@@ -219,31 +305,181 @@ function resolveLocalCodeArg(val: unknown, slice: DecisionViewSlice): unknown {
   return val;
 }
 
-export function validateM2Output(
+export interface M2ValidationReport {
+  valid: boolean;
+  output: M2DecisionOutput | null;
+  violations: string[];
+}
+
+const M2_TOP_LEVEL_META_KEYS = new Set(['op', 'args', 'reason', 'conditionalPlan']);
+
+const M2_REQUIRED_FIELD_ALIASES: Record<string, readonly string[]> = {
+  toPlaceId: ['placeId', 'targetId', 'to'],
+  targetActorId: ['targetId', 'to', 'actorId'],
+  stationId: ['targetId', 'placeId'],
+  counterparty: ['targetActorId', 'targetId', 'to'],
+  studentId: ['targetActorId', 'targetId', 'to'],
+  itemId: ['targetId'],
+  sourceId: ['targetId', 'itemId'],
+  requestId: ['targetId'],
+  promiseId: ['targetId'],
+  targetId: ['itemId', 'entityId', 'placeId'],
+};
+
+function applyDeterministicM2ArgAliases(
+  verb: AffordanceVerb,
+  resolvedArgs: Record<string, unknown>
+): void {
+  const declaredFields = new Set<string>([
+    ...verb.requiredFields,
+    ...(verb.optionalFields ?? []),
+  ]);
+  for (const reqField of verb.requiredFields) {
+    if (Object.hasOwn(resolvedArgs, reqField) && resolvedArgs[reqField] !== undefined) {
+      continue;
+    }
+    const aliases = M2_REQUIRED_FIELD_ALIASES[reqField];
+    if (!aliases) continue;
+    for (const aliasKey of aliases) {
+      if (declaredFields.has(aliasKey)) continue;
+      if (Object.hasOwn(resolvedArgs, aliasKey) && resolvedArgs[aliasKey] !== undefined) {
+        resolvedArgs[reqField] = resolvedArgs[aliasKey];
+        delete resolvedArgs[aliasKey];
+        break;
+      }
+    }
+  }
+}
+
+function getVerbTargetFields(op: string): readonly string[] {
+  switch (op) {
+    case 'move':
+    case 'detour':
+      return ['toPlaceId'];
+    case 'inspect':
+    case 'observe':
+    case 'open':
+    case 'close':
+    case 'disperse':
+    case 'wrapProtect':
+    case 'repair':
+      return ['targetId'];
+    case 'exploreFrontier':
+      return ['frontierId', 'targetId'];
+    case 'take':
+    case 'borrow':
+    case 'giveBack':
+      return ['itemId'];
+    case 'place':
+      return ['baseId', 'baseIds'];
+    case 'putInside':
+      return ['containerId'];
+    case 'collectSample':
+      return ['sourceId'];
+    case 'answerBorrow':
+      return ['requestId'];
+    case 'visitStation':
+      return ['stationId'];
+    case 'chat':
+      return ['targetActorId'];
+    case 'proposePromise':
+      return ['counterparty'];
+    case 'teach':
+      return ['studentId'];
+    case 'respondPromise':
+    case 'fulfillPromise':
+      return ['promiseId'];
+    case 'sendMessage':
+    case 'saveDraft':
+      return ['to'];
+    default:
+      return [];
+  }
+}
+
+export function explainM2Validation(
   candidate: unknown,
   slice: DecisionViewSlice,
   availableVerbs: AffordanceVerb[]
-): M2DecisionOutput | null {
-  if (!candidate || typeof candidate !== 'object') return null;
+): M2ValidationReport {
+  if (!candidate || typeof candidate !== 'object' || Array.isArray(candidate)) {
+    return { valid: false, output: null, violations: ['invalid-m2-object'] };
+  }
   const c = candidate as Record<string, unknown>;
-  if (typeof c.op !== 'string') return null;
+  if (typeof c.op !== 'string' || !c.op.trim()) {
+    return { valid: false, output: null, violations: ['missing-or-invalid-op'] };
+  }
 
   const verb = availableVerbs.find((v) => v.op === c.op);
-  if (!verb) return null;
+  if (!verb) {
+    return { valid: false, output: null, violations: [`unknown-op:${c.op}`] };
+  }
 
-  const rawArgs =
+  let rawArgs: Record<string, unknown> =
     c.args && typeof c.args === 'object' && !Array.isArray(c.args)
-      ? (c.args as Record<string, unknown>)
+      ? { ...(c.args as Record<string, unknown>) }
       : {};
+
+  // Deterministic lift when model flattened args onto top-level JSON object
+  if (Object.keys(rawArgs).length === 0) {
+    for (const [k, v] of Object.entries(c)) {
+      if (!M2_TOP_LEVEL_META_KEYS.has(k) && v !== undefined) {
+        rawArgs[k] = v;
+      }
+    }
+  }
 
   const resolvedArgs: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(rawArgs)) {
     resolvedArgs[k] = resolveLocalCodeArg(v, slice);
   }
+  applyDeterministicM2ArgAliases(verb, resolvedArgs);
+
+  const violations: string[] = [];
 
   for (const reqField of verb.requiredFields) {
     if (!Object.hasOwn(resolvedArgs, reqField) || resolvedArgs[reqField] === undefined) {
-      return null;
+      violations.push(`missing-required-field:${verb.op}.${reqField}`);
+    }
+  }
+
+  const describeOutOfScope = (id: string): string => {
+    const crossPlaceMatch = slice.observations.some(
+      (o) =>
+        (o.subject === id || o.detail?.formerOwnerId === id) &&
+        Boolean(o.placeId) &&
+        Boolean(slice.placeId) &&
+        o.placeId !== slice.placeId
+    );
+    if (crossPlaceMatch) return '(at_other_place)';
+    if (id === 'room') return '(restricted_place)';
+    return '';
+  };
+
+  // Exact verb.targets whitelist enforcement when verb declares explicit targets
+  if (Array.isArray(verb.targets)) {
+    const verbTargetSet = new Set<string>(verb.targets);
+    const targetFields = getVerbTargetFields(verb.op);
+    for (const tf of targetFields) {
+      const val = resolvedArgs[tf];
+      if (val === undefined) continue;
+      if (tf === 'baseIds') {
+        if (
+          !Array.isArray(val) ||
+          val.length === 0 ||
+          !val.every((id) => typeof id === 'string' && verbTargetSet.has(id))
+        ) {
+          violations.push(
+            `target-not-in-verb-targets:${verb.op}.baseIds=${JSON.stringify(val)}`
+          );
+        }
+      } else if (typeof val === 'string') {
+        if (!verbTargetSet.has(val)) {
+          violations.push(
+            `target-not-in-verb-targets:${verb.op}.${tf}=${val}${describeOutOfScope(val)}`
+          );
+        }
+      }
     }
   }
 
@@ -275,11 +511,18 @@ export function validateM2Output(
     'fromId',
     'toId',
     'to',
+    'targetActorId',
+    'stationId',
+    'counterparty',
+    'studentId',
+    'frontierId',
   ];
   for (const f of entityRefFields) {
     const refVal = resolvedArgs[f];
     if (typeof refVal === 'string' && !allowedEntityIds.has(refVal)) {
-      return null;
+      violations.push(
+        `ref-not-accessible:${verb.op}.${f}=${refVal}${describeOutOfScope(refVal)}`
+      );
     }
   }
   if (Array.isArray(resolvedArgs.baseIds)) {
@@ -289,23 +532,39 @@ export function validateM2Output(
         (id) => typeof id === 'string' && allowedEntityIds.has(id)
       )
     ) {
-      return null;
+      violations.push(`ref-not-accessible:${verb.op}.baseIds`);
     }
   }
   if (typeof resolvedArgs.promiseId === 'string') {
     if (!slice.activePromises.some((p) => p.id === resolvedArgs.promiseId)) {
-      return null;
+      violations.push(`unknown-promise:${verb.op}.promiseId=${resolvedArgs.promiseId}`);
     }
   }
 
+  if (violations.length > 0) {
+    return { valid: false, output: null, violations: [...new Set(violations)] };
+  }
+
   return {
-    op: verb.op,
-    args: resolvedArgs,
-    ...(typeof c.reason === 'string' ? { reason: c.reason } : {}),
-    ...(c.conditionalPlan && typeof c.conditionalPlan === 'object'
-      ? { conditionalPlan: copy(c.conditionalPlan as M2DecisionOutput['conditionalPlan']) }
-      : {}),
+    valid: true,
+    violations: [],
+    output: {
+      op: verb.op,
+      args: resolvedArgs,
+      ...(typeof c.reason === 'string' ? { reason: c.reason } : {}),
+      ...(c.conditionalPlan && typeof c.conditionalPlan === 'object'
+        ? { conditionalPlan: copy(c.conditionalPlan as M2DecisionOutput['conditionalPlan']) }
+        : {}),
+    },
   };
+}
+
+export function validateM2Output(
+  candidate: unknown,
+  slice: DecisionViewSlice,
+  availableVerbs: AffordanceVerb[]
+): M2DecisionOutput | null {
+  return explainM2Validation(candidate, slice, availableVerbs).output;
 }
 
 export async function runM2Decision(
@@ -322,7 +581,9 @@ export async function runM2Decision(
       task: 'M2',
       systemPrompt: buildSystemPrompt(
         [
-          '你是 M2 居民行动决策器。只输出一个合法 JSON 对象 {op, args, reason?, conditionalPlan?}。op 必须来自 availableVerbs，引用实体必须来自当前可见切片。',
+          '你是 M2 居民行动决策器。只输出一个合法 JSON 对象 { "op": "string", "args": {}, "reason"?: "string", "conditionalPlan"?: {} }。',
+          '1. op 必须严格取自 availableVerbs[].op；args 必须按该动词 requiredFields / optionalFields 声明的精确字段名（如 targetId / itemId / toPlaceId / targetActorId / stationId）填写实体 id 或 localCode，严禁填写中文 label。',
+          '2. 本地动作目标必须取自所选动词的 targets 列表（或所在地点 visibleEntities / heldItems）；observations 中标有 inCurrentPlace: false 的异地历史物件不在眼前，严禁作为本地动作目标。',
           ...(input.slice.actorPersona
             ? [
                 `角色行为指纹：社交温度=${input.slice.actorPersona.socialTemperature}，行事节奏=${input.slice.actorPersona.actionTempo}，风格=${input.slice.actorPersona.speechCadence}。决策与理由须贴合其脾气与节奏，避免同质化客套。`,
@@ -332,7 +593,7 @@ export async function runM2Decision(
         options.ceiling
       ),
       userPayload: {
-        slice: input.slice,
+        slice: compactDecisionSliceForPrompt(input.slice),
         availableVerbs: input.availableVerbs,
         season: input.season ?? null,
       },
@@ -344,14 +605,17 @@ export async function runM2Decision(
       purpose: options.purpose ?? 'world',
     });
 
-    const validated = validateM2Output(data, input.slice, input.availableVerbs);
-    if (validated) {
-      return { output: validated, receipt };
+    const report = explainM2Validation(data, input.slice, input.availableVerbs);
+    if (report.valid && report.output) {
+      return { output: report.output, receipt };
     }
     if (options.fallbackToOffline === false) {
       throw new ModelCallError({
         code: 'format',
-        reason: '⚠ M2 动作提案超出可用动词或可见引用白名单',
+        reason: `⚠ M2 动作提案超出可用动词或可见引用白名单 (${report.violations[0] ?? 'guard'})`,
+        receipt,
+        validationErrors: report.violations,
+        rejectedCandidate: data,
       });
     }
     return {
@@ -436,8 +700,11 @@ export async function runM3NeutralLayout(
   try {
     const { data, receipt } = await gateway.callJson<M3NeutralLayoutOutput>({
       task: 'M3',
-      systemPrompt:
-        '你是 M3 中性空间布局器（F34）。只根据客观空间属性输出合法 JSON 对象 {items}，严禁生成人物、秘密、事件或迎合任何搜索目标。',
+      systemPrompt: [
+        '你是 M3 中性空间布局器（F34）。只根据客观空间属性输出合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+        '{ "items": [{ "localKey": "string", "label": "string", "kind": "string", "caps": ["portable"|"surface"|"rigid"|"anchor"|"flora"|"vessel"|"closable"|"material"], "onOrInside"?: "placeId|fixtureId|localKey", "v"?: {} }] }（items 不超过 16 项）。',
+        '严禁在 caps 中出现 "person"、"place" 或 "routine"；严禁生成人物、秘密、事件或迎合任何搜索目标。',
+      ].join('\n'),
       userPayload: slice,
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
@@ -449,7 +716,13 @@ export async function runM3NeutralLayout(
     const validated = validateM3Output(data, slice);
     if (validated) return { output: validated, receipt };
     if (options.fallbackToOffline === false) {
-      throw new ModelCallError({ code: 'format', reason: '⚠ M3 空间布局提案未通过中性结构校验' });
+      throw new ModelCallError({
+        code: 'format',
+        reason: '⚠ M3 空间布局提案未通过中性结构校验',
+        receipt,
+        validationErrors: ['invalid-m3-output'],
+        rejectedCandidate: data,
+      });
     }
     return {
       output: solveM3Offline(slice),
@@ -538,7 +811,13 @@ export async function runM4PublicOpportunity(
       return { output: checked.value, receipt };
     }
     if (options.fallbackToOffline === false) {
-      throw new ModelCallError({ code: 'format', reason: '⚠ M4 公共机会提案超出场地白名单' });
+      throw new ModelCallError({
+        code: 'format',
+        reason: '⚠ M4 公共机会提案超出场地白名单',
+        receipt,
+        validationErrors: ['invalid-m4-output'],
+        rejectedCandidate: data,
+      });
     }
     return {
       output: solveM4Offline(slice),
@@ -586,9 +865,10 @@ export async function runM5GroundedSpeech(
       task: 'M5',
       systemPrompt: buildSystemPrompt(
         [
-          '你是 M5 角色有据台词生成器。只输出一个合法 JSON 对象 {text, citations, suppressedTopics?}。',
-          '1. 严格区分亲见（mode: "seen"）与听说（mode: "heard"），仅有 heard 时严禁自称“我亲眼看见”。',
-          '2. 每条 citation.ref 必须来自 shareableWithAudience，严禁泄露任何未授权私密信息。',
+          '你是 M5 角色有据台词生成器。只输出一个合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+          '{ "text": "string", "citations": [{ "ref": "string(必须原样取自 shareableWithAudience 某项的 ref 或 id)", "mode": "seen"|"heard"|"inferred"|"self", "claim"?: "string" }], "suppressedTopics"?: ["string"] }。',
+          '1. 严格区分亲见（mode: "seen"）与听说（mode: "heard"），仅有 heard 时严禁自称“我亲眼看见”，且对应 citation.mode 必须为 "heard"。',
+          '2. 每条 citation.ref 必须原样来自 shareableWithAudience（无可用证据时输出 citations: []），严禁泄露任何未授权私密信息或纸袋/私人物品内容。',
           '3. 若对方陈述与已知 seen/heard 记录矛盾，应自然指出并纠正，严禁顺从迎合错误前提。',
           '4. 严禁追加“总而言之”“这大概就是青春吧”“让人不禁感叹”“我们要珍惜当下”等点题升华套话。',
           ...(input.speechSlice.speakerPersona
@@ -608,7 +888,9 @@ export async function runM5GroundedSpeech(
         audienceIds: input.speechSlice.audienceIds,
         channel: input.speechSlice.channel,
         at: input.speechSlice.at,
-        shareableWithAudience: input.speechSlice.shareableWithAudience,
+        shareableWithAudience: input.speechSlice.shareableWithAudience.map((obs) =>
+          compactObservationForPrompt(obs)
+        ),
         entityLabels: input.speechSlice.entityLabels,
         promptOrQuestion: input.promptOrQuestion ?? null,
         incomingClaims: input.incomingClaims ?? null,
@@ -637,6 +919,9 @@ export async function runM5GroundedSpeech(
       throw new ModelCallError({
         code: 'format',
         reason: `⚠ M5 台词未通过认知边界与反俗套校验 (${strictGuard.violations[0] ?? 'guard'})`,
+        receipt,
+        validationErrors: strictGuard.violations,
+        rejectedCandidate: data,
       });
     }
 
@@ -761,7 +1046,11 @@ export async function runM6NarrationAndShots(
     const { data, receipt } = await gateway.callJson<M6NarrationOutput>({
       task: 'M6',
       systemPrompt: buildSystemPrompt(
-        '你是 M6 章节整理与画页初筛器。只从已发生且获准展示的片段中输出合法 JSON 对象 {chapterTitle, summaryLines, shotCandidates}。禁止续写未发生事件，禁止点题升华。',
+        [
+          '你是 M6 章节整理与画页初筛器。只从已发生且获准展示的 moments 中输出合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+          '{ "chapterTitle": "string", "summaryLines": ["string"], "shotCandidates": [{ "momentAt": number(必须等于输入 moments 中某条 drawable!==false 项的 at), "placeId": "string(等于该 moment 的 placeId)", "observerId": string|null, "viewMode": "first_person"|"third_person"(若为 "first_person" 则 observerId 必填非空字符串), "motifKey": "string", "requestSummary": "string", "performanceNotes"?: ["string"] }] }。',
+          '可省略 mustShow（由内核按视角与私密边界自动裁剪可见集）；若填写 mustShow，则仅可包含该视角可见实体且 first_person 下严禁包含 observerId。禁止续写未发生事件，禁止点题升华。',
+        ].join('\n'),
         options.ceiling ?? 'L2'
       ),
       userPayload: {
@@ -779,7 +1068,13 @@ export async function runM6NarrationAndShots(
     const validated = validateM6Output(data, input);
     if (validated) return { output: validated, receipt };
     if (options.fallbackToOffline === false) {
-      throw new ModelCallError({ code: 'format', reason: '⚠ M6 画页候选未通过视角可见性校验' });
+      throw new ModelCallError({
+        code: 'format',
+        reason: '⚠ M6 画页候选未通过视角可见性校验',
+        receipt,
+        validationErrors: ['invalid-m6-output'],
+        rejectedCandidate: data,
+      });
     }
     return {
       output: solveM6Offline(input),

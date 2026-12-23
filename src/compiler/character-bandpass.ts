@@ -141,6 +141,130 @@ const VALID_LUMINANCES = new Set<LuminancePattern>([
   'mid_denim_chalk_apron',
 ]);
 
+const CANONICAL_JAW_DESCRIPTION: Record<JawContour, string> = {
+  square_round_jaw: '饱满方圆下颌，腮线扎实利落',
+  short_round_face: '短圆轮廓与柔和饱满颊骨',
+  gaunt_cheekbones: '清癯颧骨与收紧利落的下颌折线',
+  narrow_long_face: '偏瘦窄长脸，腮线平直、下巴微收',
+  broad_angular_jaw: '宽方下颌与分明咀嚼肌折角',
+};
+
+const CANONICAL_BROW_DESCRIPTION: Record<BrowEyeSlope, string> = {
+  droopy_tired_under_eye: '微垂眼尾配浅淡熬夜青影',
+  flat_thick_monolid: '平直浓眉配利落细单眼皮',
+  upturned_narrow_eyes: '眉梢微挑、细长有神眼型',
+  thick_glasses_round_eyes: '粗框近视眼镜后的清晰圆眼',
+  creased_squint_outdoor: '常年迎风迎光眯出的眼角晒纹',
+};
+
+const CANONICAL_HAIR_REASON: Record<HairStyleCategory, string> = {
+  clipped_short_crop: '干活怕碎发挡眼，齐耳短发用一字夹别在耳侧',
+  pencil_loose_bun: '低头做事怕遮视线，脑后用木笔或发簪松散挽起丸子头',
+  coarse_curly_high_pony: '怕海风吹乱糊脸，粗韧自然卷发高高束成利落高马尾',
+  crew_or_buzzed: '海风大又嫌打理麻烦，常年剪成贴头皮硬短寸',
+  braided_practical: '外出防海风打结，顺手编成结实实用的发辫压在肩侧',
+  windswept_bob: '齐耳中短发被海风吹得微翘，干活时随手撸到耳后',
+  soft_loose_long: '日常自然垂落肩背，外出时偶用发绳拢住一侧',
+};
+
+const CANONICAL_BUILD_DESCRIPTION: Record<BuildArchetype, string> = {
+  compact_sturdy: '娇小敦实低重心，手臂结实利落',
+  broad_shouldered_working: '平直宽肩与有力前臂，站姿稳当',
+  lanky_tall: '高挑细长四肢，坐矮凳时双膝明显高过胯部',
+  soft_round_shouldered: '匀称微圆肩线，端拿物件重心稳妥',
+  wiry_lean: '精瘦匀称、腕力与指节修长有力',
+};
+
+const CANONICAL_LUMINANCE_DESCRIPTION: Record<LuminancePattern, string> = {
+  dark_body_bright_collar: '深色衣身配高明度浅亮领口内搭，明度反差利落',
+  high_value_linen_dark_belt: '整体高明度浅色块配重深色腰带或肩带收束',
+  split_light_top_charcoal_bottom: '高明度浅色上身与深炭灰下装上下明度分层清晰',
+  charcoal_workwear_ochre_trim: '重炭黑耐磨工装底色配明黄或浅白功能细节点缀',
+  mid_denim_chalk_apron: '中深靛蓝工装底色叠高明度粉白/浅灰区块，边界分明',
+};
+
+/**
+ * Detects semantic contradictions between discrete 12-slot visual enums and their
+ * paired Chinese prose descriptions (preventing coordinate descent or LLM compile drift
+ * from emitting self-contradictory `must` constraints to Atelier).
+ */
+export function detectCodeProseContradictions(anchor: CharacterIdentityAnchor): string[] {
+  const f = anchor.visual?.facialBoneAndFeatures;
+  if (!f) return [];
+  const issues: string[] = [];
+
+  const jaw = f.jawDescription ?? '';
+  if (f.jawContour === 'broad_angular_jaw' && /窄长脸|小巧窄下颌|尖下巴/.test(jaw)) {
+    issues.push(`jaw:${f.jawContour}`);
+  } else if (f.jawContour === 'narrow_long_face' && /宽方下颌|宽厚方颌|方圆小下颌|短圆/.test(jaw)) {
+    issues.push(`jaw:${f.jawContour}`);
+  } else if (f.jawContour === 'short_round_face' && /窄长脸|宽方下颌/.test(jaw)) {
+    issues.push(`jaw:${f.jawContour}`);
+  } else if (f.jawContour === 'gaunt_cheekbones' && /短圆|饱满圆润/.test(jaw)) {
+    issues.push(`jaw:${f.jawContour}`);
+  }
+
+  const brow = f.browEyeDescription ?? '';
+  if (f.browEyeSlope === 'thick_glasses_round_eyes' && (/单眼皮/.test(brow) || !/镜|圆眼/.test(brow))) {
+    issues.push(`brow:${f.browEyeSlope}`);
+  } else if (f.browEyeSlope === 'flat_thick_monolid' && /圆眼/.test(brow)) {
+    issues.push(`brow:${f.browEyeSlope}`);
+  }
+
+  const hair = f.hairFunctionalReason ?? '';
+  if (f.hairStyleCategory === 'coarse_curly_high_pony' && /低髻|丸子头|短寸/.test(hair)) {
+    issues.push(`hair:${f.hairStyleCategory}`);
+  } else if (f.hairStyleCategory === 'crew_or_buzzed' && /高马尾|低髻|丸子头|长发|小股辫/.test(hair)) {
+    issues.push(`hair:${f.hairStyleCategory}`);
+  } else if (f.hairStyleCategory === 'pencil_loose_bun' && /高马尾|短寸|披肩长发/.test(hair)) {
+    issues.push(`hair:${f.hairStyleCategory}`);
+  } else if (f.hairStyleCategory === 'clipped_short_crop' && /高马尾|丸子头|披肩长发/.test(hair)) {
+    issues.push(`hair:${f.hairStyleCategory}`);
+  }
+
+  return issues;
+}
+
+/**
+ * Synchronizes Chinese prose fields whenever a discrete visual enum slot was mutated away
+ * from `baseAnchor` (or fails `detectCodeProseContradictions`), preserving untouched
+ * handcrafted archetype prose verbatim.
+ */
+export function syncCharacterAnchorProseWithCodes(
+  anchor: CharacterIdentityAnchor,
+  baseAnchor?: CharacterIdentityAnchor
+): CharacterIdentityAnchor {
+  const out = copy(anchor);
+  const f = out.visual.facialBoneAndFeatures;
+  const s = out.visual.somaticAndPose;
+  const a = out.visual.layeredAttireAndValueBlock;
+  const bf = baseAnchor?.visual.facialBoneAndFeatures;
+  const bs = baseAnchor?.visual.somaticAndPose;
+  const ba = baseAnchor?.visual.layeredAttireAndValueBlock;
+
+  const issues = new Set(detectCodeProseContradictions(out));
+  if ((bf && f.jawContour !== bf.jawContour) || issues.has(`jaw:${f.jawContour}`)) {
+    f.jawDescription = CANONICAL_JAW_DESCRIPTION[f.jawContour];
+  }
+  if ((bf && f.browEyeSlope !== bf.browEyeSlope) || issues.has(`brow:${f.browEyeSlope}`)) {
+    f.browEyeDescription = CANONICAL_BROW_DESCRIPTION[f.browEyeSlope];
+  }
+  if (
+    (bf && f.hairStyleCategory !== bf.hairStyleCategory) ||
+    issues.has(`hair:${f.hairStyleCategory}`)
+  ) {
+    f.hairFunctionalReason = CANONICAL_HAIR_REASON[f.hairStyleCategory];
+  }
+  if (bs && s.buildArchetype !== bs.buildArchetype) {
+    s.buildDescription = CANONICAL_BUILD_DESCRIPTION[s.buildArchetype];
+  }
+  if (ba && a.luminancePattern !== ba.luminancePattern) {
+    a.luminanceDescription = CANONICAL_LUMINANCE_DESCRIPTION[a.luminancePattern];
+  }
+  out.featureCode12 = buildCharacterFeatureCode12(out);
+  return out;
+}
+
 // Supernatural ontology patterns (always rejected regardless of costume excuse)
 const SUPERNATURAL_PATTERNS: ReadonlyArray<{ code: string; re: RegExp }> = [
   {
@@ -1409,6 +1533,9 @@ export function validateCharacterBandpass(
     if (isClicheCharacterCombination(candidate, options.description ?? '')) {
       errors.push('cliche-character-combination-rejected');
     }
+    for (const contradiction of detectCodeProseContradictions(candidate)) {
+      errors.push(`code-prose-contradiction:${contradiction}`);
+    }
   }
 
   const normalizedCode =
@@ -1780,15 +1907,17 @@ export function sampleOrthogonalLifeAnchor(
         t.genderPresentation = v;
       });
 
-      if (validateCharacterBandpass(mutated, cast, { includeTaoziBaseline: false }).valid) {
-        return mutated;
+      const synced = syncCharacterAnchorProseWithCodes(mutated, candEntry.anchor);
+      if (validateCharacterBandpass(synced, cast, { includeTaoziBaseline: false }).valid) {
+        return synced;
       }
     }
 
-    const finalPen = overlapPenalty(mutated);
+    const syncedFinal = syncCharacterAnchorProseWithCodes(mutated, candEntry.anchor);
+    const finalPen = overlapPenalty(syncedFinal);
     if (finalPen < bestFallbackPenalty) {
       bestFallbackPenalty = finalPen;
-      bestFallback = mutated;
+      bestFallback = syncedFinal;
     }
   }
 
@@ -1857,14 +1986,16 @@ export function buildVisualConstraintsFromAnchor(
     }
   }
 
-  const forbid = [
-    ...anchor.antiClicheForbid,
-    '禁止磨平成千篇一律的大众鹅蛋脸或通用白衬衫百褶裙模板',
-  ];
+  const rawForbid = [...new Set(anchor.antiClicheForbid.map((item) => item.trim()).filter(Boolean))];
+  const forbidLine =
+    rawForbid.length > 0
+      ? `${entityName}禁套俗套或越界特征：${rawForbid.join('、')}（禁磨平为大众鹅蛋脸或通用白衬衫百褶裙模板）`
+      : `${entityName}禁磨平为千篇一律的大众鹅蛋脸或通用白衬衫百褶裙模板`;
+  const forbid = [Array.from(forbidLine).slice(0, VISUAL_MUST_CONSTRAINT_MAX_CHARS).join('')];
 
   return {
     must,
-    forbid: [...new Set(forbid)],
+    forbid,
   };
 }
 

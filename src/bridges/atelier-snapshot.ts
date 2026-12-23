@@ -23,6 +23,7 @@ import type {
   WorldScope,
 } from '../types.ts';
 import {
+  ancestry,
   blocked,
   capable,
   copy,
@@ -324,6 +325,18 @@ export interface QueryFactParams {
   indexBehind?: boolean;
 }
 
+function isOpticallyEnclosedInOpaqueContainer(draft: Draft, targetId: EntityId): boolean {
+  return !ancestry(draft, targetId, (relKind, parentId) => {
+    if (relKind !== 'inside') return true;
+    const parent = draft.entity(parentId);
+    if (!parent) return true;
+    if ((capable(parent, 'pouch') || capable(parent, 'closable')) && parent.v.opened !== true) {
+      return false;
+    }
+    return true;
+  });
+}
+
 /**
  * E05: Six-state explicit fact query (`confirmed`, `explicitly_absent`, `unknown`,
  * `reported_only`, `conflict`, `unavailable`). Never fabricates substitutes.
@@ -585,6 +598,24 @@ const INTERNAL_V_KEYS = new Set([
   'reachingActor',
   'offeringTo',
   'reachingFor',
+  'crowd_p0',
+  'discoveryFootfall',
+  'discoveryThreshold',
+  'expanded',
+  'candidateDesc',
+  'placeKind',
+  'placeLabel',
+  'terrainHint',
+  'travelTicks',
+  'flowRate',
+  'cycleMinutes',
+  'wakeStrength',
+  'rerouted',
+  'petals',
+  'scatteredPetals',
+  'raftFormed',
+  'dispersed',
+  'stock',
 ]);
 
 /**
@@ -624,6 +655,9 @@ export function exportVisualSnapshot(
 
   const visibleSceneEntities: EntityState[] = [];
   for (const ent of allActive) {
+    if (ent.kind === 'frontier_anchor') {
+      continue;
+    }
     if (ent.id === resolvedPlaceId) {
       visibleSceneEntities.push(ent);
       continue;
@@ -700,9 +734,11 @@ export function exportVisualSnapshot(
       } else if (ent.precision !== 'P0') {
         // Default must_show converges to people + actively interacted (held / handoff) items;
         // passive background furniture/fixtures remain in `entities[]` & `facts[]`.
+        const isInsideContainer = draft.first('inside', ent.id) !== null;
+        const directHolder = isInsideContainer ? null : holderOf(draft, ent.id);
         const activelyInteracted =
           !isPerson &&
-          (holderOf(draft, ent.id) !== null || typeof ent.v.handoffStage === 'string');
+          (directHolder !== null || typeof ent.v.handoffStage === 'string');
         if (isPerson || activelyInteracted) {
           mustShowSet.add(ent.id);
         }
@@ -873,7 +909,8 @@ export function exportVisualSnapshot(
 
     // Portable / item location, ownership, holding & atomic handoff facts (E01, E02, E03)
     if (!isPlace && !capable(ent, 'person')) {
-      const holder = holderOf(draft, ent.id);
+      const isInsideContainer = draft.first('inside', ent.id) !== null;
+      const holder = isInsideContainer ? null : holderOf(draft, ent.id);
       const owner = draft.first('owner', ent.id);
       const support =
         holder !== null
@@ -1202,6 +1239,7 @@ export function exportVisualSnapshotV2(
 
   const entities: VisualSnapshotV2Entity[] = [];
   const seenIds = new Set<string>();
+  const occludedTokens = new Set<string>();
   const factByKey = new Map<string, VisualFact>();
   const anchorMustConstraints: string[] = [];
   const anchorAntiClicheForbid: string[] = [];
@@ -1212,8 +1250,14 @@ export function exportVisualSnapshotV2(
   for (const e of base.entities) {
     const cleanId = sanitizeExtId(e.id, 'ent');
     if (seenIds.has(cleanId)) continue;
-    seenIds.add(cleanId);
     const entState = draft.entity(e.id);
+    if (entState && !capable(entState, 'place') && isOpticallyEnclosedInOpaqueContainer(draft, e.id)) {
+      occludedTokens.add(e.id);
+      occludedTokens.add(cleanId);
+      if (e.label) occludedTokens.add(e.label);
+      continue;
+    }
+    seenIds.add(cleanId);
     const role = mapEntityToV2Role(e, base.scene.place);
     const isObs = observer !== undefined && e.id === observer;
     const traits: string[] = [];
@@ -1359,61 +1403,92 @@ export function exportVisualSnapshotV2(
       : undefined);
 
   // Also ensure any visible place-bound raft or scattered-petal phenomenon is surfaced declaratively.
-  if (placeEnt && placeEnt.v.raftFormed === true && !seenIds.has(`petal_raft_${sanitizeExtId(placeEnt.id, 'place')}`)) {
-    entities.push({
-      id: `petal_raft_${sanitizeExtId(placeEnt.id, 'place')}`,
-      role: 'phenomenon',
-      archetype: 'petal_raft',
-      state: publicEntityStateRev(placeEnt),
-      name: `${placeEnt.label}花筏`,
-      visible: true,
-      visualTraits: ['浅粉樱花瓣贴水聚拢成筏'],
-    });
+  const synthesizedPhenomenaIds: string[] = [];
+  if (placeEnt && placeEnt.v.raftFormed === true) {
+    const phenomId = `petal_raft_${sanitizeExtId(placeEnt.id, 'place')}`;
+    if (!seenIds.has(phenomId)) {
+      seenIds.add(phenomId);
+      synthesizedPhenomenaIds.push(phenomId);
+      entities.push({
+        id: phenomId,
+        role: 'phenomenon',
+        archetype: 'petal_raft',
+        state: publicEntityStateRev(placeEnt),
+        name: `${placeEnt.label}花筏`,
+        visible: true,
+        visualTraits: ['浅粉樱花瓣贴水聚拢成筏'],
+      });
+    }
   } else if (
     placeEnt &&
     typeof placeEnt.v.scatteredPetals === 'number' &&
-    placeEnt.v.scatteredPetals > 0 &&
-    !seenIds.has(`scattered_petals_${sanitizeExtId(placeEnt.id, 'place')}`)
+    placeEnt.v.scatteredPetals > 0
   ) {
-    entities.push({
-      id: `scattered_petals_${sanitizeExtId(placeEnt.id, 'place')}`,
-      role: 'phenomenon',
-      archetype: 'scattered_petals',
-      state: publicEntityStateRev(placeEnt),
-      name: `${placeEnt.label}水面散花`,
-      visible: true,
-      visualTraits: ['水面漂散着几片零星樱花瓣'],
-    });
+    const phenomId = `scattered_petals_${sanitizeExtId(placeEnt.id, 'place')}`;
+    if (!seenIds.has(phenomId)) {
+      seenIds.add(phenomId);
+      synthesizedPhenomenaIds.push(phenomId);
+      entities.push({
+        id: phenomId,
+        role: 'phenomenon',
+        archetype: 'scattered_petals',
+        state: publicEntityStateRev(placeEnt),
+        name: `${placeEnt.label}水面散花`,
+        visible: true,
+        visualTraits: ['水面漂散着几片零星樱花瓣'],
+      });
+    }
   }
 
   const factsV2: VisualSnapshotV2['facts'] = [];
   for (const f of base.facts) {
     const cleanSub = sanitizeExtId(f.subject, 'ent');
     if (!seenIds.has(cleanSub)) continue;
-    const isScalar =
-      f.value === null ||
+    const mappedStatus = mapStatusToW1(f.status);
+    const isNonNullScalar =
       typeof f.value === 'string' ||
       typeof f.value === 'number' ||
       typeof f.value === 'boolean';
+    const needsValue = mappedStatus === 'confirmed' || mappedStatus === 'estimated';
+    let serializedValue: ScalarValue | undefined;
+    let finalStatus = mappedStatus;
+    if (needsValue) {
+      if (isNonNullScalar) {
+        serializedValue = f.value as ScalarValue;
+      } else if (f.value && typeof f.value === 'object') {
+        serializedValue = sanitizeSingleLine(JSON.stringify(f.value), 240, 'detail');
+      } else {
+        finalStatus = 'unknown';
+      }
+    }
     factsV2.push({
       id: sanitizeExtId(f.id, 'fact'),
       subject: cleanSub,
       property: sanitizeSingleLine(f.property, 80, 'prop'),
-      status: mapStatusToW1(f.status),
+      status: finalStatus,
       ...(f.basis ? { basis: sanitizeSingleLine(f.basis, 256, 'ledger') } : {}),
-      ...(isScalar && (f.status === 'confirmed' || f.status === 'reported_only')
-        ? { value: f.value as ScalarValue }
-        : {}),
+      ...(serializedValue !== undefined ? { value: serializedValue } : {}),
       use: f.use === 'local_only' ? 'local_only' : 'visible',
     });
   }
 
-  const cleanMustShow = base.shot.must_show
+  const cleanMustShowBase = base.shot.must_show
     .map((id) => sanitizeExtId(id, 'ent'))
     .filter((id) => seenIds.has(id) && id !== (observer ? sanitizeExtId(observer, 'obs') : undefined));
+  const cleanMustShow = [...new Set([...synthesizedPhenomenaIds, ...cleanMustShowBase])];
+
+  const notOccluded = (line: string): boolean => {
+    for (const tok of occludedTokens) {
+      if (tok.length > 0 && line.includes(tok)) return false;
+    }
+    return true;
+  };
+  const filteredMustNotShow = base.shot.must_not_show.filter(notOccluded);
+  const filteredPerformance = base.shot.performance.filter(notOccluded);
+  const filteredArtisticFreedom = base.shot.artistic_freedom.filter(notOccluded);
 
   const mergedMustNotShow = [
-    ...new Set([...base.shot.must_not_show, ...anchorAntiClicheForbid]),
+    ...new Set([...filteredMustNotShow, ...anchorAntiClicheForbid]),
   ].slice(0, 48);
   const mergedMustConstraints = [...new Set(anchorMustConstraints)];
   if (mergedMustConstraints.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
@@ -1422,9 +1497,27 @@ export function exportVisualSnapshotV2(
     );
   }
 
+  const v2MaxRev = entities.reduce((acc, ent) => Math.max(acc, ent.state), 1);
+  const v2HistoryRevision = Math.max(1, Math.floor(params.historyRevision ?? v2MaxRev));
+  const v2EntitySig = entities.map((ent) => `${ent.id}@${ent.state}`).join('+');
+  const v2SnapshotId = sanitizeExtId(
+    `snap_${hash([
+      base.scope.world,
+      base.scope.branch,
+      base.moment.event,
+      String(base.moment.step),
+      base.scene.place,
+      String(v2HistoryRevision),
+      String(base.scene.revision),
+      observer ?? 'public',
+      v2EntitySig,
+    ]).slice(0, 24)}`,
+    'snap'
+  );
+
   return {
     format: 'visual-snapshot/2',
-    snapshot_id: sanitizeExtId(base.snapshot_id, 'snap'),
+    snapshot_id: v2SnapshotId,
     scope: {
       world: sanitizeExtId(base.scope.world, 'world'),
       branch: sanitizeExtId(base.scope.branch, 'branch'),
@@ -1435,7 +1528,7 @@ export function exportVisualSnapshotV2(
       step: Math.max(1, Math.floor(base.moment.step || 1)),
       day: Math.max(1, Math.floor(base.moment.day || 1)),
       local_time: LOCAL_TIME_RE.test(base.moment.local_time) ? base.moment.local_time : '12:00',
-      history_revision: Math.max(1, Math.floor(base.moment.history_revision || 1)),
+      history_revision: v2HistoryRevision,
     },
     scene: {
       id: sanitizeExtId(base.scene.id, 'scene'),
@@ -1459,8 +1552,8 @@ export function exportVisualSnapshotV2(
       ...(base.shot.may_occlude && base.shot.may_occlude.length > 0
         ? { may_occlude: base.shot.may_occlude.slice(0, 32) }
         : {}),
-      performance: base.shot.performance.slice(0, 32),
-      artistic_freedom: base.shot.artistic_freedom.slice(0, 32),
+      performance: filteredPerformance.slice(0, 32),
+      artistic_freedom: filteredArtisticFreedom.slice(0, 32),
     },
     distribution: base.distribution,
   };

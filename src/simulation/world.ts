@@ -51,6 +51,7 @@ import {
   getCalendarAt,
   getConsequencePolicy,
   nextSeasonBoundaryAfter,
+  QUANTITIES_TABLE_KEY,
   QuantityRegistry,
 } from '../registry/index.ts';
 import {
@@ -272,6 +273,9 @@ export class World {
     }
     this.store.appendRow(row, checkpointSnap);
     this.tables.apply(row);
+    if (row.changes.some(([k]) => k === QUANTITIES_TABLE_KEY)) {
+      this.quantityRegistry.restoreFromTables(this.tables);
+    }
 
     this._seq = nextSeq;
     if (row.at > this._now) {

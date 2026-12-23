@@ -24,6 +24,7 @@ import {
   getAmbientField,
   getCalendarAt,
   getConsequencePolicy,
+  getPhysicsOperatorPolicy,
   getPlaceCrowd,
   registerProcess,
   setConsequencePolicy,
@@ -36,6 +37,7 @@ import {
   PotentialCompiler,
   sampleOrthogonalLifeAnchor,
   TAOZI_BASELINE_ANCHOR,
+  type CompileResult,
 } from '../compiler/index.ts';
 import {
   expandSubgraph,
@@ -282,10 +284,20 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
 export interface AutonomousEcologyOptions {
   maxActivePlaces?: number;
   maxActiveResidents?: number;
+  maxTotalEmergedResidents?: number;
+  residentEmergenceMinIntervalTicks?: number;
   allowLlmCompile?: boolean;
+  fallbackToTemplateOnInvalid?: boolean;
+  compileMaxOutputTokens?: number;
   confirmedByUser?: boolean;
   signal?: AbortSignal;
   forceFrontierCheck?: boolean;
+  onCompileResult?: (info: {
+    phase: 'frontier' | 'seasonal';
+    placeId: EntityId;
+    description: string;
+    result: CompileResult;
+  }) => void;
 }
 
 export interface AutonomousEcologyStepReport {
@@ -332,6 +344,7 @@ function buildNeutralFrontierCompileInput(
     causalWhitelist: [...DEFAULT_CAUSAL_WHITELIST],
     existingCharacters: collectExistingCharacterAnchors(world.tables),
     ontology: DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
+    allowCustomPhysicsAst: getPhysicsOperatorPolicy(world.tables).allowCustomPhysicsAst,
   };
 }
 
@@ -452,109 +465,142 @@ export async function stepAutonomousEcology(
       const compileInput = buildNeutralFrontierCompileInput(world, anchorPlaceId, candidateDesc);
       const compiled = await compiler.compile(compileInput, {
         preferLlm: options.allowLlmCompile ?? false,
+        fallbackToTemplateOnInvalid: options.fallbackToTemplateOnInvalid,
+        maxOutputTokens: options.compileMaxOutputTokens,
         confirmedByUser: options.confirmedByUser,
         signal: options.signal,
       });
+      options.onCompileResult?.({
+        phase: 'frontier',
+        placeId: anchorPlaceId,
+        description: candidateDesc,
+        result: compiled,
+      });
 
-      const bp: PotentialBlueprint = compiled.blueprint;
-      const travelTicks = Math.max(
-        4,
-        typeof frontier.v.travelTicks === 'number' ? Math.round(frontier.v.travelTicks) : 6
-      );
-      const placeIdCandidate = `discovered_${frontier.id.replace(/^frontier_/, '')}`;
-      const newPlaceLabel =
-        typeof frontier.v.placeLabel === 'string' && frontier.v.placeLabel.trim()
-          ? frontier.v.placeLabel.trim()
-          : `${frontier.label}外侧`;
-      const newPlaceKind =
-        typeof frontier.v.placeKind === 'string' ? frontier.v.placeKind : 'discovered_place';
-      const newPlaceTraits =
-        frontier.meta?.placeTraits && typeof frontier.meta.placeTraits === 'object'
-          ? (frontier.meta.placeTraits as Record<string, ScalarValue>)
-          : { outdoor: true };
+      if (!compiled.validation.valid && options.fallbackToTemplateOnInvalid === false) {
+        // Strict no-fallback mode: reject invalid LLM blueprint without mutating world state
+        // and reset discoveryFootfall so retries wait 3 heartbeats instead of spamming every 6h.
+        world.mutate(
+          'ecology-frontier-compile-rejected',
+          (d) => {
+            d.write(`ecology:pendingFrontier:${frontier.id}`, null);
+            d.alter(frontier.id, { discoveryFootfall: 0 });
+          },
+          { at: now, actor: 'ecology', summary: `边疆编译未过校验：${frontier.label}` }
+        );
+      } else {
+        const bp: PotentialBlueprint = compiled.blueprint;
+        const travelTicks = Math.max(
+          4,
+          typeof frontier.v.travelTicks === 'number' ? Math.round(frontier.v.travelTicks) : 6
+        );
+        const placeIdCandidate = `discovered_${frontier.id.replace(/^frontier_/, '')}`;
+        const newPlaceLabel =
+          typeof frontier.v.placeLabel === 'string' && frontier.v.placeLabel.trim()
+            ? frontier.v.placeLabel.trim()
+            : `${frontier.label}外侧`;
+        const newPlaceKind =
+          typeof frontier.v.placeKind === 'string' ? frontier.v.placeKind : 'discovered_place';
+        const newPlaceTraits =
+          frontier.meta?.placeTraits && typeof frontier.meta.placeTraits === 'object'
+            ? (frontier.meta.placeTraits as Record<string, ScalarValue>)
+            : { outdoor: true };
 
-      world.mutate(
-        'ecology-frontier-discovery',
-        (d) => {
-          const liveFrontier = d.entity(frontier.id);
-          if (!liveFrontier || liveFrontier.v.expanded === true) return;
+        world.mutate(
+          'ecology-frontier-discovery',
+          (d) => {
+            const liveFrontier = d.entity(frontier.id);
+            if (!liveFrontier || liveFrontier.v.expanded === true) return;
 
-          // Ensure a distinct traversable place exists for the discovered frontier
-          const bpHasPlace = bp.entities.some((e) => e.caps.includes('place'));
-          let targetPlaceId: EntityId = anchorPlaceId;
+            // Ensure a distinct traversable place exists for the discovered frontier
+            const bpHasPlace = bp.entities.some((e) => e.caps.includes('place'));
+            let targetPlaceId: EntityId = anchorPlaceId;
 
-          if (!bpHasPlace) {
-            const placeEnt = ensurePlace(d, {
-              id: d.entity(placeIdCandidate) ? `${placeIdCandidate}_${d.at}` : placeIdCandidate,
-              label: newPlaceLabel,
-              kind: newPlaceKind,
-              caps: ['place', 'anchor', 'surface'],
-              traits: { ...newPlaceTraits, discoveredFrom: frontier.id },
-              crowdDensity: 3,
-            });
-            targetPlaceId = placeEnt.id;
-            connectPlaces(d, {
-              from: anchorPlaceId,
-              to: targetPlaceId,
-              travelTicks,
-              bidirectional: true,
-              mode: 'walk',
-            });
-            report.discoveredPlaces.push(targetPlaceId);
-          }
-
-          const expanded = expandSubgraph(d, bp, targetPlaceId);
-          for (const sid of expanded.spawnedIds) {
-            const sEnt = d.entity(sid);
-            if (!sEnt) continue;
-            if (capable(sEnt, 'place') && !report.discoveredPlaces.includes(sid)) {
-              report.discoveredPlaces.push(sid);
-              if (getPlaceCrowd(d, sid) < 2) {
-                setPlaceCrowd(d, sid, 3);
-              }
+            if (!bpHasPlace) {
+              const placeEnt = ensurePlace(d, {
+                id: d.entity(placeIdCandidate) ? `${placeIdCandidate}_${d.at}` : placeIdCandidate,
+                label: newPlaceLabel,
+                kind: newPlaceKind,
+                caps: ['place', 'anchor', 'surface'],
+                traits: { ...newPlaceTraits, discoveredFrom: frontier.id },
+                crowdDensity: 3,
+              });
+              targetPlaceId = placeEnt.id;
               connectPlaces(d, {
                 from: anchorPlaceId,
-                to: sid,
+                to: targetPlaceId,
                 travelTicks,
                 bidirectional: true,
                 mode: 'walk',
               });
-            } else {
-              report.emergedEntities.push(sid);
+              report.discoveredPlaces.push(targetPlaceId);
             }
-          }
 
-          d.alter(frontier.id, {
-            expanded: true,
-            expandedPlaceId: report.discoveredPlaces[0] ?? targetPlaceId,
-          });
-          d.write(`ecology:pendingFrontier:${frontier.id}`, null);
+            const expanded = expandSubgraph(d, bp, targetPlaceId);
+            for (const sid of expanded.spawnedIds) {
+              const sEnt = d.entity(sid);
+              if (!sEnt) continue;
+              if (capable(sEnt, 'place') && !report.discoveredPlaces.includes(sid)) {
+                report.discoveredPlaces.push(sid);
+                if (getPlaceCrowd(d, sid) < 2) {
+                  setPlaceCrowd(d, sid, 3);
+                }
+                connectPlaces(d, {
+                  from: anchorPlaceId,
+                  to: sid,
+                  travelTicks,
+                  bidirectional: true,
+                  mode: 'walk',
+                });
+              } else {
+                report.emergedEntities.push(sid);
+              }
+            }
 
-          // Notify any co-present person at anchorPlaceId (non-omniscient local awareness only!)
-          for (const person of d.byCap('person')) {
-            if (person.lifecycle !== 'active' || location(d, person.id) !== anchorPlaceId) continue;
-            d.notice({
-              who: person.id,
-              placeId: anchorPlaceId,
-              mode: 'seen',
-              topic: 'frontier_discovered',
-              subject: report.discoveredPlaces[0] ?? targetPlaceId,
-              detail: { frontierId: frontier.id, placeLabel: newPlaceLabel },
-              salience: 2,
+            d.alter(frontier.id, {
+              expanded: true,
+              expandedPlaceId: report.discoveredPlaces[0] ?? targetPlaceId,
             });
-          }
-        },
-        { at: now, actor: 'ecology', summary: `边疆展开：${frontier.label} -> ${newPlaceLabel}` }
-      );
+            d.write(`ecology:pendingFrontier:${frontier.id}`, null);
+
+            // Notify any co-present person at anchorPlaceId (non-omniscient local awareness only!)
+            for (const person of d.byCap('person')) {
+              if (person.lifecycle !== 'active' || location(d, person.id) !== anchorPlaceId) continue;
+              d.notice({
+                who: person.id,
+                placeId: anchorPlaceId,
+                mode: 'seen',
+                topic: 'frontier_discovered',
+                subject: report.discoveredPlaces[0] ?? targetPlaceId,
+                detail: { frontierId: frontier.id, placeLabel: newPlaceLabel },
+                salience: 2,
+              });
+            }
+          },
+          { at: now, actor: 'ecology', summary: `边疆展开：${frontier.label} -> ${newPlaceLabel}` }
+        );
+      }
     }
   }
 
   // Phase 3: Autonomous P0 -> P2 Orthogonal Resident Emergence with Mandatory Maintenance & Retirement Processes
-  const activeNonTaoziResidents = world.tables
+  const allNonTaoziResidents = world.tables
     .listGroup<EntityState>('cap:person')
-    .filter((e) => e.lifecycle === 'active' && e.id !== 'taozi' && e.id !== 't');
+    .filter((e) => e.id !== 'taozi' && e.id !== 't');
+  const activeNonTaoziResidents = allNonTaoziResidents.filter((e) => e.lifecycle === 'active');
+  const totalEmergedCount = allNonTaoziResidents.filter((e) =>
+    e.tags?.includes('emerged_resident')
+  ).length;
+  const lastEmergedAt = world.tables.getRecord<Tick>('meta:ecologyLastResidentEmergedAt');
+  const withinTotalCap =
+    options.maxTotalEmergedResidents === undefined ||
+    totalEmergedCount < options.maxTotalEmergedResidents;
+  const intervalSatisfied =
+    options.residentEmergenceMinIntervalTicks === undefined ||
+    lastEmergedAt === null ||
+    now - lastEmergedAt >= options.residentEmergenceMinIntervalTicks;
 
-  if (activeNonTaoziResidents.length < maxActiveResidents) {
+  if (activeNonTaoziResidents.length < maxActiveResidents && withinTotalCap && intervalSatisfied) {
     const candidatePlaces = world.tables
       .listGroup<EntityState>('cap:place')
       .filter(
@@ -618,6 +664,7 @@ export async function stepAutonomousEcology(
           if (ind.status === 'ok' && ind.data?.entity) {
             const resEnt = ind.data.entity;
             report.emergedResidents.push(resEnt.id);
+            d.write('meta:ecologyLastResidentEmergedAt', now);
 
             // Spawn 1 small personal portable prop owned by the emerged resident (can outlive fossilization if lent!)
             const prop = d.spawnEntity({
@@ -707,12 +754,28 @@ export async function stepAutonomousEcology(
         buildNeutralFrontierCompileInput(world, targetPlace.id, desc),
         {
           preferLlm: options.allowLlmCompile ?? false,
+          fallbackToTemplateOnInvalid: options.fallbackToTemplateOnInvalid,
+          maxOutputTokens: options.compileMaxOutputTokens,
           confirmedByUser: options.confirmedByUser,
           signal: options.signal,
         }
       );
-      const granted = world.grantBlueprint(compiled.blueprint, targetPlace.id);
-      report.emergedEntities.push(...granted.spawnedIds);
+      options.onCompileResult?.({
+        phase: 'seasonal',
+        placeId: targetPlace.id,
+        description: desc,
+        result: compiled,
+      });
+      if (compiled.validation.valid || options.fallbackToTemplateOnInvalid !== false) {
+        try {
+          const granted = world.grantBlueprint(compiled.blueprint, targetPlace.id);
+          report.emergedEntities.push(...granted.spawnedIds);
+        } catch (err) {
+          if (options.fallbackToTemplateOnInvalid !== false) {
+            throw err;
+          }
+        }
+      }
     }
   }
 

@@ -2,6 +2,7 @@ import type {
   ActionOutcome,
   AmbientField,
   CapabilityName,
+  CustomOperatorAstExpr,
   EntityId,
   EntityState,
   ProcessSpec,
@@ -69,6 +70,38 @@ export function isProcessGateOpen(
   return true;
 }
 
+function collectAstSubjectFields(expr: CustomOperatorAstExpr | undefined, fields: Set<string>): void {
+  if (!expr || typeof expr !== 'object') return;
+  switch (expr.op) {
+    case 'get_v':
+    case 'get_limit':
+      if ((expr.target === undefined || expr.target === 'subject') && typeof expr.field === 'string') {
+        fields.add(expr.field);
+      }
+      return;
+    case 'unary':
+      collectAstSubjectFields(expr.arg, fields);
+      return;
+    case 'binary':
+    case 'compare':
+      collectAstSubjectFields(expr.left, fields);
+      collectAstSubjectFields(expr.right, fields);
+      return;
+    case 'clamp':
+      collectAstSubjectFields(expr.value, fields);
+      collectAstSubjectFields(expr.min, fields);
+      collectAstSubjectFields(expr.max, fields);
+      return;
+    case 'if':
+      collectAstSubjectFields(expr.cond, fields);
+      collectAstSubjectFields(expr.then, fields);
+      collectAstSubjectFields(expr.else, fields);
+      return;
+    default:
+      return;
+  }
+}
+
 function buildProcessWatches(spec: ProcessSpec, subjectId: EntityId): string[] {
   const watches = new Set<string>([`e:${subjectId}`, SUBSTRATE_WEATHER_KEY]);
   if (spec.quantity) watches.add(`v:${subjectId}:${spec.quantity}`);
@@ -95,6 +128,23 @@ function buildProcessWatches(spec: ProcessSpec, subjectId: EntityId): string[] {
   }
   if (spec.kind === 'custom_ast') {
     watches.add(PHYSICS_OPERATOR_POLICY_KEY);
+    if (spec.customAst) {
+      const astFields = new Set<string>();
+      for (const b of spec.customAst.bindings ?? []) {
+        collectAstSubjectFields(b.expr, astFields);
+      }
+      for (const eff of spec.customAst.effects ?? []) {
+        if (typeof eff.quantity === 'string') astFields.add(eff.quantity);
+        if (eff.kind === 'set_delta') {
+          collectAstSubjectFields(eff.delta, astFields);
+        } else if (eff.kind === 'transfer_conserved') {
+          collectAstSubjectFields(eff.amount, astFields);
+        }
+      }
+      for (const f of astFields) {
+        watches.add(`v:${subjectId}:${f}`);
+      }
+    }
   }
   return [...watches];
 }

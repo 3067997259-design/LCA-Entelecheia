@@ -210,6 +210,59 @@ function sanitizePublicV(v: Record<string, ScalarValue>): Record<string, ScalarV
 }
 
 /**
+ * Projects an append-only observation ledger into a bounded context window for M2/M5 models:
+ * 1. Collapses recurring observations sharing `(mode, topic, subject, aspect)` to the latest record.
+ * 2. Caps projected count to `maxCount` (retaining the latest half by recency plus highest-salience
+ *    and `heard` items), while never mutating or deleting raw history in `Tables`/`SQLite`.
+ */
+function projectObservationWindow(
+  records: ObservationRecord[],
+  maxCount: number
+): ObservationRecord[] {
+  if (!Number.isFinite(maxCount) || maxCount <= 0) return [];
+  const latestByKey = new Map<string, ObservationRecord>();
+  for (const obs of records) {
+    const key = `${obs.mode}::${obs.topic}::${obs.subject}::${obs.aspect ?? ''}`;
+    const prev = latestByKey.get(key);
+    if (!prev || obs.at > prev.at || (obs.at === prev.at && obs.id.localeCompare(prev.id) > 0)) {
+      latestByKey.set(key, obs);
+    }
+  }
+  const collapsed = [...latestByKey.values()];
+  if (collapsed.length <= maxCount) {
+    return collapsed.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+  }
+
+  const byRecency = [...collapsed].sort((a, b) => b.at - a.at || b.id.localeCompare(a.id));
+  const recentQuota = Math.ceil(maxCount / 2);
+  const selectedIds = new Set<string>();
+  const selected: ObservationRecord[] = [];
+  for (const obs of byRecency.slice(0, recentQuota)) {
+    selectedIds.add(obs.id);
+    selected.push(obs);
+  }
+
+  const remaining = byRecency
+    .slice(recentQuota)
+    .sort((a, b) => {
+      if (b.salience !== a.salience) return b.salience - a.salience;
+      const aHeard = a.mode === 'heard' ? 1 : 0;
+      const bHeard = b.mode === 'heard' ? 1 : 0;
+      if (bHeard !== aHeard) return bHeard - aHeard;
+      return b.at - a.at || b.id.localeCompare(a.id);
+    });
+
+  for (const obs of remaining) {
+    if (selected.length >= maxCount) break;
+    if (!selectedIds.has(obs.id)) {
+      selectedIds.add(obs.id);
+      selected.push(obs);
+    }
+  }
+  return selected.sort((a, b) => a.at - b.at || a.id.localeCompare(b.id));
+}
+
+/**
  * Builds an isolated historical `Tables` view at exact tick `at`.
  * When an attached `WorldPersistenceAdapter` exists and `at < store.getCursor()`,
  * first reconstructs the true point-in-time `Tables` via checkpoint + tail replay so
@@ -287,7 +340,12 @@ export function sliceForDecision(
   tables: Tables | TablesAtTick,
   actorId: EntityId,
   at: Tick,
-  options?: { worldSeed?: string | number; windowDeadlineTicks?: number | null }
+  options?: {
+    worldSeed?: string | number;
+    windowDeadlineTicks?: number | null;
+    maxObservations?: number;
+    maxReadMessages?: number;
+  }
 ): DecisionViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
   const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:decision:${actorId}`);
@@ -412,10 +470,12 @@ export function sliceForDecision(
   const deadlineTicks =
     committedDeadlines.length > 0 ? Math.min(...committedDeadlines) : null;
 
-  const readMessages = listReadableInbox(histTables, actorId, at, { onlyRead: true });
-  const observations = queryObservationsAt(histTables, actorId, at, {
+  const allReadMessages = listReadableInbox(histTables, actorId, at, { onlyRead: true });
+  const readMessages = allReadMessages.slice(-(options?.maxReadMessages ?? 16));
+  const rawObservations = queryObservationsAt(histTables, actorId, at, {
     applyMemoryDecay: true,
   });
+  const observations = projectObservationWindow(rawObservations, options?.maxObservations ?? 12);
 
   return {
     actorId,
@@ -599,7 +659,8 @@ export function sliceForSpeech(
   speakerId: EntityId,
   audienceIds: EntityId[],
   channel: MessageChannel,
-  at: Tick
+  at: Tick,
+  options?: { maxShareableObservations?: number }
 ): SpeechViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
   const liveTables = '__tablesAtTick' in tables ? tables.tables : tables;
@@ -609,7 +670,7 @@ export function sliceForSpeech(
     applyMemoryDecay: true,
   });
 
-  const shareableWithAudience: ObservationRecord[] = [];
+  const rawShareable: ObservationRecord[] = [];
   const withheldPrivate: ObservationRecord[] = [];
 
   for (const obs of usable) {
@@ -623,11 +684,15 @@ export function sliceForSpeech(
         channel
       )
     ) {
-      shareableWithAudience.push(obs);
+      rawShareable.push(obs);
     } else {
       withheldPrivate.push(obs);
     }
   }
+  const shareableWithAudience = projectObservationWindow(
+    rawShareable,
+    options?.maxShareableObservations ?? 12
+  );
 
   // P0-3 #1 & P1-4: strictly scope `entityLabels` to speaker, audience, and entities referenced
   // by `shareableWithAudience` (projected at `at` through per-observer appellation ledger).

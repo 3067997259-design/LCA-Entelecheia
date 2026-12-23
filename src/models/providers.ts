@@ -182,10 +182,61 @@ function humanReasonForCode(code: string, status: number | null): string {
   }
 }
 
+function scrubSecretText(text: string, secretToScrub?: string): string {
+  let out = text;
+  if (secretToScrub && secretToScrub.length > 0) {
+    out = out.split(secretToScrub).join('[REDACTED]');
+  }
+  return out.replace(
+    /sk-[a-zA-Z0-9_-]{12,}|AIza[0-9A-Za-z_-]{16,}|Bearer\s+[A-Za-z0-9._-]+/g,
+    '[REDACTED]'
+  );
+}
+
+function sanitizeCandidateValue(
+  val: unknown,
+  secretToScrub: string | undefined,
+  depth: number
+): unknown {
+  if (val === null || val === undefined) return val;
+  if (typeof val === 'boolean' || typeof val === 'number') return val;
+  if (typeof val === 'string') {
+    const scrubbed = scrubSecretText(val, secretToScrub);
+    return scrubbed.length > 240 ? `${scrubbed.slice(0, 240)}…` : scrubbed;
+  }
+  if (depth >= 2) return '[truncated]';
+  if (Array.isArray(val)) {
+    return val.slice(0, 8).map((item) => sanitizeCandidateValue(item, secretToScrub, depth + 1));
+  }
+  if (typeof val === 'object') {
+    const out: Record<string, unknown> = {};
+    let count = 0;
+    for (const [k, v] of Object.entries(val as Record<string, unknown>)) {
+      if (count >= 10) break;
+      out[k] = sanitizeCandidateValue(v, secretToScrub, depth + 1);
+      count += 1;
+    }
+    return out;
+  }
+  return String(val);
+}
+
+function sanitizeRejectedCandidate(
+  raw: unknown,
+  secretToScrub?: string
+): Record<string, unknown> | null {
+  if (!raw || typeof raw !== 'object' || Array.isArray(raw)) return null;
+  const sanitized = sanitizeCandidateValue(raw, secretToScrub, 0);
+  return sanitized && typeof sanitized === 'object' && !Array.isArray(sanitized)
+    ? (sanitized as Record<string, unknown>)
+    : null;
+}
+
 /**
  * Cherry Studio style structured model error:
  * Human-readable `⚠` concise Chinese `reason`, HTTP `status`, allowlisted `code`,
- * sanitized `requestId`, and strictly ZERO API key / raw secret leakage.
+ * sanitized `requestId`, optional `receipt` / `validationErrors` / scrubbed `rejectedCandidate`,
+ * and strictly ZERO API key / raw secret leakage.
  */
 export class ModelCallError extends Error {
   readonly reason: string;
@@ -193,6 +244,9 @@ export class ModelCallError extends Error {
   readonly code: string;
   readonly requestId: string | null;
   readonly param: string | null;
+  readonly receipt: ModelUsageReceipt | null;
+  readonly validationErrors: readonly string[];
+  readonly rejectedCandidate: Record<string, unknown> | null;
 
   constructor(init: {
     code: string;
@@ -201,14 +255,14 @@ export class ModelCallError extends Error {
     param?: string | null;
     reason?: string;
     secretToScrub?: string;
+    receipt?: ModelUsageReceipt | null;
+    validationErrors?: readonly string[];
+    rejectedCandidate?: unknown;
   }) {
     const safeCode = allowlisted(init.code, ALLOWED_ERROR_CODES) ?? 'configuration';
     const status = typeof init.status === 'number' ? init.status : null;
     const rawReason = init.reason ?? humanReasonForCode(safeCode, status);
-    const scrubbedReason =
-      init.secretToScrub && init.secretToScrub.length > 0
-        ? rawReason.split(init.secretToScrub).join('[REDACTED]')
-        : rawReason;
+    const scrubbedReason = scrubSecretText(rawReason, init.secretToScrub);
     const finalReason = scrubbedReason.startsWith('⚠')
       ? scrubbedReason
       : `⚠ ${scrubbedReason}`;
@@ -220,6 +274,14 @@ export class ModelCallError extends Error {
     this.reason = finalReason;
     this.requestId = sanitizeRequestId(init.requestId, init.secretToScrub);
     this.param = allowlisted(init.param, ALLOWED_ERROR_PARAMS);
+    this.receipt = init.receipt ? { ...init.receipt } : null;
+    this.validationErrors = Array.isArray(init.validationErrors)
+      ? init.validationErrors.map((v) => scrubSecretText(String(v), init.secretToScrub))
+      : [];
+    this.rejectedCandidate = sanitizeRejectedCandidate(
+      init.rejectedCandidate,
+      init.secretToScrub
+    );
   }
 
   toDisplayDetails(): {
@@ -228,6 +290,7 @@ export class ModelCallError extends Error {
     code: string;
     requestId: string | null;
     param: string | null;
+    validationErrors?: string[];
   } {
     return {
       reason: this.reason,
@@ -235,6 +298,9 @@ export class ModelCallError extends Error {
       code: this.code,
       requestId: this.requestId,
       param: this.param,
+      ...(this.validationErrors.length > 0
+        ? { validationErrors: [...this.validationErrors] }
+        : {}),
     };
   }
 }
@@ -1136,7 +1202,7 @@ export class ModelGateway {
         apiKey,
         systemPrompt: request.systemPrompt,
         userPayload: request.userPayload,
-        timeoutMs: activeConfig.timeoutMs ?? 60_000,
+        timeoutMs: activeConfig.timeoutMs ?? 120_000,
         signal: request.signal,
       });
       body = resp.body;
@@ -1156,7 +1222,7 @@ export class ModelGateway {
     const parsed = parseProviderJsonOutput(
       mode,
       body,
-      request.maxJsonChars ?? 16384,
+      request.maxJsonChars ?? 49152,
       apiKey
     );
 

@@ -75,6 +75,10 @@ const MECHANICAL_OR_STATE_FIELDS = new Set<string>([
   'sampleLabel',
   'shieldField',
   'lit',
+  'footfall',
+  'integrity',
+  'damaged',
+  'broken',
 ]);
 
 const VALID_QUANTITY_KINDS = new Set<QuantitySpec['kind']>([
@@ -317,6 +321,14 @@ export function validateBlueprint(
           errors.push(`forbidden-causal-quantity:${cq.name}`);
           continue;
         }
+        if (cq.conserved && cq.kind !== 'stock') {
+          errors.push(`conservation:conserved-must-be-stock:${cq.name}`);
+          continue;
+        }
+        if (cq.conserved && cq.min < 0) {
+          errors.push(`conservation:conserved-stock-negative-min:${cq.name}`);
+          continue;
+        }
         const existing = quantityMap.get(cq.name);
         if (existing && existing.conserved && !cq.conserved) {
           errors.push(`conservation:cannot-weaken-conserved-quantity:${cq.name}`);
@@ -410,6 +422,22 @@ export function validateBlueprint(
         }
       } else if (context.requireCharacterIdentityAnchor || sanitized.compilerMode === 'llm') {
         errors.push(`missing-character-identity-anchor:${ent.localKey}`);
+      }
+    }
+  }
+
+  // Validate support placement relations: `on` MUST target an entity with `surface` capability
+  const entityCapsByLocalKey = new Map<string, string[]>();
+  for (const ent of sanitized.entities ?? []) {
+    if (ent.localKey && Array.isArray(ent.caps)) {
+      entityCapsByLocalKey.set(ent.localKey, ent.caps);
+    }
+  }
+  for (const rel of sanitized.relations ?? []) {
+    if (rel && rel.kind === 'on' && typeof rel.to === 'string') {
+      const targetCaps = entityCapsByLocalKey.get(rel.to);
+      if (targetCaps && !targetCaps.includes('surface')) {
+        errors.push(`invalid-on-relation-non-surface:${String(rel.from)}->${rel.to}`);
       }
     }
   }
