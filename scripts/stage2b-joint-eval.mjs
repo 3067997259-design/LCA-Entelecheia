@@ -1,7 +1,7 @@
 // Stage 2B Cross-Repo Runner: LCA-Entelecheia × LCA-Atelier v3.3 (v2-p07)
 // Feeds real Stage 1D emerged visual anchors + real Hanaikada dual-POV visual-snapshot/2 into Atelier v2-p07 ($0.00 spend).
 import { spawnSync } from 'node:child_process';
-import { existsSync, mkdirSync, readFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, statSync, writeFileSync } from 'node:fs';
 import { dirname, resolve } from 'node:path';
 
 const entelecheiaRoot = resolve(import.meta.dirname, '..');
@@ -27,8 +27,17 @@ if (!existsSync(jointPyTest)) {
 mkdirSync(dirname(outPath), { recursive: true });
 
 const env = { ...process.env };
-if (existsSync(anchorsFile)) {
+let anchorSource;
+if (existsSync(anchorsFile) && statSync(anchorsFile).isFile()) {
   env.STAGE2B_ANCHORS_FILE = anchorsFile;
+  anchorSource = 'stage1d_file';
+} else if (process.env.STAGE2B_ANCHORS_FILE === undefined && process.env.STAGE2B_ALLOW_CATALOG === '1') {
+  delete env.STAGE2B_ANCHORS_FILE;
+  anchorSource = 'catalog';
+} else {
+  throw new Error(
+    `Stage 1D anchors file not found: ${anchorsFile}. Set STAGE2B_ANCHORS_FILE to the file, or STAGE2B_ALLOW_CATALOG=1 for an explicitly labeled catalog-only run.`
+  );
 }
 
 const proc = spawnSync(atelierPython, ['-I', '-B', '-X', 'utf8', jointPyTest, '--emit-json', outPath], {
@@ -44,11 +53,13 @@ if (proc.status !== 0) {
   process.exit(proc.status ?? 1);
 }
 
-const receipt = JSON.parse(readFileSync(outPath, 'utf8'));
+const receipt = { ...JSON.parse(readFileSync(outPath, 'utf8')), anchorSource };
+writeFileSync(outPath, JSON.stringify(receipt, null, 2) + '\n', 'utf8');
 console.log(
   JSON.stringify(
     {
       ok: receipt.ok,
+      anchorSource: receipt.anchorSource,
       externalApiSpendUsd: receipt.externalApiSpendUsd,
       imageSpendUsd: receipt.imageSpendUsd,
       suite2B1: {
