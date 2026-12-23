@@ -18,7 +18,7 @@ import type {
   NeutralLayoutViewSlice,
   PublicWindowViewSlice,
 } from '../epistemic/index.ts';
-import { sliceForShot } from '../epistemic/index.ts';
+import { projectObservationWindow, sliceForShot } from '../epistemic/index.ts';
 import { copy, demand } from '../kernel/index.ts';
 import { ModelCallError, ModelGateway } from './providers.ts';
 import {
@@ -142,9 +142,10 @@ export function compactDecisionSliceForPrompt(slice: DecisionViewSlice): Record<
   const { entityToLocalCode: _omitted, observations, ...rest } = slice;
   return {
     ...rest,
-    observations: observations
-      .slice(-8)
-      .map((obs) => compactObservationForPrompt(obs, slice.placeId)),
+    // Keep the view's recency/salience policy when tightening the wire budget.
+    observations: projectObservationWindow(observations, 8).map((obs) =>
+      compactObservationForPrompt(obs, slice.placeId)
+    ),
   };
 }
 
