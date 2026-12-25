@@ -25,6 +25,7 @@ import {
   range,
   Tables,
 } from '../kernel/index.ts';
+import { syncLivingAppellation } from './appellation-growth.ts';
 
 const BOND_TIER_RANK: Record<BondTier, number> = {
   R0: 0,
@@ -545,7 +546,7 @@ export function setBondEdge(
     ...copy(meta),
   } as unknown as Record<string, unknown>);
 
-  // Mirror R2/R3 person<->person into legacy `bonded` / `acquainted` so all existing epistemic & M2 views stay aligned
+  // Mirror R1/R2/R3 person<->person into legacy `bonded` / `acquainted` AND evolve living appellation ledger
   if (meta.targetKind === 'person') {
     if (bondTierRank(meta.tier) >= 1) {
       if (draft.links('acquainted', fromActorId, toTargetId).length === 0) {
@@ -557,6 +558,10 @@ export function setBondEdge(
         draft.link('bonded', fromActorId, toTargetId);
       }
     }
+    syncLivingAppellation(draft, fromActorId, toTargetId, {
+      tier: meta.tier,
+      eventBasis: meta.note ?? 'bond_update',
+    });
   }
 }
 
@@ -631,20 +636,24 @@ export function upgradeBondBySharedExperience(
   deltaWeight = 22,
   note?: string
 ): BondEdgeMeta {
-  const prev = getBondEdge(draft, fromActorId, toTargetId) ?? {
-    tier: 'R0' as BondTier,
-    targetKind,
-    weight: 0,
-    sharedCompletions: 0,
-  };
+  const explicitBond = readSingleRelation(draft, 'bond', fromActorId, toTargetId);
+  const prev: BondEdgeMeta =
+    explicitBond?.meta && typeof explicitBond.meta.tier === 'string'
+      ? copy(explicitBond.meta as unknown as BondEdgeMeta)
+      : {
+          tier: 'R0' as BondTier,
+          targetKind,
+          weight: 0,
+          sharedCompletions: 0,
+        };
   const nextWeight = Math.min(100, prev.weight + deltaWeight);
   const nextCompletions = (prev.sharedCompletions ?? 0) + 1;
   const nextTier: BondTier =
     nextWeight >= 80 || nextCompletions >= 4
       ? 'R3'
-      : nextWeight >= 48 || nextCompletions >= 2
+      : nextWeight >= 48
         ? 'R2'
-        : nextWeight >= 18
+        : nextWeight >= 14
           ? 'R1'
           : 'R0';
 

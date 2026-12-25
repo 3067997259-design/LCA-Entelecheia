@@ -336,6 +336,26 @@ export interface SealedIcebergKernel {
   secondaryTownSlot: string | null;
 }
 
+export interface PersonalNameProfile {
+  surname: string;
+  givenName: string;
+  fullName: string;
+  familiarNick: string;
+}
+
+export interface ContextualAddressPlan {
+  directVocativeToAudience: string;
+  audienceFamiliarityTier: BondTier;
+  thirdPartyReferences: Record<
+    EntityId,
+    {
+      spokenRef: string;
+      tierWithSpeaker: BondTier;
+      knownToAudience: boolean;
+    }
+  >;
+}
+
 export interface CharacterIdentityAnchor {
   livelihoodId: string;
   livelihoodLabel: string;
@@ -346,6 +366,7 @@ export interface CharacterIdentityAnchor {
   personaFingerprint: PersonaFingerprint;
   visual: VisualIdentityAnchor;
   featureCode12: CharacterFeatureCode12;
+  personalName?: PersonalNameProfile;
   sealedIceberg?: SealedIcebergKernel;
   voiceTexture?: VoiceTextureProfile;
 }

@@ -30,15 +30,19 @@ import {
   recallCueAssociatedObservations,
   runM5GroundedSpeech,
   runM6NarrationAndShots,
+  resolveAppellationAt,
   sampleOrthogonalLifeAnchor,
   selectMomentsTwoStepLens,
   setBondEdge,
   setConsequencePolicy,
+  setWeather,
+  settleEnrouteArrival,
   settleGiftDeliveryWithPremiseCheck,
   sliceForDecision,
   sliceForSpeech,
   stepAutonomousEcology,
   TAOZI_BASELINE_ANCHOR,
+  upgradeBondBySharedExperience,
   verifySealedIcebergCommitment,
   World,
 } from '../index.ts';
@@ -639,6 +643,223 @@ test('Doc 32 §4 & §5: blind soil neutrality, two-step M6 aftermath quota, and 
   );
   void advanceBlindClimateSoil;
   void ScheduledTask_unused;
+});
+
+test('Appellation Organic Growth: R0 scene impression -> R1 surname+role -> R2 temperament/age-asymmetric name -> R3 intimate nick & audience-aware bridging', () => {
+  const world = new World({ seed: 'appellation-lifecycle-v2', initialAt: 1000 });
+
+  // Sample 3 contrasting characters alongside Taozi:
+  // 1) blunt_warm young baker, 2) formal_bounded college arch student, 3) midlife tide observer uncle
+  const cast = [TAOZI_BASELINE_ANCHOR];
+  const bakerAnchor = sampleOrthogonalLifeAnchor(cast, {
+    seed: 'app-baker',
+    description: '夜班烘焙学徒',
+  });
+  cast.push(bakerAnchor);
+  const archAnchor = sampleOrthogonalLifeAnchor([], {
+    seed: 'app-arch',
+    description: '外校来测绘古桥的建筑系学生',
+    preferredCohort: 'college_18_23',
+  });
+  archAnchor.personaFingerprint.socialTemperature = 'formal_bounded';
+  const uncleAnchor = sampleOrthogonalLifeAnchor([], {
+    seed: 'app-uncle',
+    description: '海堤潮位观测员',
+    preferredCohort: 'midlife_36_55',
+  });
+  uncleAnchor.ageCohort = 'midlife_36_55';
+  uncleAnchor.genderPresentation = 'male';
+  const auntieAnchor = sampleOrthogonalLifeAnchor([uncleAnchor], {
+    seed: 'app-auntie',
+    description: '二手旧货铺干练老板娘',
+    preferredCohort: 'midlife_36_55',
+  });
+  auntieAnchor.ageCohort = 'midlife_36_55';
+  auntieAnchor.genderPresentation = 'female';
+  auntieAnchor.personaFingerprint.socialTemperature = 'blunt_warm';
+
+  assert.ok(bakerAnchor.personalName && archAnchor.personalName && uncleAnchor.personalName);
+
+  world.mutate('setup-appellation-cast', (d) => {
+    ensurePlace(d, { id: 'coast', label: '海堤', kind: 'coastal', traits: { outdoor: true } });
+    ensurePlace(d, { id: 'old_lane', label: '旧街巷', kind: 'street', traits: { outdoor: true } });
+    connectPlaces(d, { from: 'coast', to: 'old_lane', travelTicks: 4, bidirectional: true });
+    setWeather(d, { weather: 'rain', temperatureC: 15 });
+
+    d.spawnEntity({
+      id: 'taozi',
+      label: '桃子',
+      kind: 'resident',
+      caps: ['person'],
+      precision: 'P3',
+      v: {},
+      identityAnchor: TAOZI_BASELINE_ANCHOR,
+    });
+    d.spawnEntity({
+      id: 'baker',
+      label: bakerAnchor.livelihoodLabel,
+      kind: bakerAnchor.livelihoodId,
+      caps: ['person'],
+      precision: 'P2',
+      v: {},
+      identityAnchor: bakerAnchor,
+    });
+    d.spawnEntity({
+      id: 'arch',
+      label: archAnchor.livelihoodLabel,
+      kind: archAnchor.livelihoodId,
+      caps: ['person'],
+      precision: 'P2',
+      v: {},
+      identityAnchor: archAnchor,
+    });
+    d.spawnEntity({
+      id: 'uncle',
+      label: uncleAnchor.livelihoodLabel,
+      kind: uncleAnchor.livelihoodId,
+      caps: ['person'],
+      precision: 'P2',
+      v: {},
+      identityAnchor: uncleAnchor,
+    });
+    d.spawnEntity({
+      id: 'auntie',
+      label: auntieAnchor.livelihoodLabel,
+      kind: auntieAnchor.livelihoodId,
+      caps: ['person'],
+      precision: 'P2',
+      v: {},
+      identityAnchor: auntieAnchor,
+    });
+
+    d.link('at', 'taozi', 'coast');
+    d.link('at', 'baker', 'old_lane');
+    d.link('at', 'arch', 'old_lane');
+    d.link('at', 'uncle', 'old_lane');
+    d.link('at', 'auntie', 'old_lane');
+  });
+
+  // 1. Stage R0: Taozi walks into rainy old_lane at t=1005 -> forms pure visual scene impression (NO real name, NO "夜班烘焙学徒" leak!)
+  world.mutate('taozi-walk-to-lane', (d) => {
+    executeAction(d, 'taozi', 'move', { toPlaceId: 'old_lane' });
+  });
+  world.stepUntilDecision(1010, { fastForwardQuietIntervals: true });
+  const r0Tick = world.now;
+
+  const r0Baker = resolveAppellationAt(world.tables, 'taozi', 'baker', r0Tick);
+  assert.equal(r0Baker.recognized, false);
+  assert.ok(
+    r0Baker.label.includes('旧街巷') && r0Baker.label.includes('围裙'),
+    `R0 appellation must be scene+visual grounded, got: ${r0Baker.label}`
+  );
+  assert.ok(
+    !r0Baker.label.includes(bakerAnchor.personalName.fullName) &&
+      !r0Baker.label.includes('夜班烘焙学徒'),
+    `R0 impression must never leak real name or hidden night-shift job title: ${r0Baker.label}`
+  );
+
+  // Direct vocative at R0 never yells the 14-char third-person impression to her face
+  const r0Speech = sliceForSpeech(world.tables, 'taozi', ['baker'], 'say', r0Tick);
+  assert.ok(
+    !r0Speech.addressPlan?.directVocativeToAudience.includes('系围裙'),
+    'direct face-to-face vocative at R0 must use polite stranger opener, not third-person description'
+  );
+
+  // 2. Stage R1: First chat at t=1100 -> upgrades to surname + contextual trade handle (`recognized: false`)
+  world.stepUntilDecision(1100, { fastForwardQuietIntervals: true });
+  world.mutate('first-chat-r1', (d) => {
+    const res = executeAction(d, 'taozi', 'chat', { targetActorId: 'baker', topic: 'rain_shelter' });
+    assert.equal(res.status, 'ok');
+  });
+  const r1Baker = resolveAppellationAt(world.tables, 'taozi', 'baker', 1100);
+  assert.equal(r1Baker.recognized, false);
+  assert.ok(
+    r1Baker.label.includes(bakerAnchor.personalName.surname) && r1Baker.label.includes('烤早班面包'),
+    `R1 appellation should combine trade + surname, got: ${r1Baker.label}`
+  );
+
+  // 3. Stage R2: Second shared experience at t=1300 -> unlocks `recognized: true` name, with temperament & age asymmetry!
+  world.stepUntilDecision(1300, { fastForwardQuietIntervals: true });
+  world.mutate('second-interaction-r2', (d) => {
+    executeAction(d, 'taozi', 'chat', { targetActorId: 'baker', topic: 'bread_crust' });
+    // Formal arch student also reaches R2 with baker, and both taozi & midlife auntie reach R2 with midlife uncle!
+    upgradeBondBySharedExperience(d, 'arch', 'baker', 'person', 55, 'co_shelter');
+    upgradeBondBySharedExperience(d, 'taozi', 'uncle', 'person', 55, 'tide_help');
+    upgradeBondBySharedExperience(d, 'auntie', 'uncle', 'person', 55, 'street_neighbors');
+  });
+
+  const taoziCallsBakerR2 = resolveAppellationAt(world.tables, 'taozi', 'baker', 1300);
+  const archCallsBakerR2 = resolveAppellationAt(world.tables, 'arch', 'baker', 1300);
+  const taoziCallsUncleR2 = resolveAppellationAt(world.tables, 'taozi', 'uncle', 1300);
+  const auntieCallsUncleR2 = resolveAppellationAt(world.tables, 'auntie', 'uncle', 1300);
+
+  assert.equal(taoziCallsBakerR2.recognized, true);
+  assert.equal(taoziCallsBakerR2.label, bakerAnchor.personalName.givenName);
+  assert.equal(
+    archCallsBakerR2.label,
+    bakerAnchor.personalName.fullName,
+    'formal_bounded student keeps polite full name at R2 while warm peers use given name'
+  );
+  assert.equal(
+    taoziCallsUncleR2.label,
+    `${uncleAnchor.personalName.surname}叔`,
+    'college student calls midlife observer X叔'
+  );
+  assert.equal(
+    auntieCallsUncleR2.label,
+    `老${uncleAnchor.personalName.surname}`,
+    'midlife peer shopkeeper calls midlife observer 老X'
+  );
+
+  // Historical page at r0Tick still preserves R0 impression while attaching todayMarginalia!
+  const histR0 = resolveAppellationAt(world.tables, 'taozi', 'baker', r0Tick, { currentAt: 1300 });
+  assert.equal(histR0.label, r0Baker.label);
+  assert.equal(histR0.todayMarginalia?.label, bakerAnchor.personalName.givenName);
+
+  // 4. Audience-Aware Third-Party Bridging (`knownToAudience: false` vs `true`) + Stage R3 Intimate Nickname:
+  world.mutate('record-baker-tip', (d) => {
+    d.notice({
+      who: 'taozi',
+      placeId: 'old_lane',
+      mode: 'heard',
+      viaActor: 'baker',
+      topic: 'bakery_fresh',
+      subject: 'baker',
+      salience: 2,
+    });
+  });
+
+  // `auntie` does NOT recognize `baker` yet -> Taozi speaking to `auntie` bridges with scene context!
+  const sliceToUninformed = sliceForSpeech(world.tables, 'taozi', ['auntie'], 'say', 1300);
+  const refUninformed = sliceToUninformed.addressPlan?.thirdPartyReferences.baker;
+  assert.equal(refUninformed?.knownToAudience, false);
+  assert.ok(
+    refUninformed?.spokenRef.includes(bakerAnchor.personalName.givenName) &&
+      refUninformed?.spokenRef.includes('就是烤早班面包'),
+    `uninformed listener must receive bridged appellation, got: ${String(refUninformed?.spokenRef)}`
+  );
+
+  // Once `auntie` ALSO knows `baker` (R2+) AND `auntie` reaches R3 with `baker` -> bridging drops & elder R3 endearment unlocks!
+  world.stepUntilDecision(1500, { fastForwardQuietIntervals: true });
+  world.mutate('auntie-meets-baker-r3', (d) => {
+    upgradeBondBySharedExperience(d, 'auntie', 'baker', 'person', 85, 'old_lane_circle');
+    upgradeBondBySharedExperience(d, 'arch', 'baker', 'person', 35, 'deep_circle');
+  });
+
+  const sliceToMutualFriend = sliceForSpeech(world.tables, 'taozi', ['auntie'], 'say', 1500);
+  const refMutual = sliceToMutualFriend.addressPlan?.thirdPartyReferences.baker;
+  assert.equal(refMutual?.knownToAudience, true);
+  assert.equal(
+    refMutual?.spokenRef,
+    bakerAnchor.personalName.givenName,
+    'mutual friend listener receives direct intimate name with zero redundant explanation'
+  );
+
+  const auntieCallsBakerR3 = resolveAppellationAt(world.tables, 'auntie', 'baker', 1500);
+  const archCallsBakerR3 = resolveAppellationAt(world.tables, 'arch', 'baker', 1500);
+  assert.ok(auntieCallsBakerR3.label.endsWith('丫头'), `blunt_warm midlife elder at R3 uses affectionate 丫头, got ${auntieCallsBakerR3.label}`);
+  assert.equal(archCallsBakerR3.label, bakerAnchor.personalName.familiarNick, 'even formal_bounded drops surname at R3');
+  void settleEnrouteArrival;
 });
 
 const ScheduledTask_unused: ScheduledTask | null = null;

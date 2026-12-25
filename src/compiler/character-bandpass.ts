@@ -28,6 +28,7 @@ import {
   sampleSealedIcebergForCast,
   sealIcebergKernel,
 } from '../living/iceberg-bond.ts';
+import { sampleGroundedPersonalName } from '../living/appellation-growth.ts';
 
 /**
  * Layer 0: Modern Slice-of-Life Ontology (Low-pass upper bound).
@@ -468,6 +469,7 @@ export const TAOZI_BASELINE_ANCHOR: CharacterIdentityAnchor = (() => {
   return {
     ...base,
     featureCode12: buildCharacterFeatureCode12(base),
+    personalName: { surname: '', givenName: '桃子', fullName: '桃子', familiarNick: '桃子' },
     voiceTexture,
     sealedIceberg,
   };
@@ -1779,6 +1781,7 @@ export function sampleOrthogonalLifeAnchor(
 
   const finalizeWithIcebergAndVoice = (chosen: CharacterIdentityAnchor): CharacterIdentityAnchor => {
     const out = copy(chosen);
+    out.personalName = out.personalName ?? sampleGroundedPersonalName(out, cast, seedStr);
     // Anti-archetype order (Doc 32 §2.1): bind sealed iceberg -> derive anomalous wear detail -> attach distinct voice texture
     const iceberg = out.sealedIceberg ?? sampleSealedIcebergForCast(cast, seedStr);
     out.sealedIceberg = iceberg;

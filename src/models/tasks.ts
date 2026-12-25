@@ -855,34 +855,25 @@ export async function runM4PublicOpportunity(
 
 // --- M5: Grounded Character Speech (seen vs heard + anti-cliché + privacy guard) ---
 
-function naturalizeConversationalLabel(raw: string): string {
-  const map: Record<string, string> = {
-    夜班烘焙学徒: '烤早班面包的那位学徒姑娘',
-    休学修钟表与单车的工科生: '巷口修单车的工科男生',
-    外校来测绘古桥的建筑系学生: '来测古桥的建筑系女生',
-    陶艺与版画工作室青年手艺人: '做陶艺的那位手艺人',
-    动漫社手工外拍女大学生: '动漫社外拍的那位女生',
-    海堤潮位观测员: '海堤看潮位的大叔',
-    二手旧货铺干练老板娘: '旧货铺老板娘',
-    花圃苗木帮工阿姨: '花圃帮工阿姨',
-    海洋生物系采样研究生: '采水样的海洋系师兄',
-    码头修船大叔: '码头修船大叔',
-    划船社大二运动康复专业女生: '划船社的女生',
-    校园广播站大一录音干事: '广播站采音的学弟',
-    街口五金配钥匙女店主: '街口五金店老板',
-    大学城片区快递骑手: '跑大学城的快递小哥',
-  };
-  return map[raw] ?? raw;
+function resolveSpokenPersonRef(
+  entityId: EntityId,
+  labels: Record<EntityId, string>,
+  addressPlan?: M5TaskInput['speechSlice']['addressPlan']
+): string {
+  const bridged = addressPlan?.thirdPartyReferences[entityId]?.spokenRef;
+  if (bridged) return bridged;
+  return labels[entityId] ?? entityId;
 }
 
 function formatObservationAsHumanMemory(
   obs: ObservationRecord,
-  labels: Record<EntityId, string>
+  labels: Record<EntityId, string>,
+  addressPlan?: M5TaskInput['speechSlice']['addressPlan']
 ): string {
-  const subj = naturalizeConversationalLabel(labels[obs.subject] ?? obs.subject);
+  const subj = resolveSpokenPersonRef(obs.subject, labels, addressPlan);
   const place = obs.placeId ? (labels[obs.placeId] ?? obs.placeId) : '';
   const via = obs.viaActor
-    ? naturalizeConversationalLabel(labels[obs.viaActor] ?? obs.viaActor)
+    ? resolveSpokenPersonRef(obs.viaActor, labels, addressPlan)
     : '熟人';
   const detail = obs.detail ?? {};
 
@@ -1058,7 +1049,7 @@ export async function runM5GroundedSpeech(
     });
 
     const humanMemories = slice.shareableWithAudience.map((obs) =>
-      formatObservationAsHumanMemory(obs, slice.entityLabels)
+      formatObservationAsHumanMemory(obs, slice.entityLabels, slice.addressPlan)
     );
 
     const iceberg = slice.speakerSealedIceberg;
@@ -1099,15 +1090,26 @@ export async function runM5GroundedSpeech(
             : `此刻是日常闲处/下班状态（别端职业架子报技术数字，你平时的小习惯是：${voice.offDutyQuirks.join('、')}）`
           : perception.offDutyFocus
       }`,
-      与面前听众的关系温差: `听众：${audienceNames || '同伴'}（熟稔度 ${bondTier}）——${
-        voice
-          ? isFamiliar
-            ? voice.familiarityShift.familiarR2R3
-            : voice.familiarityShift.strangerR0R1
-          : isFamiliar
-            ? '熟人之间省掉客套寒暄'
-            : '初交保持礼貌简短分寸'
-      }`,
+      与面前听众的关系温差与称呼分寸: {
+        面前听众熟稔度: `${audienceNames || '同伴'}（${bondTier}）——${
+          voice
+            ? isFamiliar
+              ? voice.familiarityShift.familiarR2R3
+              : voice.familiarityShift.strangerR0R1
+            : isFamiliar
+              ? '熟人之间省掉客套寒暄'
+              : '初交保持礼貌简短分寸'
+        }`,
+        当面称呼对方的方式:
+          slice.addressPlan?.directVocativeToAudience ?? '自然交谈，不必强加生硬头衔',
+        ...(slice.addressPlan && Object.keys(slice.addressPlan.thirdPartyReferences).length > 0
+          ? {
+              提到不在场旁人时的自然叫法: Object.values(
+                slice.addressPlan.thirdPartyReferences
+              ).map((r) => r.spokenRef),
+            }
+          : {}),
+      },
       你的说话质地与习惯: {
         句长节奏: describeSentenceLengthRule(voice?.sentenceLengthBias),
         用词底色: voice?.lexicalRegister ?? persona?.speechCadence ?? '平实自然的现代日常口语',

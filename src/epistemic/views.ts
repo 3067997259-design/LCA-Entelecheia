@@ -3,6 +3,7 @@ import type {
   AttentionProfile,
   BondTier,
   CapabilityName,
+  ContextualAddressPlan,
   EntityId,
   EntityState,
   MessageChannel,
@@ -24,6 +25,10 @@ import type {
   WorldPersistenceAdapter,
 } from '../types.ts';
 import { getBondTier } from '../living/iceberg-bond.ts';
+import {
+  buildContextualAddressPlan,
+  deriveFirstSightSceneAppellation,
+} from '../living/appellation-growth.ts';
 import { readActorScarcities } from '../living/scarcity-processes.ts';
 import {
   capable,
@@ -110,6 +115,7 @@ export interface SpeechViewSlice {
   speakerSealedIceberg?: SealedIcebergKernel;
   speakerScarcities?: ScarcityVector;
   audienceBondTier?: BondTier;
+  addressPlan?: ContextualAddressPlan;
   audienceIds: EntityId[];
   channel: MessageChannel;
   at: Tick;
@@ -726,14 +732,28 @@ export function sliceForSpeech(
 
   const entityLabels: Record<EntityId, string> = {};
   const todayMarginalia: Record<EntityId, NonNullable<ResolvedAppellation['todayMarginalia']>> = {};
+  const referencedPersonIds: EntityId[] = [];
   for (const id of [...allowedLabelIds].sort()) {
     const histEnt = roDraft.entity(id);
     const hasAppellation =
       liveTables.getRecord(`appellation:${speakerId}:${id}`) !== null ||
       histTables.getRecord(`appellation:${speakerId}:${id}`) !== null;
     if (!histEnt && !hasAppellation) continue;
+    if (histEnt && capable(histEnt, 'person')) {
+      referencedPersonIds.push(id);
+    }
+    const personSceneFallback =
+      id !== speakerId && histEnt?.identityAnchor
+        ? deriveFirstSightSceneAppellation({
+            targetAnchor: histEnt.identityAnchor,
+            placeLabel: (() => {
+              const pId = location(roDraft, id);
+              return pId ? roDraft.entity(pId)?.label : null;
+            })(),
+          })
+        : histEnt?.label ?? id;
     const resolved = resolveAppellationAt(liveTables, speakerId, id, at, {
-      fallbackLabel: histEnt?.label ?? id,
+      fallbackLabel: personSceneFallback,
     });
     entityLabels[id] = resolved.label;
     if (resolved.todayMarginalia) {
@@ -763,6 +783,18 @@ export function sliceForSpeech(
     return rankMap[t] > rankMap[best] ? t : best;
   }, 'R0');
 
+  const isUrgentScene = shareableWithAudience.some((o) =>
+    /assist_requested|collab_salvage|weather_shift/.test(o.topic)
+  );
+  const addressPlan = buildContextualAddressPlan({
+    tablesOrDraft: roDraft,
+    speakerId,
+    audienceIds,
+    referencedPersonIds,
+    at,
+    isUrgentScene,
+  });
+
   return {
     speakerId,
     speakerLabel: entityLabels[speakerId] ?? speaker?.label ?? null,
@@ -782,6 +814,7 @@ export function sliceForSpeech(
       : {}),
     speakerScarcities: readActorScarcities(roDraft, speakerId),
     audienceBondTier,
+    addressPlan,
     audienceIds: [...audienceIds],
     channel,
     at,

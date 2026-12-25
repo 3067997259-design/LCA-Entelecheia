@@ -57,6 +57,7 @@ import {
   openConcurrentProcess,
   setBondEdge,
   SOIL_ACTIVE_WAVE_KEY,
+  syncLivingAppellation,
 } from '../living/index.ts';
 import { World } from './world.ts';
 
@@ -833,6 +834,25 @@ export async function stepAutonomousEcology(
             const resEnt = ind.data.entity;
             report.emergedResidents.push(resEnt.id);
             d.write('meta:ecologyLastResidentEmergedAt', now);
+
+            if (ecologyMode === 'living_v2') {
+              for (const peer of d.byCap('person')) {
+                if (peer.lifecycle !== 'active' || peer.id === resEnt.id) continue;
+                if (location(d, peer.id) !== chosenPlace.id) continue;
+                syncLivingAppellation(d, peer.id, resEnt.id, {
+                  tier: 'R0',
+                  eventBasis: 'co_present_at_emergence',
+                  placeId: chosenPlace.id,
+                  weather: ambient.weather,
+                });
+                syncLivingAppellation(d, resEnt.id, peer.id, {
+                  tier: 'R0',
+                  eventBasis: 'co_present_at_emergence',
+                  placeId: chosenPlace.id,
+                  weather: ambient.weather,
+                });
+              }
+            }
 
             if (ecologyMode === 'legacy_v1') {
               // Legacy Core v1 Arm A baseline: hardcoded folding_stool + uniform 2-day -6 enthusiasm drain

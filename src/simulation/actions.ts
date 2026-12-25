@@ -47,6 +47,7 @@ import {
   TICKS_PER_DAY,
 } from '../registry/index.ts';
 import { evaluateNaturalExpansions } from './expansion.ts';
+import { syncLivingAppellation, upgradeBondBySharedExperience } from '../living/index.ts';
 
 export interface ActionExecutionContext {
   worldSeed?: string | number;
@@ -277,7 +278,22 @@ export function settleEnrouteArrival(
       salience: 2,
     });
 
+    const arrAmbient = getAmbientField(draft, draft.at);
     for (const ent of visibleAtDest) {
+      if (capable(ent, 'person')) {
+        syncLivingAppellation(draft, actorId, ent.id, {
+          tier: 'R0',
+          eventBasis: 'arrival_sight',
+          placeId: toPlaceId,
+          weather: arrAmbient.weather,
+        });
+        syncLivingAppellation(draft, ent.id, actorId, {
+          tier: 'R0',
+          eventBasis: 'arrival_sight',
+          placeId: toPlaceId,
+          weather: arrAmbient.weather,
+        });
+      }
       const metaAspect =
         typeof ent.meta?.aspect === 'string' ? ent.meta.aspect : undefined;
       const aspect =
@@ -1302,6 +1318,9 @@ export function executeAction(
         salience: 2,
       });
 
+      upgradeBondBySharedExperience(draft, actorId, req.borrowerId, 'person', 14, 'borrow_approved');
+      upgradeBondBySharedExperience(draft, req.borrowerId, actorId, 'person', 14, 'borrow_approved');
+
       return ok('borrow-granted', {
         itemId: req.itemId,
         lenderId: actorId,
@@ -1383,6 +1402,9 @@ export function executeAction(
         salience: 2,
       });
 
+      upgradeBondBySharedExperience(draft, actorId, lenderId, 'person', 26, 'item_returned');
+      upgradeBondBySharedExperience(draft, lenderId, actorId, 'person', 26, 'item_returned');
+
       return ok('given-back', { itemId, lenderId, borrowerId: actorId });
     }
 
@@ -1462,6 +1484,9 @@ export function executeAction(
       }
 
       const topic = typeof args.topic === 'string' ? args.topic : 'smalltalk';
+      const chatDelta = nextTurns === 1 ? 22 : 28;
+      upgradeBondBySharedExperience(draft, actorId, targetActorId, 'person', chatDelta, `chat_${topic}`);
+      upgradeBondBySharedExperience(draft, targetActorId, actorId, 'person', chatDelta, `chat_${topic}`);
       draft.notice({
         who: actorId,
         placeId: actorPlace,
