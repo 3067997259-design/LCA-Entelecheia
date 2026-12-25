@@ -349,9 +349,9 @@ function currentAppellationStageRank(rec: AppellationRecord | null): number {
   if (!rec || rec.history.length === 0) return -1;
   const latest = rec.history[rec.history.length - 1];
   if (latest.basis.startsWith('r3_')) return 3;
-  if (latest.basis.startsWith('r2_') || latest.recognized) return 2;
+  if (latest.basis.startsWith('r2_')) return 2;
   if (latest.basis.startsWith('r1_')) return 1;
-  return 0;
+  return latest.recognized ? 2 : 0;
 }
 
 /**
