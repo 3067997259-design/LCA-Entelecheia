@@ -44,10 +44,26 @@ import {
   individuateResidentFromCrowd,
   registerRoutineInDraft,
 } from './expansion.ts';
+import {
+  advanceBlindClimateSoil,
+  buildStaggeredResidentRoutine,
+  connectSpatialMediaEdge,
+  findOpenVenueVacancies,
+  getActiveCalendarWave,
+  initActorScarcities,
+  joinConcurrentProcessSlot,
+  listConcurrentProcesses,
+  openBottleneckAssistSlot,
+  openConcurrentProcess,
+  setBondEdge,
+  SOIL_ACTIVE_WAVE_KEY,
+} from '../living/index.ts';
 import { World } from './world.ts';
 
 export const ECOLOGY_HEARTBEAT_KEY = 'p:ecology:heartbeat';
 export const ECOLOGY_HEARTBEAT_INTERVAL = 360;
+
+export type EcologyMode = 'living_v2' | 'legacy_v1';
 
 export interface MinimalGenesisOptions {
   scope?: Partial<WorldScope>;
@@ -57,6 +73,7 @@ export interface MinimalGenesisOptions {
   store?: WorldPersistenceAdapter;
   includeTaoziRoutine?: boolean;
   dshManagedTaozi?: boolean;
+  ecologyMode?: EcologyMode;
 }
 
 export interface MinimalFrontierSeed {
@@ -216,6 +233,12 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
       }
 
       // Sole protagonist: Taozi (zero preset side characters!)
+      const ecologyMode: EcologyMode = options.ecologyMode ?? 'living_v2';
+      const taoziInit =
+        ecologyMode === 'living_v2'
+          ? initActorScarcities(world.seed, 'taozi', TAOZI_BASELINE_ANCHOR)
+          : null;
+
       d.spawnEntity({
         id: 'taozi',
         label: '桃子',
@@ -225,8 +248,20 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
         tags: ['bonded'],
         v: {
           mood: '平静',
+          ...(taoziInit
+            ? {
+                time_slack: taoziInit.scarcities.timeSlack,
+                money: taoziInit.scarcities.money,
+                stamina: taoziInit.scarcities.stamina,
+                mental_energy: taoziInit.scarcities.mentalEnergy,
+                currentActivity: taoziInit.currentActivity,
+              }
+            : {}),
           ...(options.dshManagedTaozi ? { dshManaged: true } : {}),
         },
+        limits: taoziInit
+          ? { time_slack: 100, money: 500, stamina: 100, mental_energy: 100 }
+          : undefined,
         profile: {
           standingHeightCm: 161,
           heightBasis: 'character-profile',
@@ -241,6 +276,29 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
         identityAnchor: copy(TAOZI_BASELINE_ANCHOR),
       });
       d.link('at', 'taozi', 'room');
+
+      if (ecologyMode === 'living_v2') {
+        setBondEdge(d, 'taozi', 'room', {
+          tier: 'R3',
+          targetKind: 'place',
+          weight: 95,
+          note: '日常起居房间',
+        });
+        setBondEdge(d, 'taozi', 'coast', {
+          tier: 'R1',
+          targetKind: 'place',
+          weight: 32,
+          note: '常去散步的海堤',
+        });
+        setBondEdge(d, 'taozi', 'swing', {
+          tier: 'R1',
+          targetKind: 'place',
+          weight: 28,
+          note: '河湾秋千',
+        });
+        advanceBlindClimateSoil(d, world.seed, { at: initialAt });
+      }
+      d.write('meta:ecologyMode', ecologyMode);
 
       if (options.includeTaoziRoutine !== false && !options.dshManagedTaozi) {
         registerRoutineInDraft(
@@ -282,6 +340,7 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
 }
 
 export interface AutonomousEcologyOptions {
+  ecologyMode?: EcologyMode;
   maxActivePlaces?: number;
   maxActiveResidents?: number;
   maxTotalEmergedResidents?: number;
@@ -303,11 +362,14 @@ export interface AutonomousEcologyOptions {
 export interface AutonomousEcologyStepReport {
   at: Tick;
   seasonChanged: boolean;
+  weatherChanged?: boolean;
+  activeWaveTitle?: string;
   discoveredPlaces: EntityId[];
   emergedResidents: EntityId[];
   emergedEntities: EntityId[];
   retiredEntities: EntityId[];
   replenishedCrowdPlaces: EntityId[];
+  bottleneckAssistsOpened?: string[];
 }
 
 function buildNeutralFrontierCompileInput(
@@ -360,23 +422,27 @@ export async function stepAutonomousEcology(
   compiler: PotentialCompiler = new PotentialCompiler(),
   options: AutonomousEcologyOptions = {}
 ): Promise<AutonomousEcologyStepReport> {
+  const storedMode = world.tables.getRecord<EcologyMode>('meta:ecologyMode');
+  const ecologyMode: EcologyMode = options.ecologyMode ?? storedMode ?? 'living_v2';
   const maxActivePlaces = options.maxActivePlaces ?? 9;
   const maxActiveResidents = options.maxActiveResidents ?? 6;
   const now = world.now;
   const cal = getCalendarAt(world.tables, now);
-  const ambient = getAmbientField(world.tables, now);
+  let ambient = getAmbientField(world.tables, now);
 
   const report: AutonomousEcologyStepReport = {
     at: now,
     seasonChanged: false,
+    weatherChanged: false,
     discoveredPlaces: [],
     emergedResidents: [],
     emergedEntities: [],
     retiredEntities: [],
     replenishedCrowdPlaces: [],
+    bottleneckAssistsOpened: [],
   };
 
-  // Phase 1: Seasonal P0 replenishment & natural frontier footfall accumulation
+  // Phase 1: Blind Markov climate & seasonal calendar wave + P0 replenishment + natural frontier drift
   world.mutate(
     'ecology-season-tick',
     (d) => {
@@ -389,14 +455,32 @@ export async function stepAutonomousEcology(
       }
       d.write('meta:ecologyLastSeason', cal.season);
 
+      if (ecologyMode === 'living_v2') {
+        const climateStep = advanceBlindClimateSoil(d, world.seed, { at: now });
+        report.weatherChanged = climateStep.changed;
+        ambient = climateStep.ambient;
+
+        const wave = getActiveCalendarWave(d, world.seed, now);
+        d.write(SOIL_ACTIVE_WAVE_KEY, wave);
+        report.activeWaveTitle = `${wave.title}(${wave.phase})`;
+      }
+
       const activePlaces = d
         .byCap('place')
-        .filter((p) => p.lifecycle === 'active' && p.v.outdoor !== false && p.id !== 'room');
+        .filter((p) => p.lifecycle === 'active' && p.id !== 'room');
 
       for (const place of activePlaces) {
+        if (ecologyMode === 'legacy_v1' && place.v.outdoor === false) continue;
         const curCrowd = getPlaceCrowd(d, place.id);
-        if ((report.seasonChanged || cycleCount % 4 === 0) && curCrowd < 5) {
-          const add = report.seasonChanged ? 2 : 1;
+        const wave =
+          ecologyMode === 'living_v2' ? getActiveCalendarWave(d, world.seed, now) : null;
+        const matchesWave =
+          wave &&
+          (wave.phase === 'prep' || wave.phase === 'peak') &&
+          wave.venueTags.some((tag) => place.v[tag] === true || place.kind.includes(tag));
+
+        if ((report.seasonChanged || matchesWave || cycleCount % 4 === 0) && curCrowd < 5) {
+          const add = report.seasonChanged || wave?.phase === 'peak' ? 2 : 1;
           setPlaceCrowd(d, place.id, Math.min(6, curCrowd + add));
           report.replenishedCrowdPlaces.push(place.id);
         }
@@ -415,7 +499,12 @@ export async function stepAutonomousEcology(
         const anchorPlaceId = location(d, f.id);
         if (!anchorPlaceId) continue;
         const crowd = getPlaceCrowd(d, anchorPlaceId);
-        if (crowd >= 2 && (report.seasonChanged || cycleCount % 6 === 0 || options.forceFrontierCheck)) {
+        // In living_v2, irregular wave/crowd drift advances frontier footfall organically instead of uniform every-6th-tick!
+        const jitterHit =
+          ecologyMode === 'living_v2'
+            ? parseInt(hash([String(world.seed), 'frontier-drift', f.id, cycleCount]).slice(0, 6), 16) % 4 === 0
+            : cycleCount % 6 === 0;
+        if (crowd >= 2 && (report.seasonChanged || jitterHit || options.forceFrontierCheck)) {
           const curFootfall = typeof f.v.discoveryFootfall === 'number' ? f.v.discoveryFootfall : 0;
           const inc = options.forceFrontierCheck ? 3 : 1;
           d.alter(f.id, { discoveryFootfall: curFootfall + inc });
@@ -563,6 +652,21 @@ export async function stepAutonomousEcology(
             });
             d.write(`ecology:pendingFrontier:${frontier.id}`, null);
 
+            if (
+              ecologyMode === 'living_v2' &&
+              report.discoveredPlaces[0] &&
+              report.discoveredPlaces[0] !== anchorPlaceId &&
+              /street|lane|shop|book|旧街|书店|铺/.test(`${newPlaceKind} ${newPlaceLabel} ${candidateDesc}`)
+            ) {
+              // Add window/lane acoustic leak edge so passersby can overhear snippets outside without entering
+              connectSpatialMediaEdge(d, {
+                id: `acoustic_${report.discoveredPlaces[0]}_${anchorPlaceId}`,
+                from: report.discoveredPlaces[0],
+                to: anchorPlaceId,
+                media: ['sound'],
+              });
+            }
+
             // Notify any co-present person at anchorPlaceId (non-omniscient local awareness only!)
             for (const person of d.byCap('person')) {
               if (person.lifecycle !== 'active' || location(d, person.id) !== anchorPlaceId) continue;
@@ -601,23 +705,31 @@ export async function stepAutonomousEcology(
     now - lastEmergedAt >= options.residentEmergenceMinIntervalTicks;
 
   if (activeNonTaoziResidents.length < maxActiveResidents && withinTotalCap && intervalSatisfied) {
+    const openVacancies =
+      ecologyMode === 'living_v2' ? findOpenVenueVacancies(world.tables) : [];
+    const matchedVacancy = openVacancies[0] ?? null;
+
     const candidatePlaces = world.tables
       .listGroup<EntityState>('cap:place')
       .filter(
         (p) =>
           p.lifecycle === 'active' &&
           p.id !== 'room' &&
-          p.v.outdoor !== false &&
-          getPlaceCrowd(world.tables, p.id) >= 2
+          (ecologyMode === 'living_v2' || p.v.outdoor !== false) &&
+          (matchedVacancy?.placeId === p.id || getPlaceCrowd(world.tables, p.id) >= 2)
       )
       .sort((a, b) => a.creationSeq - b.creationSeq);
 
     if (candidatePlaces.length > 0) {
       const cycleCount = world.tables.getRecord<number>('meta:ecologyCycleCount') ?? 0;
-      const pickIdx =
-        parseInt(hash([String(world.seed), now, cycleCount, activeNonTaoziResidents.length]).slice(0, 8), 16) %
-        candidatePlaces.length;
-      const chosenPlace = candidatePlaces[pickIdx];
+      const chosenPlace =
+        (matchedVacancy && candidatePlaces.find((p) => p.id === matchedVacancy.placeId)) ??
+        candidatePlaces[
+          parseInt(
+            hash([String(world.seed), now, cycleCount, activeNonTaoziResidents.length]).slice(0, 8),
+            16
+          ) % candidatePlaces.length
+        ];
 
       const existingCast = collectExistingCharacterAnchors(world.tables);
       const anchor = sampleOrthogonalLifeAnchor(existingCast, {
@@ -625,23 +737,79 @@ export async function stepAutonomousEcology(
         placeId: chosenPlace.id,
         placeTraits: chosenPlace.v,
         season: cal.season,
+        ...(matchedVacancy ? { description: matchedVacancy.preferredRoleHint } : {}),
       });
 
       world.mutate(
         'ecology-emerge-resident',
         (d) => {
+          if (getPlaceCrowd(d, chosenPlace.id) < 1) {
+            setPlaceCrowd(d, chosenPlace.id, 2);
+          }
+
+          const initLiving =
+            ecologyMode === 'living_v2'
+              ? initActorScarcities(world.seed, `res_${now}_${existingCast.length}`, anchor)
+              : null;
+          const initialEnthusiasm =
+            ecologyMode === 'living_v2'
+              ? matchedVacancy
+                ? 72
+                : 46 +
+                  (parseInt(hash([String(world.seed), 'enth', now, anchor.livelihoodId]).slice(0, 4), 16) % 13)
+              : 55;
+
+          const previewRoutine =
+            ecologyMode === 'living_v2'
+              ? buildStaggeredResidentRoutine({
+                  worldSeed: world.seed,
+                  actorId: anchor.livelihoodId,
+                  anchor,
+                  targetPlaceId: chosenPlace.id,
+                  at: d.at,
+                  isIndoorKeeper: Boolean(matchedVacancy),
+                })
+              : {
+                  id: `routine_${anchor.livelihoodId}_${d.at}`,
+                  actorId: anchor.livelihoodId,
+                  startMinuteOfDay: 420,
+                  endMinuteOfDay: 1080,
+                  targetPlaceId: chosenPlace.id,
+                  preferredOps: ['observe', 'chat', 'wait'],
+                  intervalTicks: 180,
+                };
+
           const ind = individuateResidentFromCrowd(d, chosenPlace.id, {
             label: anchor.livelihoodLabel,
             kind: anchor.livelihoodId,
             precision: 'P2',
             v: {
-              enthusiasm: 55,
+              enthusiasm: initialEnthusiasm,
               livelihood: anchor.livelihoodId,
+              ...(initLiving
+                ? {
+                    time_slack: initLiving.scarcities.timeSlack,
+                    money: initLiving.scarcities.money,
+                    stamina: initLiving.scarcities.stamina,
+                    mental_energy: initLiving.scarcities.mentalEnergy,
+                    currentActivity: matchedVacancy
+                      ? `keeping_venue:${matchedVacancy.venueLabel}`
+                      : initLiving.currentActivity,
+                  }
+                : {}),
             },
             limits: {
               enthusiasm: 100,
+              ...(initLiving
+                ? { time_slack: 100, money: 500, stamina: 100, mental_energy: 100 }
+                : {}),
             },
-            tags: ['emerged_resident', `livelihood:${anchor.livelihoodId}`, `cohort:${anchor.ageCohort}`],
+            tags: [
+              'emerged_resident',
+              `livelihood:${anchor.livelihoodId}`,
+              `cohort:${anchor.ageCohort}`,
+              ...(matchedVacancy ? ['venue_keeper'] : []),
+            ],
             profile: {
               standingHeightCm: anchor.visual.somaticAndPose.standingHeightCm,
               heightBasis: `anchor:${anchor.livelihoodId}`,
@@ -652,12 +820,12 @@ export async function stepAutonomousEcology(
             },
             identityAnchor: anchor,
             routine: {
-              id: `routine_${anchor.livelihoodId}_${d.at}`,
-              startMinuteOfDay: 420,
-              endMinuteOfDay: 1080,
+              id: previewRoutine.id,
+              startMinuteOfDay: previewRoutine.startMinuteOfDay,
+              endMinuteOfDay: previewRoutine.endMinuteOfDay,
               targetPlaceId: chosenPlace.id,
-              preferredOps: ['observe', 'chat', 'wait'],
-              intervalTicks: 180,
+              preferredOps: previewRoutine.preferredOps,
+              intervalTicks: previewRoutine.intervalTicks,
             },
           });
 
@@ -666,22 +834,104 @@ export async function stepAutonomousEcology(
             report.emergedResidents.push(resEnt.id);
             d.write('meta:ecologyLastResidentEmergedAt', now);
 
-            // Spawn 1 small personal portable prop owned by the emerged resident (can outlive fossilization if lent!)
-            const prop = d.spawnEntity({
-              prefix: 'prop',
-              label: `${anchor.livelihoodLabel}的随身小折凳`,
-              kind: 'folding_stool',
-              caps: ['portable', 'surface', 'rigid'],
-              precision: 'P2',
-              v: { mass: 1, area: 2, limit: 15, seat: 'flat' },
-              limits: { load: 15 },
-              tags: ['resident_gear'],
-            });
-            d.link('at', prop.id, chosenPlace.id);
-            d.link('owner', prop.id, resEnt.id);
+            if (ecologyMode === 'legacy_v1') {
+              // Legacy Core v1 Arm A baseline: hardcoded folding_stool + uniform 2-day -6 enthusiasm drain
+              const prop = d.spawnEntity({
+                prefix: 'prop',
+                label: `${anchor.livelihoodLabel}的随身小折凳`,
+                kind: 'folding_stool',
+                caps: ['portable', 'surface', 'rigid'],
+                precision: 'P2',
+                v: { mass: 1, area: 2, limit: 15, seat: 'flat' },
+                limits: { load: 15 },
+                tags: ['resident_gear'],
+              });
+              d.link('at', prop.id, chosenPlace.id);
+              d.link('owner', prop.id, resEnt.id);
+            } else {
+              // Living v2: anti-Goodhart iceberg-derived personal worn prop (ZERO hardcoded folding_stool!)
+              const propSpec = anchor.sealedIceberg?.cherishedPropSpec ?? {
+                kind: 'worn_canvas_satchel',
+                label: `${anchor.livelihoodLabel}的旧帆布工具袋`,
+                caps: ['portable', 'pouch'] as const,
+                v: { mass: 1, area: 1 },
+                wearDetail: '袋角补过一道耐磨粗线',
+              };
+              const prop = d.spawnEntity({
+                prefix: 'gear',
+                label: propSpec.label,
+                kind: propSpec.kind,
+                caps: [...propSpec.caps],
+                precision: 'P2',
+                v: { ...copy(propSpec.v), wearDetail: propSpec.wearDetail },
+                ...(propSpec.limits ? { limits: copy(propSpec.limits) } : {}),
+                tags: ['resident_gear', 'cherished_item'],
+              });
+              d.link('at', prop.id, chosenPlace.id);
+              d.link('owner', prop.id, resEnt.id);
+              setBondEdge(d, resEnt.id, prop.id, {
+                tier: 'R2',
+                targetKind: 'item',
+                weight: 62,
+                cherishedLock: true,
+                note: propSpec.wearDetail,
+              });
 
-            // Mandatory maintenance metabolism + L2 retirement/fossilization process
+              if (matchedVacancy) {
+                d.alter(matchedVacancy.venueEntityId, { keeperActorId: resEnt.id });
+                setBondEdge(d, resEnt.id, chosenPlace.id, {
+                  tier: 'R2',
+                  targetKind: 'place',
+                  weight: 70,
+                  note: `看顾${matchedVacancy.venueLabel}`,
+                });
+                openConcurrentProcess(d, {
+                  id: `cproc_keep_${matchedVacancy.venueEntityId}`,
+                  title: `打理${matchedVacancy.venueLabel}日常铺面`,
+                  placeId: chosenPlace.id,
+                  kind: 'venue_operation',
+                  primaryActorId: resEnt.id,
+                  primaryRole: 'keeper',
+                  targetProgress: 4,
+                });
+              } else {
+                setBondEdge(d, resEnt.id, chosenPlace.id, {
+                  tier: 'R1',
+                  targetKind: 'place',
+                  weight: 28,
+                  note: `在${chosenPlace.label}忙手头活计`,
+                });
+                openConcurrentProcess(d, {
+                  id: `cproc_craft_${resEnt.id}`,
+                  title: `${anchor.livelihoodLabel}的现场活计`,
+                  placeId: chosenPlace.id,
+                  kind: 'personal_craft',
+                  primaryActorId: resEnt.id,
+                  primaryRole: 'primary',
+                  targetProgress: 3,
+                });
+              }
+            }
+
+            // Asynchronous maintenance metabolism (venue keepers stay rooted; unrooted visitors vary irregularly across 11..21 days)
             const drainId = `eco_enthusiasm_${resEnt.id}`;
+            const drainInterval =
+              ecologyMode === 'legacy_v1'
+                ? 2880
+                : matchedVacancy
+                  ? 5760
+                  : 2040 +
+                    (parseInt(hash([String(world.seed), 'drain-int', resEnt.id]).slice(0, 6), 16) % 860);
+            const drainDelta =
+              ecologyMode === 'legacy_v1'
+                ? -6
+                : matchedVacancy
+                  ? -2
+                  : -(
+                      6 +
+                      (parseInt(hash([String(world.seed), 'drain-d', resEnt.id]).slice(0, 4), 16) % 3)
+                    );
+
             registerProcess(
               d,
               {
@@ -689,8 +939,8 @@ export async function stepAutonomousEcology(
                 kind: 'metabolism',
                 subjectId: resEnt.id,
                 quantity: 'enthusiasm',
-                deltaPerCycle: -6,
-                intervalTicks: 2880, // every 2 days
+                deltaPerCycle: drainDelta,
+                intervalTicks: drainInterval,
                 clampToLimits: true,
               },
               [resEnt.id]
@@ -729,6 +979,62 @@ export async function stepAutonomousEcology(
           actor: 'ecology',
           summary: `P0->P2 自然涌现：${anchor.livelihoodLabel} @ ${chosenPlace.label}`,
         }
+      );
+    }
+  }
+
+  // Phase 3.5 (Living v2): Self-propelling multi-slot bottlenecks & neighbor collaboration with ZERO user input!
+  if (ecologyMode === 'living_v2') {
+    const activeProcs = listConcurrentProcesses(world.tables, { onlyActive: true });
+    const wave = getActiveCalendarWave(world.tables, world.seed, now);
+    const shouldSparkFriction =
+      ambient.weather === 'rain' ||
+      ambient.weather === 'frost' ||
+      wave.phase === 'prep' ||
+      wave.phase === 'peak';
+
+    if (shouldSparkFriction && activeProcs.length > 0) {
+      world.mutate(
+        'ecology-living-friction',
+        (d) => {
+          for (const proc of activeProcs.slice(0, 2)) {
+            if (proc.status === 'bottlenecked') {
+              // Co-present active person (who isn't already occupying a slot) naturally pitches in!
+              const alreadyIn = new Set(proc.slots.map((s) => s.occupantActorId).filter(Boolean));
+              const helper = d
+                .byCap('person')
+                .find(
+                  (p) =>
+                    p.lifecycle === 'active' &&
+                    !p.v.dshManaged &&
+                    !alreadyIn.has(p.id) &&
+                    location(d, p.id) === proc.placeId
+                );
+              if (helper) {
+                joinConcurrentProcessSlot(d, proc.id, helper.id);
+              }
+              continue;
+            }
+
+            const placeEnt = d.entity(proc.placeId);
+            const reason =
+              ambient.weather === 'rain'
+                ? `${placeEnt?.label ?? '现场'}突遇阵雨返潮，手头怕湿的纸箱与布料一个人腾挪不过来`
+                : ambient.weather === 'frost'
+                  ? `${placeEnt?.label ?? '岸边'}骤然起霜风，防风布与器材单人按不住边角`
+                  : `赶上「${wave.title}」${wave.phase === 'prep' ? '筹备紧俏点' : '热闹当口'}，一个人看顾不过来需要搭把手`;
+
+            const opened = openBottleneckAssistSlot(d, proc.id, {
+              reason,
+              extraSlots: 1,
+              notifyPlacePeers: true,
+            });
+            if (opened) {
+              report.bottleneckAssistsOpened?.push(opened.id);
+            }
+          }
+        },
+        { at: now, actor: 'ecology', summary: `自发生活卡点与搭手请求 @ ${cal.formatted}` }
       );
     }
   }

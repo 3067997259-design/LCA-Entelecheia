@@ -40,6 +40,17 @@ import {
   solveM5Offline,
   solveM6Offline,
 } from './offline-brain.ts';
+import {
+  bindUpstreamSpeechCitations,
+  computePromptEchoRatio,
+  detectStageDirectionCliches,
+  groundOpenIntentToAffordance,
+  projectInboundPerception,
+  selectMomentsTwoStepLens,
+  stripStageDirectionParentheticals,
+} from '../living/index.ts';
+
+export type TaskPromptMode = 'living_v2' | 'legacy_v1';
 
 export interface TaskRunOptions {
   confirmedByUser?: boolean;
@@ -50,6 +61,9 @@ export interface TaskRunOptions {
   actorId?: string;
   bucket?: 'work' | 'autonomous';
   purpose?: string;
+  promptMode?: TaskPromptMode;
+  worldSeed?: string | number;
+  shellBreakPartialKnot?: string | null;
 }
 
 const RETHROW_GATEWAY_CODES = new Set([
@@ -618,6 +632,14 @@ export async function runM2Decision(
         rejectedCandidate: data,
       });
     }
+    if ((options.promptMode ?? 'living_v2') === 'living_v2') {
+      // Open-intent -> deterministic affordance grounding (Doc 32 §3.2) before falling back to generic heuristic
+      const grounded = groundOpenIntentToAffordance(data, input.slice, input.availableVerbs);
+      const recheck = explainM2Validation(grounded.grounded, input.slice, input.availableVerbs);
+      if (recheck.valid && recheck.output) {
+        return { output: recheck.output, receipt };
+      }
+    }
     return {
       output: solveM2Offline(input),
       receipt: { ...receipt, fallbackUsed: true },
@@ -833,6 +855,89 @@ export async function runM4PublicOpportunity(
 
 // --- M5: Grounded Character Speech (seen vs heard + anti-cliché + privacy guard) ---
 
+function naturalizeConversationalLabel(raw: string): string {
+  const map: Record<string, string> = {
+    夜班烘焙学徒: '烤早班面包的那位学徒姑娘',
+    休学修钟表与单车的工科生: '巷口修单车的工科男生',
+    外校来测绘古桥的建筑系学生: '来测古桥的建筑系女生',
+    陶艺与版画工作室青年手艺人: '做陶艺的那位手艺人',
+    动漫社手工外拍女大学生: '动漫社外拍的那位女生',
+    海堤潮位观测员: '海堤看潮位的大叔',
+    二手旧货铺干练老板娘: '旧货铺老板娘',
+    花圃苗木帮工阿姨: '花圃帮工阿姨',
+    海洋生物系采样研究生: '采水样的海洋系师兄',
+    码头修船大叔: '码头修船大叔',
+    划船社大二运动康复专业女生: '划船社的女生',
+    校园广播站大一录音干事: '广播站采音的学弟',
+    街口五金配钥匙女店主: '街口五金店老板',
+    大学城片区快递骑手: '跑大学城的快递小哥',
+  };
+  return map[raw] ?? raw;
+}
+
+function formatObservationAsHumanMemory(
+  obs: ObservationRecord,
+  labels: Record<EntityId, string>
+): string {
+  const subj = naturalizeConversationalLabel(labels[obs.subject] ?? obs.subject);
+  const place = obs.placeId ? (labels[obs.placeId] ?? obs.placeId) : '';
+  const via = obs.viaActor
+    ? naturalizeConversationalLabel(labels[obs.viaActor] ?? obs.viaActor)
+    : '熟人';
+  const detail = obs.detail ?? {};
+
+  if (obs.aspect === 'window_sound_only' && typeof detail.partialSnippet === 'string') {
+    return `刚才路过窗外没进屋，只隔窗听见里头${via}说了半句：「${detail.partialSnippet}」`;
+  }
+  if (obs.topic === 'assist_requested' && typeof detail.reason === 'string') {
+    return `${obs.mode === 'seen' ? '在现场撞见' : `听${via}捎话`}：${detail.reason}`;
+  }
+  if (obs.topic === 'collab_salvage_completed' || obs.topic === 'collab_assist_joined') {
+    return `刚在${place || '现场'}和旁人一起搭手忙过「${String(detail.title ?? subj)}」`;
+  }
+  if (obs.topic === 'intent_landed_premise_changed') {
+    return `刚收到了对方特意准备的「${String(detail.giftLabel ?? subj)}」，但原本配套的那件旧物已经不在手边了`;
+  }
+  if (obs.topic === 'weather_shift') {
+    return `刚在${place || '户外'}遇上天气突变成${String(detail.to ?? '阵雨')}`;
+  }
+
+  if (obs.mode === 'heard') {
+    if (obs.topic === 'petal_raft' || /raft|花筏/.test(obs.subject)) {
+      return `只是听${via}发消息提起${place || '回水弯'}聚起了花筏（你自己当时不在场、没亲眼撞见盛景）`;
+    }
+    const body = typeof detail.body === 'string' ? `（原话大意：${detail.body.slice(0, 48)}）` : '';
+    return `听${via}提起过${place ? `${place}的` : ''}${subj}${body}（你自己没亲眼见到）`;
+  }
+
+  if (obs.mode === 'seen') {
+    if (detail.dispersed === true) {
+      return `你赶到${place || '水边'}时，亲眼看见${subj}已经散开了`;
+    }
+    if (typeof detail.label === 'string') {
+      return `在${place || '眼前'}留意到${detail.label}`;
+    }
+    return `你在${place || '现场'}亲眼见过${subj}（${obs.topic}）`;
+  }
+
+  return `你刚才自己经手过${place ? `${place}的` : ''}${subj}`;
+}
+
+function describeSentenceLengthRule(
+  bias: NonNullable<M5TaskInput['speechSlice']['speakerVoiceTexture']>['sentenceLengthBias'] | undefined
+): string {
+  switch (bias) {
+    case 'short_clipped':
+      return '多用利落短句（通常一两句话、15~38字说完，绝不拖泥带水铺排长复句）';
+    case 'hesitant_fragmented':
+      return '说话略慢半拍、带一点顺口停顿或后补半句的生活口语感，不写工整书面排比';
+    case 'measured_precise':
+      return '咬字清爽有条理，有一说一，不夸张也不煽情';
+    default:
+      return '自然松弛的日常交谈句长（一两句家常话，留出呼吸感，绝不写成长段说明文）';
+  }
+}
+
 export async function runM5GroundedSpeech(
   input: M5TaskInput,
   gateway?: ModelGateway,
@@ -860,52 +965,230 @@ export async function runM5GroundedSpeech(
     return runOffline(false);
   }
 
+  const promptMode: TaskPromptMode = options.promptMode ?? 'living_v2';
+
   try {
-    const { data, receipt } = await gateway.callJson<M5SpeechOutput>({
-      task: 'M5',
-      systemPrompt: buildSystemPrompt(
-        [
-          '你是 M5 角色有据台词生成器。只输出一个合法 JSON 对象，不得包含解释或 Markdown 代码块：',
-          '{ "text": "string", "citations": [{ "ref": "string(必须原样取自 shareableWithAudience 某项的 ref 或 id)", "mode": "seen"|"heard"|"inferred"|"self", "claim"?: "string" }], "suppressedTopics"?: ["string"] }。',
-          '1. 严格区分亲见（mode: "seen"）与听说（mode: "heard"），仅有 heard 时严禁自称“我亲眼看见”，且对应 citation.mode 必须为 "heard"。',
-          '2. 每条 citation.ref 必须原样来自 shareableWithAudience（无可用证据时输出 citations: []），严禁泄露任何未授权私密信息或纸袋/私人物品内容。',
-          '3. 若对方陈述与已知 seen/heard 记录矛盾，应自然指出并纠正，严禁顺从迎合错误前提。',
-          '4. 严禁追加“总而言之”“这大概就是青春吧”“让人不禁感叹”“我们要珍惜当下”等点题升华套话。',
-          ...(input.speechSlice.speakerPersona
-            ? [
-                `5. 角色说话指纹：社交温度=${input.speechSlice.speakerPersona.socialTemperature}，节奏=${input.speechSlice.speakerPersona.actionTempo}，腔调=${input.speechSlice.speakerPersona.speechCadence}；严禁使用该角色禁词：${input.speechSlice.speakerPersona.bannedPhrases.join('、')}。`,
-              ]
-            : []),
-        ].join('\n'),
-        options.ceiling
-      ),
-      userPayload: {
-        speakerId: input.speechSlice.speakerId,
-        speakerLabel: input.speechSlice.speakerLabel,
-        ...(input.speechSlice.speakerPersona
-          ? { speakerPersona: input.speechSlice.speakerPersona }
-          : {}),
-        audienceIds: input.speechSlice.audienceIds,
-        channel: input.speechSlice.channel,
-        at: input.speechSlice.at,
-        shareableWithAudience: input.speechSlice.shareableWithAudience.map((obs) =>
-          compactObservationForPrompt(obs)
+    if (promptMode === 'legacy_v1') {
+      // Exact pre-upgrade Core v1 foreign-key + 5-clause prompt kept for fair Arm A A/B evaluation
+      const { data, receipt } = await gateway.callJson<M5SpeechOutput>({
+        task: 'M5',
+        systemPrompt: buildSystemPrompt(
+          [
+            '你是 M5 角色有据台词生成器。只输出一个合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+            '{ "text": "string", "citations": [{ "ref": "string(必须原样取自 shareableWithAudience 某项的 ref 或 id)", "mode": "seen"|"heard"|"inferred"|"self", "claim"?: "string" }], "suppressedTopics"?: ["string"] }。',
+            '1. 严格区分亲见（mode: "seen"）与听说（mode: "heard"），仅有 heard 时严禁自称“我亲眼看见”，且对应 citation.mode 必须为 "heard"。',
+            '2. 每条 citation.ref 必须原样来自 shareableWithAudience（无可用证据时输出 citations: []），严禁泄露任何未授权私密信息或纸袋/私人物品内容。',
+            '3. 若对方陈述与已知 seen/heard 记录矛盾，应自然指出并纠正，严禁顺从迎合错误前提。',
+            '4. 严禁追加“总而言之”“这大概就是青春吧”“让人不禁感叹”“我们要珍惜当下”等点题升华套话。',
+            ...(input.speechSlice.speakerPersona
+              ? [
+                  `5. 角色说话指纹：社交温度=${input.speechSlice.speakerPersona.socialTemperature}，节奏=${input.speechSlice.speakerPersona.actionTempo}，腔调=${input.speechSlice.speakerPersona.speechCadence}；严禁使用该角色禁词：${input.speechSlice.speakerPersona.bannedPhrases.join('、')}。`,
+                ]
+              : []),
+          ].join('\n'),
+          options.ceiling
         ),
-        entityLabels: input.speechSlice.entityLabels,
-        promptOrQuestion: input.promptOrQuestion ?? null,
-        incomingClaims: input.incomingClaims ?? null,
+        userPayload: {
+          speakerId: input.speechSlice.speakerId,
+          speakerLabel: input.speechSlice.speakerLabel,
+          ...(input.speechSlice.speakerPersona
+            ? { speakerPersona: input.speechSlice.speakerPersona }
+            : {}),
+          audienceIds: input.speechSlice.audienceIds,
+          channel: input.speechSlice.channel,
+          at: input.speechSlice.at,
+          shareableWithAudience: input.speechSlice.shareableWithAudience.map((obs) =>
+            compactObservationForPrompt(obs)
+          ),
+          entityLabels: input.speechSlice.entityLabels,
+          promptOrQuestion: input.promptOrQuestion ?? null,
+          incomingClaims: input.incomingClaims ?? null,
+        },
+        confirmedByUser: options.confirmedByUser,
+        signal: options.signal,
+        maxOutputTokens: options.maxOutputTokens,
+        actorId: options.actorId ?? input.speechSlice.speakerId,
+        bucket: options.bucket ?? 'autonomous',
+        purpose: options.purpose ?? 'world',
+      });
+
+      const strictGuard = validateM5Speech(data, input.speechSlice, {
+        allowStripCliches: Boolean(options.stripClichesBeforeReject),
+      });
+      if (strictGuard.valid) {
+        return { output: strictGuard.sanitizedOutput, receipt, guard: strictGuard };
+      }
+      if (options.fallbackToOffline === false) {
+        throw new ModelCallError({
+          code: 'format',
+          reason: `⚠ M5 台词未通过认知边界与反俗套校验 (${strictGuard.violations[0] ?? 'guard'})`,
+          receipt,
+          validationErrors: strictGuard.violations,
+          rejectedCandidate: data,
+        });
+      }
+      return runOffline(true);
+    }
+
+    // --- Living v2 Outbound Subtext & Zero-Foreign-Key Speech Pipeline (Doc 32 §3.3) ---
+    const slice = input.speechSlice;
+    const voice = slice.speakerVoiceTexture;
+    const persona = slice.speakerPersona;
+    const scarcities = slice.speakerScarcities ?? {
+      timeSlack: 65,
+      money: 80,
+      stamina: 75,
+      mentalEnergy: 75,
+    };
+    const bondTier = slice.audienceBondTier ?? 'R1';
+    const isFamiliar = bondTier === 'R2' || bondTier === 'R3';
+
+    const hasBottleneckObs = slice.shareableWithAudience.some((o) =>
+      /assist_requested|collab_salvage|weather_shift/.test(o.topic)
+    );
+    const perception = projectInboundPerception({
+      actor: null,
+      visibleEntities: [],
+      scarcities,
+      context: {
+        isBottleneckOrTroubleshooting: hasBottleneckObs,
+        bucket: options.bucket,
       },
+      triggerText: input.promptOrQuestion ?? '',
+    });
+
+    const humanMemories = slice.shareableWithAudience.map((obs) =>
+      formatObservationAsHumanMemory(obs, slice.entityLabels)
+    );
+
+    const iceberg = slice.speakerSealedIceberg;
+    const triggerHit =
+      iceberg &&
+      input.promptOrQuestion &&
+      iceberg.triggerKeywords.some((kw) => kw.length >= 2 && input.promptOrQuestion!.includes(kw));
+    const somaticNote =
+      triggerHit && iceberg ? iceberg.somaticProjection : null;
+    const partialShellBreak = options.shellBreakPartialKnot ?? null;
+
+    const audienceNames = slice.audienceIds
+      .map((id) => slice.entityLabels[id] ?? (id === 'w' ? '熟悉的同行者' : id))
+      .join('、');
+
+    const livingSystemPrompt = buildSystemPrompt(
+      [
+        '你正在一部现代沿海大学城日常番里，以角色本人的第一人称开口说话。只输出一个合法 JSON 对象，不含任何解释或 Markdown 代码块：',
+        '{ "internalThought": "心里真实的半个念头（仅后台留存，绝不外显给听众）", "text": "实际说出口的台词", "microAction": "说话时落在手头具体物件上的半截小动作（无括号舞台腔，可为空字符串）" }。',
+        '【写好真人日常对话的四条创作铁律】',
+        '1. 零复读与零笔录腔：绝不要把对方的问话倒装复述一遍，绝不要像证人做笔录那样逐句自证“关于你问的A我不知道、关于B我是听说的”。真人接话只抓当下最在意的一处具体细节顺口接过去；没亲眼见过的事就平淡带过是听谁提了一嘴，或者说自己到的时候已经散了。',
+        '2. 内外分离与借物留白：当心里有事藏着、不好意思直说、看破对方窘迫不想点破、或累得不想多解释时，让 internalThought 和 text 不必一致——嘴上把话落到眼前的热饮、伞骨、袋口、天色或手头小活计上，话留半截，让听的人自己品出余味。',
+        '3. 禁绝网文舞台腔与AI套话：text 里只准出现真人口中说出的字句，严禁夹杂任何括号动作神态（如“（眼神闪躲）”“（轻咳一声）”），严禁出现“嘴角勾起弧度”“语气故作冷淡”等傲娇模板，严禁在结尾点题升华。',
+        '4. 忠于既有过往，不顺竿迎合：若对方带着错误前提或诱导猜测试探你（如乱猜你的习惯动机或断言你亲眼见过没见过的事），按你自己的脾气自然纠正或岔开，绝不顺着对方的暗示现编迎合。',
+        ...(persona?.bannedPhrases && persona.bannedPhrases.length > 0
+          ? [`禁用词红线：${persona.bannedPhrases.join('、')}。`]
+          : []),
+      ].join('\n'),
+      options.ceiling
+    );
+
+    const livingUserPayload = {
+      你是谁: `${slice.speakerLabel ?? slice.speakerId}${slice.speakerLivelihoodLabel ? `（平日身份：${slice.speakerLivelihoodLabel}）` : ''}`,
+      你此刻所在与状态: `${slice.speakerPlaceLabel ?? '街边'}；${perception.bodyAndMoodFeel}；${
+        voice
+          ? hasBottleneckObs
+            ? '眼下正赶上具体状况要处理，可以拿出平时的干活经验'
+            : `此刻是日常闲处/下班状态（别端职业架子报技术数字，你平时的小习惯是：${voice.offDutyQuirks.join('、')}）`
+          : perception.offDutyFocus
+      }`,
+      与面前听众的关系温差: `听众：${audienceNames || '同伴'}（熟稔度 ${bondTier}）——${
+        voice
+          ? isFamiliar
+            ? voice.familiarityShift.familiarR2R3
+            : voice.familiarityShift.strangerR0R1
+          : isFamiliar
+            ? '熟人之间省掉客套寒暄'
+            : '初交保持礼貌简短分寸'
+      }`,
+      你的说话质地与习惯: {
+        句长节奏: describeSentenceLengthRule(voice?.sentenceLengthBias),
+        用词底色: voice?.lexicalRegister ?? persona?.speechCadence ?? '平实自然的现代日常口语',
+        起头方式: voice?.openingHabit ?? '直接顺着眼前具体小事开口，不复述问句',
+        藏话或不好意思时的借物动作习惯:
+          voice?.deflectionHabit ?? '顺手整理一下手边物件，把话留半截',
+      },
+      你脑海里真正记得的相关经历:
+        humanMemories.length > 0
+          ? humanMemories
+          : ['关于对方问的事，你既没亲眼撞见，也没听谁提起过'],
+      ...(iceberg?.cherishedPropSpec
+        ? {
+            你随身旧物的固定真实来历: `${iceberg.cherishedPropSpec.label}（${iceberg.cherishedPropSpec.originAnchor ?? iceberg.cherishedPropSpec.wearDetail}；被问起时来历口径必须前后一致，平淡带过即可，严禁现编其他人名或来历）`,
+          }
+        : {}),
+      ...(somaticNote ? { 当下莫名涌上的一点体感冲动: somaticNote } : {}),
+      ...(partialShellBreak ? { 此刻面对熟人且心力见底可松口的一角: partialShellBreak } : {}),
+      对方刚对你说的话: input.promptOrQuestion ?? '（日常碰面搭话）',
+    };
+
+    const { data, receipt } = await gateway.callJson<
+      Partial<M5SpeechOutput> & { internalThought?: string; microAction?: string }
+    >({
+      task: 'M5',
+      systemPrompt: livingSystemPrompt,
+      userPayload: livingUserPayload,
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
       maxOutputTokens: options.maxOutputTokens,
-      actorId: options.actorId ?? input.speechSlice.speakerId,
+      actorId: options.actorId ?? slice.speakerId,
       bucket: options.bucket ?? 'autonomous',
       purpose: options.purpose ?? 'world',
     });
 
-    const strictGuard = validateM5Speech(data, input.speechSlice, {
+    const rawText = typeof data?.text === 'string' ? data.text.trim() : '';
+    const cleanedStageText = stripStageDirectionParentheticals(rawText);
+    const stageHits = detectStageDirectionCliches(cleanedStageText);
+    const echoRatio = computePromptEchoRatio(input.promptOrQuestion, cleanedStageText);
+
+    // Respect explicit citations ONLY if supplied by a deterministic unit-test mock delegate;
+    // otherwise bind verified citations deterministically from `shareableWithAudience`!
+    const boundCitations = Array.isArray(data?.citations)
+      ? data.citations
+      : bindUpstreamSpeechCitations(slice, input.promptOrQuestion, cleanedStageText);
+
+    const internalThought =
+      typeof data?.internalThought === 'string' && data.internalThought.trim()
+        ? data.internalThought.trim()
+        : undefined;
+    const microAction =
+      typeof data?.microAction === 'string' && data.microAction.trim()
+        ? stripStageDirectionParentheticals(data.microAction.trim())
+        : undefined;
+
+    const assembled: M5SpeechOutput = {
+      text: cleanedStageText,
+      citations: boundCitations,
+      ...(Array.isArray(data?.suppressedTopics) ? { suppressedTopics: data.suppressedTopics } : {}),
+      ...(internalThought ? { internalThought } : {}),
+      ...(microAction ? { microAction } : {}),
+      subtextMode: partialShellBreak
+        ? 'shell_break_partial'
+        : internalThought && internalThought !== cleanedStageText
+          ? 'object_displacement'
+          : 'direct',
+      shellBreakUnlocked: Boolean(partialShellBreak),
+    };
+
+    const strictGuard = validateM5Speech(assembled, slice, {
       allowStripCliches: Boolean(options.stripClichesBeforeReject),
     });
+
+    if (stageHits.length > 0 && !options.stripClichesBeforeReject) {
+      strictGuard.valid = false;
+      strictGuard.violations.push(`rp-stage-direction-cliche:${stageHits[0]}`);
+    }
+    if (echoRatio > 0.68 && (input.promptOrQuestion?.length ?? 0) >= 14) {
+      strictGuard.valid = false;
+      strictGuard.violations.push(`verbatim-prompt-echo:${echoRatio.toFixed(2)}`);
+    }
 
     if (strictGuard.valid) {
       return {
@@ -918,7 +1201,7 @@ export async function runM5GroundedSpeech(
     if (options.fallbackToOffline === false) {
       throw new ModelCallError({
         code: 'format',
-        reason: `⚠ M5 台词未通过认知边界与反俗套校验 (${strictGuard.violations[0] ?? 'guard'})`,
+        reason: `⚠ M5 台词未通过认知边界与反棒读校验 (${strictGuard.violations[0] ?? 'guard'})`,
         receipt,
         validationErrors: strictGuard.violations,
         rejectedCandidate: data,
@@ -926,7 +1209,7 @@ export async function runM5GroundedSpeech(
     }
 
     const offlineOut = solveM5Offline(input);
-    const offlineGuard = validateM5Speech(offlineOut, input.speechSlice);
+    const offlineGuard = validateM5Speech(offlineOut, slice);
     return {
       output: offlineGuard.sanitizedOutput,
       receipt: { ...receipt, fallbackUsed: true },
@@ -1038,25 +1321,60 @@ export async function runM6NarrationAndShots(
   gateway?: ModelGateway,
   options: TaskRunOptions = {}
 ): Promise<{ output: M6NarrationOutput; receipt: ModelUsageReceipt }> {
+  const promptMode: TaskPromptMode = options.promptMode ?? 'living_v2';
+  const lensResult =
+    promptMode === 'living_v2'
+      ? selectMomentsTwoStepLens({
+          moments: input.moments,
+          motifLedger: input.motifLedger,
+          maxSelected: 6,
+        })
+      : null;
+
+  const effectiveInput: M6TaskInput =
+    lensResult && lensResult.selectedMoments.length > 0
+      ? {
+          ...input,
+          moments: lensResult.selectedMoments as M6TaskInput['moments'],
+        }
+      : input;
+
   if (!gateway || gateway.mode === 'offline') {
-    return { output: solveM6Offline(input), receipt: offlineReceipt('M6', false) };
+    const out = solveM6Offline(effectiveInput);
+    if (lensResult) out.selectionAudit = lensResult.audit;
+    return { output: out, receipt: offlineReceipt('M6', false) };
   }
 
   try {
+    const m6SystemPrompt =
+      promptMode === 'legacy_v1'
+        ? buildSystemPrompt(
+            [
+              '你是 M6 章节整理与画页初筛器。只从已发生且获准展示的 moments 中输出合法 JSON 对象，不得包含解释或 Markdown 代码块：',
+              '{ "chapterTitle": "string", "summaryLines": ["string"], "shotCandidates": [{ "momentAt": number(必须等于输入 moments 中某条 drawable!==false 项的 at), "placeId": "string(等于该 moment 的 placeId)", "observerId": string|null, "viewMode": "first_person"|"third_person"(若为 "first_person" 则 observerId 必填非空字符串), "motifKey": "string", "requestSummary": "string", "performanceNotes"?: ["string"] }] }。',
+              '可省略 mustShow（由内核按视角与私密边界自动裁剪可见集）；若填写 mustShow，则仅可包含该视角可见实体且 first_person 下严禁包含 observerId。禁止续写未发生事件，禁止点题升华。',
+            ].join('\n'),
+            options.ceiling ?? 'L2'
+          )
+        : buildSystemPrompt(
+            [
+              '你是日常番生活纪事书写者与分镜选景器（M6）。只根据输入已发生的 moments 输出合法 JSON 对象，不含解释或 Markdown 代码块：',
+              '{ "chapterTitle": "string(简淡具体的日常小标题，如“阵雨后的旧街檐下”，禁抒情口号)", "summaryLines": ["string"], "shotCandidates": [{ "momentAt": number(必须严格等于输入某条 drawable!==false 的 moment.at), "placeId": "string(严格等于该 moment.placeId)", "observerId": string|null, "viewMode": "first_person"|"third_person"(first_person 时 observerId 必填), "motifKey": "string", "requestSummary": "string(落到具体光线、水痕、器物位置与人物手头半截动作的画面描述)", "performanceNotes": ["string"] }] }。',
+              '【日常番笔法红线】',
+              '1. 只写镜头看得见的表面物件、天气痕迹与人物动作，绝不直接读心替角色写心理总结，绝不复述系统字段名或报流水账时刻表。',
+              '2. 有忙乱转折时写清大家手底下怎么搭手腾挪；有雨后或次日余波时留出一句安静松弛的日常留白。严禁任何“总而言之/温暖了时光/青春羁绊”式的结尾升华。',
+              '3. 可省略 mustShow（由内核按视角可见集自动裁剪）；first_person 下严禁把 observerId 列入 mustShow。',
+            ].join('\n'),
+            options.ceiling ?? 'L2'
+          );
+
     const { data, receipt } = await gateway.callJson<M6NarrationOutput>({
       task: 'M6',
-      systemPrompt: buildSystemPrompt(
-        [
-          '你是 M6 章节整理与画页初筛器。只从已发生且获准展示的 moments 中输出合法 JSON 对象，不得包含解释或 Markdown 代码块：',
-          '{ "chapterTitle": "string", "summaryLines": ["string"], "shotCandidates": [{ "momentAt": number(必须等于输入 moments 中某条 drawable!==false 项的 at), "placeId": "string(等于该 moment 的 placeId)", "observerId": string|null, "viewMode": "first_person"|"third_person"(若为 "first_person" 则 observerId 必填非空字符串), "motifKey": "string", "requestSummary": "string", "performanceNotes"?: ["string"] }] }。',
-          '可省略 mustShow（由内核按视角与私密边界自动裁剪可见集）；若填写 mustShow，则仅可包含该视角可见实体且 first_person 下严禁包含 observerId。禁止续写未发生事件，禁止点题升华。',
-        ].join('\n'),
-        options.ceiling ?? 'L2'
-      ),
+      systemPrompt: m6SystemPrompt,
       userPayload: {
-        at: input.at,
-        chapterTitle: input.chapterTitle ?? null,
-        moments: input.moments,
+        at: effectiveInput.at,
+        chapterTitle: effectiveInput.chapterTitle ?? null,
+        moments: effectiveInput.moments,
       },
       confirmedByUser: options.confirmedByUser,
       signal: options.signal,
@@ -1066,7 +1384,10 @@ export async function runM6NarrationAndShots(
       purpose: options.purpose ?? 'world',
     });
     const validated = validateM6Output(data, input);
-    if (validated) return { output: validated, receipt };
+    if (validated) {
+      if (lensResult) validated.selectionAudit = lensResult.audit;
+      return { output: validated, receipt };
+    }
     if (options.fallbackToOffline === false) {
       throw new ModelCallError({
         code: 'format',
@@ -1076,15 +1397,19 @@ export async function runM6NarrationAndShots(
         rejectedCandidate: data,
       });
     }
+    const fallbackOut = solveM6Offline(effectiveInput);
+    if (lensResult) fallbackOut.selectionAudit = lensResult.audit;
     return {
-      output: solveM6Offline(input),
+      output: fallbackOut,
       receipt: { ...receipt, fallbackUsed: true },
     };
   } catch (err) {
     if (shouldRethrowGatewayError(err, gateway) || options.fallbackToOffline === false) {
       throw err;
     }
-    return { output: solveM6Offline(input), receipt: offlineReceipt('M6', true) };
+    const fallbackOut = solveM6Offline(effectiveInput);
+    if (lensResult) fallbackOut.selectionAudit = lensResult.audit;
+    return { output: fallbackOut, receipt: offlineReceipt('M6', true) };
   }
 }
 

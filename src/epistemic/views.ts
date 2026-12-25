@@ -1,6 +1,7 @@
 import type {
   AmbientField,
   AttentionProfile,
+  BondTier,
   CapabilityName,
   EntityId,
   EntityState,
@@ -12,13 +13,18 @@ import type {
   RelationEdge,
   ResolvedAppellation,
   ScalarValue,
+  ScarcityVector,
+  SealedIcebergKernel,
   Season,
   Tick,
   VisualEntityEntry,
   VisualFact,
+  VoiceTextureProfile,
   WeatherCondition,
   WorldPersistenceAdapter,
 } from '../types.ts';
+import { getBondTier } from '../living/iceberg-bond.ts';
+import { readActorScarcities } from '../living/scarcity-processes.ts';
 import {
   capable,
   copy,
@@ -76,6 +82,8 @@ export interface DecisionViewSlice {
   distracted: boolean;
   attention?: AttentionProfile;
   actorPersona?: PersonaFingerprint;
+  actorVoiceTexture?: VoiceTextureProfile;
+  actorScarcities?: ScarcityVector;
   bondedPeers: EntityId[];
   acquaintedPeers: EntityId[];
   visibleEntities: VisibleEntitySummary[];
@@ -93,7 +101,15 @@ export interface DecisionViewSlice {
 export interface SpeechViewSlice {
   speakerId: EntityId;
   speakerLabel: string | null;
+  speakerLivelihoodLabel?: string | null;
+  speakerPlaceId?: EntityId | null;
+  speakerPlaceLabel?: string | null;
+  speakerCurrentActivity?: string | null;
   speakerPersona?: PersonaFingerprint;
+  speakerVoiceTexture?: VoiceTextureProfile;
+  speakerSealedIceberg?: SealedIcebergKernel;
+  speakerScarcities?: ScarcityVector;
+  audienceBondTier?: BondTier;
   audienceIds: EntityId[];
   channel: MessageChannel;
   at: Tick;
@@ -488,6 +504,10 @@ export function sliceForDecision(
     ...(actor?.identityAnchor?.personaFingerprint
       ? { actorPersona: copy(actor.identityAnchor.personaFingerprint) }
       : {}),
+    ...(actor?.identityAnchor?.voiceTexture
+      ? { actorVoiceTexture: copy(actor.identityAnchor.voiceTexture) }
+      : {}),
+    actorScarcities: readActorScarcities(roDraft, actorId),
     bondedPeers,
     acquaintedPeers,
     visibleEntities,
@@ -735,12 +755,33 @@ export function sliceForSpeech(
     }
   }
 
+  const speakerPlaceId = speaker ? location(roDraft, speakerId) : null;
+  const speakerPlaceEnt = speakerPlaceId ? roDraft.entity(speakerPlaceId) : null;
+  const rankMap: Record<BondTier, number> = { R0: 0, R1: 1, R2: 2, R3: 3 };
+  const audienceBondTier = audienceIds.reduce<BondTier>((best, audId) => {
+    const t = getBondTier(roDraft, speakerId, audId);
+    return rankMap[t] > rankMap[best] ? t : best;
+  }, 'R0');
+
   return {
     speakerId,
     speakerLabel: entityLabels[speakerId] ?? speaker?.label ?? null,
+    speakerLivelihoodLabel: speaker?.identityAnchor?.livelihoodLabel ?? null,
+    speakerPlaceId,
+    speakerPlaceLabel: speakerPlaceEnt?.label ?? null,
+    speakerCurrentActivity:
+      typeof speaker?.v.currentActivity === 'string' ? speaker.v.currentActivity : null,
     ...(speaker?.identityAnchor?.personaFingerprint
       ? { speakerPersona: copy(speaker.identityAnchor.personaFingerprint) }
       : {}),
+    ...(speaker?.identityAnchor?.voiceTexture
+      ? { speakerVoiceTexture: copy(speaker.identityAnchor.voiceTexture) }
+      : {}),
+    ...(speaker?.identityAnchor?.sealedIceberg
+      ? { speakerSealedIceberg: copy(speaker.identityAnchor.sealedIceberg) }
+      : {}),
+    speakerScarcities: readActorScarcities(roDraft, speakerId),
+    audienceBondTier,
     audienceIds: [...audienceIds],
     channel,
     at,

@@ -52,9 +52,31 @@ export type RelationKind =
   | 'permit'
   | 'loan'
   | 'bonded'
+  | 'bond'
+  | 'acoustic'
   | 'acquainted'
   | 'omen'
   | (string & {});
+
+export type BondTier = 'R0' | 'R1' | 'R2' | 'R3';
+export type BondTargetKind = 'person' | 'place' | 'item';
+export type EdgeMedia = 'walk' | 'sight' | 'sound';
+
+export interface BondEdgeMeta {
+  tier: BondTier;
+  targetKind: BondTargetKind;
+  weight: number;
+  cherishedLock?: boolean;
+  note?: string;
+  sharedCompletions?: number;
+}
+
+export interface ScarcityVector {
+  timeSlack: number;
+  money: number;
+  stamina: number;
+  mentalEnergy: number;
+}
 
 export interface WorldScope {
   world: BookId;
@@ -275,6 +297,45 @@ export interface VisualIdentityAnchor {
   modernSliceOfLifeTag: 'modern_coastal_university_town';
 }
 
+export interface VoiceTextureProfile {
+  sentenceLengthBias:
+    | 'short_clipped'
+    | 'medium_conversational'
+    | 'hesitant_fragmented'
+    | 'measured_precise';
+  lexicalRegister: string;
+  openingHabit: string;
+  deflectionHabit: string;
+  familiarityShift: {
+    strangerR0R1: string;
+    familiarR2R3: string;
+  };
+  offDutyQuirks: string[];
+  specialistWakeTriggers: string[];
+}
+
+export interface CherishedPropSpec {
+  kind: string;
+  label: string;
+  caps: CapabilityName[];
+  v: Record<string, ScalarValue>;
+  limits?: Record<string, number>;
+  wearDetail: string;
+  originAnchor?: string;
+}
+
+export interface SealedIcebergKernel {
+  kernelId: string;
+  sealedHash: string;
+  quadrant: 'hidden_known' | 'sealed_unconscious';
+  pastDailyKnot: string;
+  somaticProjection: string;
+  triggerKeywords: string[];
+  derivedAnomalyMark: string;
+  cherishedPropSpec: CherishedPropSpec;
+  secondaryTownSlot: string | null;
+}
+
 export interface CharacterIdentityAnchor {
   livelihoodId: string;
   livelihoodLabel: string;
@@ -285,6 +346,8 @@ export interface CharacterIdentityAnchor {
   personaFingerprint: PersonaFingerprint;
   visual: VisualIdentityAnchor;
   featureCode12: CharacterFeatureCode12;
+  sealedIceberg?: SealedIcebergKernel;
+  voiceTexture?: VoiceTextureProfile;
 }
 
 export interface EntityState {
@@ -619,6 +682,41 @@ export interface RouteSpec {
   travelTicks: number;
   mode?: string;
   blocked?: boolean;
+  media?: EdgeMedia[];
+}
+
+export interface ConcurrentProcessSlot {
+  slotId: string;
+  role: 'keeper' | 'primary' | 'assist' | 'regular';
+  requiredSkill?: string;
+  occupantActorId: EntityId | null;
+  joinedAt?: Tick | null;
+}
+
+export interface ConcurrentActivityProcess {
+  id: string;
+  title: string;
+  placeId: EntityId;
+  kind: 'venue_operation' | 'personal_craft' | 'salvage_rescue' | 'wave_prep' | 'daily_errand';
+  status: 'running' | 'bottlenecked' | 'completed' | 'paused';
+  startedAt: Tick;
+  deadlineAt?: Tick | null;
+  progress: number;
+  targetProgress: number;
+  bottleneckReason?: string | null;
+  slots: ConcurrentProcessSlot[];
+}
+
+export interface CalendarWaveRecord {
+  id: string;
+  season: Season;
+  title: string;
+  phase: 'prep' | 'peak' | 'aftermath' | 'quiet';
+  prepStartDayOfSeason: number;
+  peakDayOfSeason: number;
+  aftermathDayOfSeason: number;
+  venueTags: string[];
+  ambientNote: string;
 }
 
 export interface RoutineWindow {
@@ -1060,6 +1158,10 @@ export interface M5SpeechOutput {
   text: string;
   citations: SpeechCitation[];
   suppressedTopics?: string[];
+  internalThought?: string;
+  microAction?: string;
+  subtextMode?: 'direct' | 'object_displacement' | 'shell_break_partial';
+  shellBreakUnlocked?: boolean;
 }
 
 export interface M6ShotCandidate {
@@ -1074,10 +1176,19 @@ export interface M6ShotCandidate {
   performanceNotes: string[];
 }
 
+export interface M6SelectionAuditEntry {
+  momentAt: Tick;
+  placeId: EntityId;
+  score: number;
+  selected: boolean;
+  reason: string;
+}
+
 export interface M6NarrationOutput {
   chapterTitle: string;
   summaryLines: string[];
   shotCandidates: M6ShotCandidate[];
+  selectionAudit?: M6SelectionAuditEntry[];
 }
 
 // --- L6: Host Bridge (contracts/v2) & Atelier Multi-POV Snapshot ---

@@ -31,6 +31,12 @@ export const PRIVATE_V_KEYS = new Set<string>([
   'password',
   'privateCarry',
   'privateTo',
+  'internalThought',
+  'sealedKnot',
+  'sealedIcebergHash',
+  'money',
+  'mental_energy',
+  'time_slack',
 ]);
 
 export function isPrivateVKey(key: string): boolean {

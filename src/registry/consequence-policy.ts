@@ -152,6 +152,21 @@ function collectAllBondedIds(t: Tables | Draft, policy: ConsequencePolicy): Enti
     bonded.add(rel.from);
     bonded.add(rel.to);
   }
+  // Unified Chassis 1 `bond` edges: R2/R3 bonds (regular venues, close peers, or cherished keepsakes)
+  // escalate carrier (`rel.to`) severance/destruction to L3 protection under an L2 ceiling (Doc 32 §3.1).
+  // Only `targetKind === 'person'` at R2/R3 marks `rel.from` as a mutually bonded person;
+  // owning a cherished tool (`targetKind === 'item'`) protects the item without locking the owner forever!
+  for (const rel of listGroupFrom<RelationEdge>(t, 'g:bond:*:*')) {
+    const tier = typeof rel.meta?.tier === 'string' ? rel.meta.tier : 'R1';
+    const targetKind = typeof rel.meta?.targetKind === 'string' ? rel.meta.targetKind : 'person';
+    const cherished = rel.meta?.cherishedLock === true;
+    if (tier === 'R2' || tier === 'R3' || cherished) {
+      bonded.add(rel.to);
+      if (targetKind === 'person' && (tier === 'R2' || tier === 'R3')) {
+        bonded.add(rel.from);
+      }
+    }
+  }
   return [...bonded];
 }
 

@@ -142,10 +142,10 @@ test('Phase 0.1: minimal genesis splits clean baseline and active ecology discov
   const emergedEnt = world.tables.getRecord<EntityState>(`e:${emergedId}`);
   assert.ok(emergedEnt && emergedEnt.precision === 'P2' && emergedEnt.identityAnchor);
 
-  // 4. Taozi borrows the emerged resident's folding stool, then advance 30 days so enthusiasm decays -> L2 fossilization
+  // 4. Taozi borrows the emerged resident's personal gear prop, then advance 30 days so unrooted visitor errand finishes -> L2 fossilization
   const stool = world.tables
     .listGroup<EntityState>('entities:all')
-    .find((e) => e.kind === 'folding_stool');
+    .find((e) => e.tags?.includes('resident_gear'));
   assert.ok(stool, 'emerged resident should have a portable gear prop');
 
   world.mutate('borrow-emerged-stool', (d) => {

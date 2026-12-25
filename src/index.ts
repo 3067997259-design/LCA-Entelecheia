@@ -55,6 +55,7 @@ export type {
   VisibleEntitySummary,
 } from './epistemic/index.ts';
 export * from './compiler/index.ts';
+export * from './living/index.ts';
 export * from './models/index.ts';
 export * from './bridges/index.ts';
 export {

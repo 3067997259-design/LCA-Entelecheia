@@ -22,6 +22,12 @@ import type {
 } from '../types.ts';
 import type { Tables } from '../kernel/index.ts';
 import { copy, hash } from '../kernel/index.ts';
+import {
+  buildVoiceTextureForCharacter,
+  computeAnchorProseSimilarity,
+  sampleSealedIcebergForCast,
+  sealIcebergKernel,
+} from '../living/iceberg-bond.ts';
 
 /**
  * Layer 0: Modern Slice-of-Life Ontology (Low-pass upper bound).
@@ -442,7 +448,29 @@ export const TAOZI_BASELINE_ANCHOR: CharacterIdentityAnchor = (() => {
       modernSliceOfLifeTag: 'modern_coastal_university_town',
     },
   };
-  return { ...base, featureCode12: buildCharacterFeatureCode12(base) };
+  const voiceTexture = buildVoiceTextureForCharacter(base);
+  const sealedIceberg = sealIcebergKernel('taozi-genesis-baseline', {
+    kernelId: 'ice_taozi_pressed_bookmark',
+    quadrant: 'hidden_known',
+    pastDailyKnot: '刚搬来海边那学期曾因为赶课程报告错过了和室友约好的最后一次春游，书桌抽屉里一直夹着那张没用上的旧车票当书签',
+    somaticProjection: '听见别人随口说“下次有空再去也一样”时，指腹会轻轻摩一下笔记本边角，默默把约定时间记牢',
+    triggerKeywords: ['旧车票', '下次有空', '春游', '书签', '错过'],
+    derivedAnomalyMark: '随身速写本扉页夹着半截压平折角的旧纸票边',
+    cherishedPropSpec: {
+      kind: 'linen_sketch_notebook',
+      label: '压平边角的亚麻布面随身本',
+      caps: ['portable', 'rigid'],
+      v: { mass: 1, area: 1 },
+      wearDetail: '书脊下端被帆布包带磨出了柔和毛边',
+    },
+    secondaryTownSlot: null,
+  });
+  return {
+    ...base,
+    featureCode12: buildCharacterFeatureCode12(base),
+    voiceTexture,
+    sealedIceberg,
+  };
 })();
 
 /**
@@ -1749,8 +1777,31 @@ export function sampleOrthogonalLifeAnchor(
   scored.sort((a, b) => b.score - a.score || a.tieHash.localeCompare(b.tieHash));
   const best = scored[0].anchor;
 
+  const finalizeWithIcebergAndVoice = (chosen: CharacterIdentityAnchor): CharacterIdentityAnchor => {
+    const out = copy(chosen);
+    // Anti-archetype order (Doc 32 §2.1): bind sealed iceberg -> derive anomalous wear detail -> attach distinct voice texture
+    const iceberg = out.sealedIceberg ?? sampleSealedIcebergForCast(cast, seedStr);
+    out.sealedIceberg = iceberg;
+    if (!out.visual.layeredAttireAndValueBlock.weatheredMarks.includes(iceberg.derivedAnomalyMark)) {
+      const compactMark = Array.from(iceberg.derivedAnomalyMark).slice(0, 38).join('');
+      out.visual.layeredAttireAndValueBlock.weatheredMarks = [
+        ...out.visual.layeredAttireAndValueBlock.weatheredMarks.slice(0, 2),
+        compactMark,
+      ];
+    }
+    out.voiceTexture = out.voiceTexture ?? buildVoiceTextureForCharacter(out);
+    // Guard against same-book description cloning (Doc 32 §2.1 同册文本相似度拦截)
+    for (const peer of cast) {
+      if (computeAnchorProseSimilarity(out, peer) > 0.72) {
+        out.appearanceReason = `${out.appearanceReason}（手边常带着${iceberg.cherishedPropSpec.label}）`;
+        break;
+      }
+    }
+    return out;
+  };
+
   if (scored[0].valid) {
-    return best;
+    return finalizeWithIcebergAndVoice(best);
   }
 
   // Deterministic multi-candidate greedy coordinate descent over all discrete 12-slot axes
@@ -1909,7 +1960,7 @@ export function sampleOrthogonalLifeAnchor(
 
       const synced = syncCharacterAnchorProseWithCodes(mutated, candEntry.anchor);
       if (validateCharacterBandpass(synced, cast, { includeTaoziBaseline: false }).valid) {
-        return synced;
+        return finalizeWithIcebergAndVoice(synced);
       }
     }
 
@@ -1921,7 +1972,7 @@ export function sampleOrthogonalLifeAnchor(
     }
   }
 
-  return bestFallback;
+  return finalizeWithIcebergAndVoice(bestFallback);
 }
 
 // visual-snapshot/2 receiver limits; count Unicode code points as Atelier's Python len does.
