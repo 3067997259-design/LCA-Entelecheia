@@ -41,6 +41,7 @@ import {
   sliceForDecision,
   sliceForSpeech,
   stepAutonomousEcology,
+  syncLivingAppellation,
   TAOZI_BASELINE_ANCHOR,
   upgradeBondBySharedExperience,
   verifySealedIcebergCommitment,
@@ -863,3 +864,32 @@ test('Appellation Organic Growth: R0 scene impression -> R1 surname+role -> R2 t
 });
 
 const ScheduledTask_unused: ScheduledTask | null = null;
+
+test('Taozi recognition at R1 does not prevent the R2 appellation update', () => {
+  const world = new World({ seed: 'taozi-recognition-stage', initialAt: 1000 });
+  world.mutate('taozi-appellation-setup', (d) => {
+    for (const id of ['taozi', 'observer']) {
+      d.spawnEntity({
+        id,
+        label: id,
+        kind: 'resident',
+        caps: ['person'],
+        precision: 'P2',
+        v: {},
+        ...(id === 'taozi' ? { identityAnchor: TAOZI_BASELINE_ANCHOR } : {}),
+      });
+    }
+    syncLivingAppellation(d, 'observer', 'taozi', { tier: 'R1', eventBasis: 'first_chat' });
+  });
+  const r1At = world.now;
+  assert.equal(resolveAppellationAt(world.tables, 'observer', 'taozi', r1At).label, '住附近的桃子同学');
+  assert.equal(resolveAppellationAt(world.tables, 'observer', 'taozi', r1At).recognized, true);
+
+  world.stepUntilDecision(1010, { fastForwardQuietIntervals: true });
+  assert.ok(world.now > r1At);
+  world.mutate('taozi-appellation-r2', (d) => {
+    syncLivingAppellation(d, 'observer', 'taozi', { tier: 'R2', eventBasis: 'shared_experience' });
+  });
+  assert.equal(resolveAppellationAt(world.tables, 'observer', 'taozi', world.now).label, '桃子');
+  assert.equal(resolveAppellationAt(world.tables, 'observer', 'taozi', r1At).label, '住附近的桃子同学');
+});
