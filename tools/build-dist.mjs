@@ -97,13 +97,12 @@ function main() {
   mkdirSync(cjsDir, { recursive: true });
   writeFileSync(join(cjsDir, 'package.json'), '{"type":"commonjs"}\n', 'utf8');
 
-  // 5. Copy static workbench UI asset next to compiled server.js
-  const uiSrc = join(ROOT, 'src', 'workbench', 'ui.html');
-  if (existsSync(uiSrc)) {
-    for (const flavor of ['esm', 'cjs']) {
-      const targetDir = join(distDir, flavor, 'workbench');
-      mkdirSync(targetDir, { recursive: true });
-      copyFileSync(uiSrc, join(targetDir, 'ui.html'));
+  // Keep both distribution formats self-contained, including the offline atlas.
+  for (const flavor of ['esm', 'cjs']) {
+    const targetDir = join(distDir, flavor, 'workbench');
+    mkdirSync(targetDir, { recursive: true });
+    for (const name of ['ui.html', 'observatory.html', 'observatory.css', 'observatory.js', 'atlas.js']) {
+      copyFileSync(join(ROOT, 'src', 'workbench', name), join(targetDir, name));
     }
   }
 

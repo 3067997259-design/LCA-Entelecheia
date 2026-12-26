@@ -4,9 +4,17 @@
 
 这里整理 AfterRain 与协作智能体围绕 LCA 世界书形成的设想与实现。隐德来希要让一个虚构世界从有限的初始设定出发，经历自然变化和居民自主行动，长期保留有因果依据的差异。你可以参与创作、与她同行，也可以长时间离开。再翻开书时，旧日的事经得起追问，未来还有多种可能。
 
-## Core v1 · 正式七层引擎与「河湾小镇」实测台（`src/` + `contracts/v2/`）
+## 独立启动世界观察台
 
-基于 Node.js v24 与内置 `node:sqlite`（零外部运行时依赖），正式引擎已在 `src/` 下完成 L0 微内核、L1 声明式过程与 `L1–L4` 烈度闸门、L2 两阶段非阻塞调度与开放世界铅笔草稿/占用同行、L3 五层认知/按观察者称呼账本/非对称注意、L4 开放世界潜质编译、L5 多协议与宿主委托 LLM 网关（`M1–M6` 与反说教/母题冷却护栏）、L6 [宿主合同 2.0.0](contracts/v2/README.md) 与 Atelier W1/RC1 真校验契约桥，以及 L7 本地交互实测工作台。提供 `package.json` 与 `tools/build-dist.mjs` 产出 `dist/esm`（ESM + `.d.ts`）与 `dist/cjs`（CJS）双格式包供 Electron 宿主接入。架构地图、验证命令与真模型接入指引见 **[第 31 篇　Core v1 与河湾小镇工作台](docs/31-core-v1-and-workbench.md)**，双击根目录 [Start-Workbench.cmd](Start-Workbench.cmd) 即可启动本机双页沙盒。
+安装 Node.js 24 后，在 Windows 双击 [Start-Workbench.cmd](Start-Workbench.cmd)。也可以在本目录执行 `npm run workbench`，用浏览器打开终端显示的本机地址，默认是 `http://127.0.0.1:4317`。按 Ctrl+C 结束。无需启动 LCA 或画室。
+
+先点地图上的「河湾西岸」，再切到晴汐，比较现场与她知道的事。点一次「单步推进」，沿底部时间轴查刚才发生的事。左上角可以切换到「极简创世」。两份世界只在这次服务进程内保存，不读写 LCA 日用存档。连续推进默认关闭，限本机离线演练。
+
+「工具」收纳落笔、私信、快照和设置。私信采用本地规则模拟，临时密钥真实回复入口已停用。高级连接库和三槽配置仍在 [本机高级页](http://127.0.0.1:4317/advanced#settings)，其中「拉取模型列表」会访问配置的服务。想做纯离线体验时不需要配置。
+
+## Core v1 与接入范围
+
+`src/` 提供世界内核、模拟、认知、潜质编译、模型网关和[宿主合同 2.0.0](contracts/v2/README.md)。`npm run build` 生成 `dist/esm`、声明文件及 `dist/cjs`，两者都随附观察台静态文件。详见[第 31 篇](docs/31-core-v1-and-workbench.md)。[第 32 篇人物与世情计划](docs/32-living-people-and-iceberg-plan.md)的同模型三组盲读和宿主体验还须单独验收。下面的早期书页实验台用于复查历史设定。
 
 ## E2.3 · 先交世界初态
 

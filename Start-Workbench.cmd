@@ -2,6 +2,7 @@
 setlocal
 chcp 65001 >nul
 cd /d "%~dp0"
-echo [Entelecheia] 正在启动河湾小镇双视角沙盒工作台...
-node "src\workbench\cli.ts" --serve %*
+echo [Entelecheia] 正在启动世界观察台...
+node "src\workbench\cli.ts" --serve --open %*
+if errorlevel 1 pause
 endlocal

@@ -49,7 +49,7 @@ import {
   World,
 } from '../simulation/index.ts';
 import { PotentialCompiler } from '../compiler/index.ts';
-import { ModelCallError, ModelGateway } from '../models/index.ts';
+import { ModelGateway } from '../models/index.ts';
 import {
   compileToRc1Scene,
   exportVisualSnapshot,
@@ -230,6 +230,7 @@ export interface WorkbenchStateView {
     summary: string;
     changesCount: number;
   }>;
+  residentSlices: EpistemicSliceView[];
   qingxiSlice: EpistemicSliceView;
   taoziSlice: EpistemicSliceView;
   snapshots: WorkbenchSnapshotBundle;
@@ -1131,6 +1132,7 @@ export function defaultDrawElement(
   input: WorkbenchDrawInput
 ): { spawnedIds: EntityId[]; summary: string } {
   const now = session.store.getCursor();
+  if (input.runtimeModel?.useGateway) throw sandboxError('OFFLINE_ONLY', '落笔只使用本地编译。', 403);
   const preset = input.presetKey
     ? RIVER_BEND_BRUSH_PRESETS.find((p) => p.key === input.presetKey)
     : undefined;
@@ -1269,185 +1271,17 @@ export function defaultDrawElement(
   return { spawnedIds, summary };
 }
 
-async function callLiveGatewayReply(
-  session: WorkbenchSession,
-  recipient: EntityState,
-  slice: EpistemicSliceView,
-  userText: string,
-  runtimeModel: WorkbenchRuntimeModelRequest
-): Promise<{ replyText: string; receipt: ModelUsageReceipt }> {
-  const reqId = `gw_${randomUUID().slice(0, 10)}`;
-  const confirmed = Boolean(runtimeModel.confirmedByUser || session.budget.confirmedByUser);
-  if (!confirmed) {
-    throw new WorkbenchApiError({
-      summary: '外部付费模型调用已拦截：需先勾选二次确认开关方可发起真实网络请求',
-      httpStatus: 403,
-      errorCode: 'BUDGET_CONFIRMATION_REQUIRED',
-      requestId: reqId,
-      timestampIso: new Date().toISOString(),
-    });
-  }
+function sandboxError(errorCode: string, summary: string, httpStatus = 400) {
+  return new WorkbenchApiError({
+    summary, httpStatus, errorCode,
+    requestId: `req_${randomUUID().slice(0, 8)}`,
+    timestampIso: new Date().toISOString(),
+  });
+}
 
-  if (session.usage.requestsUsed >= session.budget.maxRequests) {
-    throw new WorkbenchApiError({
-      summary: `请求次数已达硬上限（${session.usage.requestsUsed} / ${session.budget.maxRequests}）`,
-      httpStatus: 429,
-      errorCode: 'BUDGET_REQUEST_CAP_EXCEEDED',
-      requestId: reqId,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  if (session.usage.tokensUsed >= session.budget.maxTotalTokens) {
-    throw new WorkbenchApiError({
-      summary: `Token 消耗已达硬上限（${session.usage.tokensUsed} / ${session.budget.maxTotalTokens}）`,
-      httpStatus: 429,
-      errorCode: 'BUDGET_TOKEN_CAP_EXCEEDED',
-      requestId: reqId,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  const apiKey = runtimeModel.ephemeralApiKey?.trim() ?? '';
-  const endpointUrl = (runtimeModel.endpointUrl || session.gatewayEndpoint.url || '').trim();
-  const modelName = (runtimeModel.model || session.gatewayEndpoint.model || 'gpt-4o-mini').trim();
-  const protocol = runtimeModel.protocol || session.gatewayEndpoint.mode || 'chat-completion';
-
-  if (!endpointUrl) {
-    throw new WorkbenchApiError({
-      summary: '模型网关地址为空，需填写有效 HTTPS/HTTP Endpoint',
-      httpStatus: 400,
-      errorCode: 'MISSING_GATEWAY_ENDPOINT',
-      requestId: reqId,
-      protocol,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  if (!apiKey) {
-    throw new WorkbenchApiError({
-      summary: '缺少会话级 API Key，真实网关模式拒绝无凭据外发',
-      httpStatus: 401,
-      errorCode: 'MISSING_EPHEMERAL_API_KEY',
-      requestId: reqId,
-      protocol,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  let endpointHost = 'unknown-host';
-  try {
-    endpointHost = new URL(endpointUrl).host;
-  } catch {
-    throw new WorkbenchApiError({
-      summary: '模型网关 URL 格式无效',
-      httpStatus: 400,
-      errorCode: 'INVALID_ENDPOINT_URL',
-      requestId: reqId,
-      protocol,
-      timestampIso: new Date().toISOString(),
-    });
-  }
-
-  const epistemicContext = slice.observations
-    .slice(-8)
-    .map((o) => `[${o.mode.toUpperCase()} @ ${o.timeLabel} ref=${o.ref}] ${o.topic}`)
-    .join('\n');
-
-  const systemPrompt = [
-    `你是河湾小镇的居民「${recipient.label}」，身处「${slice.placeLabel}」。`,
-    '严格只根据下方列出的本人亲见(SEEN)与听说(HEARD)记录作答；记录外的事坦诚表示自己没见到或不知道，严禁把听说当成亲眼看见，严禁提及任何未列出的他人私密物品。',
-    '只输出严格 JSON：{"replyText": "两到三句简洁中文"}。',
-    '本人见闻账本：',
-    epistemicContext || '（暂无额外见闻）',
-  ].join('\n');
-
-  // Route through canonical L5 ModelGateway with ephemeral per-call key (never persisted)
-  const remainingReqs = Math.max(1, session.budget.maxRequests - session.usage.requestsUsed);
-  const remainingTokens = Math.max(1, session.budget.maxTotalTokens - session.usage.tokensUsed);
-  const ephemeralGw = new ModelGateway(
-    {
-      mode: protocol,
-      url: endpointUrl,
-      model: modelName,
-      apiKey,
-      maxOutputTokens: session.gatewayEndpoint.maxOutputTokens ?? 256,
-      timeoutMs: session.gatewayEndpoint.timeoutMs ?? 12_000,
-    },
-    {
-      budget: {
-        maxRequests: remainingReqs,
-        maxTotalTokens: remainingTokens,
-        requireExplicitConfirmation: true,
-        confirmedByUser: confirmed,
-      },
-    }
-  );
-
-  try {
-    const { data, receipt } = await ephemeralGw.callJson<{ replyText?: string; utterance?: string }>({
-      task: 'M5',
-      systemPrompt,
-      userPayload: {
-        recipient: recipient.label,
-        place: slice.placeLabel,
-        message: userText,
-      },
-      confirmedByUser: confirmed,
-      maxOutputTokens: session.gatewayEndpoint.maxOutputTokens ?? 256,
-      actorId: recipient.id,
-      bucket: 'work',
-      purpose: 'workbench_dm_reply',
-    });
-
-    const totTok = receipt.totalTokens ?? (receipt.inputTokens ?? 0) + (receipt.outputTokens ?? 0);
-    session.usage.requestsUsed += 1;
-    session.usage.tokensUsed += totTok;
-    session.usage.receipts.push(receipt);
-
-    const rawReply =
-      typeof data.replyText === 'string'
-        ? data.replyText.trim()
-        : typeof data.utterance === 'string'
-          ? data.utterance.trim()
-          : '';
-    return {
-      replyText: rawReply || `${recipient.label}收到了来信。`,
-      receipt,
-    };
-  } catch (err) {
-    if (err instanceof ModelCallError) {
-      const status =
-        err.status ??
-        (err.code === 'unconfirmed_paid_call'
-          ? 403
-          : err.code === 'budget_requests_exceeded' || err.code === 'budget_tokens_exceeded'
-            ? 429
-            : err.code === 'key'
-              ? 401
-              : err.code === 'endpoint' || err.code === 'model' || err.code === 'configuration'
-                ? 400
-                : 502);
-      throw new WorkbenchApiError({
-        summary: `模型网关调用失败（${endpointHost} · ${err.code}）`,
-        httpStatus: status,
-        errorCode: scrubSecrets(err.code, apiKey),
-        requestId: scrubSecrets(err.requestId ?? reqId, apiKey),
-        endpointHost,
-        protocol,
-        timestampIso: new Date().toISOString(),
-      });
-    }
-    const rawMsg = err instanceof Error ? err.message : String(err);
-    throw new WorkbenchApiError({
-      summary: `连接模型网关失败（${endpointHost}）`,
-      httpStatus: 502,
-      errorCode: scrubSecrets(rawMsg, apiKey).slice(0, 120) || 'NETWORK_FETCH_FAILED',
-      requestId: reqId,
-      endpointHost,
-      protocol,
-      timestampIso: new Date().toISOString(),
-    });
+function requireStage(result: ReturnType<LcaHostBridge['execute']>, stage: DeliveryStage) {
+  if (result.status !== 'ok' || result.data?.stage !== stage) {
+    throw sandboxError('DELIVERY_UNCONFIRMED', '没有拿到完整的投递回执，请先查看记录。', 409);
   }
 }
 
@@ -1463,51 +1297,39 @@ function buildOfflineHeuristicReply(
   const asksRaftOrCherry = /花筏|樱|花瓣|河面|回水弯/.test(userText);
   const asksBagOrSecret = /纸袋|便笺|袋里|藏了什么/.test(userText);
 
-  if (asksBagOrSecret && recipient.id === 't') {
-    return {
-      replyText: `我在${slice.placeLabel}这边，没打开过晴汐随身拿的牛皮纸袋，不清楚里面装了什么。`,
-      citedRefs: [],
-    };
-  }
-
-  if (asksBagOrSecret && recipient.id === 'q') {
-    const hasPetal = slice.visibleEntities.some((e) => e.id === 'saved-petal');
-    return {
-      replyText: hasPetal
-        ? '纸袋里收着我的速写便笺，还有刚从回水弯拾起的一片樱花瓣。'
-        : '牛皮纸袋里放着我记回水弯冷暖色标的速写便笺。',
-      citedRefs: ['genesis-water'],
-    };
+  if (asksBagOrSecret) {
+    const ownNote = slice.visibleEntities.some(e => e.id === 'sketch-note');
+    return { replyText: ownNote ? '我有一张自己的速写便笺，内容先收在我这里。' : '我没见过里面的东西，答不上来。', citedRefs: [] };
   }
 
   if (asksRaftOrCherry) {
-    const seenRaft = [...seenObs].reverse().find((o) => /花筏|樱|花瓣/.test(o.topic));
+    const seenRaft = seenObs.find((o) => /花筏|樱|花瓣/.test(o.topic));
     if (seenRaft) {
       citedRefs.push(seenRaft.ref);
       return {
-        replyText: `我在${slice.placeLabel}亲眼看到了：${seenRaft.topic}。`,
+        replyText: `我当时看到了。${seenRaft.topic}。`,
         citedRefs,
       };
     }
-    const heardRaft = [...heardObs].reverse().find((o) => /花筏|樱|花瓣/.test(o.topic));
+    const heardRaft = heardObs.find((o) => /花筏|樱|花瓣/.test(o.topic) && !/[？?]/.test(o.topic));
     if (heardRaft) {
       citedRefs.push(heardRaft.ref);
       return {
-        replyText: `我自己还没在河边亲眼见到，不过刚听来信说起：${heardRaft.topic}。我想去下游木桥看看。`,
+        replyText: `我没亲眼见过。先前有来信提到「${heardRaft.topic}」。`,
         citedRefs,
       };
     }
     return {
-      replyText: `我这会儿在${slice.placeLabel}，视线里没瞧见水面有花筏聚集。`,
+      replyText: `我这会儿在${slice.placeLabel}，没有见过你说的花筏。`,
       citedRefs: [],
     };
   }
 
-  const latestSeen = seenObs[seenObs.length - 1];
+  const latestSeen = seenObs[0];
   if (latestSeen) {
     citedRefs.push(latestSeen.ref);
     return {
-      replyText: `收到啦。我在${slice.placeLabel}，手边见到的景致是：${latestSeen.topic}。`,
+      replyText: `收到啦。我记得之前见过这样的景象。${latestSeen.topic}。`,
       citedRefs,
     };
   }
@@ -1528,7 +1350,7 @@ export async function defaultSendDm(
   const taoziId: EntityId = session.tables.getRecord('e:t') ? 't' : 'taozi';
   const rawTo = input.to === 't' && !session.tables.getRecord('e:t') ? taoziId : input.to;
   const recipient = session.tables.getRecord<EntityState>(`e:${rawTo}`);
-  if (!recipient || !capable(recipient, 'person')) {
+  if (!recipient || recipient.lifecycle !== 'active' || !capable(recipient, 'person')) {
     throw new WorkbenchApiError({
       summary: `收件角色不存在：${input.to}`,
       httpStatus: 400,
@@ -1551,14 +1373,21 @@ export async function defaultSendDm(
 
   const now = session.store.getCursor();
   const cal = computeCalendarTime(now, session.ambient.season);
-  const seqSuffix = `${now}-${session.chatLog.length + 1}`;
+  const deliveryMode = input.deliveryMode ?? 'deliver_and_read';
+  if (input.runtimeModel?.useGateway || input.runtimeModel?.ephemeralApiKey ||
+      (input.runtimeModel?.useGateway === undefined && session.modelMode === 'gateway' && deliveryMode !== 'draft_only')) {
+    throw sandboxError('OFFLINE_ONLY', '独立工作台的私信只作本地演练，真实回复入口已停用。', 403);
+  }
+  const senderActor = recipient.id === taoziId ? 'q' : taoziId;
+  const sender = session.tables.getRecord<EntityState>(`e:${senderActor}`);
+  if (!sender || sender.lifecycle !== 'active' || !capable(sender, 'person')) {
+    throw sandboxError('NO_SENDER', '没有可署名的发信居民，不能模拟投递。', 409);
+  }
+  // A new question cannot itself be evidence that the recipient knew the answer.
+  const slice = buildEpistemicSlice(session, recipient.id);
+  const seqSuffix = `${now}-${session.store.getLatestSeq() + 1}`;
   const sourceRef = `src-dm-${seqSuffix}`;
   const deliveryId = `dlv-dm-${seqSuffix}`;
-  const deliveryMode = input.deliveryMode ?? 'deliver_and_read';
-
-  const hasQingxi = session.tables.getRecord('e:q') !== null;
-  const senderActor =
-    recipient.id === taoziId ? (hasQingxi ? 'q' : 'host') : taoziId;
   session.bridge.registerSource({
     ref: sourceRef,
     revision: 1,
@@ -1593,6 +1422,7 @@ export async function defaultSendDm(
       },
     });
 
+    requireStage(draftRes, 'draft');
     const entry: WorkbenchChatEntry = {
       id: `chat-${seqSuffix}`,
       at: now,
@@ -1601,7 +1431,7 @@ export async function defaultSendDm(
       to: recipient.id,
       toLabel: recipient.label,
       deliveryMode: 'draft_only',
-      stage: (draftRes.data?.stage as DeliveryStage) ?? 'draft',
+      stage: 'draft',
       userText: cleanText,
       replyText: null,
       citedRefs: [],
@@ -1612,7 +1442,7 @@ export async function defaultSendDm(
   }
 
   // H01: full input -> sent -> delivered -> read via LcaHostBridge
-  session.bridge.execute(sayGrant, {
+  const accepted = session.bridge.execute(sayGrant, {
     version: '2.0.0',
     id: `req-in-${seqSuffix}`,
     op: 'input',
@@ -1625,6 +1455,7 @@ export async function defaultSendDm(
     },
   });
 
+  requireStage(accepted, 'accepted');
   const verifyGrant: HostGrantV2 = {
     scope: session.bridge.getScope(),
     actor: 'host',
@@ -1635,7 +1466,7 @@ export async function defaultSendDm(
   };
 
   for (const st of ['sent', 'delivered', 'read'] as const) {
-    session.bridge.execute(verifyGrant, {
+    const receipt = session.bridge.execute(verifyGrant, {
       version: '2.0.0',
       id: `req-${st}-${seqSuffix}`,
       op: 'delivery',
@@ -1647,38 +1478,18 @@ export async function defaultSendDm(
         evidenceAt: now,
       },
     });
+    requireStage(receipt, st);
   }
 
-  const slice = buildEpistemicSlice(session, recipient.id);
-  const useGateway =
-    input.runtimeModel?.useGateway === true ||
-    (input.runtimeModel?.useGateway === undefined && session.modelMode === 'gateway');
-
-  let replyText: string;
-  let citedRefs: string[] = [sourceRef];
-  let actualMode: 'offline' | 'gateway' = 'offline';
-
-  if (useGateway) {
-    const gw = await callLiveGatewayReply(
-      session,
-      recipient,
-      slice,
-      cleanText,
-      input.runtimeModel ?? {}
-    );
-    replyText = gw.replyText;
-    actualMode = 'gateway';
-  } else {
-    const heuristic = buildOfflineHeuristicReply(recipient, slice, cleanText);
-    replyText = heuristic.replyText;
-    citedRefs = [...new Set([sourceRef, ...heuristic.citedRefs])];
-  }
+  const heuristic = buildOfflineHeuristicReply(recipient, slice, cleanText);
+  const replyText = heuristic.replyText;
+  const citedRefs = [...new Set([sourceRef, ...heuristic.citedRefs])];
 
   const entry: WorkbenchChatEntry = {
     id: `chat-${seqSuffix}`,
     at: now,
     formattedTime: cal.formatted,
-    from: senderActor === 'q' ? '晴汐 / 书外投递' : '桃子 / 书外投递',
+    from: sender.label,
     to: recipient.id,
     toLabel: recipient.label,
     deliveryMode: 'deliver_and_read',
@@ -1686,7 +1497,7 @@ export async function defaultSendDm(
     userText: cleanText,
     replyText,
     citedRefs,
-    modelMode: actualMode,
+    modelMode: 'offline',
   };
   session.chatLog.push(entry);
   return entry;
@@ -1698,8 +1509,12 @@ export function defaultSetPolicy(
 ): ConsequencePolicy {
   const now = session.store.getCursor();
 
+  if (input.modelMode === 'gateway' || input.endpointUrl || input.protocol || input.model || input.confirmedByUser) {
+    throw sandboxError('OFFLINE_ONLY', '临时网关已停用。连接设置请使用本机连接库。', 403);
+  }
   if (input.ceiling) {
-    if (input.ceiling === 'L4' && !input.l4Confirmed && !session.policy.l4Confirmed) {
+    if (!['L1', 'L2', 'L3', 'L4'].includes(input.ceiling)) throw sandboxError('INVALID_CEILING', '请选择有效的后果档位。');
+    if (input.ceiling === 'L4' && !input.l4Confirmed) {
       throw new WorkbenchApiError({
         summary: '开启 L4（不可逆重悲剧档）必须勾选显式二次确认',
         httpStatus: 400,
@@ -1713,7 +1528,7 @@ export function defaultSetPolicy(
       (pd) => {
         setConsequencePolicy(pd, {
           ceiling: input.ceiling,
-          l4Confirmed: input.ceiling === 'L4' ? true : Boolean(input.l4Confirmed),
+          l4Confirmed: input.ceiling === 'L4',
         });
       },
       { actor: 'host', summary: `后果档位更新至 ${input.ceiling}` }
@@ -1725,28 +1540,8 @@ export function defaultSetPolicy(
     };
   }
 
-  if (input.modelMode === 'offline' || input.modelMode === 'gateway') {
-    session.modelMode = input.modelMode;
-  }
-  if (input.protocol) {
-    session.gatewayEndpoint.mode = input.protocol;
-  }
-  if (typeof input.endpointUrl === 'string') {
-    session.gatewayEndpoint.url = input.endpointUrl.trim();
-  }
-  if (typeof input.model === 'string' && input.model.trim().length > 0) {
-    session.gatewayEndpoint.model = input.model.trim();
-  }
-  if (typeof input.maxRequests === 'number' && input.maxRequests >= 0) {
-    session.budget.maxRequests = Math.floor(input.maxRequests);
-  }
-  if (typeof input.maxTotalTokens === 'number' && input.maxTotalTokens >= 0) {
-    session.budget.maxTotalTokens = Math.floor(input.maxTotalTokens);
-  }
-  if (typeof input.confirmedByUser === 'boolean') {
-    session.budget.confirmedByUser = input.confirmedByUser;
-  }
-  session.gateway.updateBudget(session.budget);
+  // Provider settings live in the vault. This sandbox policy cannot alter its
+  // endpoint, safety valve or budgets through the retired temporary-key form.
 
   return copy(session.policy);
 }
@@ -1848,7 +1643,10 @@ export function defaultExportSnapshots(
   session: WorkbenchSession,
   input: WorkbenchSnapshotInput = {}
 ): WorkbenchSnapshotBundle {
-  const at = input.at ?? session.store.getCursor();
+  const at = session.store.getCursor();
+  if (input.at !== undefined && input.at !== at) {
+    throw sandboxError('LIVE_SNAPSHOT_ONLY', '这里仅支持在此刻导出快照，请刷新时刻后再试。', 409);
+  }
   const draft = new Draft(session.tables, at, 'wb-snap-read');
   const taoziId: EntityId = draft.entity('t') ? 't' : 'taozi';
   const hasQingxi = draft.entity('q') !== null;
@@ -1858,10 +1656,9 @@ export function defaultExportSnapshots(
     (hasQingxi ? location(draft, 'q') : null) ??
     location(draft, taoziId) ??
     (draft.entity('west-bank') ? 'west-bank' : 'coast');
-  session.selectedSnapshotPlaceId = placeId;
-
   const placeEnt = draft.entity(placeId);
-  const placeLabel = placeEnt?.label ?? placeId;
+  if (!placeEnt || !capable(placeEnt, 'place') || placeEnt.lifecycle !== 'active') throw sandboxError('INVALID_PLACE', '快照地点不存在。');
+  const placeLabel = placeEnt.label;
   const scopeBrief = {
     world: session.scope.world,
     branch: session.scope.branch,
@@ -1959,7 +1756,7 @@ export function buildWorkbenchStateView(
     .sort((a, b) => a.creationSeq - b.creationSeq);
 
   const places = allEntities
-    .filter((e) => capable(e, 'place'))
+    .filter((e) => capable(e, 'place') && e.lifecycle === 'active')
     .map((p) => {
       const adj = session.tables
         .listGroup<RelationEdge>(`g:adjacent:${p.id}:*`)
@@ -1973,20 +1770,14 @@ export function buildWorkbenchStateView(
     });
 
   const ledgerEntities = allEntities
-    .filter((e) => !capable(e, 'place'))
+    .filter((e) => !capable(e, 'place') && !e.v.privateTo && !draft.first('inside', e.id))
     .map((e) => {
       const pId = location(draft, e.id);
       const pEnt = pId ? draft.entity(pId) : null;
       const holder = holderOf(draft, e.id);
-      // Redact any privateTo content from objective overview summary if needed, or show metadata tag
-      const safeV: Record<string, unknown> = {};
-      for (const [k, val] of Object.entries(e.v)) {
-        if (k === 'noteSummary' && e.v.privateTo) {
-          safeV[k] = `[归属 ${String(e.v.privateTo)} 袋内私密项]`;
-        } else {
-          safeV[k] = val;
-        }
-      }
+      const safeV = Object.fromEntries(Object.entries(e.v).filter(([key]) =>
+        !/private|secret|noteSummary|prompt|rawBody/i.test(key)
+      ));
       return {
         id: e.id,
         label: e.label,
@@ -2025,6 +1816,9 @@ export function buildWorkbenchStateView(
   void hooks;
 
   const taoziId: EntityId = session.tables.getRecord('e:t') ? 't' : 'taozi';
+  const residentSlices = allEntities
+    .filter(e => e.lifecycle === 'active' && capable(e, 'person'))
+    .map(e => buildEpistemicSlice(session, e.id));
   return {
     cartridge: session.cartridge ?? 'hanaikada',
     scope: copy(session.scope),
@@ -2043,8 +1837,9 @@ export function buildWorkbenchStateView(
     places,
     ledgerEntities,
     recentJournal,
-    qingxiSlice: buildEpistemicSlice(session, 'q'),
-    taoziSlice: buildEpistemicSlice(session, taoziId),
+    residentSlices,
+    qingxiSlice: residentSlices.find(s => s.actorId === 'q') ?? buildEpistemicSlice(session, 'q'),
+    taoziSlice: residentSlices.find(s => s.actorId === taoziId) ?? buildEpistemicSlice(session, taoziId),
     snapshots,
     chatLog: copy(session.chatLog),
   };

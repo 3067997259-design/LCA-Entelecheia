@@ -1,3 +1,4 @@
+import { spawn } from 'node:child_process';
 import {
   buildWorkbenchStateView,
   createRiverBendSession,
@@ -109,9 +110,17 @@ async function main(argv: string[]): Promise<void> {
   });
 
   process.stdout.write(
-    `[Entelecheia Workbench] 河湾小镇工作台已启动: ${running.url}\n` +
+    `[Entelecheia] 世界观察台已启动  ${running.url}\n` +
       `按 Ctrl+C 停止本地服务。\n`
   );
+
+  if (argv.includes('--open') && process.platform === 'win32') {
+    const browser = spawn('rundll32.exe', ['url.dll,FileProtocolHandler', running.url], {
+      stdio: 'ignore', windowsHide: true, detached: true,
+    });
+    browser.once('error', () => process.stderr.write('请在浏览器中打开上方本机地址。\n'));
+    browser.unref();
+  }
 
   const shutdown = () => {
     void running.close().finally(() => {

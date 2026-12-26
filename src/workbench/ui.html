@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>隐德来希 · 河湾小镇双视角沙盒工作台</title>
+  <title>隐德来希 · 高级工作台</title>
   <style>
     :root {
       --bg-page: #f1f5f9;
@@ -396,7 +396,8 @@
 <body>
   <header class="topbar">
     <div class="brand-group">
-      <h1 class="brand-title">隐德来希 · 河湾小镇沙盒</h1>
+      <a class="btn" href="/">← 世界观察台</a>
+      <h1 class="brand-title">隐德来希 · 高级工作台</h1>
       <span id="clock-badge" class="badge badge-cobalt">[■ 春季第 13 天 13:00 · Tick 780]</span>
       <span id="policy-badge" class="badge badge-cobalt">[L2 · 日用温暖保护封顶]</span>
       <span id="gateway-badge" class="badge badge-charcoal">[■ 离线启发式零成本演练 $0.00]</span>
@@ -408,7 +409,7 @@
       <button id="tab-page-2" class="tab-btn" role="tab" aria-selected="false" onclick="switchPage('policy')">
         ② 后果烈度、三槽模型与物理沙盒
       </button>
-      <button class="btn" onclick="resetWorld('minimal')">切入极简创世</button>
+      <button class="btn" onclick="resetWorld('minimal')">重置极简创世</button>
       <button class="btn" onclick="resetWorld('hanaikada')">重置河湾初态</button>
     </nav>
   </header>
@@ -454,7 +455,7 @@
             <option value="overcast">薄阴 (overcast)</option>
           </select>
         </div>
-        <div class="control-row">
+        <div class="control-row" data-river>
           <span class="field-label">居民动线演练：</span>
           <button class="btn" onclick="advanceWorld({ minutes: 5, moveActor: { actorId: 't', toPlaceId: 'wood-bridge' } })">
             桃子步行至下游木桥
@@ -473,7 +474,7 @@
           <span>落笔添元素（Runtime Potential Brush）</span>
           <span class="badge badge-charcoal">[■ 因果白名单受控编译]</span>
         </h2>
-        <div class="control-row">
+        <div class="control-row" data-river>
           <span class="field-label">快捷预设：</span>
           <button class="btn btn-primary" onclick="drawPreset('winter-cherry', 'west-bank')">+ 冬日野樱树</button>
           <button class="btn btn-primary" onclick="drawPreset('spring-cherry', 'west-bank')">+ 春日野樱树</button>
@@ -511,7 +512,7 @@
         </div>
 
         <!-- Col 2: Qingxi Epistemic Slice -->
-        <div class="col-card">
+        <div class="col-card" data-river>
           <h3 class="panel-title">
             <span>② 晴汐认知切片 (q)</span>
             <span id="q-place-badge" class="badge badge-cobalt">[● 河湾西岸]</span>
@@ -522,7 +523,7 @@
         <!-- Col 3: Taozi Epistemic Slice -->
         <div class="col-card">
           <h3 class="panel-title">
-            <span>③ 桃子认知切片 (t)</span>
+            <span>③ 桃子认知切片</span>
             <span id="t-place-badge" class="badge badge-cobalt">[● 临河茶室]</span>
           </h3>
           <div id="col-taozi" class="col-scroll"></div>
@@ -541,7 +542,7 @@
             </select>
           </h3>
           <div class="control-row" style="margin-bottom: 8px;">
-            <button id="pov-btn-q" class="btn btn-primary" onclick="selectPovTab('q')">晴汐第一人称</button>
+            <button id="pov-btn-q" data-river class="btn btn-primary" onclick="selectPovTab('q')">晴汐第一人称</button>
             <button id="pov-btn-t" class="btn" onclick="selectPovTab('t')">桃子第一人称</button>
             <button id="pov-btn-3" class="btn" onclick="selectPovTab('third')">第三人称</button>
           </div>
@@ -550,7 +551,7 @@
       </section>
 
       <!-- Live DM Chat Box -->
-      <section class="panel" aria-label="角色私信与投递阶段演练">
+      <section class="panel" data-river aria-label="角色私信与投递阶段演练">
         <h2 class="panel-title">
           <span>私信交谈与投递阶段核验（H01 送达已读 vs H05 仅存草稿）</span>
           <span class="badge badge-cobalt">[● 经 LcaHostBridge 核权投递]</span>
@@ -579,7 +580,7 @@
             type="text"
             style="flex: 1; min-width: 240px;"
             placeholder="输入发给桃子或晴汐的话..."
-            onkeydown="if(event.key==='Enter') sendDmMessage()"
+            onkeydown="if(event.key==='Enter' && !event.isComposing) sendDmMessage()"
           />
           <button class="btn btn-primary" onclick="sendDmMessage()">发送消息</button>
         </div>
@@ -636,75 +637,10 @@
         </div>
       </section>
 
-      <section class="panel" aria-label="模型网关模式与硬预算上限">
-        <h2 class="panel-title">
-          <span>模型执行模式与硬预算账本</span>
-          <span id="usage-meter-badge" class="badge badge-charcoal">[■ 已用请求 0 / 10 · Token 0 / 8000]</span>
-        </h2>
-
-        <div class="control-row">
-          <button id="mode-btn-offline" class="btn btn-primary" onclick="pickModelMode('offline')">
-            [■ 离线启发式零成本演练 $0.00]
-          </button>
-          <button id="mode-btn-gateway" class="btn btn-ochre" onclick="pickModelMode('gateway')">
-            [◆ 真实 LLM 网关（会话内存密钥）]
-          </button>
-        </div>
-
-        <div class="form-grid">
-          <div class="form-field">
-            <label class="field-label" for="gw-protocol">协议类型 (ProviderProtocol)</label>
-            <select id="gw-protocol">
-              <option value="chat-completion">OpenAI Chat Completions (chat-completion)</option>
-              <option value="responses">OpenAI Responses API (responses)</option>
-              <option value="messages">Anthropic Messages (messages)</option>
-              <option value="gemini">Google Gemini Compatible (gemini)</option>
-            </select>
-          </div>
-
-          <div class="form-field">
-            <label class="field-label" for="gw-model">模型名称 (Model)</label>
-            <input id="gw-model" type="text" value="gpt-4o-mini" />
-          </div>
-
-          <div class="form-field">
-            <label class="field-label" for="gw-url">网关 Endpoint URL</label>
-            <input id="gw-url" type="text" value="https://api.openai.com/v1/chat/completions" />
-          </div>
-
-          <div class="form-field">
-            <label class="field-label" for="gw-key">会话内存 API Key（仅存本页 JS 变量，经单次请求头发送，零落盘）</label>
-            <div style="display: flex; gap: 6px;">
-              <input
-                id="gw-key"
-                type="password"
-                autocomplete="off"
-                style="flex: 1;"
-                placeholder="填入临时 Key，刷新页面即销毁"
-                oninput="updateSessionKey(this.value)"
-              />
-              <button class="btn" onclick="clearSessionKey()">清空密钥</button>
-            </div>
-          </div>
-
-          <div class="form-field">
-            <label class="field-label" for="gw-max-req">硬请求次数上限 (maxRequests)</label>
-            <input id="gw-max-req" type="number" min="0" max="500" value="10" />
-          </div>
-
-          <div class="form-field">
-            <label class="field-label" for="gw-max-tok">硬总 Token 上限 (maxTotalTokens)</label>
-            <input id="gw-max-tok" type="number" min="0" max="500000" value="8000" />
-          </div>
-        </div>
-
-        <div class="control-row" style="margin-top: 14px;">
-          <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
-            <input id="gw-confirm-check" type="checkbox" />
-            本人确认启用外部付费模型网关调用，并受上方硬请求与硬 Token 预算上限约束
-          </label>
-          <button class="btn btn-primary" onclick="saveGatewaySettings()">保存网关与预算设置</button>
-        </div>
+      <section class="panel" aria-label="本地演练">
+        <h2 class="panel-title">本地演练</h2>
+        <p>落笔与私信在本机演练。临时网关已停用，三槽设置单独保存。</p>
+        <p>保存连接会在本机写入加密凭据。只有手动点击拉取模型列表时才会访问所选服务。</p>
       </section>
 
       <section class="panel" aria-label="Windows DPAPI 本机加密连接库">
@@ -783,11 +719,11 @@
             <input id="slot-narration-model" type="text" placeholder="留空沿用连接默认模型" />
           </div>
           <div class="form-field">
-            <label class="field-label" for="vault-max-req">三槽总请求硬上限 (maxRequests)</label>
+            <label class="field-label" for="vault-max-req">三槽请求次数阈值 (maxRequests)</label>
             <input id="vault-max-req" type="number" min="0" max="500" value="24" />
           </div>
           <div class="form-field">
-            <label class="field-label" for="vault-max-tok">三槽总 Token 硬上限 (maxTotalTokens)</label>
+            <label class="field-label" for="vault-max-tok">三槽已知用量阈值 (maxTotalTokens)</label>
             <input id="vault-max-tok" type="number" min="0" max="1000000" value="32000" />
           </div>
           <div class="form-field">
@@ -805,7 +741,7 @@
         <div class="control-row" style="margin-top: 12px;">
           <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
             <input id="vault-confirm-check" type="checkbox" />
-            确认开放真实模型外发（受预算硬上限约束）
+            确认开放真实模型外发（按已知用量限制后续请求，单次或并发可能超额，已发请求取消后也可能计费）
           </label>
           <label style="display: flex; align-items: center; gap: 6px; font-size: 13px; font-weight: 600;">
             <input id="vault-custom-ast-check" type="checkbox" />
@@ -822,23 +758,9 @@
   </main>
 
   <script>
-    // Ephemeral API key held strictly in browser JS closure memory; never persisted to Web Storage.
-    let sessionEphemeralKey = '';
     let latestState = null;
     let selectedPov = 'q';
     let pendingTier = 'L2';
-    let pendingModelMode = 'offline';
-
-    function updateSessionKey(val) {
-      sessionEphemeralKey = (val || '').trim();
-    }
-
-    function clearSessionKey() {
-      sessionEphemeralKey = '';
-      const el = document.getElementById('gw-key');
-      if (el) el.value = '';
-    }
-
     function escapeHtml(str) {
       return String(str ?? '')
         .replace(/&/g, '&amp;')
@@ -868,10 +790,10 @@
       document.getElementById('error-banner').classList.remove('visible');
     }
 
-    async function apiCall(path, method = 'GET', body = null, attachKey = false) {
+    async function apiCall(path, method = 'GET', body = null) {
       const headers = { 'content-type': 'application/json' };
-      if (attachKey && sessionEphemeralKey) {
-        headers['x-lca-ephemeral-key'] = sessionEphemeralKey;
+      if (method === 'POST' && latestState?.viewVersion && !['/api/routing', '/api/providers'].includes(path)) {
+        headers['x-workbench-version'] = latestState.viewVersion;
       }
       const res = await fetch(path, {
         method,
@@ -880,6 +802,7 @@
       });
       const data = await res.json();
       if (!res.ok || !data.ok) {
+        if (data.error?.errorCode === 'VIEW_CHANGED') await apiCall('/api/state');
         showError(data.error || { summary: 'HTTP ' + res.status, httpStatus: res.status });
         return null;
       }
@@ -1035,6 +958,18 @@
     }
 
     function renderState(state) {
+      const river = state.cartridge === 'hanaikada';
+      if (latestState?.sandboxId !== state.sandboxId) {
+        document.querySelectorAll('[data-river]').forEach(el => el.style.display = river ? '' : 'none');
+        for (const id of ['snap-place-select', 'brush-place']) {
+          const select = document.getElementById(id);
+          select.replaceChildren(...state.places.map(p => new Option(p.label, p.id)));
+          if (river) select.value = 'west-bank';
+        }
+        document.getElementById('dm-input').value = '';
+        document.getElementById('brush-text').value = '';
+        selectedPov = river ? 'q' : 't';
+      }
       latestState = state;
 
       document.getElementById('clock-badge').textContent =
@@ -1050,14 +985,8 @@
       pPill.className = isHighTier ? 'badge badge-ochre' : 'badge badge-cobalt';
 
       const gwBadge = document.getElementById('gateway-badge');
-      if (state.modelGateway.mode === 'gateway') {
-        gwBadge.textContent = '[◆ 真实 LLM 网关 · ' + state.modelGateway.model + ']';
-        gwBadge.className = 'badge badge-ochre';
-      } else {
-        gwBadge.textContent = '[■ 离线启发式零成本演练 $0.00]';
-        gwBadge.className = 'badge badge-charcoal';
-      }
-
+      gwBadge.textContent = '[■ 离线私信演练]';
+      gwBadge.className = 'badge badge-charcoal';
       document.getElementById('ambient-label').textContent =
         '[○ 天气 ' + state.ambient.weather + ' · ' + state.ambient.temperatureC + '°C]';
       const wSel = document.getElementById('weather-select');
@@ -1159,15 +1088,8 @@
       // Sync Page 2 controls
       pendingTier = state.policy.ceiling;
       highlightTierCards(pendingTier);
-      document.getElementById('l4-confirm-check').checked = Boolean(state.policy.l4Confirmed);
+      document.getElementById('l4-confirm-check').checked = false;
 
-      pendingModelMode = state.modelGateway.mode;
-      highlightModelModeButtons(pendingModelMode);
-      document.getElementById('usage-meter-badge').textContent =
-        '[■ 已用请求 ' +
-        state.modelGateway.usage.requestsUsed + ' / ' + state.modelGateway.budget.maxRequests +
-        ' · Token ' +
-        state.modelGateway.usage.tokensUsed + ' / ' + state.modelGateway.budget.maxTotalTokens + ']';
     }
 
     function selectPovTab(pov) {
@@ -1186,14 +1108,14 @@
     }
 
     async function drawPreset(presetKey, placeId) {
-      await apiCall('/api/draw', 'POST', { presetKey, placeId }, true);
+      await apiCall('/api/draw', 'POST', { presetKey, placeId });
     }
 
     async function drawCustom() {
       const placeId = document.getElementById('brush-place').value;
       const description = document.getElementById('brush-text').value;
-      const res = await apiCall('/api/draw', 'POST', { placeId, description }, true);
-      if (res) {
+      const res = await apiCall('/api/draw', 'POST', { placeId, description });
+      if (res && document.getElementById('brush-text').value === description) {
         document.getElementById('brush-text').value = '';
       }
     }
@@ -1208,21 +1130,8 @@
       const deliveryMode = document.getElementById('dm-mode').value;
       const inputEl = document.getElementById('dm-input');
       const text = inputEl.value;
-      const useGateway = pendingModelMode === 'gateway';
-      const runtimeModel = {
-        useGateway,
-        protocol: document.getElementById('gw-protocol').value,
-        endpointUrl: document.getElementById('gw-url').value,
-        model: document.getElementById('gw-model').value,
-        confirmedByUser: document.getElementById('gw-confirm-check').checked
-      };
-      const res = await apiCall(
-        '/api/dm',
-        'POST',
-        { to, text, deliveryMode, runtimeModel },
-        useGateway
-      );
-      if (res) {
+      const res = await apiCall('/api/dm', 'POST', { to, text, deliveryMode, runtimeModel: { useGateway: false } });
+      if (res && inputEl.value === text && document.getElementById('dm-target').value === to) {
         inputEl.value = '';
       }
     }
@@ -1252,36 +1161,8 @@
       });
     }
 
-    function highlightModelModeButtons(mode) {
-      const bOff = document.getElementById('mode-btn-offline');
-      const bGw = document.getElementById('mode-btn-gateway');
-      if (mode === 'offline') {
-        bOff.className = 'btn btn-primary';
-        bGw.className = 'btn';
-      } else {
-        bOff.className = 'btn';
-        bGw.className = 'btn btn-ochre';
-      }
-    }
-
-    function pickModelMode(mode) {
-      pendingModelMode = mode;
-      highlightModelModeButtons(mode);
-    }
-
-    async function saveGatewaySettings() {
-      await apiCall('/api/policy', 'POST', {
-        modelMode: pendingModelMode,
-        protocol: document.getElementById('gw-protocol').value,
-        endpointUrl: document.getElementById('gw-url').value,
-        model: document.getElementById('gw-model').value,
-        maxRequests: Number(document.getElementById('gw-max-req').value),
-        maxTotalTokens: Number(document.getElementById('gw-max-tok').value),
-        confirmedByUser: document.getElementById('gw-confirm-check').checked
-      });
-    }
-
     async function resetWorld(cartridge) {
+      if (!window.confirm('将清除这份世界在本次会话中的进展、落笔和私信。确定重置吗？')) return;
       await apiCall('/api/reset', 'POST', cartridge ? { cartridge } : {});
     }
 
@@ -1484,6 +1365,7 @@
     }
 
     window.addEventListener('DOMContentLoaded', () => {
+      if (location.hash === '#settings') switchPage('policy');
       void apiCall('/api/state', 'GET');
       void refreshVault();
     });

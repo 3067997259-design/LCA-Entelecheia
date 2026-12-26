@@ -1,0 +1,111 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f6f2e8">
+  <meta name="description" content="隐德来希的世界观察台。河湾小镇沙盒与极简创世的离线地图、居民见闻和时间轴。">
+  <title>隐德来希 · 世界观察台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="/observatory.css">
+  <script type="module" src="/observatory.js"></script>
+</head>
+<body>
+  <a class="skip" href="#notebook">跳到观察栏</a>
+  <div id="folio">
+    <header class="masthead">
+      <div class="signature">
+        <svg class="seal" viewBox="0 0 48 48" aria-hidden="true">
+          <path fill="currentColor" d="M4 3 43 2 46 5 45 44 42 46 3 45 2 40 3 7Z"/>
+          <g fill="none" stroke="#fff9e9" stroke-linejoin="round">
+            <path stroke-width="1.2" d="M7 7 40 6 41 41 7 40Z"/>
+            <path stroke-width="1.6" d="M9 22 15 15 20 19 28 10 38 22M10 25Q16 22 26 24T36 28Q35 30 24 31T13 38M24 23 27 19 30 22M12 30Q19 27 26 28M33 38Q27 35 37 33"/>
+            <circle cx="14" cy="12" r="1.7" fill="#fff9e9" stroke="none"/>
+          </g>
+        </svg>
+        <div><h1>隐德来希</h1><small lang="en">ENTELECHEIA</small></div>
+      </div>
+      <div class="world-menu">
+        <button id="world" type="button" aria-label="切换世界" aria-expanded="false" aria-controls="world-list" disabled>
+          <span id="world-name">世界观察台</span><i data-icon="down"></i>
+        </button>
+        <div id="world-list" class="popover" hidden></div>
+      </div>
+      <div class="almanac" aria-label="世界时刻与天气">
+        <span id="day"></span>
+        <strong id="clock">--:--</strong>
+        <span class="weather"><i id="weather-icon" data-icon="wind"></i><span id="weather"></span></span>
+      </div>
+      <span class="mode" id="mode"><i data-icon="local"></i><span id="mode-label">读取中</span></span>
+      <button id="tools" type="button" aria-haspopup="dialog" disabled><i data-icon="tools"></i><span>工具</span></button>
+    </header>
+    <main>
+      <div class="spread">
+        <section id="atlas" aria-label="插画地图">
+          <div id="atlas-window" tabindex="0" aria-label="地图。放大后可拖动或用方向键平移">
+            <div id="camera">
+              <div id="plate" aria-hidden="true"></div>
+              <div id="markers"></div>
+            </div>
+          </div>
+          <div class="map-title" aria-hidden="true"><span id="plate-index">图 一</span><b></b><span id="plate-caption">河湾地志</span></div>
+          <div class="map-controls" aria-label="地图缩放">
+            <button type="button" id="zoom-in" aria-label="放大地图" title="放大"><i data-icon="plus"></i></button>
+            <button type="button" id="zoom-out" aria-label="缩小地图" title="缩小"><i data-icon="minus"></i></button>
+            <button type="button" id="recenter" aria-label="复位地图" title="复位"><i data-icon="frame"></i></button>
+          </div>
+          <button type="button" id="directory" aria-label="打开地点与居民索引" aria-controls="directory-list" aria-expanded="false">
+            <i data-icon="list"></i><span>索引</span>
+          </button>
+          <div id="directory-list" class="popover" hidden></div>
+          <div class="map-key"><span><i class="diamond"></i>地点</span><span><i class="circle"></i>居民</span></div>
+        </section>
+        <aside id="notebook" tabindex="-1" aria-label="观察栏">
+          <div class="notebook-head">
+            <div class="tabs" id="perspective" role="group" aria-label="观察视角"></div>
+            <button type="button" id="notebook-toggle" aria-label="收起观察栏" aria-expanded="true" aria-controls="leaf" title="收起观察栏"><i data-icon="down"></i></button>
+          </div>
+          <div id="leaf" tabindex="0"></div>
+        </aside>
+      </div>
+      <section class="timeline" aria-label="时间轴">
+        <div class="time-top">
+          <h2><i data-icon="history"></i>时间轴</h2>
+          <span id="timeline-status" aria-live="polite"></span>
+          <div class="playback">
+            <label class="stride"><span>每步</span>
+              <select id="minutes" aria-label="每步时长">
+                <option value="5">5 分钟</option>
+                <option selected value="15">15 分钟</option>
+                <option value="30">30 分钟</option>
+                <option value="60">1 小时</option>
+              </select>
+              <i data-icon="down"></i>
+            </label>
+            <button id="step" class="outlined" type="button" disabled><i data-icon="step"></i>单步推进</button>
+            <button id="play" class="filled" type="button" disabled><i data-icon="play"></i>连续推进</button>
+          </div>
+        </div>
+        <div class="track">
+          <button id="older" class="scroll-button" type="button" aria-label="更早的记录" disabled><i data-icon="left"></i></button>
+          <div id="events" aria-label="最近事件"></div>
+          <button id="newer" class="scroll-button" type="button" aria-label="更晚的记录" disabled><i data-icon="right"></i></button>
+        </div>
+      </section>
+    </main>
+    <footer>
+      <span>独立沙盒 · 关闭服务后本次进展结束</span>
+      <button id="refresh" type="button"><i data-icon="refresh"></i>刷新</button>
+    </footer>
+    <div id="notice" role="status" aria-live="polite" hidden></div>
+    <div id="failure" role="alert" hidden><span></span><button type="button" id="recover">重新读取</button><button type="button" id="dismiss" aria-label="关闭提示"><i data-icon="close"></i></button></div>
+    <noscript>需要启用浏览器的 JavaScript 才能观察世界。</noscript>
+  </div>
+  <dialog id="drawer" aria-labelledby="tool-title">
+    <header><h2 id="tool-title">观察工具</h2><button id="close" type="button" aria-label="收起工具"><i data-icon="close"></i></button></header>
+    <nav id="tool-tabs" aria-label="工具分类"></nav>
+    <div id="tool-body"></div>
+    <p id="feedback" role="status" hidden></p>
+  </dialog>
+</body>
+</html>

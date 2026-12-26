@@ -58,7 +58,21 @@ function resolveWorkbenchDir(): string {
   return join(process.cwd(), 'src', 'workbench');
 }
 
-const UI_HTML_PATH = join(resolveWorkbenchDir(), 'ui.html');
+const UI_DIR = resolveWorkbenchDir();
+const publicFiles = new Map<string, [string, string]>([
+  ['/', ['observatory.html', 'text/html']],
+  ['/index.html', ['observatory.html', 'text/html']],
+  ['/observatory.css', ['observatory.css', 'text/css']],
+  ['/observatory.js', ['observatory.js', 'text/javascript']],
+  ['/atlas.js', ['atlas.js', 'text/javascript']],
+  ['/advanced', ['ui.html', 'text/html']],
+]);
+
+function deny(httpStatus: number, errorCode: string, summary: string): never {
+  throw new WorkbenchApiError({
+    summary, httpStatus, errorCode, requestId: `req_${randomUUID().slice(0, 8)}`, timestampIso: new Date().toISOString(),
+  });
+}
 
 export interface StartWorkbenchServerOptions {
   port?: number;
@@ -146,47 +160,21 @@ function formatSafeError(err: unknown, ephemeralKey?: string): WorkbenchErrorDet
       timestampIso: err.detail.timestampIso,
     };
   }
-  const msg = err instanceof Error ? err.message : String(err);
   return {
-    summary: '工作台内部执行异常',
+    summary: '工作台内部执行异常，请先刷新并查看记录。',
     httpStatus: 500,
-    errorCode: scrubSecrets(msg, ephemeralKey).slice(0, 120) || 'INTERNAL_WORKBENCH_ERROR',
+    errorCode: 'INTERNAL_WORKBENCH_ERROR',
     requestId: `req_${randomUUID().slice(0, 8)}`,
     timestampIso: new Date().toISOString(),
   };
 }
 
-function extractRuntimeModel(
-  req: IncomingMessage,
-  body: Record<string, unknown>
-): { runtimeModel: WorkbenchRuntimeModelRequest; ephemeralKey: string } {
-  const headerVal = req.headers['x-lca-ephemeral-key'];
-  const ephemeralKey =
-    typeof headerVal === 'string'
-      ? headerVal.trim()
-      : Array.isArray(headerVal)
-        ? (headerVal[0]?.trim() ?? '')
-        : '';
-
-  const rawModel =
-    body.runtimeModel && typeof body.runtimeModel === 'object' && !Array.isArray(body.runtimeModel)
-      ? (body.runtimeModel as Record<string, unknown>)
-      : {};
-
-  const runtimeModel: WorkbenchRuntimeModelRequest = {
-    ...(typeof rawModel.useGateway === 'boolean' ? { useGateway: rawModel.useGateway } : {}),
-    ...(typeof rawModel.protocol === 'string'
-      ? { protocol: rawModel.protocol as WorkbenchRuntimeModelRequest['protocol'] }
-      : {}),
-    ...(typeof rawModel.endpointUrl === 'string' ? { endpointUrl: rawModel.endpointUrl } : {}),
-    ...(typeof rawModel.model === 'string' ? { model: rawModel.model } : {}),
-    ...(typeof rawModel.confirmedByUser === 'boolean'
-      ? { confirmedByUser: rawModel.confirmedByUser }
-      : {}),
-    ...(ephemeralKey ? { ephemeralApiKey: ephemeralKey } : {}),
-  };
-
-  return { runtimeModel, ephemeralKey };
+function offlineRequest(req: IncomingMessage, body: Record<string, unknown>): WorkbenchRuntimeModelRequest {
+  const model = body.runtimeModel as Record<string, unknown> | undefined;
+  if (req.headers['x-lca-ephemeral-key'] || model?.useGateway || model?.ephemeralApiKey || model?.endpointUrl) {
+    deny(403, 'OFFLINE_ONLY', '本地演练已关闭临时网关和真实私信。');
+  }
+  return { useGateway: false };
 }
 
 /**
@@ -196,6 +184,7 @@ export async function startWorkbenchServer(
   options: StartWorkbenchServerOptions = {}
 ): Promise<RunningWorkbenchServer> {
   const host = options.host ?? '127.0.0.1';
+  if (!['127.0.0.1', 'localhost', '::1'].includes(host)) throw new Error('WORKBENCH_LOOPBACK_ONLY');
   const requestedPort = options.port ?? 0;
   const hooks = options.hooks ?? {};
   let ephemeralTempVaultDir: string | null = null;
@@ -260,28 +249,68 @@ export async function startWorkbenchServer(
   };
 
   let session = makeSession();
+  const worlds = new Map<WorkbenchCartridge, WorkbenchSession>([[session.cartridge ?? 'hanaikada', session]]);
+  // A switch preserves this identity. A reset or server restart must retire old local drafts.
+  const sessionIds = new WeakMap<WorkbenchSession, string>();
+  let generation = randomUUID();
+  let writing = false;
+  const version = () => [generation, session.store.getCursor(), session.store.getLatestSeq(), vault.getPublicView().rev].join('.');
+  const stateView = () => {
+    const safety = vault.getPublicView().safetyValve;
+    if (!sessionIds.has(session)) sessionIds.set(session, randomUUID());
+    return {
+      ...buildWorkbenchStateView(session, hooks),
+      sandboxId: sessionIds.get(session),
+      viewVersion: version(),
+      automaticAllowed: session.modelMode === 'offline' && safety.mode === 'offline' && !safety.paused,
+    };
+  };
+  const syncAll = () => { for (const sandbox of worlds.values()) syncVaultIntoSession(sandbox); };
 
   const server = createServer(async (req, res) => {
     let ephemeralKey = '';
+    let lock = false;
+    res.setHeader('x-content-type-options', 'nosniff');
+    res.setHeader('referrer-policy', 'no-referrer');
+    res.setHeader('x-frame-options', 'DENY');
     try {
-      const reqUrl = new URL(req.url ?? '/', `http://${host}`);
+      const origin = `http://${host === '::1' ? '[::1]' : host}:${req.socket.localPort}`;
+      const reqUrl = new URL(req.url ?? '/', origin);
       const pathname = reqUrl.pathname;
       const method = (req.method ?? 'GET').toUpperCase();
+      if (req.headers.host !== new URL(origin).host || reqUrl.origin !== origin ||
+          (req.headers.origin && req.headers.origin !== origin)) {
+        deny(403, 'LOCAL_ONLY', '请从工作台本机地址访问。');
+      }
 
-      if (method === 'GET' && (pathname === '/' || pathname === '/index.html')) {
-        const html = readFileSync(UI_HTML_PATH, 'utf8');
+      const file = publicFiles.get(pathname);
+      if (method === 'GET' && file) {
+        const [name, type] = file;
+        const payload = readFileSync(join(UI_DIR, name));
+        const scripts = name === 'ui.html' ? "'self' 'unsafe-inline'" : "'self'";
         res.writeHead(200, {
-          'content-type': 'text/html; charset=utf-8',
+          'content-type': type + '; charset=utf-8',
+          'content-security-policy': `default-src 'none'; script-src ${scripts}; style-src 'self' 'unsafe-inline'; img-src 'self' data:; connect-src 'self'; base-uri 'none'; frame-ancestors 'none'; form-action 'self'`,
           'cache-control': 'no-store',
         });
-        res.end(html);
+        res.end(payload);
         return;
+      }
+
+      if (method === 'POST') {
+        if (req.headers['content-type']?.split(';')[0]?.trim().toLowerCase() !== 'application/json') {
+          deny(415, 'JSON_REQUIRED', '操作需要 JSON 请求。');
+        }
+        if (writing) deny(409, 'WORKBENCH_BUSY', '上一次操作还在进行，请稍后刷新。');
+        const expected = req.headers['x-workbench-version'];
+        if (expected !== undefined && expected !== version()) deny(409, 'VIEW_CHANGED', '世界已有变化，请先刷新再操作。');
+        writing = lock = true;
       }
 
       if (method === 'GET' && pathname === '/api/state') {
         sendJson(res, 200, {
           ok: true,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
@@ -296,6 +325,7 @@ export async function startWorkbenchServer(
           typeof body.at === 'number'
             ? body.at
             : (reqUrl.searchParams.get('at') ? Number(reqUrl.searchParams.get('at')) : undefined);
+        if (atParam !== undefined && !Number.isSafeInteger(atParam)) deny(400, 'INVALID_TICK', '时刻无效。');
         const snapInput: WorkbenchSnapshotInput = {
           ...(placeId ? { placeId } : {}),
           ...(typeof atParam === 'number' && Number.isFinite(atParam) ? { at: atParam } : {}),
@@ -306,13 +336,26 @@ export async function startWorkbenchServer(
         sendJson(res, 200, {
           ok: true,
           snapshots,
-          state: buildWorkbenchStateView(session, hooks),
+          state: { ...stateView(), snapshots },
         });
         return;
       }
 
       if (method === 'POST' && pathname === '/api/advance') {
         const body = await readJsonBody(req);
+        if (body.automatic) {
+          const safety = vault.getPublicView().safetyValve;
+          if (!req.headers['x-workbench-version'] || session.modelMode !== 'offline' ||
+              safety.mode !== 'offline' || safety.paused || body.toSeason || body.weather || body.moveActor ||
+              ![5, 15, 30, 60].includes(Number(body.minutes))) {
+            deny(409, 'AUTOMATIC_PAUSED', '连续推进已暂停，仅允许在离线状态按固定步长推进。');
+          }
+        }
+        if ((body.minutes !== undefined && (typeof body.minutes !== 'number' || !Number.isSafeInteger(body.minutes) || body.minutes < 1 || body.minutes > 43_200)) ||
+            (body.weather !== undefined && !['clear', 'breeze', 'rain', 'frost', 'overcast'].includes(String(body.weather))) ||
+            (body.toSeason !== undefined && !['spring', 'summer', 'autumn', 'winter'].includes(String(body.toSeason)))) {
+          deny(400, 'INVALID_ADVANCE', '请检查步长、季节和天气。');
+        }
         const input: WorkbenchAdvanceInput = {
           ...(typeof body.minutes === 'number' ? { minutes: body.minutes } : {}),
           ...(typeof body.toSeason === 'string'
@@ -335,20 +378,18 @@ export async function startWorkbenchServer(
         sendJson(res, 200, {
           ok: true,
           rowsCount: rows.length,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
 
       if (method === 'POST' && pathname === '/api/draw') {
         const body = await readJsonBody(req);
-        const extracted = extractRuntimeModel(req, body);
-        ephemeralKey = extracted.ephemeralKey;
         const input: WorkbenchDrawInput = {
           ...(typeof body.presetKey === 'string' ? { presetKey: body.presetKey } : {}),
           ...(typeof body.description === 'string' ? { description: body.description } : {}),
           placeId: typeof body.placeId === 'string' ? body.placeId : 'west-bank',
-          runtimeModel: extracted.runtimeModel,
+          runtimeModel: offlineRequest(req, body),
         };
         const drawer = hooks.drawElement ?? defaultDrawElement;
         const outcome = await drawer(session, input);
@@ -356,28 +397,29 @@ export async function startWorkbenchServer(
           ok: true,
           spawnedIds: outcome.spawnedIds,
           summary: outcome.summary,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
 
       if (method === 'POST' && pathname === '/api/dm') {
         const body = await readJsonBody(req);
-        const extracted = extractRuntimeModel(req, body);
-        ephemeralKey = extracted.ephemeralKey;
+        if (body.deliveryMode !== undefined && body.deliveryMode !== 'draft_only' && body.deliveryMode !== 'deliver_and_read') {
+          deny(400, 'INVALID_DELIVERY', '投递方式无效。');
+        }
         const input: WorkbenchDmInput = {
           to: typeof body.to === 'string' ? body.to : 't',
           text: typeof body.text === 'string' ? body.text : '',
           deliveryMode:
             body.deliveryMode === 'draft_only' ? 'draft_only' : 'deliver_and_read',
-          runtimeModel: extracted.runtimeModel,
+          runtimeModel: offlineRequest(req, body),
         };
         const sender = hooks.sendDm ?? defaultSendDm;
         const entry = await sender(session, input);
         sendJson(res, 200, {
           ok: true,
           entry,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
@@ -410,7 +452,7 @@ export async function startWorkbenchServer(
         sendJson(res, 200, {
           ok: true,
           policy,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
@@ -445,7 +487,7 @@ export async function startWorkbenchServer(
               id,
               typeof body.expectedRev === 'number' ? body.expectedRev : undefined
             );
-            syncVaultIntoSession(session);
+            syncAll();
             sendJson(res, 200, { ok: true, vault: view });
             return;
           }
@@ -489,7 +531,7 @@ export async function startWorkbenchServer(
             ...(typeof body.expectedRev === 'number' ? { expectedRev: body.expectedRev } : {}),
           };
           const view = vault.upsertConnection(input);
-          syncVaultIntoSession(session);
+          syncAll();
           sendJson(res, 200, { ok: true, vault: view });
           return;
         } catch (vaultErr) {
@@ -566,12 +608,12 @@ export async function startWorkbenchServer(
               : {}),
             ...(typeof body.expectedRev === 'number' ? { expectedRev: body.expectedRev } : {}),
           });
-          syncVaultIntoSession(session);
+          syncAll();
           sendJson(res, 200, {
             ok: true,
             vault: view,
             slotUsage: session.gateway.getPerSlotUsage(),
-            state: buildWorkbenchStateView(session, hooks),
+            state: stateView(),
           });
           return;
         } catch (vaultErr) {
@@ -589,16 +631,29 @@ export async function startWorkbenchServer(
         }
       }
 
+      if (method === 'POST' && pathname === '/api/world') {
+        const { cartridge } = await readJsonBody(req);
+        if (cartridge !== 'minimal' && cartridge !== 'hanaikada') deny(400, 'INVALID_WORLD', '没有这份世界。');
+        session = worlds.get(cartridge) ?? makeSession(cartridge);
+        worlds.set(cartridge, session);
+        generation = randomUUID();
+        sendJson(res, 200, { ok: true, state: stateView() });
+        return;
+      }
+
       if (method === 'POST' && pathname === '/api/reset') {
         const body = await readJsonBody(req);
         const requestedCartridge =
           body.cartridge === 'minimal' || body.cartridge === 'hanaikada'
             ? (body.cartridge as WorkbenchCartridge)
             : undefined;
-        session = makeSession(requestedCartridge);
+        if (body.cartridge !== undefined && !requestedCartridge) deny(400, 'INVALID_WORLD', '没有这份世界。');
+        session = makeSession(requestedCartridge ?? session.cartridge);
+        worlds.set(session.cartridge ?? 'hanaikada', session);
+        generation = randomUUID();
         sendJson(res, 200, {
           ok: true,
-          state: buildWorkbenchStateView(session, hooks),
+          state: stateView(),
         });
         return;
       }
@@ -619,6 +674,8 @@ export async function startWorkbenchServer(
         ok: false,
         error: safeErr,
       });
+    } finally {
+      if (lock) writing = false;
     }
   });
 
@@ -633,7 +690,7 @@ export async function startWorkbenchServer(
   const addr = server.address();
   const actualPort =
     addr && typeof addr === 'object' ? addr.port : requestedPort;
-  const url = `http://${host}:${actualPort}`;
+  const url = `http://${host === '::1' ? '[::1]' : host}:${actualPort}`;
 
   return {
     server,
