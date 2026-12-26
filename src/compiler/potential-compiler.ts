@@ -6,6 +6,7 @@ import type {
   ProviderProtocol,
 } from '../types.ts';
 import { assertNeutralCompileInput, compileWithTemplates } from './templates.ts';
+import { publicTraits } from '../kernel/privacy.ts';
 import { validateBlueprint } from './validator.ts';
 import {
   DEFAULT_SLICE_OF_LIFE_ONTOLOGY,
@@ -143,8 +144,10 @@ export class PotentialCompiler {
         elementDescription: enrichedInput.elementDescription,
         placeId: enrichedInput.placeId,
         placeLabel: enrichedInput.placeLabel ?? null,
-        placeTraits: enrichedInput.placeTraits ?? {},
-        adjacentPlaces: enrichedInput.adjacentPlaces,
+        placeTraits: publicTraits(enrichedInput.placeTraits),
+        adjacentPlaces: enrichedInput.adjacentPlaces
+          .filter((place) => !(place.traits?.privateTo || place.traits?.private === true || place.traits?.secret === true))
+          .map((place) => ({ ...place, traits: publicTraits(place.traits) })),
         calendar: enrichedInput.calendar,
         ambient: enrichedInput.ambient,
         registeredQuantities: enrichedInput.registeredQuantities,

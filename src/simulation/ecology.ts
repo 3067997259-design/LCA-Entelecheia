@@ -423,6 +423,7 @@ export async function stepAutonomousEcology(
   compiler: PotentialCompiler = new PotentialCompiler(),
   options: AutonomousEcologyOptions = {}
 ): Promise<AutonomousEcologyStepReport> {
+  options.signal?.throwIfAborted();
   const storedMode = world.tables.getRecord<EcologyMode>('meta:ecologyMode');
   const ecologyMode: EcologyMode = options.ecologyMode ?? storedMode ?? 'living_v2';
   const maxActivePlaces = options.maxActivePlaces ?? 9;
@@ -553,6 +554,7 @@ export async function stepAutonomousEcology(
           : `${frontier.label}尽头的临海小径`;
 
       const compileInput = buildNeutralFrontierCompileInput(world, anchorPlaceId, candidateDesc);
+      const compileSeq = world.seq;
       const compiled = await compiler.compile(compileInput, {
         preferLlm: options.allowLlmCompile ?? false,
         fallbackToTemplateOnInvalid: options.fallbackToTemplateOnInvalid,
@@ -566,6 +568,8 @@ export async function stepAutonomousEcology(
         description: candidateDesc,
         result: compiled,
       });
+      options.signal?.throwIfAborted();
+      if (world.now !== now || world.seq !== compileSeq) return report;
 
       if (!compiled.validation.valid && options.fallbackToTemplateOnInvalid === false) {
         // Strict no-fallback mode: reject invalid LLM blueprint without mutating world state
@@ -1076,6 +1080,7 @@ export async function stepAutonomousEcology(
       const targetPlace = outdoor[now % outdoor.length];
       const seasonPool = SEASONAL_FLORA_OR_STALL_DESCS[ambient.season];
       const desc = seasonPool[now % seasonPool.length];
+      const compileSeq = world.seq;
       const compiled = await compiler.compile(
         buildNeutralFrontierCompileInput(world, targetPlace.id, desc),
         {
@@ -1092,6 +1097,8 @@ export async function stepAutonomousEcology(
         description: desc,
         result: compiled,
       });
+      options.signal?.throwIfAborted();
+      if (world.now !== now || world.seq !== compileSeq) return report;
       if (compiled.validation.valid || options.fallbackToTemplateOnInvalid !== false) {
         try {
           const granted = world.grantBlueprint(compiled.blueprint, targetPlace.id);

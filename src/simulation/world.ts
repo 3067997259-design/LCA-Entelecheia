@@ -44,6 +44,8 @@ import {
   validateSupports,
   visible,
 } from '../kernel/index.ts';
+import { publicTraits } from '../kernel/privacy.ts';
+import { labelForObserver } from '../epistemic/views.ts';
 import {
   canAcceptExternalAction,
   executeDueProcesses,
@@ -388,14 +390,14 @@ export class World {
       .filter((e) => {
         if (e.lifecycle !== 'active') return false;
         if (location(draft, e.id) !== placeId) return false;
-        return spec.actorId ? visible(draft, spec.actorId, e.id) : true;
+        return visible(draft, spec.actorId ?? '__public_camera__', e.id);
       })
       .map((e) => ({
         id: e.id,
-        label: e.label,
+        label: spec.actorId ? labelForObserver(draft, spec.actorId, e) : e.label,
         kind: e.kind,
         caps: [...e.caps],
-        v: copy(e.v),
+        v: spec.actorId === e.id ? copy(e.v) : publicTraits(e.v),
       }));
 
     return {
@@ -580,11 +582,11 @@ export class World {
                 d.unschedule(k);
               }
             } else {
-              d.schedule(k, this._now, task.watch, {
-                kind: task.kind,
-                subject: task.subject,
-                params: task.params,
-              });
+              // A host commit can advance the cursor past an existing task.
+              // Move this older deadline forward to the current drain batch.
+              // schedule() is for new deadlines, which must be strictly later.
+              demand(task.due !== null && task.due < d.at, `invalid-overdue-task:${k}`);
+              d.write(k, { ...task, due: d.at });
             }
           }
         });

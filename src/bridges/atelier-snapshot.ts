@@ -37,10 +37,12 @@ import {
   Tables,
   visible,
 } from '../kernel/index.ts';
-import { resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
+import { labelForObserver, resolveTablesAtTick, type TablesAtTick } from '../epistemic/index.ts';
+import { allowsDisclosure } from '../kernel/privacy.ts';
 import {
   buildVisualConstraintsFromAnchor,
   VISUAL_MUST_CONSTRAINT_MAX_ITEMS,
+  VISUAL_MUST_CONSTRAINT_MAX_CHARS,
 } from '../compiler/character-bandpass.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
@@ -389,9 +391,8 @@ export function queryFactAt(
   }
 
   if (
-    entity.v.privateTo &&
-    typeof entity.v.privateTo === 'string' &&
-    entity.v.privateTo !== viewer
+    !allowsDisclosure(draft, entity, params.observer ? [viewer] : []) ||
+    (!params.observer && !visible(draft, viewer, entity.id))
   ) {
     return {
       id: factId,
@@ -643,10 +644,14 @@ export function exportVisualSnapshot(
 
   const viewer =
     params.viewMode === 'first_person' ? params.observer! : PUBLIC_CAMERA_OBSERVER;
+  demand(allowsDisclosure(draft, placeEntity, params.viewMode === 'first_person' ? [viewer] : []),
+    `invalid-place:${resolvedPlaceId}`);
+  const displayLabel = (entity: EntityState): string =>
+    params.viewMode === 'first_person' ? labelForObserver(draft, viewer, entity, true) : entity.label;
 
   if (params.viewMode === 'first_person') {
     const obsEntity = draft.entity(params.observer!);
-    demand(obsEntity !== null, `missing-observer:${params.observer!}`);
+    demand(capable(obsEntity, 'person'), `missing-observer:${params.observer!}`);
   }
 
   const allActive = tables
@@ -687,7 +692,7 @@ export function exportVisualSnapshot(
     const stateRev = publicEntityStateRev(ent);
     return {
       id: ent.id,
-      label: ent.label,
+      label: displayLabel(ent),
       kind: ent.kind,
       isPerson,
       stateRevision: stateRev,
@@ -895,12 +900,12 @@ export function exportVisualSnapshot(
               hardConstraints.push(
                 `reach_deficit:${ent.id}->${target.id}:deficit_cm=${Math.abs(margin)}`
               );
-              performance.push(`${ent.label}伸手够向高处但差 ${Math.abs(margin)}cm，未触及${target.label}`);
+              performance.push(`${displayLabel(ent)}伸手够向高处但差 ${Math.abs(margin)}cm，未触及${displayLabel(target)}`);
             } else if (margin <= 12) {
               hardConstraints.push(
                 `tiptoe_margin:${ent.id}->${target.id}:margin_cm=${margin}`
               );
-              performance.push(`${ent.label}需踮脚或借踏台伸手触及${target.label}`);
+              performance.push(`${displayLabel(ent)}需踮脚或借踏台伸手触及${displayLabel(target)}`);
             }
           }
         }
@@ -975,7 +980,7 @@ export function exportVisualSnapshot(
           if (typeof ent.v.reachingActor === 'string') {
             const reacher = draft.entity(ent.v.reachingActor);
             performance.push(
-              `${reacher?.label ?? ent.v.reachingActor}伸手朝向${ent.label}，物品位于${support}`
+              `${reacher ? displayLabel(reacher) : ent.v.reachingActor}伸手朝向${displayLabel(ent)}，物品位于${support}`
             );
           }
         } else if (handoffStage === 'taken') {
@@ -984,10 +989,12 @@ export function exportVisualSnapshot(
           mustNotShow.push(`原架位重复出现同一实例(${ent.id})`);
           if (typeof ent.v.offeringTo === 'string') {
             const rec = draft.entity(ent.v.offeringTo);
-            mustNotShow.push(`${rec?.label ?? ent.v.offeringTo}已接稳(${ent.id})`);
+            const recipientLabel = rec ? displayLabel(rec) : ent.v.offeringTo;
+            mustNotShow.push(`${recipientLabel}已接稳(${ent.id})`);
             const holderEnt = holder ? draft.entity(holder) : null;
+            const holderLabel = holderEnt ? displayLabel(holderEnt) : holder;
             performance.push(
-              `${holderEnt?.label ?? holder}将${ent.label}递向${rec?.label ?? ent.v.offeringTo}，由${holderEnt?.label ?? holder}握持`
+              `${holderLabel}将${displayLabel(ent)}递向${recipientLabel}，由${holderLabel}握持`
             );
           }
         } else if (handoffStage === 'received') {
@@ -1011,7 +1018,7 @@ export function exportVisualSnapshot(
         subject: ent.id,
         property: key,
         at: params.at,
-        observer: params.observer,
+        observer: params.viewMode === 'first_person' ? params.observer : undefined,
         indexBehind: params.indexBehind,
       });
       facts.push(queried);
@@ -1029,7 +1036,7 @@ export function exportVisualSnapshot(
             subject: ent.id,
             property: clearedKey,
             at: params.at,
-            observer: params.observer,
+            observer: params.viewMode === 'first_person' ? params.observer : undefined,
             indexBehind: params.indexBehind,
           })
         );
@@ -1042,7 +1049,7 @@ export function exportVisualSnapshot(
             subject: ent.id,
             property: conflictKey,
             at: params.at,
-            observer: params.observer,
+            observer: params.viewMode === 'first_person' ? params.observer : undefined,
             indexBehind: params.indexBehind,
           })
         );
@@ -1487,9 +1494,13 @@ export function exportVisualSnapshotV2(
   const filteredPerformance = base.shot.performance.filter(notOccluded);
   const filteredArtisticFreedom = base.shot.artistic_freedom.filter(notOccluded);
 
-  const mergedMustNotShow = [
-    ...new Set([...filteredMustNotShow, ...anchorAntiClicheForbid]),
-  ].slice(0, 48);
+  const mergedMustNotShow = [...new Set([...filteredMustNotShow, ...anchorAntiClicheForbid])];
+  if (mergedMustNotShow.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS ||
+      mergedMustNotShow.some(line => Array.from(line).length > VISUAL_MUST_CONSTRAINT_MAX_CHARS)) {
+    throw new RangeError(
+      `visual-snapshot/2 无法完整保留镜头的禁画约束。最多 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条，每条最多 ${VISUAL_MUST_CONSTRAINT_MAX_CHARS} 字。请缩小镜头范围。`
+    );
+  }
   const mergedMustConstraints = [...new Set(anchorMustConstraints)];
   if (mergedMustConstraints.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
     throw new RangeError(

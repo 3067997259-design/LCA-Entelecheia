@@ -1986,7 +1986,7 @@ function fitsVisualConstraint(value: string): boolean {
   return Array.from(value).length <= VISUAL_MUST_CONSTRAINT_MAX_CHARS;
 }
 
-function packAttireConstraints(prefix: string, clauses: string[]): string[] {
+function packVisualClauses(prefix: string, clauses: string[]): string[] {
   const packed: string[] = [];
   let current = '';
   for (const clause of clauses) {
@@ -2022,7 +2022,7 @@ export function buildVisualConstraintsFromAnchor(
     `${entityName}体格与体态（${s.standingHeightCm}cm / 姿态原语${s.recommendedPoseArchetype}）：${s.buildDescription}；重心：${s.staticWeightBias}；手部动作：${s.handHabit}`,
     ...(fitsVisualConstraint(attire)
       ? [attire]
-      : packAttireConstraints(attirePrefix, [
+      : packVisualClauses(attirePrefix, [
           `外层：${a.outerLayer}`,
           `内层：${a.midOrBaseLayer}`,
           `下装鞋履：${a.footwearAndLower}`,
@@ -2045,7 +2045,15 @@ export function buildVisualConstraintsFromAnchor(
     rawForbid.length > 0
       ? `${entityName}禁套俗套或越界特征：${rawForbid.join('、')}（禁磨平为大众鹅蛋脸或通用白衬衫百褶裙模板）`
       : `${entityName}禁磨平为千篇一律的大众鹅蛋脸或通用白衬衫百褶裙模板`;
-  const forbid = [Array.from(forbidLine).slice(0, VISUAL_MUST_CONSTRAINT_MAX_CHARS).join('')];
+  const forbid = fitsVisualConstraint(forbidLine) || !rawForbid.length
+    ? [forbidLine]
+    : packVisualClauses(`${entityName}禁套俗套或越界特征：`, [
+        ...rawForbid,
+        '禁磨平为大众鹅蛋脸或通用白衬衫百褶裙模板',
+      ]);
+  if (forbid.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS || forbid.some(line => !fitsVisualConstraint(line))) {
+    throw new RangeError(`visual-snapshot/2 无法完整保留${entityName}的禁画约束。最多 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条，每条最多 ${VISUAL_MUST_CONSTRAINT_MAX_CHARS} 字。`);
+  }
 
   return {
     must,

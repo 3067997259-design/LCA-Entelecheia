@@ -9,6 +9,19 @@ import type {
 
 export type ModelTaskName = ModelUsageReceipt['task'];
 
+interface GatewayJsonRequest {
+  task: ModelTaskName;
+  systemPrompt: string;
+  userPayload: unknown;
+  confirmedByUser?: boolean;
+  signal?: AbortSignal;
+  maxJsonChars?: number;
+  maxOutputTokens?: number;
+  actorId?: string;
+  bucket?: 'work' | 'autonomous';
+  purpose?: string;
+}
+
 export const HTTP_PROTOCOLS: readonly ProviderProtocol[] = [
   'chat',
   'chat-completion',
@@ -883,6 +896,7 @@ export class ModelGateway {
   private maxParallel: number;
   private activeInFlight = 0;
   private waitQueue: Array<() => void> = [];
+  private routeVersion = 0;
   private readonly nowMs: () => number;
   private requestsUsed = 0;
   private totalTokensUsed = 0;
@@ -941,6 +955,7 @@ export class ModelGateway {
 
   updateConfig(config: ModelEndpointConfig, delegate?: DelegateHandler): void {
     checkConfig(ALL_PROTOCOLS.includes(config.mode), 'configuration', config.apiKey);
+    this.routeVersion += 1;
     this.config = { ...config };
     if (delegate !== undefined) {
       this.delegateHandler = delegate;
@@ -948,11 +963,13 @@ export class ModelGateway {
   }
 
   setSlotResolver(resolver?: GatewaySlotResolver): void {
+    this.routeVersion += 1;
     this.slotResolver = resolver;
   }
 
   setMaxParallel(limit: number): void {
     this.maxParallel = Number.isFinite(limit) && limit >= 1 ? Math.floor(limit) : 0;
+    this.drainQueue();
   }
 
   setPausedCheck(check?: () => boolean): void {
@@ -967,25 +984,37 @@ export class ModelGateway {
     };
   }
 
-  private async acquireSlot(): Promise<void> {
-    if (this.maxParallel <= 0) return;
-    if (this.activeInFlight < this.maxParallel) {
+  private async acquireSlot(signal?: AbortSignal): Promise<void> {
+    if (signal?.aborted) throw new ModelCallError({ code: 'cancelled' });
+    if (this.maxParallel <= 0 || this.activeInFlight < this.maxParallel) {
       this.activeInFlight += 1;
       return;
     }
-    await new Promise<void>((resolveWait) => {
-      this.waitQueue.push(() => {
+    await new Promise<void>((resolveWait, rejectWait) => {
+      const cancel = () => {
+        const index = this.waitQueue.indexOf(grant);
+        if (index >= 0) this.waitQueue.splice(index, 1);
+        rejectWait(new ModelCallError({ code: 'cancelled' }));
+      };
+      const grant = () => {
+        signal?.removeEventListener('abort', cancel);
         this.activeInFlight += 1;
         resolveWait();
-      });
+      };
+      this.waitQueue.push(grant);
+      signal?.addEventListener('abort', cancel, { once: true });
     });
   }
 
+  private drainQueue(): void {
+    while (this.waitQueue.length && (this.maxParallel <= 0 || this.activeInFlight < this.maxParallel)) {
+      this.waitQueue.shift()!();
+    }
+  }
+
   private releaseSlot(): void {
-    if (this.maxParallel <= 0) return;
     this.activeInFlight = Math.max(0, this.activeInFlight - 1);
-    const next = this.waitQueue.shift();
-    if (next) next();
+    this.drainQueue();
   }
 
   private static inferSlotForTask(task: ModelTaskName): GatewaySlotName {
@@ -1063,18 +1092,27 @@ export class ModelGateway {
     }
   }
 
-  async callJson<T = Record<string, unknown>>(request: {
-    task: ModelTaskName;
-    systemPrompt: string;
-    userPayload: unknown;
-    confirmedByUser?: boolean;
-    signal?: AbortSignal;
-    maxJsonChars?: number;
-    maxOutputTokens?: number;
-    actorId?: string;
-    bucket?: 'work' | 'autonomous';
-    purpose?: string;
-  }): Promise<{ data: T; receipt: ModelUsageReceipt }> {
+  async callJson<T = Record<string, unknown>>(
+    request: GatewayJsonRequest
+  ): Promise<{ data: T; receipt: ModelUsageReceipt }> {
+    if (this.isPausedCheck?.()) throw new ModelCallError({ code: 'paused' });
+    const routeVersion = this.routeVersion;
+    await this.acquireSlot(request.signal);
+    try {
+      // Routing, consent, pause and budget must still be valid on dispatch.
+      // Never send a queued payload to a replacement endpoint.
+      if (request.signal?.aborted || routeVersion !== this.routeVersion) {
+        throw new ModelCallError({ code: 'cancelled' });
+      }
+      return await this.callAdmitted<T>(request);
+    } finally {
+      this.releaseSlot();
+    }
+  }
+
+  private async callAdmitted<T>(
+    request: GatewayJsonRequest
+  ): Promise<{ data: T; receipt: ModelUsageReceipt }> {
     if (this.isPausedCheck?.()) {
       throw new ModelCallError({ code: 'paused' });
     }
@@ -1105,7 +1143,6 @@ export class ModelGateway {
         });
       }
       this.assertWithinBudget(false, request.confirmedByUser, activeConfig);
-      await this.acquireSlot();
       const started = this.nowMs();
       this.requestsUsed += 1;
       const model = activeConfig.model ?? 'delegate-mock';
@@ -1128,8 +1165,6 @@ export class ModelGateway {
       } catch (err) {
         this.requestsUsed = Math.max(0, this.requestsUsed - 1);
         throw err;
-      } finally {
-        this.releaseSlot();
       }
 
       if (request.signal?.aborted) {
@@ -1186,30 +1221,21 @@ export class ModelGateway {
     const apiKey = activeConfig.apiKey ?? '';
     validateApiKey(routed, apiKey);
 
-    await this.acquireSlot();
     const started = this.nowMs();
     this.requestsUsed += 1;
 
-    let body: Record<string, unknown>;
-    let requestId: string | null;
-    try {
-      const resp = await exchangeHttp({
-        target: routed.target,
-        mode,
-        model: routed.model,
-        maxOutputTokens: request.maxOutputTokens ?? activeConfig.maxOutputTokens ?? 512,
-        effort: activeConfig.effort,
-        apiKey,
-        systemPrompt: request.systemPrompt,
-        userPayload: request.userPayload,
-        timeoutMs: activeConfig.timeoutMs ?? 120_000,
-        signal: request.signal,
-      });
-      body = resp.body;
-      requestId = resp.requestId;
-    } finally {
-      this.releaseSlot();
-    }
+    const { body, requestId } = await exchangeHttp({
+      target: routed.target,
+      mode,
+      model: routed.model,
+      maxOutputTokens: request.maxOutputTokens ?? activeConfig.maxOutputTokens ?? 512,
+      effort: activeConfig.effort,
+      apiKey,
+      systemPrompt: request.systemPrompt,
+      userPayload: request.userPayload,
+      timeoutMs: activeConfig.timeoutMs ?? 120_000,
+      signal: request.signal,
+    });
 
     const latencyMs = Math.max(0, this.nowMs() - started);
     const usage = extractProviderUsage(body);

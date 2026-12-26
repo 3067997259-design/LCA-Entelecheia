@@ -39,6 +39,27 @@ export function appellationKey(observerId: EntityId, entityId: EntityId): string
   return `appellation:${observerId}:${entityId}`;
 }
 
+/** Old LCA journal rows share this key but store {atTick, label}. Read
+ * both formats without changing a stored row or its replay preconditions. */
+export function appellationHistory(record: AppellationRecord | null): AppellationEntry[] {
+  if (!Array.isArray(record?.history)) return [];
+  const result: AppellationEntry[] = [];
+  for (const row of record.history) {
+    const legacy = row as { atTick?: unknown; label?: unknown; sourceEventId?: unknown };
+    if (isNonNegativeInt(row?.sinceAt) && typeof row.appellation === 'string' && typeof row.basis === 'string') {
+      result.push(copy(row));
+    } else if (isNonNegativeInt(legacy?.atTick) && typeof legacy.label === 'string') {
+      result.push({
+        sinceAt: legacy.atTick,
+        appellation: legacy.label,
+        basis: typeof legacy.sourceEventId === 'string' ? legacy.sourceEventId : 'host_legacy',
+        recognized: result.length > 0 || Boolean(legacy.sourceEventId),
+      });
+    }
+  }
+  return result.sort((a, b) => a.sinceAt - b.sinceAt);
+}
+
 /**
  * Per-observer appellation & recognition ledger (`P1-4`):
  * Records how `observerId` refers to `entityId` starting from `sinceAt` (default `draft.at`).
@@ -73,7 +94,7 @@ export function setAppellation(
     recognized: Boolean(input.recognized),
   };
 
-  const nextHistory = existing ? [...existing.history.map((h) => copy(h)), entry] : [entry];
+  const nextHistory = [...appellationHistory(existing), entry];
   nextHistory.sort((a, b) => a.sinceAt - b.sinceAt);
 
   const record: AppellationRecord = {
@@ -109,13 +130,11 @@ export function resolveAppellationAt(
   let latestRecognizedAfter: AppellationEntry | null = null;
   const ceiling = options.currentAt ?? Number.POSITIVE_INFINITY;
 
-  if (rec && Array.isArray(rec.history)) {
-    for (const h of rec.history) {
-      if (h.sinceAt <= at) {
-        activeAt = h;
-      } else if (h.sinceAt <= ceiling && h.recognized) {
-        latestRecognizedAfter = h;
-      }
+  for (const h of appellationHistory(rec)) {
+    if (h.sinceAt <= at) {
+      activeAt = h;
+    } else if (h.sinceAt <= ceiling && h.recognized) {
+      latestRecognizedAfter = h;
     }
   }
 
@@ -163,9 +182,11 @@ export function listAppellationsForObserver(
   );
   const queryAt = at ?? 1e12;
   return recs
-    .map((r) => ({
-      entityId: r.entityId,
-      resolved: resolveAppellationAt(tablesOrDraft, observerId, r.entityId, queryAt, options),
+    .map((r) => r.entityId ?? (r as { actorId?: EntityId }).actorId)
+    .filter((id): id is EntityId => isValidEntityId(id))
+    .map((entityId) => ({
+      entityId,
+      resolved: resolveAppellationAt(tablesOrDraft, observerId, entityId, queryAt, options),
     }))
     .sort((a, b) => a.entityId.localeCompare(b.entityId));
 }

@@ -905,7 +905,7 @@ export function solveM6Offline(input: M6TaskInput): M6NarrationOutput {
     rawCandidates.push({
       momentAt: m.at,
       placeId: m.placeId,
-      observerId: m.observerId ?? null,
+      observerId: shotSlice.observerId,
       viewMode,
       motifKey: m.motifKey,
       requestSummary: stripMoralizingCliches(m.summary).cleanedText,

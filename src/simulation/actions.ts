@@ -47,6 +47,7 @@ import {
   TICKS_PER_DAY,
 } from '../registry/index.ts';
 import { evaluateNaturalExpansions } from './expansion.ts';
+import { publicTraits } from '../kernel/privacy.ts';
 import { syncLivingAppellation, upgradeBondBySharedExperience } from '../living/index.ts';
 
 export interface ActionExecutionContext {
@@ -568,7 +569,7 @@ export function executeAction(
       return ok('inspected', {
         targetId,
         observationId: obs.id,
-        v: copy(target.v),
+        v: publicTraits(target.v),
         expandedIds: expansions.flatMap((e) => e.spawnedIds),
       });
     }

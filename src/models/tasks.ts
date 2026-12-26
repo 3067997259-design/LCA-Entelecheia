@@ -19,7 +19,7 @@ import type {
   PublicWindowViewSlice,
 } from '../epistemic/index.ts';
 import { projectObservationWindow, sliceForShot } from '../epistemic/index.ts';
-import { copy, demand } from '../kernel/index.ts';
+import { copy, demand, isPrivateVKey } from '../kernel/index.ts';
 import { ModelCallError, ModelGateway } from './providers.ts';
 import {
   getRestraintSystemRules,
@@ -96,7 +96,7 @@ function compactObservationDetailForPrompt(
   if (!detail) return undefined;
   const out: Record<string, unknown> = {};
   for (const [k, v] of Object.entries(detail)) {
-    if (v === undefined || v === null) continue;
+    if (v === undefined || v === null || isPrivateVKey(k)) continue;
     if (k === 'presentEntityIds' && ROUTINE_MOVEMENT_TOPICS.has(topic)) {
       continue;
     }
@@ -107,6 +107,7 @@ function compactObservationDetailForPrompt(
       const compactV: Record<string, string | number | boolean> = {};
       let count = 0;
       for (const [vk, vv] of Object.entries(v as Record<string, unknown>)) {
+        if (isPrivateVKey(vk)) continue;
         if (typeof vv === 'string' || typeof vv === 'number' || typeof vv === 'boolean') {
           compactV[vk] = vv;
           count += 1;
@@ -1258,14 +1259,16 @@ export function validateM6Output(
       return null;
     }
 
-    const matchingMoment = drawableMoments.find(
-      (m) => m.at === s.momentAt && m.placeId === s.placeId
-    );
-    if (!matchingMoment) return null;
-
     const observerId =
       typeof s.observerId === 'string' ? (s.observerId as EntityId) : null;
     if (s.viewMode === 'first_person' && !observerId) return null;
+    const matchingMoment = drawableMoments.some((m) => {
+      const mode = m.viewMode ?? (m.observerId ? 'first_person' : 'third_person');
+      const observer = mode === 'first_person' ? m.observerId : null;
+      return m.at === s.momentAt && m.placeId === s.placeId &&
+        mode === s.viewMode && observer === observerId;
+    });
+    if (!matchingMoment) return null;
 
     // Enforce POV visibility & first-person exclusion via `sliceForShot`!
     const povSlice = sliceForShot(input.tables, {
@@ -1348,6 +1351,16 @@ export async function runM6NarrationAndShots(
     return { output: out, receipt: offlineReceipt('M6', false) };
   }
 
+  // Resolve permissions before dispatch. An invalid place or first-person
+  // observer cannot be repaired after a model has received the summary.
+  for (const m of effectiveInput.moments) {
+    sliceForShot(effectiveInput.tables, {
+      observerId: m.observerId,
+      viewMode: m.viewMode ?? (m.observerId ? 'first_person' : 'third_person'),
+      placeId: m.placeId,
+      at: m.at,
+    });
+  }
   try {
     const m6SystemPrompt =
       promptMode === 'legacy_v1'
@@ -1386,7 +1399,7 @@ export async function runM6NarrationAndShots(
       bucket: options.bucket ?? 'autonomous',
       purpose: options.purpose ?? 'world',
     });
-    const validated = validateM6Output(data, input);
+    const validated = validateM6Output(data, effectiveInput);
     if (validated) {
       if (lensResult) validated.selectionAudit = lensResult.audit;
       return { output: validated, receipt };

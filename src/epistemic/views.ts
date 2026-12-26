@@ -25,6 +25,7 @@ import type {
   WorldPersistenceAdapter,
 } from '../types.ts';
 import { getBondTier } from '../living/iceberg-bond.ts';
+import { allowsDisclosure } from '../kernel/privacy.ts';
 import {
   buildContextualAddressPlan,
   deriveFirstSightSceneAppellation,
@@ -32,6 +33,7 @@ import {
 import { readActorScarcities } from '../living/scarcity-processes.ts';
 import {
   capable,
+  ancestry,
   copy,
   demand,
   deriveLocalCode,
@@ -320,6 +322,49 @@ function buildHistoricalReadDraft(
   return { roDraft: new Draft(filtered, at, tag), histTables };
 }
 
+function firstSightFallback(draft: Draft, observer: EntityId, ent: EntityState): string {
+  if (ent.id === observer || !ent.identityAnchor) return ent.label;
+  const placeId = location(draft, ent.id);
+  return deriveFirstSightSceneAppellation({
+    targetAnchor: ent.identityAnchor,
+    placeLabel: placeId ? draft.entity(placeId)?.label : null,
+  });
+}
+
+/** Character lenses share one name ledger. The public camera has no observer ledger. */
+export function labelForObserver(draft: Draft, observer: EntityId, ent: EntityState, visual = false): string {
+  return resolveAppellationAt(draft, observer, ent.id, draft.at, {
+    // Visual cast entries without a ledger use their declared public design label.
+    fallbackLabel: visual ? ent.label : firstSightFallback(draft, observer, ent),
+  }).label;
+}
+
+function observationRecipient(obs: ObservationRecord): string | undefined {
+  const detail = obs.detail;
+  if (typeof detail?.privateTo === 'string' && detail.privateTo.length) return detail.privateTo;
+  // Old inspect/observe records kept a raw property bag without a disclosure stamp.
+  const traits = detail?.v as Record<string, unknown> | undefined;
+  if (typeof traits?.privateTo === 'string' && traits.privateTo.length) return traits.privateTo;
+  return undefined;
+}
+
+/** Keep the original observation in the journal. A model only needs its visible details. */
+function projectObservedDetails(draft: Draft, observer: EntityId, obs: ObservationRecord): ObservationRecord {
+  if (!obs.detail) return obs;
+  const detail = copy(obs.detail);
+  for (const key of Object.keys(detail)) {
+    if (isPrivateVKey(key)) delete detail[key];
+  }
+  if (detail.v && typeof detail.v === 'object' && !Array.isArray(detail.v)) {
+    detail.v = sanitizePublicV(detail.v as Record<string, ScalarValue>);
+  }
+  if (typeof detail.label === 'string') {
+    const subject = draft.entity(obs.subject.startsWith('e:') ? obs.subject.slice(2) : obs.subject);
+    if (subject && capable(subject, 'person')) detail.label = labelForObserver(draft, observer, subject);
+  }
+  return { ...obs, detail };
+}
+
 function summarizeEntityForObserver(
   roDraft: Draft,
   worldSeed: string | number,
@@ -337,7 +382,7 @@ function summarizeEntityForObserver(
   return {
     id: ent.id,
     localCode,
-    label: ent.label,
+    label: labelForObserver(roDraft, observerId, ent),
     kind: ent.kind,
     caps: [...ent.caps],
     v: observerId === ent.id ? copy(ent.v) : sanitizePublicV(ent.v),
@@ -399,7 +444,7 @@ export function sliceForDecision(
   for (const ent of allEntities) {
     if (!capable(ent) || ent.id === actorId) continue;
     const entLoc = location(roDraft, ent.id);
-    if (placeId && entLoc !== placeId) continue;
+    if (!placeId || entLoc !== placeId) continue;
     if (!visible(roDraft, actorId, ent.id)) continue;
 
     registerCode(ent.id);
@@ -493,11 +538,19 @@ export function sliceForDecision(
     committedDeadlines.length > 0 ? Math.min(...committedDeadlines) : null;
 
   const allReadMessages = listReadableInbox(histTables, actorId, at, { onlyRead: true });
-  const readMessages = allReadMessages.slice(-(options?.maxReadMessages ?? 16));
+  const maxReadMessages = options?.maxReadMessages ?? 16;
+  const readMessages = maxReadMessages > 0 ? allReadMessages.slice(-maxReadMessages) : [];
   const rawObservations = queryObservationsAt(histTables, actorId, at, {
     applyMemoryDecay: true,
   });
-  const observations = projectObservationWindow(rawObservations, options?.maxObservations ?? 12);
+  const observations = projectObservationWindow(
+    rawObservations.filter((obs) => {
+      const recipient = observationRecipient(obs);
+      return (!recipient || recipient === actorId) &&
+        !isEntityPrivateToAudience(roDraft, histTables, obs.subject, actorId, [actorId]);
+    }).map((obs) => projectObservedDetails(roDraft, actorId, obs)),
+    options?.maxObservations ?? 12
+  );
 
   return {
     actorId,
@@ -536,142 +589,113 @@ function isEntityPrivateToAudience(
   speakerId: EntityId,
   audienceIds: EntityId[]
 ): boolean {
-  const ent = roDraft.entity(subjectId) ?? tables.getRecord<EntityState>(`e:${subjectId}`);
+  const id = subjectId.startsWith('e:') ? subjectId.slice(2) : subjectId;
+  const ent = roDraft.entity(id) ?? tables.getRecord<EntityState>(`e:${id}`);
   if (!ent) return false;
-  if (
-    ent.v.private === true ||
-    ent.v.secret === true ||
-    ent.tags?.some((t) => t === 'secret' || t === 'private' || t.startsWith('secret:'))
-  ) {
-    return !audienceIds.every((aud) => permitted(roDraft, aud, subjectId));
-  }
-
-  // Item inside a private pouch / catcher / closed container (e.g. Qingxi's paper-bag petal H08):
-  // Unless every audience member is permitted or can see inside that container, keep private!
-  const parentId = roDraft.first('inside', subjectId);
-  if (parentId) {
+  if (!allowsDisclosure(roDraft, ent, audienceIds)) return true;
+  return !ancestry(roDraft, id, (kind, parentId) => {
     const parent = roDraft.entity(parentId);
-    if (
-      parent &&
-      (capable(parent, 'pouch') || capable(parent, 'catcher') || capable(parent, 'closable'))
-    ) {
-      const holder = holderOf(roDraft, parentId);
-      const owner = roDraft.first('owner', parentId);
-      const controller = holder ?? owner;
-      if (controller) {
-        const allPermitted = audienceIds.every(
-          (aud) =>
-            aud === controller ||
-            roDraft.links('permit', parentId, aud).length > 0
-        );
-        if (!allPermitted) return true;
-      }
-      if (capable(parent, 'closable') && parent.v.opened !== true && controller !== speakerId) {
-        return true;
-      }
-    }
-  }
-  return false;
+    if (!parent || !allowsDisclosure(roDraft, parent, audienceIds)) return false;
+    if (kind !== 'inside') return true;
+    const isClosed = capable(parent, 'closable') && parent.v.opened !== true;
+    const controller = holderOf(roDraft, parentId) ?? roDraft.first('owner', parentId);
+    if (isClosed && controller !== speakerId) return false;
+    if (!controller) return !isClosed;
+    return audienceIds.length > 0 && audienceIds.every((aud) =>
+      aud === controller || roDraft.links('permit', parentId, aud).length > 0
+    );
+  });
 }
 
-function isObservationAuthorizedForAudience(
+function explicitPrivacy(obs: ObservationRecord): boolean {
+  const detail = obs.detail ?? {};
+  const traits = detail.v as Record<string, unknown> | undefined;
+  if (traits?.private === true || traits?.secret === true) return true;
+  return detail.private === true || detail.secret === true || detail.confidential === true ||
+    detail.shareable === false || obs.topic.startsWith('secret') || obs.topic === 'private_keepsake';
+}
+
+/** Return only the public fact conveyed by a private message. A citation
+ * never authorizes the rest of a letter, even when mixed with a public fact. */
+function relayPublicFact(
+  roDraft: Draft,
+  tables: Tables,
+  msg: MessageRecord,
+  obs: ObservationRecord,
+  speakerId: EntityId,
+  audienceIds: EntityId[]
+): ObservationRecord | null {
+  if (msg.citedRefs.length !== 1 || obs.mode !== 'heard') return null;
+  const ref = extractCitedRefKey(msg.citedRefs[0]);
+  const key = ref.startsWith('o:') ? ref : `o:${ref}`;
+  const cited = tables.getRecord<ObservationRecord>(key);
+  if (
+    !cited || cited.at > obs.at || cited.who !== msg.from ||
+    cited.ref.startsWith('m:') || cited.subject !== obs.subject ||
+    // A generic 'observe' stamps the entity kind in detail and a 'phenomenon'
+    // topic. A delivered message may name that exact kind, e.g. petal_raft.
+    (cited.topic !== obs.topic && !(cited.topic === 'phenomenon' && cited.detail?.kind === obs.topic)) ||
+    explicitPrivacy(cited) || cited.detail?.privateDmOnly === true ||
+    cited.detail?.authorizedAudience !== undefined || observationRecipient(cited) !== undefined ||
+    tables.isRetiredAt(key, roDraft.at) || tables.isRetiredAt(cited.ref, roDraft.at) ||
+    isEntityPrivateToAudience(roDraft, tables, cited.subject, speakerId, audienceIds)
+  ) return null;
+  return {
+    id: obs.id,
+    who: obs.who,
+    at: obs.at,
+    mode: 'heard',
+    topic: obs.topic,
+    subject: cited.subject,
+    ...(cited.aspect ? { aspect: cited.aspect } : {}),
+    viaActor: msg.from,
+    ref: obs.ref,
+    rootSourceId: obs.rootSourceId,
+    precision: obs.precision,
+    salience: obs.salience,
+  };
+}
+
+function observationForAudience(
   roDraft: Draft,
   tables: Tables,
   obs: ObservationRecord,
   speakerId: EntityId,
   audienceIds: EntityId[],
   channel: MessageChannel
-): boolean {
+): ObservationRecord | null {
   const detail = obs.detail ?? {};
+  // An open board has no finite audience. A partial list of names cannot
+  // grant public access to material intended for specific recipients.
+  const audience = channel === 'board' ? [] : audienceIds;
+  if (detail.privateDmOnly === true && channel !== 'dm') return null;
+  const recipient = observationRecipient(obs);
+  if (recipient && (!audience.length || !audience.every((id) => id === recipient))) return null;
+  if ([obs.subject, obs.placeId, obs.viaActor].some((id) =>
+    id && isEntityPrivateToAudience(roDraft, tables, id, speakerId, audience)
+  )) return null;
 
-  // Explicit audience allowlist check
-  if (Array.isArray(detail.authorizedAudience)) {
-    const allowed = new Set<string>([
-      speakerId,
-      ...(detail.authorizedAudience as string[]),
-    ]);
-    if (obs.viaActor) allowed.add(obs.viaActor);
-    return audienceIds.every((aud) => allowed.has(aud));
-  }
-
-  // Explicit secret / confidential flags
-  if (
-    detail.private === true ||
-    detail.secret === true ||
-    detail.confidential === true ||
-    detail.shareable === false ||
-    obs.topic.startsWith('secret') ||
-    obs.topic === 'private_keepsake'
-  ) {
+  const explicitAudience = Array.isArray(detail.authorizedAudience);
+  if (explicitAudience || explicitPrivacy(obs)) {
     const allowed = new Set<string>([speakerId]);
     if (obs.viaActor) allowed.add(obs.viaActor);
-    return audienceIds.length > 0 && audienceIds.every((aud) => allowed.has(aud));
+    if (Array.isArray(detail.authorizedAudience)) {
+      for (const id of detail.authorizedAudience) if (typeof id === 'string') allowed.add(id);
+    }
+    if (!audience.length || !audience.every((id) => allowed.has(id))) return null;
   }
-
-  if (channel === 'board' && detail.privateDmOnly === true) {
-    return false;
-  }
-
-  // Subject entity privacy (e.g. item inside private paper bag or secret box)
-  if (isEntityPrivateToAudience(roDraft, tables, obs.subject, speakerId, audienceIds)) {
-    return false;
-  }
-
-  // Third-party private DM / letter stripping
   if (obs.ref.startsWith('m:')) {
     const msg = tables.getRecord<MessageRecord>(obs.ref);
-    if (msg && (msg.channel === 'dm' || msg.channel === 'letter')) {
+    if (!msg || msg.readAt == null || msg.readAt > roDraft.at || tables.isRetiredAt(obs.ref, roDraft.at)) return null;
+    if (msg.channel === 'dm' || msg.channel === 'letter' || msg.channel === 'group') {
       const participants = new Set<EntityId>([msg.from, msg.to, ...(msg.recipients ?? [])]);
-      const isSamePair =
-        audienceIds.length > 0 && audienceIds.every((aud) => participants.has(aud));
-      if (isSamePair) return true;
-
-      if (detail.shareable === true) return true;
-
-      // A DM citing a public (non-private) world observation/entity (e.g. Qingxi's H01 petal_raft report)
-      // may be relayed as `mode: 'heard'`, whereas uncited/personal third-party DMs stay private!
-      if (msg.citedRefs.length > 0) {
-        const allPublicCitations = msg.citedRefs.every((rawCited) => {
-          const cRef = extractCitedRefKey(rawCited);
-          if (tables.isRetiredAt(cRef, obs.at)) return false;
-          if (cRef.startsWith('m:')) {
-            const citedMsg = tables.getRecord<MessageRecord>(cRef);
-            return Boolean(citedMsg && citedMsg.channel !== 'dm' && citedMsg.channel !== 'letter');
-          }
-          const obsKey = cRef.startsWith('o:') ? cRef : `o:${cRef}`;
-          const citedObs = tables.getRecord<ObservationRecord>(obsKey);
-          if (citedObs) {
-            if (
-              citedObs.detail?.private === true ||
-              citedObs.detail?.secret === true ||
-              citedObs.detail?.confidential === true
-            ) {
-              return false;
-            }
-            return !isEntityPrivateToAudience(
-              roDraft,
-              tables,
-              citedObs.subject,
-              speakerId,
-              audienceIds
-            );
-          }
-          const entId =
-            typeof rawCited === 'object' && rawCited.entityId
-              ? rawCited.entityId
-              : cRef.startsWith('e:')
-                ? cRef.slice(2)
-                : cRef;
-          return !isEntityPrivateToAudience(roDraft, tables, entId, speakerId, audienceIds);
-        });
-        if (allPublicCitations) return true;
+      const isSamePair = audience.length > 0 && audience.every((id) => participants.has(id));
+      if (!isSamePair && !explicitAudience && detail.shareable !== true) {
+        return relayPublicFact(roDraft, tables, msg, obs, speakerId, audience);
       }
-
-      return false;
     }
   }
-
-  return true;
+  return obs;
 }
 
 /**
@@ -700,17 +724,9 @@ export function sliceForSpeech(
   const withheldPrivate: ObservationRecord[] = [];
 
   for (const obs of usable) {
-    if (
-      isObservationAuthorizedForAudience(
-        roDraft,
-        histTables,
-        obs,
-        speakerId,
-        audienceIds,
-        channel
-      )
-    ) {
-      rawShareable.push(obs);
+    const projected = observationForAudience(roDraft, histTables, obs, speakerId, audienceIds, channel);
+    if (projected) {
+      rawShareable.push(projectObservedDetails(roDraft, speakerId, projected));
     } else {
       withheldPrivate.push(obs);
     }
@@ -742,18 +758,8 @@ export function sliceForSpeech(
     if (histEnt && capable(histEnt, 'person')) {
       referencedPersonIds.push(id);
     }
-    const personSceneFallback =
-      id !== speakerId && histEnt?.identityAnchor
-        ? deriveFirstSightSceneAppellation({
-            targetAnchor: histEnt.identityAnchor,
-            placeLabel: (() => {
-              const pId = location(roDraft, id);
-              return pId ? roDraft.entity(pId)?.label : null;
-            })(),
-          })
-        : histEnt?.label ?? id;
     const resolved = resolveAppellationAt(liveTables, speakerId, id, at, {
-      fallbackLabel: personSceneFallback,
+      fallbackLabel: histEnt ? firstSightFallback(roDraft, speakerId, histEnt) : id,
     });
     entityLabels[id] = resolved.label;
     if (resolved.todayMarginalia) {
@@ -837,9 +843,9 @@ export function sliceForNeutralLayout(
   at: Tick
 ): NeutralLayoutViewSlice {
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
-  const { roDraft } = buildHistoricalReadDraft(tables, at, `view:layout:${placeId}`);
+  const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:layout:${placeId}`);
   const place = roDraft.entity(placeId);
-  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+  demand(place !== null && capable(place, 'place') && allowsDisclosure(roDraft, place, []), `missing-place:${placeId}`);
 
   const adjacentIds = [
     ...new Set([
@@ -852,7 +858,7 @@ export function sliceForNeutralLayout(
 
   const adjacentPlaces = adjacentIds
     .map((id) => roDraft.entity(id))
-    .filter((e): e is EntityState => e !== null && capable(e))
+    .filter((e): e is EntityState => e !== null && capable(e) && allowsDisclosure(roDraft, e, []))
     .map((e) => ({
       id: e.id,
       kind: e.kind,
@@ -866,6 +872,7 @@ export function sliceForNeutralLayout(
       // Strip all people/residents from neutral spatial layout
       if (capable(e, 'person')) return false;
       if (location(roDraft, e.id) !== placeId) return false;
+      if (isEntityPrivateToAudience(roDraft, histTables, e.id, '', [])) return false;
       // Strip items hidden inside closed or private pouches
       const insideId = roDraft.first('inside', e.id);
       if (insideId) {
@@ -962,7 +969,7 @@ export function sliceForPublicWindow(
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
   const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:public:${placeId}`);
   const place = roDraft.entity(placeId);
-  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+  demand(place !== null && capable(place, 'place') && allowsDisclosure(roDraft, place, []), `missing-place:${placeId}`);
 
   const { season, weather, ambientCrowd } = inferSeasonAndWeather(histTables, at);
   const placeCrowdVal =
@@ -972,7 +979,8 @@ export function sliceForPublicWindow(
 
   const localEntities = roDraft
     .entries<EntityState>('entities:all')
-    .filter((e) => capable(e) && e.id !== placeId && location(roDraft, e.id) === placeId);
+    .filter((e) => capable(e) && e.id !== placeId && location(roDraft, e.id) === placeId &&
+      !isEntityPrivateToAudience(roDraft, histTables, e.id, '', []));
 
   const publicVenues = localEntities
     .filter(
@@ -1029,7 +1037,9 @@ export function sliceForShot(
     at: Tick;
   }
 ): ShotViewSlice {
-  const { observerId = null, viewMode, placeId, at } = params;
+  const { viewMode, placeId, at } = params;
+  // Third person always uses the public camera, even if a caller supplied a name.
+  const observerId = viewMode === 'first_person' ? params.observerId ?? null : null;
   demand(isNonNegativeInt(at), `invalid-tick:${String(at)}`);
   if (viewMode === 'first_person') {
     demand(
@@ -1040,7 +1050,12 @@ export function sliceForShot(
 
   const { roDraft, histTables } = buildHistoricalReadDraft(tables, at, `view:shot:${placeId}`);
   const place = roDraft.entity(placeId);
-  demand(place !== null && capable(place, 'place'), `missing-place:${placeId}`);
+  demand(place !== null && capable(place, 'place') &&
+    allowsDisclosure(roDraft, place, observerId ? [observerId] : []), `missing-place:${placeId}`);
+  if (observerId) {
+    demand(capable(roDraft.entity(observerId), 'person') && location(roDraft, observerId) === placeId,
+      `missing-observer:${observerId}`);
+  }
 
   const effectiveObserver = observerId ?? '__public_third_person_camera__';
   const entities: VisualEntityEntry[] = [];
@@ -1067,7 +1082,7 @@ export function sliceForShot(
 
     entities.push({
       id: ent.id,
-      label: ent.label,
+      label: viewMode === 'first_person' ? labelForObserver(roDraft, effectiveObserver, ent, true) : ent.label,
       kind: ent.kind,
       stateRevision: Math.max(1, ent.stateRevision ?? 1),
       visible: true,
@@ -1148,13 +1163,14 @@ export function sliceForShot(
   if (observerId) {
     const confirmedSubjects = new Set(entities.map((e) => e.id));
     const heardObs = queryObservationsAt(histTables, observerId, at, { mode: 'heard' });
-    for (const h of heardObs) {
-      if (!confirmedSubjects.has(h.subject)) {
+    for (const heard of heardObs) {
+      const h = observationForAudience(roDraft, histTables, heard, observerId, [], 'board');
+      if (h && !confirmedSubjects.has(h.subject)) {
         facts.push({
           id: `fact:reported:${h.id}`,
           subject: h.subject,
           property: h.topic,
-          value: h.detail ?? h.subject,
+          value: h.subject,
           basis: h.ref,
           status: 'reported_only',
         });

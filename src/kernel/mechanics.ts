@@ -7,6 +7,7 @@ import type {
   ScalarValue,
 } from '../types.ts';
 import { demand, Draft } from './store.ts';
+import { allowsDisclosure } from './privacy.ts';
 
 export const ok = <T = Record<string, unknown>>(
   code: string,
@@ -194,7 +195,7 @@ export function location(
  */
 export function visible(t: Draft, who: EntityId, targetId: EntityId): boolean {
   const target = t.entity(targetId);
-  if (!capable(target)) return false;
+  if (!capable(target) || !allowsDisclosure(t, target, [who])) return false;
 
   const observer = t.entity(who);
   if (observer && capable(observer, 'person')) {
@@ -206,9 +207,9 @@ export function visible(t: Draft, who: EntityId, targetId: EntityId): boolean {
   }
 
   return ancestry(t, targetId, (relKind, parentId) => {
-    if (relKind !== 'inside') return true;
     const parent = t.entity(parentId);
-    if (!capable(parent)) return false;
+    if (!capable(parent) || !allowsDisclosure(t, parent, [who])) return false;
+    if (relKind !== 'inside') return true;
     const holder = holderOf(t, parentId);
     const owner = t.first('owner', parentId);
 

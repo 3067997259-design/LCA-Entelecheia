@@ -43,6 +43,11 @@ export function isPrivateVKey(key: string): boolean {
   return PRIVATE_V_KEYS.has(key) || key.startsWith('_');
 }
 
+export function hasPrivateMarker(entity: EntityState): boolean {
+  return entity.v.private === true || entity.v.secret === true ||
+    Boolean(entity.tags?.some((tag) => tag === 'private' || tag === 'secret' || tag.startsWith('secret:')));
+}
+
 export const copy = <T>(value: T): T => structuredClone(value);
 export const equal = (a: unknown, b: unknown): boolean => isDeepStrictEqual(a, b);
 
@@ -711,6 +716,16 @@ export class Draft {
   ): ObservationRecord {
     const ref = input.ref ?? this.id;
     const rootSourceId = input.rootSourceId ?? ref;
+    // Preserve the disclosure boundary at capture time. Making an item public
+    // later must not declassify notes taken while it belonged to a private view.
+    const subject = this.entity(input.subject.startsWith('e:') ? input.subject.slice(2) : input.subject);
+    const recipient = subject?.v.privateTo;
+    let detail = input.detail ? copy(input.detail) : undefined;
+    if (typeof recipient === 'string' && recipient.length > 0) {
+      detail = { ...detail, privateTo: recipient };
+    } else if (subject && hasPrivateMarker(subject)) {
+      detail = { ...detail, private: true };
+    }
     const obsId =
       input.id ??
       `${input.who}:${ref}:${input.mode}:${input.topic}:${input.subject}${
@@ -724,7 +739,7 @@ export class Draft {
       mode: input.mode,
       topic: input.topic,
       subject: input.subject,
-      ...(input.detail ? { detail: copy(input.detail) } : {}),
+      ...(detail ? { detail } : {}),
       ...(input.aspect ? { aspect: input.aspect } : {}),
       ref,
       rootSourceId,

@@ -12,7 +12,7 @@ import type {
   Tick,
 } from '../types.ts';
 import { capable, Draft, hash, location, Tables } from '../kernel/index.ts';
-import { appellationKey, resolveAppellationAt, setAppellation } from '../epistemic/appellation.ts';
+import { appellationHistory, appellationKey, resolveAppellationAt, setAppellation } from '../epistemic/appellation.ts';
 import { bondTierRank, getBondTier } from './iceberg-bond.ts';
 
 // --- 1. Grounded Orthogonal Personal Name Sampler (Zero Anime-Novel Cliché Surnames!) ---
@@ -346,8 +346,8 @@ export function deriveRelationalAppellation(params: {
 }
 
 function currentAppellationStageRank(rec: AppellationRecord | null): number {
-  if (!rec || rec.history.length === 0) return -1;
-  const latest = rec.history[rec.history.length - 1];
+  const latest = appellationHistory(rec).at(-1);
+  if (!latest) return -1;
   if (latest.basis.startsWith('r3_')) return 3;
   if (latest.basis.startsWith('r2_')) return 2;
   if (latest.basis.startsWith('r1_')) return 1;

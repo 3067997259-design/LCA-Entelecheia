@@ -192,6 +192,10 @@ export class EntelecheiaRuntime {
   }
 
   createM2Driver(options: { confirmedByUser?: boolean } = {}) {
+    return this.m2Driver(this.gateway, options);
+  }
+
+  private m2Driver(gateway: ModelGateway, options: { confirmedByUser?: boolean }) {
     return async (windows: PendingWindow[]): Promise<ActionProposal[]> => {
       const proposals: ActionProposal[] = [];
       const ceiling = getConsequencePolicy(this.world.tables).ceiling;
@@ -209,7 +213,7 @@ export class EntelecheiaRuntime {
             availableVerbs: win.availableVerbs,
             season: cal.season,
           },
-          this.gateway,
+          gateway,
           {
             ceiling,
             confirmedByUser: options.confirmedByUser,
@@ -236,7 +240,12 @@ export class EntelecheiaRuntime {
       confirmedByUser?: boolean;
     } = {}
   ) {
-    const driver = this.createM2Driver({ confirmedByUser: options.confirmedByUser });
+    // Use the same default as World.stepUntilDecision. A catch-up may still have
+    // decision windows, but neither those windows nor frontier expansion may call out.
+    const offline = options.isOfflineCatchup ?? Boolean(options.fastForwardQuietIntervals);
+    const driver = this.m2Driver(offline ? new ModelGateway({ mode: 'offline' }) : this.gateway, {
+      confirmedByUser: options.confirmedByUser,
+    });
     const hasEcology =
       this.world.tables.getRecord(ECOLOGY_HEARTBEAT_KEY) !== null ||
       this.world.tables.getRecord('meta:ecologyHeartbeatPendingAt') !== null;
@@ -281,7 +290,7 @@ export class EntelecheiaRuntime {
 
       if (pendingHb !== null || hasPendingFrontier) {
         await stepAutonomousEcology(this.world, this.compiler, {
-          allowLlmCompile: this.gateway.mode !== 'offline',
+          allowLlmCompile: !offline && this.gateway.mode !== 'offline',
           confirmedByUser: options.confirmedByUser,
         });
       }

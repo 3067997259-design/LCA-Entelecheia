@@ -670,7 +670,8 @@ export function listDraftMessages(
 function projectMessageAtTick(
   msg: MessageRecord,
   store: Tables | Draft,
-  at: Tick
+  at: Tick,
+  recipientId: EntityId
 ): MessageRecord | null {
   if (msg.createdAt > at) return null;
   if (isKeyRetiredAt(store, `m:${msg.id}`, at)) return null;
@@ -679,10 +680,19 @@ function projectMessageAtTick(
   }
 
   // Reconstruct stage as of `at` for delivered/read messages
-  if (msg.readAt !== null && msg.readAt !== undefined && msg.readAt <= at) {
+  // The shared message timestamp records the first reader only. A multi-
+  // recipient message becomes usable for each reader at their own receipt.
+  const readKey = `o:${recipientId}:m:${msg.id}:heard`;
+  const readAt = msg.recipients?.length
+    ? (store instanceof Draft
+      ? store.read<ObservationRecord>(readKey)
+      : store.getRecord<ObservationRecord>(readKey))?.at
+    : msg.readAt;
+  if (readAt != null && readAt <= at) {
     return {
       ...copy(msg),
       stage: 'read',
+      readAt,
       withdrawnAt: null,
     };
   }
@@ -715,7 +725,7 @@ export function listReadableInbox(
   for (const m of raw) {
     if (options?.channel && m.channel !== options.channel) continue;
     if (options?.from && m.from !== options.from) continue;
-    const projected = projectMessageAtTick(m, tablesOrDraft, at);
+    const projected = projectMessageAtTick(m, tablesOrDraft, at, recipientId);
     if (!projected) continue;
     if (options?.onlyRead && projected.stage !== 'read') continue;
     out.push(projected);
