@@ -911,6 +911,13 @@ export function sliceForNeutralLayout(
   };
 }
 
+const SEASONAL_DEFAULT_WEATHER: Record<Season, WeatherCondition> = {
+  spring: 'breeze',
+  summer: 'clear',
+  autumn: 'clear',
+  winter: 'frost',
+};
+
 function inferSeasonAndWeather(
   tables: Tables,
   at: Tick
@@ -919,39 +926,86 @@ function inferSeasonAndWeather(
   const storedAmbient =
     tables.getRecord<AmbientField>('substrate:ambient') ??
     tables.getRecord<AmbientField>('ambient:current');
+  type SeasonAnchorLike = {
+    season: Season;
+    sinceAt?: Tick;
+    effectiveAt?: Tick;
+    dayIndex?: number;
+  };
   const substrateWeather = tables.getRecord<{
     startSeason?: Season;
-    seasonAnchor?: { season: Season; effectiveAt: Tick };
-    seasonAnchors?: Array<{ season: Season; effectiveAt: Tick }>;
+    seasonAnchor?: SeasonAnchorLike;
+    seasonAnchors?: SeasonAnchorLike[];
+    overrideForSeason?: Season;
+    pinnedAcrossSeasons?: boolean;
     weather?: WeatherCondition;
   }>('substrate:weather');
   const substrateCrowd = tables.getRecord<Record<EntityId, number>>('substrate:crowd');
 
-  let anchorSeason: Season = substrateWeather?.startSeason ?? 'spring';
-  let anchorTick = 0;
+  const resolveAnchorSince = (a: SeasonAnchorLike): Tick =>
+    typeof a.sinceAt === 'number'
+      ? a.sinceAt
+      : typeof a.effectiveAt === 'number'
+        ? a.effectiveAt
+        : typeof a.dayIndex === 'number'
+          ? a.dayIndex * TICKS_PER_DAY
+          : 0;
+
+  let activeAnchor: SeasonAnchorLike | null = null;
+  let bestSince = -1;
   const anchors = substrateWeather?.seasonAnchors;
   if (Array.isArray(anchors) && anchors.length > 0) {
     for (const a of anchors) {
-      if (a.effectiveAt <= at && a.effectiveAt >= anchorTick) {
-        anchorSeason = a.season;
-        anchorTick = a.effectiveAt;
+      const since = resolveAnchorSince(a);
+      if (since <= at && since >= bestSince) {
+        activeAnchor = a;
+        bestSince = since;
       }
     }
-  } else if (
-    substrateWeather?.seasonAnchor &&
-    substrateWeather.seasonAnchor.effectiveAt <= at
-  ) {
-    anchorSeason = substrateWeather.seasonAnchor.season;
-    anchorTick = substrateWeather.seasonAnchor.effectiveAt;
+  } else if (substrateWeather?.seasonAnchor) {
+    const since = resolveAnchorSince(substrateWeather.seasonAnchor);
+    if (since <= at) {
+      activeAnchor = substrateWeather.seasonAnchor;
+      bestSince = since;
+    }
   }
 
-  const startIdx = Math.max(0, SEASONS_ORDER.indexOf(anchorSeason));
-  const elapsed = Math.max(0, at - anchorTick);
-  const seasonIdx = (startIdx + Math.floor(elapsed / (TICKS_PER_DAY * 30))) % 4;
-  const derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
+  let derivedSeason: Season;
+  if (activeAnchor) {
+    const anchorIdx = Math.max(0, SEASONS_ORDER.indexOf(activeAnchor.season));
+    if (typeof activeAnchor.dayIndex === 'number') {
+      const totalDays = Math.floor(Math.max(0, at) / TICKS_PER_DAY);
+      const deltaDays = totalDays - activeAnchor.dayIndex;
+      const seasonShift = Math.floor(deltaDays / 30);
+      const seasonIdx = ((anchorIdx + seasonShift) % 4 + 4) % 4;
+      derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
+    } else {
+      const elapsed = Math.max(0, at - Math.max(0, bestSince));
+      const seasonIdx = (anchorIdx + Math.floor(elapsed / (TICKS_PER_DAY * 30))) % 4;
+      derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
+    }
+  } else {
+    const startSeason = substrateWeather?.startSeason ?? 'spring';
+    const startIdx = Math.max(0, SEASONS_ORDER.indexOf(startSeason));
+    const totalDays = Math.floor(Math.max(0, at) / TICKS_PER_DAY);
+    const seasonIdx = (startIdx + Math.floor(totalDays / 30)) % 4;
+    derivedSeason = SEASONS_ORDER[seasonIdx] ?? 'spring';
+  }
+
+  const applyWeatherOverride =
+    substrateWeather &&
+    (substrateWeather.pinnedAcrossSeasons === true ||
+      substrateWeather.overrideForSeason === undefined ||
+      substrateWeather.overrideForSeason === derivedSeason);
+  const derivedWeather: WeatherCondition = substrateWeather
+    ? ((applyWeatherOverride ? substrateWeather.weather : undefined) ??
+      SEASONAL_DEFAULT_WEATHER[derivedSeason] ??
+      'clear')
+    : 'clear';
+
   return {
     season: storedAmbient?.season ?? derivedSeason,
-    weather: storedAmbient?.weather ?? substrateWeather?.weather ?? 'clear',
+    weather: storedAmbient?.weather ?? derivedWeather,
     ambientCrowd: storedAmbient?.crowdDensityByPlace ?? substrateCrowd ?? {},
   };
 }

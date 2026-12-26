@@ -104,9 +104,23 @@ async function main(argv: string[]): Promise<void> {
       ? Number(argv[portFlagIdx + 1])
       : Number(process.env.PORT || 4317);
 
+  const cartridgeIdx = argv.indexOf('--cartridge');
+  const rawCartridge =
+    cartridgeIdx >= 0 && argv[cartridgeIdx + 1]
+      ? argv[cartridgeIdx + 1]
+      : (process.env.ENTELECHEIA_CARTRIDGE || 'coast_town');
+  const cartridge = (
+    ['coast_town', 'canal_rain_town', 'pine_snow_campus', 'hanaikada', 'minimal'].includes(
+      rawCartridge
+    )
+      ? rawCartridge
+      : 'coast_town'
+  ) as 'coast_town' | 'canal_rain_town' | 'pine_snow_campus' | 'hanaikada' | 'minimal';
+
   const running = await startWorkbenchServer({
     port: Number.isFinite(port) ? port : 4317,
     host: '127.0.0.1',
+    cartridge,
   });
 
   process.stdout.write(

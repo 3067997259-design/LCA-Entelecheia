@@ -6,8 +6,9 @@ import { randomUUID } from 'node:crypto';
 import { dirname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import type { ProviderProtocol } from '../types.ts';
+import type { ProviderProtocol, WorldBiomeSeedId } from '../types.ts';
 import { setPhysicsOperatorPolicy } from '../registry/index.ts';
+import { isWorldBiomeSeedId } from '../living/index.ts';
 import {
   EntelecheiaProviderVault,
   slotKeyToName,
@@ -18,10 +19,11 @@ import {
 } from '../models/index.ts';
 import {
   advanceMinimalEcologyIfDue,
+  advanceWorkbenchWithOptionalLiveModel,
   buildWorkbenchStateView,
+  createBiomeWorkbenchSession,
   createMinimalWorkbenchSession,
   createRiverBendSession,
-  defaultAdvanceTime,
   defaultDrawElement,
   defaultExportSnapshots,
   defaultSendDm,
@@ -169,10 +171,59 @@ function formatSafeError(err: unknown, ephemeralKey?: string): WorkbenchErrorDet
   };
 }
 
-function offlineRequest(req: IncomingMessage, body: Record<string, unknown>): WorkbenchRuntimeModelRequest {
+function isValidWorkbenchCartridge(value: unknown): value is WorkbenchCartridge {
+  return (
+    value === 'hanaikada' ||
+    value === 'minimal' ||
+    isWorldBiomeSeedId(value)
+  );
+}
+
+function extractRuntimeModel(
+  req: IncomingMessage,
+  body: Record<string, unknown>
+): { runtimeModel: WorkbenchRuntimeModelRequest; ephemeralKey: string } {
+  const headerVal = req.headers['x-lca-ephemeral-key'];
+  const headerKey =
+    typeof headerVal === 'string'
+      ? headerVal.trim()
+      : Array.isArray(headerVal)
+        ? (headerVal[0]?.trim() ?? '')
+        : '';
+
+  const rawModel =
+    body.runtimeModel && typeof body.runtimeModel === 'object' && !Array.isArray(body.runtimeModel)
+      ? (body.runtimeModel as Record<string, unknown>)
+      : {};
+  const bodyKey = typeof rawModel.ephemeralApiKey === 'string' ? rawModel.ephemeralApiKey.trim() : '';
+  const ephemeralKey = headerKey || bodyKey;
+
+  const runtimeModel: WorkbenchRuntimeModelRequest = {
+    ...(typeof rawModel.useGateway === 'boolean' ? { useGateway: rawModel.useGateway } : {}),
+    ...(rawModel.source === 'ephemeral' || rawModel.source === 'vault'
+      ? { source: rawModel.source }
+      : {}),
+    ...(typeof rawModel.protocol === 'string'
+      ? { protocol: rawModel.protocol as ProviderProtocol }
+      : {}),
+    ...(typeof rawModel.endpointUrl === 'string' ? { endpointUrl: rawModel.endpointUrl } : {}),
+    ...(typeof rawModel.model === 'string' ? { model: rawModel.model } : {}),
+    ...(typeof rawModel.allowEmptyLocalKey === 'boolean'
+      ? { allowEmptyLocalKey: rawModel.allowEmptyLocalKey }
+      : {}),
+    ...(typeof rawModel.confirmedByUser === 'boolean'
+      ? { confirmedByUser: rawModel.confirmedByUser }
+      : {}),
+    ...(ephemeralKey ? { ephemeralApiKey: ephemeralKey } : {}),
+  };
+
+  return { runtimeModel, ephemeralKey };
+}
+
+function drawOfflineRequest(req: IncomingMessage, body: Record<string, unknown>): WorkbenchRuntimeModelRequest {
   const model = body.runtimeModel as Record<string, unknown> | undefined;
   if (req.headers['x-lca-ephemeral-key'] || model?.useGateway || model?.ephemeralApiKey || model?.endpointUrl) {
-    deny(403, 'OFFLINE_ONLY', '本地演练已关闭临时网关和真实私信。');
+    deny(403, 'OFFLINE_ONLY', '落笔编译在观察台使用本地确定性模板与物性校验。');
   }
   return { useGateway: false };
 }
@@ -222,6 +273,10 @@ export async function startWorkbenchServer(
       }
       return vault.resolveTaskEndpoint(task);
     });
+    targetSession.resolveLiveSlot = (task) => {
+      const resolved = vault.resolveTaskEndpoint(task);
+      return resolved && resolved.config.mode !== 'offline' ? resolved.config : null;
+    };
     targetSession.world.mutate(
       'policy-physics',
       (d) => {
@@ -234,15 +289,16 @@ export async function startWorkbenchServer(
   };
 
   const makeSession = (cartridge?: WorkbenchCartridge): WorkbenchSession => {
+    const requested = cartridge ?? options.cartridge;
     const created =
-      cartridge === 'minimal'
+      requested === 'minimal'
         ? createMinimalWorkbenchSession()
-        : cartridge === 'hanaikada'
-          ? createRiverBendSession()
-          : options.sessionFactory
-            ? options.sessionFactory()
-            : options.cartridge === 'minimal'
-              ? createMinimalWorkbenchSession()
+        : isWorldBiomeSeedId(requested)
+          ? createBiomeWorkbenchSession(requested as WorldBiomeSeedId)
+          : requested === 'hanaikada'
+            ? createRiverBendSession()
+            : options.sessionFactory
+              ? options.sessionFactory()
               : createRiverBendSession();
     syncVaultIntoSession(created);
     return created;
@@ -343,10 +399,13 @@ export async function startWorkbenchServer(
 
       if (method === 'POST' && pathname === '/api/advance') {
         const body = await readJsonBody(req);
+        const extracted = extractRuntimeModel(req, body);
+        ephemeralKey = extracted.ephemeralKey;
         if (body.automatic) {
           const safety = vault.getPublicView().safetyValve;
           if (!req.headers['x-workbench-version'] || session.modelMode !== 'offline' ||
               safety.mode !== 'offline' || safety.paused || body.toSeason || body.weather || body.moveActor ||
+              extracted.runtimeModel.useGateway || extracted.ephemeralKey ||
               ![5, 15, 30, 60].includes(Number(body.minutes))) {
             deny(409, 'AUTOMATIC_PAUSED', '连续推进已暂停，仅允许在离线状态按固定步长推进。');
           }
@@ -371,13 +430,24 @@ export async function startWorkbenchServer(
                 moveActor: body.moveActor as { actorId: string; toPlaceId: string },
               }
             : {}),
+          ...(typeof body.debugActorId === 'string' ? { debugActorId: body.debugActorId } : {}),
+          runtimeModel: extracted.runtimeModel,
         };
-        const advancer = hooks.advanceTime ?? defaultAdvanceTime;
-        const rows = await advancer(session, input);
-        await advanceMinimalEcologyIfDue(session);
+        if (hooks.advanceTime) {
+          const rows = await hooks.advanceTime(session, input);
+          await advanceMinimalEcologyIfDue(session);
+          sendJson(res, 200, {
+            ok: true,
+            rowsCount: rows.length,
+            state: stateView(),
+          });
+          return;
+        }
+        const stepped = await advanceWorkbenchWithOptionalLiveModel(session, input);
         sendJson(res, 200, {
           ok: true,
-          rowsCount: rows.length,
+          rowsCount: stepped.rows.length,
+          ...(stepped.liveStepSummary ? { liveStepSummary: stepped.liveStepSummary } : {}),
           state: stateView(),
         });
         return;
@@ -389,7 +459,7 @@ export async function startWorkbenchServer(
           ...(typeof body.presetKey === 'string' ? { presetKey: body.presetKey } : {}),
           ...(typeof body.description === 'string' ? { description: body.description } : {}),
           placeId: typeof body.placeId === 'string' ? body.placeId : 'west-bank',
-          runtimeModel: offlineRequest(req, body),
+          runtimeModel: drawOfflineRequest(req, body),
         };
         const drawer = hooks.drawElement ?? defaultDrawElement;
         const outcome = await drawer(session, input);
@@ -404,6 +474,8 @@ export async function startWorkbenchServer(
 
       if (method === 'POST' && pathname === '/api/dm') {
         const body = await readJsonBody(req);
+        const extracted = extractRuntimeModel(req, body);
+        ephemeralKey = extracted.ephemeralKey;
         if (body.deliveryMode !== undefined && body.deliveryMode !== 'draft_only' && body.deliveryMode !== 'deliver_and_read') {
           deny(400, 'INVALID_DELIVERY', '投递方式无效。');
         }
@@ -412,7 +484,8 @@ export async function startWorkbenchServer(
           text: typeof body.text === 'string' ? body.text : '',
           deliveryMode:
             body.deliveryMode === 'draft_only' ? 'draft_only' : 'deliver_and_read',
-          runtimeModel: offlineRequest(req, body),
+          allowCrossWallWriter: body.allowCrossWallWriter === true,
+          runtimeModel: extracted.runtimeModel,
         };
         const sender = hooks.sendDm ?? defaultSendDm;
         const entry = await sender(session, input);
@@ -633,7 +706,7 @@ export async function startWorkbenchServer(
 
       if (method === 'POST' && pathname === '/api/world') {
         const { cartridge } = await readJsonBody(req);
-        if (cartridge !== 'minimal' && cartridge !== 'hanaikada') deny(400, 'INVALID_WORLD', '没有这份世界。');
+        if (!isValidWorkbenchCartridge(cartridge)) deny(400, 'INVALID_WORLD', '没有这份世界。');
         session = worlds.get(cartridge) ?? makeSession(cartridge);
         worlds.set(cartridge, session);
         generation = randomUUID();
@@ -643,10 +716,9 @@ export async function startWorkbenchServer(
 
       if (method === 'POST' && pathname === '/api/reset') {
         const body = await readJsonBody(req);
-        const requestedCartridge =
-          body.cartridge === 'minimal' || body.cartridge === 'hanaikada'
-            ? (body.cartridge as WorkbenchCartridge)
-            : undefined;
+        const requestedCartridge = isValidWorkbenchCartridge(body.cartridge)
+          ? body.cartridge
+          : undefined;
         if (body.cartridge !== undefined && !requestedCartridge) deny(400, 'INVALID_WORLD', '没有这份世界。');
         session = makeSession(requestedCartridge ?? session.cartridge);
         worlds.set(session.cartridge ?? 'hanaikada', session);

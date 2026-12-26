@@ -23,6 +23,7 @@ import type {
   Tick,
   VisualSnapshotV1,
   WeatherCondition,
+  WorldBiomeSeedId,
   WorldScope,
 } from '../types.ts';
 import {
@@ -45,11 +46,24 @@ import {
 } from '../registry/index.ts';
 import {
   createMinimalLivingGenesis,
+  executeAction,
   stepAutonomousEcology,
   World,
 } from '../simulation/index.ts';
+import {
+  DEFAULT_WORLD_BIOME_SEED_ID,
+  getWorldBiomeSeed,
+  isWorldBiomeSeedId,
+  listWorldBiomeSeeds,
+} from '../living/index.ts';
+import { sliceForDecision, sliceForSpeech } from '../epistemic/index.ts';
 import { PotentialCompiler } from '../compiler/index.ts';
-import { ModelGateway } from '../models/index.ts';
+import {
+  ModelCallError,
+  ModelGateway,
+  runM2Decision,
+  runM5GroundedSpeech,
+} from '../models/index.ts';
 import {
   compileToRc1Scene,
   exportVisualSnapshot,
@@ -92,6 +106,69 @@ export const RIVER_BEND_BRUSH_PRESETS: BrushPresetOption[] = [
   },
 ];
 
+export const BIOME_BRUSH_PRESETS: Readonly<Record<WorldBiomeSeedId, BrushPresetOption[]>> = {
+  coast_town: [
+    {
+      key: 'seawall-bench',
+      label: '防波堤遮阳木长椅',
+      defaultPlaceId: 'coast',
+      description: '海堤石阶旁添入一张防波堤遮阳木长椅，可供路过吹海风的居民歇脚观察潮位',
+    },
+    {
+      key: 'river-cherry',
+      label: '河湾春日野樱树',
+      defaultPlaceId: 'swing',
+      description: '河湾秋千旁添入一株春日野樱树，随气温与微风飘落花瓣',
+    },
+    {
+      key: 'coast-angler',
+      label: '海堤垂钓旅人',
+      defaultPlaceId: 'coast',
+      description: '携带折叠木凳在海堤支竿看潮的垂钓旅人，随天气与兴致自然停留或收竿',
+    },
+  ],
+  canal_rain_town: [
+    {
+      key: 'bridge-umbrella-stall',
+      label: '桥头修伞与旧书铺',
+      defaultPlaceId: 'stone_bridge',
+      description: '多雨石桥檐廊旁新设旧书店与修伞木架，随街巷客流与梅雨维持度运转',
+    },
+    {
+      key: 'canal-willow-cherry',
+      label: '水巷临水野樱树',
+      defaultPlaceId: 'canal_bend',
+      description: '缓流河湾石阶旁栽入一株春日野樱树，细雨与微风中花瓣落向水埠缓流',
+    },
+    {
+      key: 'bridge-survey-student',
+      label: '测绘石桥的建筑系学生',
+      defaultPlaceId: 'stone_bridge',
+      description: '背着测距仪与速写夹在多雨石桥核对拱券尺寸的大学生，可借还卷尺或顺路交谈',
+    },
+  ],
+  pine_snow_campus: [
+    {
+      key: 'pine-frost-straw',
+      label: '坡道防霜护树苗木',
+      defaultPlaceId: 'pine_slope',
+      description: '松林坡道旁栽入一株冬日野樱树与防霜草帘，受山麓早霜与气温节律影响',
+    },
+    {
+      key: 'gallery-swap-shelf',
+      label: '暖炉书廊换书旧铺',
+      defaultPlaceId: 'hearth_gallery',
+      description: '暖炉书廊门廊内新设街角新书店式的公共换书木架，供温书师生翻阅寄存',
+    },
+    {
+      key: 'ridge-wind-observer',
+      label: '松林测风观测学徒',
+      defaultPlaceId: 'pine_slope',
+      description: '在松林坡道记录山风与积雪厚度的大学生观测员，按早晚窗口往返书廊与坡道',
+    },
+  ],
+};
+
 export interface WorkbenchChatEntry {
   id: string;
   at: Tick;
@@ -109,10 +186,12 @@ export interface WorkbenchChatEntry {
 
 export interface WorkbenchRuntimeModelRequest {
   useGateway?: boolean;
+  source?: 'ephemeral' | 'vault';
   protocol?: ProviderProtocol;
   endpointUrl?: string;
   model?: string;
   ephemeralApiKey?: string;
+  allowEmptyLocalKey?: boolean;
   confirmedByUser?: boolean;
 }
 
@@ -182,10 +261,19 @@ export interface WorkbenchSnapshotBundle {
   };
 }
 
-export type WorkbenchCartridge = 'minimal' | 'hanaikada';
+export type WorkbenchCartridge = 'minimal' | 'hanaikada' | WorldBiomeSeedId;
 
 export interface WorkbenchStateView {
   cartridge?: WorkbenchCartridge;
+  biomeSeedId?: WorldBiomeSeedId;
+  biomeSeeds?: ReadonlyArray<{
+    id: WorldBiomeSeedId;
+    label: string;
+    subtitle: string;
+    frontispieceNote: string;
+    defaultStartSeason: Season;
+  }>;
+  hasVaultLiveSlot?: boolean;
   scope: WorldScope;
   calendar: CalendarTime;
   ambient: AmbientField;
@@ -239,6 +327,8 @@ export interface WorkbenchStateView {
 
 export interface WorkbenchSession {
   cartridge?: WorkbenchCartridge;
+  biomeSeedId?: WorldBiomeSeedId;
+  resolveLiveSlot?: (task: 'M2' | 'M5' | 'COMPILE') => ModelEndpointConfig | null;
   scope: WorldScope;
   world: World;
   compiler: PotentialCompiler;
@@ -268,6 +358,8 @@ export interface WorkbenchAdvanceInput {
   toSeason?: Season;
   weather?: WeatherCondition;
   moveActor?: { actorId: EntityId; toPlaceId: EntityId };
+  runtimeModel?: WorkbenchRuntimeModelRequest;
+  debugActorId?: EntityId;
 }
 
 export interface WorkbenchDrawInput {
@@ -282,6 +374,7 @@ export interface WorkbenchDmInput {
   text: string;
   deliveryMode?: 'deliver_and_read' | 'draft_only';
   runtimeModel?: WorkbenchRuntimeModelRequest;
+  allowCrossWallWriter?: boolean;
 }
 
 export interface WorkbenchPolicyInput {
@@ -755,21 +848,32 @@ export function createRiverBendSession(): WorkbenchSession {
 }
 
 /**
- * Preloads the pure Minimal Living-World Genesis (`Phase 0.1`):
- * ONLY `room`, `coast`, `swing`, 3 frontier anchors, P0 regional crowd, and `taozi` (`P3`).
+ * Preloads one of the 3 Modern Slice-of-Life Biome Starter Seeds (`coast_town` default Homeland A,
+ * `canal_rain_town`, `pine_snow_campus`) with ONLY `room` + 1~2 near-field anchors + 3 `P1` frontiers + `taozi`.
  */
-export function createMinimalWorkbenchSession(): WorkbenchSession {
+export function createBiomeWorkbenchSession(
+  biomeSeedId: WorldBiomeSeedId = DEFAULT_WORLD_BIOME_SEED_ID,
+  options: {
+    cartridge?: WorkbenchCartridge;
+    includeBuiltinNearPlaces?: boolean | readonly string[];
+  } = {}
+): WorkbenchSession {
+  const biome = getWorldBiomeSeed(biomeSeedId);
   const initialTick = 480;
+  const cartridge = options.cartridge ?? biome.id;
+  const worldName = cartridge === 'minimal' ? 'minimal-living-world' : `biome-${biome.id}`;
   const world = createMinimalLivingGenesis({
     scope: {
-      world: 'minimal-living-world',
+      world: worldName,
       branch: 'main',
       epoch: 1,
       rulesVersion: '2.0.0',
     },
-    seed: 'minimal-living-world',
+    seed: worldName,
     initialAt: initialTick,
-    startSeason: 'spring',
+    startSeason: biome.defaultStartSeason,
+    biomeSeedId: biome.id,
+    includeBuiltinNearPlaces: options.includeBuiltinNearPlaces,
     includeTaoziRoutine: true,
   });
 
@@ -804,9 +908,11 @@ export function createMinimalWorkbenchSession(): WorkbenchSession {
 
   const gateway = new ModelGateway({ mode: 'offline' }, { budget });
   const compiler = new PotentialCompiler();
+  const defaultPlace = biome.anchorPlaces[0]?.id ?? 'room';
 
   return {
-    cartridge: 'minimal',
+    cartridge,
+    biomeSeedId: biome.id,
     scope,
     world,
     compiler,
@@ -818,7 +924,7 @@ export function createMinimalWorkbenchSession(): WorkbenchSession {
     proposalRegistry: new VisualProposalRegistry({ enabled: false }),
     policy,
     ambient,
-    seasonIndex: 0,
+    seasonIndex: Math.max(0, SEASONS_ORDER.indexOf(biome.defaultStartSeason)),
     modelMode: 'offline',
     gatewayEndpoint: {
       mode: 'chat-completion',
@@ -834,15 +940,30 @@ export function createMinimalWorkbenchSession(): WorkbenchSession {
       receipts: [],
     },
     chatLog: [],
-    selectedSnapshotPlaceId: 'coast',
+    selectedSnapshotPlaceId: defaultPlace,
   };
 }
 
 /**
- * Triggers autonomous ecology heartbeat in minimal cartridge mode when due or when a frontier is ready.
+ * Preloads the pure Minimal Living-World Genesis (`Phase 0.1` / `coast_town` Homeland A):
+ * ONLY `room`, `coast`, `swing`, 3 frontier anchors, P0 regional crowd, and `taozi` (`P3`).
  */
-export async function advanceMinimalEcologyIfDue(session: WorkbenchSession): Promise<void> {
-  if (session.cartridge !== 'minimal') return;
+export function createMinimalWorkbenchSession(): WorkbenchSession {
+  return createBiomeWorkbenchSession('coast_town', { cartridge: 'minimal' });
+}
+
+function isBiomeCartridge(cartridge?: WorkbenchCartridge): boolean {
+  return cartridge === 'minimal' || isWorldBiomeSeedId(cartridge);
+}
+
+/**
+ * Triggers autonomous ecology heartbeat in biome / minimal cartridge mode when due or when a frontier is ready.
+ */
+export async function advanceMinimalEcologyIfDue(
+  session: WorkbenchSession,
+  options: { runtimeGateway?: ModelGateway | null; confirmedByUser?: boolean } = {}
+): Promise<void> {
+  if (!isBiomeCartridge(session.cartridge)) return;
   const pendingHb = session.tables.getRecord<Tick>('meta:ecologyHeartbeatPendingAt');
   const hasReadyFrontier = session.tables
     .listGroup<EntityState>('entities:all')
@@ -857,9 +978,16 @@ export async function advanceMinimalEcologyIfDue(session: WorkbenchSession): Pro
     });
 
   if (pendingHb !== null || hasReadyFrontier) {
-    await stepAutonomousEcology(session.world, session.compiler, {
-      allowLlmCompile: false,
+    const activeCompiler = options.runtimeGateway
+      ? new PotentialCompiler({ gateway: options.runtimeGateway })
+      : session.compiler;
+    await stepAutonomousEcology(session.world, activeCompiler, {
+      allowLlmCompile: Boolean(options.runtimeGateway && options.runtimeGateway.mode !== 'offline'),
+      confirmedByUser: options.confirmedByUser,
     });
+    session.ambient = {
+      ...getAmbientField(session.tables, session.world.now),
+    };
   }
 }
 
@@ -1133,8 +1261,14 @@ export function defaultDrawElement(
 ): { spawnedIds: EntityId[]; summary: string } {
   const now = session.store.getCursor();
   if (input.runtimeModel?.useGateway) throw sandboxError('OFFLINE_ONLY', '落笔只使用本地编译。', 403);
+  const allPresets = [
+    ...RIVER_BEND_BRUSH_PRESETS,
+    ...BIOME_BRUSH_PRESETS.coast_town,
+    ...BIOME_BRUSH_PRESETS.canal_rain_town,
+    ...BIOME_BRUSH_PRESETS.pine_snow_campus,
+  ];
   const preset = input.presetKey
-    ? RIVER_BEND_BRUSH_PRESETS.find((p) => p.key === input.presetKey)
+    ? allPresets.find((p) => p.key === input.presetKey)
     : undefined;
 
   const description = (input.description?.trim() || preset?.description || '').trim();
@@ -1271,6 +1405,325 @@ export function defaultDrawElement(
   return { spawnedIds, summary };
 }
 
+function resolveLiveDebugGateway(
+  session: WorkbenchSession,
+  runtimeModel: WorkbenchRuntimeModelRequest,
+  task: 'M2' | 'M5' | 'COMPILE'
+): { gateway: ModelGateway; endpointHost: string; protocol: ProviderProtocol; ephemeralKey: string } {
+  const reqId = `gw_${randomUUID().slice(0, 10)}`;
+  const confirmed =
+    runtimeModel.confirmedByUser === true ||
+    (runtimeModel.confirmedByUser === undefined && session.budget.confirmedByUser === true);
+  if (!confirmed) {
+    throw new WorkbenchApiError({
+      summary: '真实模型调试已拦截：需显式勾选本次真实请求确认后方可调用外部/本机网关',
+      httpStatus: 403,
+      errorCode: 'BUDGET_CONFIRMATION_REQUIRED',
+      requestId: reqId,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+
+  if (session.usage.requestsUsed >= session.budget.maxRequests) {
+    throw new WorkbenchApiError({
+      summary: `请求次数已达硬上限（${session.usage.requestsUsed} / ${session.budget.maxRequests}）`,
+      httpStatus: 429,
+      errorCode: 'BUDGET_REQUEST_CAP_EXCEEDED',
+      requestId: reqId,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+
+  if (session.usage.tokensUsed >= session.budget.maxTotalTokens) {
+    throw new WorkbenchApiError({
+      summary: `Token 消耗已达硬上限（${session.usage.tokensUsed} / ${session.budget.maxTotalTokens}）`,
+      httpStatus: 429,
+      errorCode: 'BUDGET_TOKEN_CAP_EXCEEDED',
+      requestId: reqId,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+
+  const ephemeralKey = runtimeModel.ephemeralApiKey?.trim() ?? '';
+  const vaultSlotConfig =
+    runtimeModel.source !== 'ephemeral' && !ephemeralKey && !runtimeModel.endpointUrl
+      ? (session.resolveLiveSlot?.(task) ?? null)
+      : null;
+
+  let endpointConfig: ModelEndpointConfig;
+  if (vaultSlotConfig && vaultSlotConfig.mode !== 'offline' && vaultSlotConfig.url) {
+    endpointConfig = {
+      ...vaultSlotConfig,
+      maxOutputTokens: vaultSlotConfig.maxOutputTokens ?? 320,
+      timeoutMs: vaultSlotConfig.timeoutMs ?? 15_000,
+    };
+  } else {
+    const endpointUrl = (runtimeModel.endpointUrl || session.gatewayEndpoint.url || '').trim();
+    const modelName = (runtimeModel.model || session.gatewayEndpoint.model || 'gpt-4o-mini').trim();
+    const protocol: ProviderProtocol =
+      runtimeModel.protocol || session.gatewayEndpoint.mode || 'chat-completion';
+
+    if (!endpointUrl) {
+      throw new WorkbenchApiError({
+        summary: '模型网关地址为空，请填写有效 Endpoint 或在本机连接库配置槽位',
+        httpStatus: 400,
+        errorCode: 'MISSING_GATEWAY_ENDPOINT',
+        requestId: reqId,
+        protocol,
+        timestampIso: new Date().toISOString(),
+      });
+    }
+
+    let parsedHost = '';
+    try {
+      parsedHost = new URL(endpointUrl).hostname;
+    } catch {
+      throw new WorkbenchApiError({
+        summary: '模型网关 URL 格式无效',
+        httpStatus: 400,
+        errorCode: 'INVALID_ENDPOINT_URL',
+        requestId: reqId,
+        protocol,
+        timestampIso: new Date().toISOString(),
+      });
+    }
+
+    const isLoopbackModel =
+      parsedHost === '127.0.0.1' || parsedHost === 'localhost' || parsedHost === '::1';
+    if (!ephemeralKey && !(runtimeModel.allowEmptyLocalKey === true && isLoopbackModel)) {
+      throw new WorkbenchApiError({
+        summary: '缺少内存态临时密钥或已配置的本机高级槽位，已拦截无凭据真实调用',
+        httpStatus: 401,
+        errorCode: 'MISSING_EPHEMERAL_API_KEY',
+        requestId: reqId,
+        protocol,
+        timestampIso: new Date().toISOString(),
+      });
+    }
+
+    endpointConfig = {
+      mode: protocol,
+      url: endpointUrl,
+      model: modelName,
+      apiKey: ephemeralKey,
+      maxOutputTokens: session.gatewayEndpoint.maxOutputTokens ?? 320,
+      timeoutMs: session.gatewayEndpoint.timeoutMs ?? 15_000,
+    };
+  }
+
+  let endpointHost = 'local-slot';
+  try {
+    if (endpointConfig.url) endpointHost = new URL(endpointConfig.url).host;
+  } catch {
+    throw new WorkbenchApiError({
+      summary: '模型网关 URL 格式无效',
+      httpStatus: 400,
+      errorCode: 'INVALID_ENDPOINT_URL',
+      requestId: reqId,
+      protocol: endpointConfig.mode,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+
+  const remainingReqs = Math.max(1, session.budget.maxRequests - session.usage.requestsUsed);
+  const remainingTokens = Math.max(1, session.budget.maxTotalTokens - session.usage.tokensUsed);
+  const gateway = new ModelGateway(endpointConfig, {
+    budget: {
+      maxRequests: remainingReqs,
+      maxTotalTokens: remainingTokens,
+      requireExplicitConfirmation: true,
+      confirmedByUser: true,
+    },
+  });
+
+  return {
+    gateway,
+    endpointHost,
+    protocol: endpointConfig.mode,
+    ephemeralKey: endpointConfig.apiKey ?? ephemeralKey,
+  };
+}
+
+function recordGatewayReceipt(session: WorkbenchSession, receipt: ModelUsageReceipt): void {
+  const totTok =
+    receipt.totalTokens ?? (receipt.inputTokens ?? 0) + (receipt.outputTokens ?? 0);
+  session.usage.requestsUsed += 1;
+  session.usage.tokensUsed += totTok;
+  session.usage.receipts.push(receipt);
+}
+
+function wrapLiveGatewayError(
+  err: unknown,
+  endpointHost: string,
+  protocol: ProviderProtocol,
+  secretToScrub: string
+): WorkbenchApiError {
+  const reqId = `gw_${randomUUID().slice(0, 10)}`;
+  if (err instanceof WorkbenchApiError) return err;
+  if (err instanceof ModelCallError) {
+    const status =
+      err.status ??
+      (err.code === 'unconfirmed_paid_call'
+        ? 403
+        : err.code === 'budget_requests_exceeded' || err.code === 'budget_tokens_exceeded'
+          ? 429
+          : err.code === 'key'
+            ? 401
+            : err.code === 'endpoint' || err.code === 'model' || err.code === 'configuration'
+              ? 400
+              : 502);
+    return new WorkbenchApiError({
+      summary: scrubSecrets(`模型网关调用失败（${endpointHost} · ${err.code}）`, secretToScrub),
+      httpStatus: status,
+      errorCode: scrubSecrets(err.code, secretToScrub),
+      requestId: scrubSecrets(err.requestId ?? reqId, secretToScrub),
+      endpointHost: scrubSecrets(endpointHost, secretToScrub),
+      protocol,
+      timestampIso: new Date().toISOString(),
+    });
+  }
+  const rawMsg = err instanceof Error ? err.message : String(err);
+  return new WorkbenchApiError({
+    summary: scrubSecrets(`连接模型网关失败（${endpointHost}）`, secretToScrub),
+    httpStatus: 502,
+    errorCode: scrubSecrets(rawMsg, secretToScrub).slice(0, 120) || 'NETWORK_FETCH_FAILED',
+    requestId: reqId,
+    endpointHost: scrubSecrets(endpointHost, secretToScrub),
+    protocol,
+    timestampIso: new Date().toISOString(),
+  });
+}
+
+async function callLiveGatewayReply(
+  session: WorkbenchSession,
+  recipient: EntityState,
+  audienceIds: EntityId[],
+  userText: string,
+  runtimeModel: WorkbenchRuntimeModelRequest
+): Promise<{ replyText: string; citedRefs: string[]; receipt: ModelUsageReceipt }> {
+  const resolved = resolveLiveDebugGateway(session, runtimeModel, 'M5');
+  const now = session.store.getCursor();
+  const speechSlice = sliceForSpeech(session.tables, recipient.id, audienceIds, 'dm', now);
+
+  try {
+    const { output, receipt } = await runM5GroundedSpeech(
+      {
+        speechSlice,
+        promptOrQuestion: userText,
+      },
+      resolved.gateway,
+      {
+        confirmedByUser: true,
+        promptMode: 'living_v2',
+        stripClichesBeforeReject: true,
+        fallbackToOffline: false,
+      }
+    );
+    recordGatewayReceipt(session, receipt);
+    return {
+      replyText: output.text.trim() || `${recipient.label}收到了来信。`,
+      citedRefs: output.citations.map((c) => c.ref).filter(Boolean),
+      receipt,
+    };
+  } catch (err) {
+    throw wrapLiveGatewayError(err, resolved.endpointHost, resolved.protocol, resolved.ephemeralKey);
+  }
+}
+
+/**
+ * Single-step manual advance supporting optional loopback real-model M2 decision debugging
+ * without altering synchronous `defaultAdvanceTime` for offline callers.
+ */
+export async function advanceWorkbenchWithOptionalLiveModel(
+  session: WorkbenchSession,
+  input: WorkbenchAdvanceInput
+): Promise<{ rows: JournalRow[]; liveStepSummary?: string }> {
+  const wantsLive =
+    input.runtimeModel?.useGateway === true ||
+    Boolean(input.runtimeModel?.ephemeralApiKey);
+
+  let liveGateway: ModelGateway | null = null;
+  let liveStepSummary: string | undefined;
+
+  if (wantsLive) {
+    const resolved = resolveLiveDebugGateway(session, input.runtimeModel ?? {}, 'M2');
+    liveGateway = resolved.gateway;
+
+    const defaultTaozi = session.tables.getRecord('e:t') ? 't' : 'taozi';
+    const candidateId = input.debugActorId ?? defaultTaozi;
+    const actor = session.tables.getRecord<EntityState>(`e:${candidateId}`);
+    if (actor && actor.lifecycle === 'active' && capable(actor, 'person')) {
+      const now = session.world.now;
+      const slice = sliceForDecision(session.tables, actor.id, now, {
+        worldSeed: session.world.seed,
+      });
+      const probe = new Draft(session.tables, now, `probe-live-m2:${actor.id}`);
+      const curPlace = location(probe, actor.id);
+      const adjTargets = curPlace
+        ? probe.links('adjacent', curPlace, null).map((r) => r.to)
+        : [];
+      const availableVerbs = [
+        ...(adjTargets.length > 0
+          ? [{ op: 'move', requiredFields: ['to'], targets: adjTargets, description: '前往相邻地点' }]
+          : []),
+        ...(slice.visibleEntities.length > 0
+          ? [
+              {
+                op: 'observe',
+                requiredFields: ['targetId'],
+                targets: slice.visibleEntities.map((v) => v.localCode),
+                description: '细致观察场内可见事物',
+              },
+            ]
+          : []),
+        { op: 'wait', requiredFields: [], description: '原地安静停留' },
+      ];
+      try {
+        const { output, receipt } = await runM2Decision(
+          {
+            slice,
+            availableVerbs,
+            season: session.ambient.season,
+          },
+          liveGateway,
+          {
+            ceiling: session.policy.ceiling,
+            confirmedByUser: true,
+          }
+        );
+        recordGatewayReceipt(session, receipt);
+        const args = { ...(output.args ?? {}) };
+        if (typeof args.targetId === 'string' && slice.localCodeMap[args.targetId]) {
+          args.targetId = slice.localCodeMap[args.targetId];
+        }
+        if (typeof args.to === 'string' && slice.localCodeMap[args.to]) {
+          args.to = slice.localCodeMap[args.to];
+        }
+        session.world.mutate(
+          'm2-live-step',
+          (d) => {
+            executeAction(d, actor.id, output.op, args);
+          },
+          {
+            actor: actor.id,
+            summary: `真模型单步决策：${actor.label} 执行 ${output.op}${output.reason ? `（${output.reason.slice(0, 36)}）` : ''}`,
+          }
+        );
+        liveStepSummary = `${actor.label} · ${output.op}`;
+      } catch (err) {
+        throw wrapLiveGatewayError(err, resolved.endpointHost, resolved.protocol, resolved.ephemeralKey);
+      }
+    }
+  }
+
+  const rows = defaultAdvanceTime(session, input);
+  await advanceMinimalEcologyIfDue(session, {
+    runtimeGateway: liveGateway,
+    confirmedByUser: Boolean(liveGateway),
+  });
+  return { rows, ...(liveStepSummary ? { liveStepSummary } : {}) };
+}
+
 function sandboxError(errorCode: string, summary: string, httpStatus = 400) {
   return new WorkbenchApiError({
     summary, httpStatus, errorCode,
@@ -1374,17 +1827,44 @@ export async function defaultSendDm(
   const now = session.store.getCursor();
   const cal = computeCalendarTime(now, session.ambient.season);
   const deliveryMode = input.deliveryMode ?? 'deliver_and_read';
-  if (input.runtimeModel?.useGateway || input.runtimeModel?.ephemeralApiKey ||
-      (input.runtimeModel?.useGateway === undefined && session.modelMode === 'gateway' && deliveryMode !== 'draft_only')) {
-    throw sandboxError('OFFLINE_ONLY', '独立工作台的私信只作本地演练，真实回复入口已停用。', 403);
-  }
-  const senderActor = recipient.id === taoziId ? 'q' : taoziId;
-  const sender = session.tables.getRecord<EntityState>(`e:${senderActor}`);
-  if (!sender || sender.lifecycle !== 'active' || !capable(sender, 'person')) {
+  const useGateway =
+    deliveryMode !== 'draft_only' &&
+    (input.runtimeModel?.useGateway === true ||
+      Boolean(input.runtimeModel?.ephemeralApiKey) ||
+      (input.runtimeModel?.useGateway === undefined && session.modelMode === 'gateway'));
+
+  const peerCandidates = session.tables
+    .listGroup<EntityState>('cap:person')
+    .filter((e) => e.lifecycle === 'active' && e.id !== recipient.id);
+  const preferredPeer =
+    recipient.id === taoziId
+      ? (peerCandidates.find((e) => e.id === 'q') ?? peerCandidates[0] ?? null)
+      : (peerCandidates.find((e) => e.id === taoziId) ?? peerCandidates[0] ?? null);
+
+  const isCrossWallDebug = !preferredPeer && input.allowCrossWallWriter === true;
+  if (!preferredPeer && !isCrossWallDebug) {
     throw sandboxError('NO_SENDER', '没有可署名的发信居民，不能模拟投递。', 409);
   }
+  const senderActor: EntityId | 'host' = preferredPeer ? preferredPeer.id : 'host';
+  const senderLabel = preferredPeer ? preferredPeer.label : '观察台调试来信';
+
   // A new question cannot itself be evidence that the recipient knew the answer.
   const slice = buildEpistemicSlice(session, recipient.id);
+
+  // Execute live gateway call BEFORE mutating session.bridge / session.tables so any unconfirmed,
+  // missing-key, or upstream network error leaves world state & journal completely untouched.
+  let liveResult: { replyText: string; citedRefs: string[] } | null = null;
+  if (useGateway) {
+    const gw = await callLiveGatewayReply(
+      session,
+      recipient,
+      preferredPeer ? [preferredPeer.id] : [],
+      cleanText,
+      input.runtimeModel ?? {}
+    );
+    liveResult = { replyText: gw.replyText, citedRefs: gw.citedRefs };
+  }
+
   const seqSuffix = `${now}-${session.store.getLatestSeq() + 1}`;
   const sourceRef = `src-dm-${seqSuffix}`;
   const deliveryId = `dlv-dm-${seqSuffix}`;
@@ -1481,7 +1961,7 @@ export async function defaultSendDm(
     requireStage(receipt, st);
   }
 
-  const heuristic = buildOfflineHeuristicReply(recipient, slice, cleanText);
+  const heuristic = liveResult ?? buildOfflineHeuristicReply(recipient, slice, cleanText);
   const replyText = heuristic.replyText;
   const citedRefs = [...new Set([sourceRef, ...heuristic.citedRefs])];
 
@@ -1489,7 +1969,7 @@ export async function defaultSendDm(
     id: `chat-${seqSuffix}`,
     at: now,
     formattedTime: cal.formatted,
-    from: sender.label,
+    from: senderLabel,
     to: recipient.id,
     toLabel: recipient.label,
     deliveryMode: 'deliver_and_read',
@@ -1497,7 +1977,7 @@ export async function defaultSendDm(
     userText: cleanText,
     replyText,
     citedRefs,
-    modelMode: 'offline',
+    modelMode: liveResult ? 'gateway' : 'offline',
   };
   session.chatLog.push(entry);
   return entry;
@@ -1819,8 +2299,32 @@ export function buildWorkbenchStateView(
   const residentSlices = allEntities
     .filter(e => e.lifecycle === 'active' && capable(e, 'person'))
     .map(e => buildEpistemicSlice(session, e.id));
+  const activeBiomeId: WorldBiomeSeedId | undefined =
+    session.biomeSeedId ??
+    (isWorldBiomeSeedId(session.cartridge)
+      ? session.cartridge
+      : session.cartridge === 'minimal'
+        ? 'coast_town'
+        : undefined);
+  const activePresets = activeBiomeId
+    ? BIOME_BRUSH_PRESETS[activeBiomeId]
+    : RIVER_BEND_BRUSH_PRESETS;
+  const hasVaultLiveSlot = Boolean(
+    session.resolveLiveSlot?.('M5')?.mode &&
+      session.resolveLiveSlot?.('M5')?.mode !== 'offline' &&
+      session.resolveLiveSlot?.('M5')?.url
+  );
   return {
     cartridge: session.cartridge ?? 'hanaikada',
+    ...(activeBiomeId ? { biomeSeedId: activeBiomeId } : {}),
+    biomeSeeds: listWorldBiomeSeeds().map((b) => ({
+      id: b.id,
+      label: b.label,
+      subtitle: b.subtitle,
+      frontispieceNote: b.frontispieceNote,
+      defaultStartSeason: b.defaultStartSeason,
+    })),
+    hasVaultLiveSlot,
     scope: copy(session.scope),
     calendar: cal,
     ambient: copy(session.ambient),
@@ -1833,7 +2337,7 @@ export function buildWorkbenchStateView(
       budget: copy(session.budget),
       usage: copy(session.usage),
     },
-    brushPresets: copy(RIVER_BEND_BRUSH_PRESETS),
+    brushPresets: copy(activePresets),
     places,
     ledgerEntities,
     recentJournal,

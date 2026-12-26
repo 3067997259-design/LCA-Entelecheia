@@ -2061,6 +2061,220 @@ export function buildVisualConstraintsFromAnchor(
   };
 }
 
+export interface ActorSoftAntiClicheEntry {
+  entityName: string;
+  anchor: VisualIdentityAnchor;
+  rawLines: string[];
+}
+
+function truncateCodePoints(value: string, maxChars: number): string {
+  const cps = Array.from(value);
+  if (cps.length <= maxChars) return value;
+  return `${cps.slice(0, Math.max(1, maxChars - 1)).join('')}…`;
+}
+
+/**
+ * Folds Tier-2 soft anti-cliché forbid constraints across characters into `maxSlots` slots
+ * (each `<= 320` Unicode code points) whenever total `hard + soft > 32`.
+ * - Groups identical anti-cliché clauses shared across `>= 2` characters into shared clauses.
+ * - Interleaves unique clauses across characters round-robin so every co-present actor retains
+ *   distinctiveness within the remaining budget without throwing `RangeError`.
+ */
+export function foldSoftAntiClicheForbids(
+  entries: readonly ActorSoftAntiClicheEntry[],
+  maxSlots: number
+): string[] {
+  if (maxSlots <= 0 || entries.length === 0) return [];
+
+  const flatUnfolded: string[] = [];
+  const seenUnfolded = new Set<string>();
+  for (const e of entries) {
+    for (const line of e.rawLines) {
+      if (!seenUnfolded.has(line) && fitsVisualConstraint(line)) {
+        seenUnfolded.add(line);
+        flatUnfolded.push(line);
+      }
+    }
+  }
+  if (
+    flatUnfolded.length <= maxSlots &&
+    entries.every((e) => e.rawLines.every((l) => fitsVisualConstraint(l)))
+  ) {
+    return flatUnfolded;
+  }
+
+  // 1. Collect normalized clauses across characters to merge shared anti-cliché items
+  const clauseToNames = new Map<string, string[]>();
+  const actorUniqueQueues: Array<{ name: string; clauses: string[] }> = [];
+  for (const entry of entries) {
+    const cleaned = [
+      ...new Set(
+        entry.anchor.antiClicheForbid
+          .map((c) => c.trim())
+          .filter(Boolean)
+          .map((c) => truncateCodePoints(c, 120))
+      ),
+    ];
+    for (const c of cleaned) {
+      const list = clauseToNames.get(c) ?? [];
+      if (!list.includes(entry.entityName)) list.push(entry.entityName);
+      clauseToNames.set(c, list);
+    }
+    actorUniqueQueues.push({ name: entry.entityName, clauses: cleaned });
+  }
+
+  const sharedClauses: string[] = [];
+  for (const [clause, names] of clauseToNames.entries()) {
+    if (names.length >= 2) {
+      sharedClauses.push(clause);
+    }
+  }
+  const sharedSet = new Set(sharedClauses);
+  for (const q of actorUniqueQueues) {
+    q.clauses = q.clauses.filter((c) => !sharedSet.has(c));
+  }
+
+  const actorNamesLabel = entries
+    .map((e) => e.entityName)
+    .slice(0, 4)
+    .join('、') + (entries.length > 4 ? '等' : '');
+  const baselineClause = `${actorNamesLabel}禁磨平为大众鹅蛋脸或通用白衬衫百褶裙模板`;
+
+  const candidateAtoms: string[] = [baselineClause];
+  if (sharedClauses.length > 0) {
+    candidateAtoms.push(`同场共禁俗套：${sharedClauses.join('、')}`);
+  }
+
+  // First try compact per-character summaries; if slots are very tight (e.g. maxSlots === 1..2),
+  // interleave clauses round-robin so every character gets coverage before hitting slot ceiling.
+  if (maxSlots >= 2 + actorUniqueQueues.filter((q) => q.clauses.length > 0).length) {
+    for (const q of actorUniqueQueues) {
+      if (q.clauses.length > 0) {
+        candidateAtoms.push(`${q.name}禁套：${q.clauses.join('、')}`);
+      }
+    }
+  } else {
+    let cursor = 0;
+    let addedAny = true;
+    const perActorPicked = new Map<string, string[]>();
+    while (addedAny) {
+      addedAny = false;
+      for (const q of actorUniqueQueues) {
+        if (cursor < q.clauses.length) {
+          const arr = perActorPicked.get(q.name) ?? [];
+          arr.push(q.clauses[cursor]);
+          perActorPicked.set(q.name, arr);
+          addedAny = true;
+        }
+      }
+      cursor += 1;
+    }
+    for (const q of actorUniqueQueues) {
+      const picked = perActorPicked.get(q.name);
+      if (picked && picked.length > 0) {
+        for (const chunk of packVisualClauses(`${q.name}禁套：`, picked)) {
+          candidateAtoms.push(chunk);
+        }
+      }
+    }
+  }
+
+  // Pack candidateAtoms greedily into `<= maxSlots` lines, each `<= 320` chars
+  const packed: string[] = [];
+  for (const rawAtom of candidateAtoms) {
+    const atom = fitsVisualConstraint(rawAtom)
+      ? rawAtom
+      : truncateCodePoints(rawAtom, VISUAL_MUST_CONSTRAINT_MAX_CHARS);
+    if (packed.length === 0) {
+      packed.push(atom);
+      continue;
+    }
+    const last = packed[packed.length - 1];
+    const joined = `${last}；${atom}`;
+    if (fitsVisualConstraint(joined)) {
+      packed[packed.length - 1] = joined;
+    } else if (packed.length < maxSlots) {
+      packed.push(atom);
+    } else {
+      // Budget reached: fit as concise prefix into the final slot if room remains
+      const remainingChars =
+        VISUAL_MUST_CONSTRAINT_MAX_CHARS - Array.from(last).length - 1;
+      if (remainingChars >= 10) {
+        packed[packed.length - 1] = `${last}；${truncateCodePoints(atom, remainingChars)}`;
+      }
+      break;
+    }
+  }
+
+  return packed.slice(0, maxSlots);
+}
+
+/**
+ * Two-tier `visual-snapshot/2` `must_not_show` merger:
+ * 1. Tier-1 `hardForbids` (first-person invisibility, physical handoff mutual exclusion,
+ *    explicit scene `must_not_show`) reserve slots first and are NEVER dropped or truncated.
+ *    Throws `RangeError` iff `hardForbids` alone exceed 32 items or any single hard item exceeds 320 chars.
+ * 2. Tier-2 `softActorForbids` (`visualIdentityAnchor` anti-cliché forbids) automatically fold
+ *    into the remaining `32 - hardForbids.length` slots.
+ */
+export function mergeAndFoldShotForbids(
+  hardForbids: readonly string[],
+  softActorForbids: readonly ActorSoftAntiClicheEntry[]
+): string[] {
+  const uniqueHard = [...new Set(hardForbids.map((s) => s.trim()).filter(Boolean))];
+  if (
+    uniqueHard.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS ||
+    uniqueHard.some((line) => !fitsVisualConstraint(line))
+  ) {
+    throw new RangeError(
+      `visual-snapshot/2 无法完整保留镜头的硬禁画约束。最多 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条，每条最多 ${VISUAL_MUST_CONSTRAINT_MAX_CHARS} 字。请缩小镜头范围。`
+    );
+  }
+  const remainingSlots = VISUAL_MUST_CONSTRAINT_MAX_ITEMS - uniqueHard.length;
+  const hardSet = new Set(uniqueHard);
+  const foldedSoft = foldSoftAntiClicheForbids(softActorForbids, remainingSlots).filter(
+    (line) => !hardSet.has(line)
+  );
+  return [...uniqueHard, ...foldedSoft];
+}
+
+/**
+ * Losslessly compacts per-character `must_constraints` when a multi-actor scene exceeds 32 lines
+ * by pairing adjacent short clauses of the same character within the 320-char slot limit.
+ */
+export function compactAnchorMustConstraints(perActorMustLists: readonly string[][]): string[] {
+  const flat = [...new Set(perActorMustLists.flat())];
+  if (flat.length <= VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
+    return flat;
+  }
+  const compacted: string[] = [];
+  const seen = new Set<string>();
+  for (const actorLines of perActorMustLists) {
+    let cur = '';
+    for (const line of actorLines) {
+      if (!cur) {
+        cur = line;
+        continue;
+      }
+      const candidate = `${cur}｜${line}`;
+      if (fitsVisualConstraint(candidate)) {
+        cur = candidate;
+      } else {
+        if (!seen.has(cur)) {
+          seen.add(cur);
+          compacted.push(cur);
+        }
+        cur = line;
+      }
+    }
+    if (cur && !seen.has(cur)) {
+      seen.add(cur);
+      compacted.push(cur);
+    }
+  }
+  return compacted;
+}
+
 export function isPersonElementDescription(desc: string): boolean {
   return /钓|渔|画师|旅人|游人|行人|老伯|摊主|老板|阿姨|大叔|学徒|学生|大学生|研究生|观测员|修车|修船|修表|手艺人|店主|帮工|骑手|干事|动漫社|coser|cosplay|居民|街坊|angler|fisherman|painter|traveler|passerby|student|resident|artisan|keeper|courier/i.test(
     desc

@@ -84,6 +84,32 @@ try {
   assert.equal(await by('.pin[data-place]').count(),5);
   assert.equal(await by('.pin[data-person]').count(),3);
   assert.equal(await by('#play').getAttribute('aria-pressed'),'false');
+  const mapA11y = await page.evaluate(() => {
+    const parseRgb = str => (str.match(/\d+(\.\d+)?/g) || [0,0,0]).slice(0,3).map(Number);
+    const toLStar = ([r, g, b]) => {
+      const lin = [r, g, b].map(v => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      const y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+      const f = y > 216 / 24389 ? Math.cbrt(y) : (24389 / 27 * y + 16) / 116;
+      return 116 * f - 16;
+    };
+    const tBadge = document.querySelector('.pin[data-person="t"] .roundel');
+    const qBadge = document.querySelector('.pin[data-person="q"] .roundel');
+    const kPoly = document.querySelector('.pin[data-person="k"] .roundel polygon');
+    const modeHeldL = toLStar(parseRgb(getComputedStyle(document.querySelector('#mode')).backgroundColor));
+    const tL = toLStar(parseRgb(getComputedStyle(tBadge).backgroundColor));
+    const qL = toLStar(parseRgb(getComputedStyle(qBadge).backgroundColor));
+    return {
+      roundelDeltaL: Math.abs(qL - tL),
+      hasDiamondKeeper: Boolean(kPoly),
+      modeHeldL,
+    };
+  });
+  assert.ok(mapA11y.roundelDeltaL >= 30, `roundel ΔL*=${mapA11y.roundelDeltaL}`);
+  assert.equal(mapA11y.hasDiamondKeeper, true);
+  assert.ok(mapA11y.modeHeldL > 80);
   const start = tick();
   for (const pair of [[1440,900],[1366,768],[1024,768],[810,1080],[393,852],[360,740]]) await scene(...pair);
   await click('#notebook-toggle');
@@ -151,6 +177,30 @@ try {
   await action('#dm [value=deliver_and_read]','dm');
   await waitForText('#feedback','阅读回执');
   assert.match(await content('#leaf'),/听说[\s\S]*西岸有落花乙/);
+  const witnessA11y = await page.evaluate(() => {
+    const parseRgb = str => (str.match(/\d+(\.\d+)?/g) || [0,0,0]).slice(0,3).map(Number);
+    const toLStar = ([r, g, b]) => {
+      const lin = [r, g, b].map(v => {
+        const s = v / 255;
+        return s <= 0.04045 ? s / 12.92 : Math.pow((s + 0.055) / 1.055, 2.4);
+      });
+      const y = 0.2126 * lin[0] + 0.7152 * lin[1] + 0.0722 * lin[2];
+      const f = y > 216 / 24389 ? Math.cbrt(y) : (24389 / 27 * y + 16) / 116;
+      return 116 * f - 16;
+    };
+    const seenEl = document.querySelector('.witness.seen');
+    const heardEl = document.querySelector('.witness.heard');
+    const seenL = toLStar(parseRgb(getComputedStyle(seenEl).backgroundColor));
+    const heardL = toLStar(parseRgb(getComputedStyle(heardEl).backgroundColor));
+    const heardStyle = getComputedStyle(heardEl).borderTopStyle;
+    const seenStyle = getComputedStyle(seenEl).borderTopStyle;
+    return {
+      witnessDeltaL: Math.abs(heardL - seenL),
+      witnessLineDiff: heardStyle !== seenStyle,
+    };
+  });
+  assert.ok(witnessA11y.witnessDeltaL >= 30, `witness ΔL*=${witnessA11y.witnessDeltaL}`);
+  assert.equal(witnessA11y.witnessLineDiff, true);
   await click('[data-tool=snapshot]');
   await by('#snapshot select[name=place]').selectOption('west-bank');
   await by('#snapshot select[name=view]').selectOption('taoziFirstPerson');
@@ -190,13 +240,22 @@ try {
   await by('#brush-description').fill('河湾未寄出的草图');
   await click('#close');
   await click('#world');
-  await action('[data-world=minimal]','world');
-  await waitForText('#world-name','极简创世');
+  await action('[data-world=coast_town]','world');
+  await waitForText('#world-name','滨海河湾大学城');
   assert.equal(await by('.pin[data-person]').count(),1);
+  await click('#world');
+  await action('[data-world=canal_rain_town]','world');
+  await waitForText('#world-name','水巷梅雨学园镇');
+  await click('#world');
+  await action('[data-world=pine_snow_campus]','world');
+  await waitForText('#world-name','山麓松林冬雪学园');
+  await click('#world');
+  await action('[data-world=coast_town]','world');
+  await waitForText('#world-name','滨海河湾大学城');
   await click('#tools');
   assert.equal(await by('#brush-description').inputValue(),'');
   await click('[data-tool=dm]');
-  assert.match(await content('#tool-body'),/缺少发信人/);
+  assert.match(await content('#tool-body'),/缺少同城发信人/);
   await click('[data-tool=config]');
   await click('a[href="/advanced#settings"]');
   await page.locator('#page-policy').waitFor();

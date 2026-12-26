@@ -60,11 +60,14 @@ export * from './models/index.ts';
 export * from './bridges/index.ts';
 export {
   RIVER_BEND_BRUSH_PRESETS,
+  BIOME_BRUSH_PRESETS,
   HANAIKADA_DAY13_1300,
   WorkbenchApiError,
   createRiverBendSession,
+  createBiomeWorkbenchSession,
   createMinimalWorkbenchSession,
   createRiverBendHanaikadaWorld,
+  advanceWorkbenchWithOptionalLiveModel,
   buildWorkbenchStateView,
   startWorkbenchServer,
   runWorkbenchProbe,

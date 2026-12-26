@@ -10,6 +10,7 @@ export type LifecycleState = 'active' | 'dormant' | 'retired';
 export type PrecisionLevel = 'P0' | 'P1' | 'P2' | 'P3' | 'P4';
 export type Season = 'spring' | 'summer' | 'autumn' | 'winter';
 export type WeatherCondition = 'clear' | 'breeze' | 'rain' | 'frost' | 'overcast';
+export type WorldBiomeSeedId = 'coast_town' | 'canal_rain_town' | 'pine_snow_campus';
 export type TimeGranularity = 'minute' | 'hour' | 'day' | 'season';
 
 export type CapabilityName =
@@ -1398,6 +1399,8 @@ export interface VisualSnapshotV2 {
     performance: string[];
     artistic_freedom: string[];
   };
+  rc1Compat: 'eligible' | 'lossy_v2_only';
+  distributionPolicy: 'external_allowed' | 'local_only';
   distribution: 'local_only' | 'atelier_rc1_eligible';
 }
 

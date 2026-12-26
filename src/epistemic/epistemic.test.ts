@@ -1,6 +1,7 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
 import { Draft, Tables } from '../kernel/index.ts';
+import { setWeather } from '../registry/index.ts';
 import {
   acknowledgePromise,
   advanceMessageDelivery,
@@ -449,4 +450,33 @@ test('L3 Views: 5 isolated slicers (M2 local codes & pouch privacy, M5 third-par
   assert.equal(tShot.entities.find((e) => e.id === 't')?.inFrame, false);
   assert.equal(tShot.mustShow.includes('q'), true);
   assert.equal(tShot.entities.some((e) => e.id === 'secret-petal'), false);
+});
+
+test('L3 M4 PublicWindow: inferSeasonAndWeather aligns with setWeather sinceAt/dayIndex anchors (winter/rain)', () => {
+  const tables = new Tables();
+  const d1 = new Draft(tables, 780, 'm4-winter-rain');
+  d1.spawnEntity({
+    id: 'seawall',
+    label: '海堤',
+    kind: 'coastal_seawall',
+    caps: ['place', 'anchor'],
+    v: { crowdDensity: 3 },
+  });
+  setWeather(d1, {
+    startSeason: 'spring',
+    season: 'winter',
+    weather: 'rain',
+    temperatureC: 5,
+  });
+  commit(tables, d1, 1);
+
+  const winterWin = sliceForPublicWindow(tables, 'seawall', 780);
+  assert.equal(winterWin.season, 'winter');
+  assert.equal(winterWin.weather, 'rain');
+
+  // After 31 days (crossing 30-day season boundary into spring), unpinned winter rain resets to spring default
+  const springTick = 780 + TICKS_PER_DAY * 31;
+  const springWin = sliceForPublicWindow(tables, 'seawall', springTick);
+  assert.equal(springWin.season, 'spring');
+  assert.equal(springWin.weather, 'breeze');
 });

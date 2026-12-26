@@ -6,6 +6,7 @@ import type {
   ScalarValue,
   Season,
   Tick,
+  WorldBiomeSeedId,
   WorldPersistenceAdapter,
   WorldScope,
 } from '../types.ts';
@@ -46,17 +47,22 @@ import {
 } from './expansion.ts';
 import {
   advanceBlindClimateSoil,
+  BUILTIN_NEAR_PLACE_SPECS,
   buildStaggeredResidentRoutine,
   connectSpatialMediaEdge,
+  DEFAULT_WORLD_BIOME_SEED_ID,
   findOpenVenueVacancies,
   getActiveCalendarWave,
+  getWorldBiomeSeed,
   initActorScarcities,
   joinConcurrentProcessSlot,
   listConcurrentProcesses,
+  normalizeBuiltinPlaceId,
   openBottleneckAssistSlot,
   openConcurrentProcess,
   setBondEdge,
   SOIL_ACTIVE_WAVE_KEY,
+  SOIL_BIOME_SEED_KEY,
   syncLivingAppellation,
 } from '../living/index.ts';
 import { World } from './world.ts';
@@ -71,6 +77,12 @@ export interface MinimalGenesisOptions {
   seed?: string | number;
   initialAt?: Tick;
   startSeason?: Season;
+  biomeSeedId?: WorldBiomeSeedId;
+  /**
+   * Optional built-in near-field `P1` places (`rooftop`, `library`, `bookstore`, `coast`, `swing`)
+   * mapped deterministically from `packs/builtin` without pre-spawning residents or full town maps.
+   */
+  includeBuiltinNearPlaces?: boolean | readonly string[];
   store?: WorldPersistenceAdapter;
   includeTaoziRoutine?: boolean;
   dshManagedTaozi?: boolean;
@@ -137,14 +149,90 @@ const SEASONAL_FLORA_OR_STALL_DESCS: Record<Season, readonly string[]> = {
 };
 
 /**
- * Seeds a pure minimal living-world genesis (`Phase 0.1`):
- * - ONLY `room`, `coast`, `swing`, bidirectional routes, 3 unexpanded frontier anchors,
- *   regional `P0` crowd, `taozi` (`P3`, bonded), and `L2` consequence ceiling.
- * - ZERO preset side characters (`linwan`, `qingxi`, `shopkeeper` absent) and ZERO preset hidden shops.
+ * Attaches built-in near-field `P1` places (`rooftop`, `library`, `bookstore`, `coast`, `swing`)
+ * into an existing `Draft` deterministically, connecting them to `room` and the biome's primary anchor.
+ */
+export function ensureBuiltinNearPlaces(
+  draft: Draft,
+  options: {
+    placeIds?: readonly string[];
+    primaryAnchorPlaceId?: EntityId;
+    actorIdForBond?: EntityId | null;
+  } = {}
+): EntityId[] {
+  const requested =
+    options.placeIds && options.placeIds.length > 0
+      ? options.placeIds.map((raw) => normalizeBuiltinPlaceId(raw))
+      : Object.keys(BUILTIN_NEAR_PLACE_SPECS);
+  const primaryAnchor = options.primaryAnchorPlaceId ?? 'coast';
+  const ensured: EntityId[] = [];
+
+  for (const id of [...new Set(requested)]) {
+    const spec = BUILTIN_NEAR_PLACE_SPECS[id];
+    if (!spec) continue;
+    const existed = draft.entity(spec.id) !== null;
+    ensurePlace(draft, {
+      id: spec.id,
+      label: spec.label,
+      kind: spec.kind,
+      caps: spec.caps,
+      precision: spec.precision,
+      traits: spec.traits,
+      crowdDensity: existed ? undefined : spec.crowdDensity,
+    });
+    if (draft.entity('room') && spec.id !== 'room') {
+      const existingRoute = draft.read(`route:room->${spec.id}`);
+      if (!existingRoute) {
+        connectPlaces(draft, {
+          from: 'room',
+          to: spec.id,
+          travelTicks: spec.travelFromRoomTicks,
+          bidirectional: true,
+          mode: 'walk',
+        });
+      }
+    }
+    if (
+      draft.entity(primaryAnchor) &&
+      primaryAnchor !== spec.id &&
+      primaryAnchor !== 'room'
+    ) {
+      const existingAnchorRoute =
+        draft.read(`route:${primaryAnchor}->${spec.id}`) ??
+        draft.read(`route:${spec.id}->${primaryAnchor}`);
+      if (!existingAnchorRoute) {
+        connectPlaces(draft, {
+          from: primaryAnchor,
+          to: spec.id,
+          travelTicks: spec.travelFromPrimaryAnchorTicks,
+          bidirectional: true,
+          mode: 'walk',
+        });
+      }
+    }
+    if (options.actorIdForBond && draft.entity(options.actorIdForBond)) {
+      setBondEdge(draft, options.actorIdForBond, spec.id, {
+        tier: 'R1',
+        targetKind: 'place',
+        weight: 22,
+        note: `近景常去处：${spec.label}`,
+      });
+    }
+    ensured.push(spec.id);
+  }
+  return ensured;
+}
+
+/**
+ * Seeds a pure minimal living-world genesis (`Phase 0.1` + Biome Soil Seeds `coast_town` / `canal_rain_town` / `pine_snow_campus`):
+ * - `room` + 1~2 biome near-field anchor places (`coast` + `swing` for `coast_town`), bidirectional routes,
+ *   3 unexpanded `P1` frontier anchors, regional `P0` crowd, `taozi` (`P3`, bonded), and `L2` consequence ceiling.
+ * - ZERO preset side characters (`linwan`, `qingxi`, `shopkeeper` absent) and ZERO preset hidden shops (`P0/R0` emerge on demand).
  */
 export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}): World {
+  const biome = getWorldBiomeSeed(options.biomeSeedId ?? DEFAULT_WORLD_BIOME_SEED_ID);
   const initialAt = options.initialAt ?? 480; // Day 1 08:00
-  const startSeason = options.startSeason ?? 'spring';
+  const startSeason = options.startSeason ?? biome.defaultStartSeason;
   const world = new World({
     scope: {
       world: options.scope?.world ?? 'minimal-living-world',
@@ -160,6 +248,7 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
   world.mutate(
     'genesis-minimal',
     (d) => {
+      d.write(SOIL_BIOME_SEED_KEY, biome.id);
       setWeather(d, {
         startSeason,
         season: startSeason,
@@ -173,22 +262,18 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
         traits: { outdoor: false, indoor: true, haven: true },
         crowdDensity: 0,
       });
-      ensurePlace(d, {
-        id: 'coast',
-        label: '海堤',
-        kind: 'coastal_seawall',
-        caps: ['place', 'anchor', 'surface'],
-        traits: { outdoor: true, water: true, coastal: true },
-        crowdDensity: 4,
-      });
-      ensurePlace(d, {
-        id: 'swing',
-        label: '河湾秋千',
-        kind: 'river_swing',
-        caps: ['place', 'anchor', 'surface'],
-        traits: { outdoor: true, water: true, river: true },
-        crowdDensity: 3,
-      });
+
+      for (const anchorPlace of biome.anchorPlaces) {
+        ensurePlace(d, {
+          id: anchorPlace.id,
+          label: anchorPlace.label,
+          kind: anchorPlace.kind,
+          caps: anchorPlace.caps,
+          precision: anchorPlace.precision ?? 'P2',
+          traits: copy(anchorPlace.traits),
+          crowdDensity: anchorPlace.crowdDensity,
+        });
+      }
 
       // Desk inside room
       d.spawnEntity({
@@ -203,12 +288,27 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
       d.link('at', 'room_desk', 'room');
 
       // Non-zero real travel routes
-      connectPlaces(d, { from: 'room', to: 'coast', travelTicks: 8, bidirectional: true, mode: 'walk' });
-      connectPlaces(d, { from: 'coast', to: 'swing', travelTicks: 6, bidirectional: true, mode: 'walk' });
-      connectPlaces(d, { from: 'room', to: 'swing', travelTicks: 10, bidirectional: true, mode: 'walk' });
+      for (const anchorPlace of biome.anchorPlaces) {
+        connectPlaces(d, {
+          from: 'room',
+          to: anchorPlace.id,
+          travelTicks: anchorPlace.travelFromRoomTicks,
+          bidirectional: true,
+          mode: 'walk',
+        });
+      }
+      for (const link of biome.anchorLinks) {
+        connectPlaces(d, {
+          from: link.from,
+          to: link.to,
+          travelTicks: link.travelTicks,
+          bidirectional: true,
+          mode: 'walk',
+        });
+      }
 
-      // 3 unexpanded Frontier Anchors
-      for (const f of MINIMAL_FRONTIER_SEEDS) {
+      // 3 unexpanded Frontier Anchors (`P1`)
+      for (const f of biome.frontierSeeds) {
         d.spawnEntity({
           id: f.id,
           label: f.label,
@@ -278,6 +378,17 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
       });
       d.link('at', 'taozi', 'room');
 
+      const primaryAnchorId = biome.anchorPlaces[0]?.id ?? 'coast';
+      if (options.includeBuiltinNearPlaces) {
+        ensureBuiltinNearPlaces(d, {
+          placeIds: Array.isArray(options.includeBuiltinNearPlaces)
+            ? options.includeBuiltinNearPlaces
+            : undefined,
+          primaryAnchorPlaceId: primaryAnchorId,
+          actorIdForBond: ecologyMode === 'living_v2' ? 'taozi' : null,
+        });
+      }
+
       if (ecologyMode === 'living_v2') {
         setBondEdge(d, 'taozi', 'room', {
           tier: 'R3',
@@ -285,19 +396,15 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
           weight: 95,
           note: '日常起居房间',
         });
-        setBondEdge(d, 'taozi', 'coast', {
-          tier: 'R1',
-          targetKind: 'place',
-          weight: 32,
-          note: '常去散步的海堤',
-        });
-        setBondEdge(d, 'taozi', 'swing', {
-          tier: 'R1',
-          targetKind: 'place',
-          weight: 28,
-          note: '河湾秋千',
-        });
-        advanceBlindClimateSoil(d, world.seed, { at: initialAt });
+        for (const anchorPlace of biome.anchorPlaces) {
+          setBondEdge(d, 'taozi', anchorPlace.id, {
+            tier: 'R1',
+            targetKind: 'place',
+            weight: anchorPlace.bondWeight,
+            note: anchorPlace.bondNote,
+          });
+        }
+        advanceBlindClimateSoil(d, world.seed, { at: initialAt, biomeSeedId: biome.id });
       }
       d.write('meta:ecologyMode', ecologyMode);
 
@@ -309,7 +416,7 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
             actorId: 'taozi',
             startMinuteOfDay: 540,
             endMinuteOfDay: 1080,
-            targetPlaceId: 'coast',
+            targetPlaceId: primaryAnchorId,
             preferredOps: ['move', 'observe', 'exploreFrontier', 'chat'],
             intervalTicks: 240,
           },
@@ -334,7 +441,11 @@ export function createMinimalLivingGenesis(options: MinimalGenesisOptions = {}):
         params: { intervalTicks: ECOLOGY_HEARTBEAT_INTERVAL },
       });
     },
-    { at: initialAt, actor: 'host', summary: '初始化极简创世世界（房间/海堤/河湾秋千 + 未展开边疆 + P0人流 + 桃子）' }
+    {
+      at: initialAt,
+      actor: 'host',
+      summary: `初始化创世风土世界（${biome.label} · 房间与近景锚点 + 未展开边疆 + P0人流 + 桃子）`,
+    }
   );
 
   return world;

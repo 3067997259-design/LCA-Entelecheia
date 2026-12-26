@@ -5,6 +5,7 @@ import type {
   CapabilityName,
   EntityId,
   EntityState,
+  PrecisionLevel,
   RouteSpec,
   ScalarValue,
   Season,
@@ -420,6 +421,7 @@ export interface EnsurePlaceSpec {
   label: string;
   kind?: string;
   caps?: CapabilityName[];
+  precision?: PrecisionLevel;
   traits?: Record<string, ScalarValue>;
   v?: Record<string, ScalarValue>;
   tags?: string[];
@@ -447,7 +449,7 @@ export function ensurePlace(draft: Draft, spec: EnsurePlaceSpec): EntityState {
     label: spec.label,
     kind: spec.kind ?? 'place',
     caps: [...new Set<CapabilityName>(['place', 'anchor', ...(spec.caps ?? [])])],
-    precision: 'P2',
+    precision: spec.precision ?? 'P2',
     v: initialTraits,
     tags: spec.tags,
   });

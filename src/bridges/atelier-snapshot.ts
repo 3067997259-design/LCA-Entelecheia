@@ -41,8 +41,9 @@ import { labelForObserver, resolveTablesAtTick, type TablesAtTick } from '../epi
 import { allowsDisclosure } from '../kernel/privacy.ts';
 import {
   buildVisualConstraintsFromAnchor,
+  mergeAndFoldShotForbids,
   VISUAL_MUST_CONSTRAINT_MAX_ITEMS,
-  VISUAL_MUST_CONSTRAINT_MAX_CHARS,
+  type ActorSoftAntiClicheEntry,
 } from '../compiler/character-bandpass.ts';
 
 const PUBLIC_CAMERA_OBSERVER = '__public_camera__';
@@ -549,7 +550,9 @@ export interface ExportVisualSnapshotParams {
   sceneRevision?: number;
   request?: string;
   focusEntities?: EntityId[];
+  mustNotShow?: string[];
   mayOcclude?: string[];
+  distributionPolicy?: 'external_allowed' | 'local_only';
   previousSnapshotId?: string;
   previousEntityIds?: EntityId[];
   differentInstanceIds?: EntityId[];
@@ -708,7 +711,7 @@ export function exportVisualSnapshot(
 
   const facts: VisualFact[] = [];
   const mustShowSet = new Set<EntityId>();
-  const mustNotShow: string[] = [];
+  const mustNotShow: string[] = [...(params.mustNotShow ?? []).map((s) => s.trim()).filter(Boolean)];
   const performance: string[] = [];
   const artisticFreedom: string[] = [];
   const hardConstraints: string[] = [];
@@ -1248,8 +1251,9 @@ export function exportVisualSnapshotV2(
   const seenIds = new Set<string>();
   const occludedTokens = new Set<string>();
   const factByKey = new Map<string, VisualFact>();
-  const anchorMustConstraints: string[] = [];
-  const anchorAntiClicheForbid: string[] = [];
+  const perActorMustLists: string[][] = [];
+  const softActorForbids: ActorSoftAntiClicheEntry[] = [];
+  let touchesPrivateFactOrContainer = params.distributionPolicy === 'local_only';
   for (const f of base.facts) {
     factByKey.set(`${f.subject}:${f.property}`, f);
   }
@@ -1263,6 +1267,28 @@ export function exportVisualSnapshotV2(
       occludedTokens.add(cleanId);
       if (e.label) occludedTokens.add(e.label);
       continue;
+    }
+    if (entState && !touchesPrivateFactOrContainer) {
+      if (!allowsDisclosure(draft, entState, [])) {
+        touchesPrivateFactOrContainer = true;
+      } else if (!capable(entState, 'place')) {
+        const insideRestricted = !ancestry(draft, entState.id, (relKind, parentId) => {
+          if (relKind !== 'inside') return true;
+          const parent = draft.entity(parentId);
+          if (!parent) return true;
+          if (!allowsDisclosure(draft, parent, [])) return false;
+          if (
+            capable(parent, 'pouch') &&
+            (holderOf(draft, parent.id) !== null || draft.first('owner', parent.id) !== null)
+          ) {
+            return false;
+          }
+          return true;
+        });
+        if (insideRestricted) {
+          touchesPrivateFactOrContainer = true;
+        }
+      }
     }
     seenIds.add(cleanId);
     const role = mapEntityToV2Role(e, base.scene.place);
@@ -1324,12 +1350,17 @@ export function exportVisualSnapshotV2(
         record.standingHeightCm = entState.identityAnchor.visual.somaticAndPose.standingHeightCm;
       }
       if (record.visible !== false) {
+        const actorName = record.name ?? record.id;
         const compiled = buildVisualConstraintsFromAnchor(
-          record.name ?? record.id,
+          actorName,
           entState.identityAnchor.visual
         );
-        anchorMustConstraints.push(...compiled.must);
-        anchorAntiClicheForbid.push(...compiled.forbid);
+        perActorMustLists.push(compiled.must);
+        softActorForbids.push({
+          entityName: actorName,
+          anchor: entState.identityAnchor.visual,
+          rawLines: compiled.forbid,
+        });
       }
     }
 
@@ -1494,19 +1525,34 @@ export function exportVisualSnapshotV2(
   const filteredPerformance = base.shot.performance.filter(notOccluded);
   const filteredArtisticFreedom = base.shot.artistic_freedom.filter(notOccluded);
 
-  const mergedMustNotShow = [...new Set([...filteredMustNotShow, ...anchorAntiClicheForbid])];
-  if (mergedMustNotShow.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS ||
-      mergedMustNotShow.some(line => Array.from(line).length > VISUAL_MUST_CONSTRAINT_MAX_CHARS)) {
-    throw new RangeError(
-      `visual-snapshot/2 无法完整保留镜头的禁画约束。最多 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条，每条最多 ${VISUAL_MUST_CONSTRAINT_MAX_CHARS} 字。请缩小镜头范围。`
-    );
-  }
-  const mergedMustConstraints = [...new Set(anchorMustConstraints)];
+  const mergedMustNotShow = mergeAndFoldShotForbids(filteredMustNotShow, softActorForbids);
+  const mergedMustConstraints = [...new Set(perActorMustLists.flat())];
   if (mergedMustConstraints.length > VISUAL_MUST_CONSTRAINT_MAX_ITEMS) {
     throw new RangeError(
       `visual-snapshot/2: 当前镜头有 ${mergedMustConstraints.length} 条必画约束，超过 ${VISUAL_MUST_CONSTRAINT_MAX_ITEMS} 条；请缩小镜头范围或拆成多个镜头，不可截断。`
     );
   }
+
+  if (placeEnt && !allowsDisclosure(draft, placeEnt, [])) {
+    touchesPrivateFactOrContainer = true;
+  }
+  if (factsV2.some((f) => f.use === 'local_only')) {
+    touchesPrivateFactOrContainer = true;
+  }
+
+  const rc1Compat: VisualSnapshotV2['rc1Compat'] =
+    base.distribution === 'atelier_rc1_eligible' &&
+    mergedMustNotShow.length === 0 &&
+    mergedMustConstraints.length === 0 &&
+    synthesizedPhenomenaIds.length === 0
+      ? 'eligible'
+      : 'lossy_v2_only';
+  const distributionPolicy: VisualSnapshotV2['distributionPolicy'] =
+    touchesPrivateFactOrContainer ? 'local_only' : 'external_allowed';
+  const legacyDistribution: VisualSnapshotV2['distribution'] =
+    rc1Compat === 'eligible' && distributionPolicy === 'external_allowed'
+      ? 'atelier_rc1_eligible'
+      : 'local_only';
 
   const v2MaxRev = entities.reduce((acc, ent) => Math.max(acc, ent.state), 1);
   const v2HistoryRevision = Math.max(1, Math.floor(params.historyRevision ?? v2MaxRev));
@@ -1566,7 +1612,9 @@ export function exportVisualSnapshotV2(
       performance: filteredPerformance.slice(0, 32),
       artistic_freedom: filteredArtisticFreedom.slice(0, 32),
     },
-    distribution: base.distribution,
+    rc1Compat,
+    distributionPolicy,
+    distribution: legacyDistribution,
   };
 }
 

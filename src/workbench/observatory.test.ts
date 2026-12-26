@@ -1,4 +1,8 @@
 import assert from 'node:assert/strict';
+import { createServer } from 'node:http';
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
 import { describe, it } from 'node:test';
 import type { WorkbenchStateView } from './presets.ts';
 type StateResponse = { state: WorkbenchStateView & { viewVersion: string; sandboxId: string; automaticAllowed: boolean } };
@@ -87,10 +91,16 @@ describe('Local observatory and the separate workbench sandbox', () => {
     assert.equal(stepped.state.calendar.tick, start + 15);
     assert.ok(stepped.state.residentSlices.some((s: { actorId: string }) => s.actorId === 'k'));
     assert.equal((await post(server, '/api/advance', { minutes: 15, automatic: true }, { 'x-workbench-version': firstVersion })).status, 409);
-    const switched = await (await post(server, '/api/world', { cartridge: 'minimal' })).json() as StateResponse;
-    assert.equal(switched.state.cartridge, 'minimal');
+    const switched = await (await post(server, '/api/world', { cartridge: 'coast_town' })).json() as StateResponse;
+    assert.equal(switched.state.cartridge, 'coast_town');
     assert.notEqual(switched.state.sandboxId, state.state.sandboxId);
     assert.equal(switched.state.residentSlices.length, 1);
+    const canal = await (await post(server, '/api/world', { cartridge: 'canal_rain_town' })).json() as StateResponse;
+    assert.equal(canal.state.cartridge, 'canal_rain_town');
+    assert.ok(canal.state.places.some(p => p.id === 'stone_bridge'));
+    const pine = await (await post(server, '/api/world', { cartridge: 'pine_snow_campus' })).json() as StateResponse;
+    assert.equal(pine.state.cartridge, 'pine_snow_campus');
+    assert.ok(pine.state.places.some(p => p.id === 'hearth_gallery'));
     const returned = await (await post(server, '/api/world', { cartridge: 'hanaikada' })).json() as StateResponse;
     assert.equal(returned.state.calendar.tick, start + 15);
     assert.equal(returned.state.sandboxId, state.state.sandboxId);
@@ -112,8 +122,79 @@ describe('Local observatory and the separate workbench sandbox', () => {
     const state = await (await fetch(server.url + '/api/state')).json() as StateResponse;
     const headers = { 'x-workbench-version': state.state.viewVersion };
     assert.equal((await post(server, '/api/advance', { minutes: 15, automatic: true }, headers)).status, 409);
-    assert.equal((await post(server, '/api/dm', { to: 't', text: '演练', runtimeModel: { useGateway: true, confirmedByUser: true } })).status, 403);
+    assert.equal((await post(server, '/api/dm', { to: 't', text: '演练', runtimeModel: { useGateway: true, confirmedByUser: false } })).status, 403);
+    assert.equal((await post(server, '/api/dm', { to: 't', text: '演练', runtimeModel: { useGateway: true, confirmedByUser: true } })).status, 401);
     assert.equal(session.store.getCursor(), tick);
     assert.equal(session.chatLog.length, 0);
   }));
+
+  it('supports optional loopback real-model DM and single-step advance via ephemeral in-memory key without writing secrets to disk', async () => {
+    const vaultDir = mkdtempSync(join(tmpdir(), 'obs-live-debug-'));
+    let mockCalls = 0;
+    const mockLlm = createServer(async (req, res) => {
+      mockCalls += 1;
+      let raw = '';
+      for await (const c of req) raw += c;
+      const isM2 = raw.includes('availableVerbs');
+      const content = isM2
+        ? JSON.stringify({ op: 'wait', args: {}, reason: '临窗安静听雨' })
+        : JSON.stringify({
+            internalThought: '茶还温着',
+            text: '我这会儿在茶室北窗边喝红茶，能望见下游木桥一角。',
+            microAction: '把茶杯往窗台挪了挪',
+          });
+      res.writeHead(200, { 'content-type': 'application/json' });
+      res.end(JSON.stringify({
+        choices: [{ finish_reason: 'stop', message: { content } }],
+        usage: { prompt_tokens: 40, completion_tokens: 18, total_tokens: 58 },
+      }));
+    });
+    await new Promise<void>(r => mockLlm.listen(0, '127.0.0.1', r));
+    const llmPort = (mockLlm.address() as { port: number }).port;
+    const llmUrl = `http://127.0.0.1:${llmPort}/v1/chat/completions`;
+    const ephemeralSecret = 'sk-EPHEMERAL_MEMORY_ONLY_778899';
+
+    const server = await startWorkbenchServer({ port: 0, vaultDir });
+    try {
+      // 1. Unconfirmed live step is blocked before calling mockLlm
+      const unconfStep = await post(server, '/api/advance', {
+        minutes: 10,
+        runtimeModel: { useGateway: true, source: 'ephemeral', endpointUrl: llmUrl, model: 'mock-m2', confirmedByUser: false },
+      }, { 'x-lca-ephemeral-key': ephemeralSecret });
+      assert.equal(unconfStep.status, 403);
+      assert.equal(mockCalls, 0);
+
+      // 2. Confirmed live single-step advance runs M2 decision & advances tick
+      const liveStep = await post(server, '/api/advance', {
+        minutes: 10,
+        runtimeModel: { useGateway: true, source: 'ephemeral', endpointUrl: llmUrl, model: 'mock-m2', confirmedByUser: true },
+      }, { 'x-lca-ephemeral-key': ephemeralSecret });
+      assert.equal(liveStep.status, 200);
+      assert.equal(mockCalls, 1);
+
+      // 3. Confirmed live DM runs M5 grounded reply
+      const liveDm = await post(server, '/api/dm', {
+        to: 't',
+        text: '你在茶室看到什么了？',
+        runtimeModel: { useGateway: true, source: 'ephemeral', endpointUrl: llmUrl, model: 'mock-m5', confirmedByUser: true },
+      }, { 'x-lca-ephemeral-key': ephemeralSecret });
+      assert.equal(liveDm.status, 200);
+      const dmJson = await liveDm.json() as { entry: { modelMode: string; replyText: string }; state: unknown };
+      assert.equal(dmJson.entry.modelMode, 'gateway');
+      assert.match(dmJson.entry.replyText, /茶室/);
+      assert.equal(JSON.stringify(dmJson).includes(ephemeralSecret), false);
+
+      // 4. Verify ephemeral secret was NEVER written anywhere in vaultDir
+      if (existsSync(vaultDir)) {
+        for (const f of readdirSync(vaultDir)) {
+          const content = readFileSync(join(vaultDir, f), 'utf8');
+          assert.equal(content.includes(ephemeralSecret), false);
+        }
+      }
+    } finally {
+      await server.close();
+      await new Promise<void>(r => mockLlm.close(() => r()));
+      rmSync(vaultDir, { recursive: true, force: true });
+    }
+  });
 });

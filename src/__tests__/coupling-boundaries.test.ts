@@ -5,10 +5,15 @@ import {
   EntelecheiaRuntime, executeAction, exportVisualSnapshotV2, runM2Decision, runM5GroundedSpeech, setAppellation,
   queryFactAt, runM6NarrationAndShots, sliceForShot,
   buildVisualConstraintsFromAnchor,
+  LIFE_ANCHOR_CATALOG,
+  listWorldBiomeSeeds,
+  normalizeBuiltinPlaceId,
+  getActiveCalendarWave,
   listAppellationsForObserver, ModelCallError, ModelGateway, PotentialCompiler,
   recordObservation, resolveAppellationAt, sliceForDecision, sliceForNeutralLayout,
   sliceForPublicWindow, sliceForSpeech, stepAutonomousEcology, submitMessage,
   syncLivingAppellation, Tables, TAOZI_BASELINE_ANCHOR, wrapDelegateResponse,
+  type EntityState,
   type ScheduledTask,
 } from '../index.ts';
 
@@ -325,4 +330,138 @@ test('queued and simultaneous requests recheck limits, pause, cancellation and r
     assert.equal(calls, mode === 'unlimited' ? 2 : 1, mode);
     assert.equal(gateway.getBudgetStatus().requestsUsed, calls);
   }
+});
+
+test('V2 folds 4-actor soft anti-cliche forbids within 32 slots while never dropping hard forbids and decoupling rc1Compat/distributionPolicy', () => {
+  const tables = new Tables();
+  const draft = new Draft(tables, 120, 'group-shot');
+  draft.spawnEntity({ id: 'coast', label: '海堤', kind: 'place', caps: ['place', 'anchor'] });
+
+  const anchors = [
+    TAOZI_BASELINE_ANCHOR,
+    LIFE_ANCHOR_CATALOG[0],
+    LIFE_ANCHOR_CATALOG[1],
+    LIFE_ANCHOR_CATALOG[2],
+  ];
+  anchors.forEach((baseAnchor, idx) => {
+    const cloned = structuredClone(baseAnchor);
+    cloned.visual.antiClicheForbid = [
+      '白衬衫',
+      '百褶裙',
+      '针织开衫',
+      ...Array.from({ length: 9 }, (_, j) => `角色${idx + 1}专属反套路特征描述项${j + 1}_${'细节'.repeat(12)}`),
+    ];
+    const id = `actor_${idx + 1}`;
+    draft.spawnEntity({
+      id,
+      label: `居民${idx + 1}`,
+      kind: 'person',
+      caps: ['person'],
+      identityAnchor: cloned,
+    });
+    draft.link('at', id, 'coast');
+  });
+
+  // Add 14 handoff items generating 28 Tier-1 hard must_not_show constraints -> only 4 slots left for 4 actors' soft forbids!
+  for (let i = 0; i < 14; i++) {
+    const pid = `handoff_prop_${i}`;
+    draft.spawnEntity({
+      id: pid,
+      label: `测绘册${i}`,
+      kind: 'prop',
+      caps: ['portable'],
+      v: { handoffStage: 'received' },
+    });
+    draft.link('at', pid, 'coast');
+  }
+  commit(tables, draft);
+
+  const snap = exportVisualSnapshotV2(tables, {
+    scope: { world: 'coast-book', branch: 'main', epoch: 1 },
+    at: 120,
+    placeId: 'coast',
+    viewMode: 'third_person',
+  });
+
+  assert.ok(snap.shot.must_not_show.length <= 32);
+  assert.equal(snap.shot.must_not_show.length, 32);
+  assert.ok(snap.shot.must_not_show.every((line) => Array.from(line).length <= 320));
+  for (let i = 0; i < 14; i++) {
+    assert.ok(snap.shot.must_not_show.includes(`原架位重复出现同一实例(handoff_prop_${i})`));
+    assert.ok(snap.shot.must_not_show.includes(`递出方继续握持同一实例(handoff_prop_${i})`));
+  }
+  // Public scene with V2 forbids & props: lossy for legacy RC1, but external distribution allowed!
+  assert.equal(snap.rc1Compat, 'lossy_v2_only');
+  assert.equal(snap.distributionPolicy, 'external_allowed');
+  assert.equal(snap.distribution, 'local_only');
+
+  // Adding a private item visible in first-person flips distributionPolicy to 'local_only'
+  const dPriv = new Draft(tables, 121, 'private-prop');
+  dPriv.spawnEntity({
+    id: 'private_letter',
+    label: '私密信笺',
+    kind: 'note',
+    caps: ['portable'],
+    v: { privateTo: 'actor_1' },
+  });
+  dPriv.link('at', 'private_letter', 'coast');
+  commit(tables, dPriv, 2);
+
+  const fpPrivateSnap = exportVisualSnapshotV2(tables, {
+    scope: { world: 'coast-book', branch: 'main', epoch: 1 },
+    at: 121,
+    placeId: 'coast',
+    viewMode: 'first_person',
+    observer: 'actor_1',
+  });
+  assert.equal(fpPrivateSnap.distributionPolicy, 'local_only');
+  assert.equal(fpPrivateSnap.distribution, 'local_only');
+
+  // Pure RC1-eligible public scene without V2 anchors or props stays rc1Compat='eligible' & external_allowed
+  const cleanTables = new Tables();
+  const cleanDraft = new Draft(cleanTables, 10, 'clean-rc1');
+  cleanDraft.spawnEntity({ id: 'hall', label: '走廊', kind: 'place', caps: ['place', 'anchor'] });
+  cleanDraft.spawnEntity({ id: 'p1', label: '甲', kind: 'person', caps: ['person'] });
+  cleanDraft.link('at', 'p1', 'hall');
+  commit(cleanTables, cleanDraft);
+  const rc1Snap = exportVisualSnapshotV2(cleanTables, {
+    scope: { world: 'coast-book', branch: 'main', epoch: 1 },
+    at: 10,
+    placeId: 'hall',
+    viewMode: 'third_person',
+  });
+  assert.equal(rc1Snap.rc1Compat, 'eligible');
+  assert.equal(rc1Snap.distributionPolicy, 'external_allowed');
+  assert.equal(rc1Snap.distribution, 'atelier_rc1_eligible');
+});
+
+test('Biome soil seeds (coast_town, canal_rain_town, pine_snow_campus) lock slice-of-life ontology, P0/R0 emergence, and builtin near-place mapping', () => {
+  const seeds = listWorldBiomeSeeds();
+  assert.deepEqual(seeds.map((s) => s.id), ['coast_town', 'canal_rain_town', 'pine_snow_campus']);
+  for (const s of seeds) {
+    assert.equal(s.settingOntology, 'modern_coastal_university_town');
+  }
+
+  assert.equal(normalizeBuiltinPlaceId('lca.place.rooftop'), 'rooftop');
+  assert.equal(normalizeBuiltinPlaceId('lca.place.library'), 'library');
+  assert.equal(normalizeBuiltinPlaceId('lca.place.coast'), 'coast');
+
+  const canalWorld = createMinimalLivingGenesis({
+    seed: 'canal-seed-1',
+    biomeSeedId: 'canal_rain_town',
+    includeBuiltinNearPlaces: ['lca.place.rooftop', 'lca.place.library'],
+  });
+  const canalPlaces = canalWorld.tables.listGroup<EntityState>('cap:place').map((p) => p.id).sort();
+  assert.deepEqual(canalPlaces, ['canal_bend', 'library', 'rooftop', 'room', 'stone_bridge']);
+  assert.deepEqual(canalWorld.tables.listGroup<EntityState>('cap:person').map((p) => p.id), ['taozi']);
+
+  const pineWorld = createMinimalLivingGenesis({
+    seed: 'pine-seed-1',
+    biomeSeedId: 'pine_snow_campus',
+  });
+  const pinePlaces = pineWorld.tables.listGroup<EntityState>('cap:place').map((p) => p.id).sort();
+  assert.deepEqual(pinePlaces, ['hearth_gallery', 'pine_slope', 'room']);
+  assert.equal(pineWorld.tables.getRecord('meta:biomeSeedId'), 'pine_snow_campus');
+  const pineWave = getActiveCalendarWave(pineWorld.tables, pineWorld.seed, pineWorld.now);
+  assert.equal(pineWave.season, 'winter');
 });
