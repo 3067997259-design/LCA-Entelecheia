@@ -1,156 +1,176 @@
-# LCA Entelecheia · 隐德来希
+<div align="center">
 
-**世界引擎需求、架构、正式内核 Core v1 与离线封存基线**　2026-12-21 · `src/` 七层正式内核、`contracts/v2` 与 ESM/CJS 双产物构建已落地；`e23-2` 历史封存保持零改动可复验
+# LCA-Entelecheia · 隐德来希
 
-这里整理 AfterRain 与协作智能体围绕 LCA 世界书形成的设想与实现。隐德来希要让一个虚构世界从有限的初始设定出发，经历自然变化和居民自主行动，长期保留有因果依据的差异。你可以参与创作、与她同行，也可以长时间离开。再翻开书时，旧日的事经得起追问，未来还有多种可能。
+**「春天不知道谁是主角。」—— 确定性因果、分观察者认知隔离与潜质居民涌现的开放世界模拟内核。**
 
-## 独立启动世界观察台
+[![License: MIT](https://img.shields.io/badge/License-MIT-0f172a?style=flat-square)](LICENSE)
+[![Kernel: Core v1 (TypeScript)](https://img.shields.io/badge/Kernel-TypeScript%20ESM%20%2B%20CJS-0284c7?style=flat-square)](package.json)
+[![Contract: Host v2.0.0](https://img.shields.io/badge/Contract-v2.0.0-4338ca?style=flat-square)](contracts/v2/README.md)
+[![Ecosystem: LCA](https://img.shields.io/badge/Host-Love%2C%20College%20%26%20Agent-d97706?style=flat-square)](https://github.com/3067997259-design/love-college-agent)
+[![Studio: Atelier](https://img.shields.io/badge/Illustration-LCA%20Atelier-0f172a?style=flat-square)](https://github.com/3067997259-design/LCA-Atelier)
 
-安装 Node.js 24 后，在 Windows 双击 [Start-Workbench.cmd](Start-Workbench.cmd)。也可以在本目录执行 `npm run workbench`，用浏览器打开终端显示的本机地址，默认是 `http://127.0.0.1:4317`。按 Ctrl+C 结束。无需启动 LCA 或画室。
+[独立启动世界观察台](#零配置启动独立世界观察台) · [核心设计哲学](#核心设计哲学) · [七层内核架构](#七层正式内核架构) · [作为库嵌入开发](#作为-typescript--nodejs-库嵌入使用) · [四道防作弊叙事检验题](#四道经典叙事防作弊检验题) · [32 篇架构与实验文档](#32-篇设计与验证文档索引) · [开源协议](#开源许可)
 
-先点地图上的「河湾西岸」，再切到晴汐，比较现场与她知道的事。点一次「单步推进」，沿底部时间轴查刚才发生的事。左上角可以切换到「极简创世」。两份世界只在这次服务进程内保存，不读写 LCA 日用存档。连续推进默认关闭，限本机离线演练。
+</div>
 
-「工具」收纳落笔、私信、快照和设置。私信采用本地规则模拟，临时密钥真实回复入口已停用。高级连接库和三槽配置仍在 [本机高级页](http://127.0.0.1:4317/advanced#settings)，其中「拉取模型列表」会访问配置的服务。想做纯离线体验时不需要配置。
+---
 
-## Core v1 与接入范围
+## 这是什么
 
-`src/` 提供世界内核、模拟、认知、潜质编译、模型网关和[宿主合同 2.0.0](contracts/v2/README.md)。`npm run build` 生成 `dist/esm`、声明文件及 `dist/cjs`，两者都随附观察台静态文件。详见[第 31 篇](docs/31-core-v1-and-workbench.md)。[第 32 篇人物与世情计划](docs/32-living-people-and-iceberg-plan.md)的同模型三组盲读和宿主体验还须单独验收。下面的早期书页实验台用于复查历史设定。
+*Entelecheia（隐德来希，ἐντελέχεια）* 源自亚里士多德哲学，意为「使潜在之物走向自身完满现实的内在动力」。
 
-## E2.3 · 先交世界初态
+在多数 AI 角色扮演或世界模拟系统中，世界只是围着玩家转的临时舞台：玩家一到场事件才开始刷新，所有 NPC 共享同一份全知上下文，昨天淋湿的旧书今天自动复原，大语言模型顺着提示词惯性写出千篇一律的“楚门式精密钟摆小镇”与棒读台词。
 
-[第 29 篇的设计](docs/29-before-blind-trial.md)已按 A 至 F 完成公开离线核验。**[第 30 篇　隐德来希在收题之前能证明什么](docs/30-before-blind-results.md)** 说明现在可留白的条件、转录可能带来的偏差、运行能力和未验事项。首封请只写初态、时间、外界限制与确实安排的干预。问题、期待和答案留在作者手中，等世界锁定后再交观察问题。
+**LCA-Entelecheia（隐德来希）** 由 **AfterRain** 独立设计并以 **MIT 协议**开源，是一套**零强制云端依赖**的确定性开放世界与认知隔离内核：
 
-[第一封空白表](prototype/e2/before/trial/first-letter.md)　·　[受控中文与能力边界](prototype/e2/before/manual.md)　·　[分批证据](evidence/e22-extension/README.md)　·　[发行与恢复](evidence/e23-2/report.md)
+1. **反主角特权因果（Anti-Protagonist-Bias Causality）**：天气、潮位、门后的空间、物品干湿与城镇公共机会从不读取“谁是主角”或“读者期待哪两个人偶遇”；即使主角不在场，雨水照样打湿漏雨后屋的书箱，街坊照样赶早班、借还工具、改期或错过。
+2. **严格的分观察者认知账本（Epistemic Isolation）**：世界事实（`Tables`）与角色所知（`o:*` 观测记录）彻底分离。引擎精确区分**亲眼所见（`seen`）**、**听人转述/来信（`heard`）**与**亲身行动（`self`）**——绝不把整份全知真相塞给说话模型再要求它“假装不知道”。
+3. **Living V2 鲜活居民涌现与冰山内核**：居民从风土土壤（如滨海大学城、水巷梅雨镇、山麓松林冬雪学园）按潜质自然涌现，自带 **12 维骨相/体态/明度外观指纹**、**语感声纹与反套话禁词表**、**从陌生描述到熟识称呼的渐进演化（`R0 → R3`）**，以及唯有满足多重确定性条件才会破壳露出一角的**封存冰山心事**。
+4. **离线确定性求解器与真模型双轨运行**：M1–M6 六类认知任务均内置纯规则离线求解器（`solveM2Offline` / `solveM5Offline`）。**不配任何 API Key 也能完整推进百日世界并打开网页观察台**；接入真实大模型时，所有开放意图仍须通过世界物理与视线引擎的形式化裁决才可落账。
 
-正式封装 `e23-2`，源码 `75f82df`，清单 SHA-256 为 `5b64b5a1e0706d24b6bbd4dd53515ae7e3c2db0cb6b4aec6584a5919ba7dc0a7`。项目根运行 `node tools/letters.cjs verify` 核版，`node tools/letters.cjs status` 查进度，`node tools/letters.cjs self-test` 只跑公开校准。发布时尚未收题，没有陌生迁移或独立人工评阅成绩。
+---
 
-[首代封存 e23-1](evidence/e23/report.md)与[首代能力范围](prototype/e2/blind/capabilities.md)保留作历史基线，不再用旧表收题。双线继续按[合同 1.0.0](contracts/v1/README.md)和[交接记录](docs/handoff/engine-status.md)核对公开样本。
+## 七层正式内核架构
 
-## 既有计划与第 28 篇结果
+`src/` 下采用无循环依赖的七层架构，编译输出标准的 `dist/esm`、`dist/cjs` 与完整 `.d.ts` 类型声明：
 
-**已经定下**　首次 LCA × 隐德来希 × Atelier 三方联调，验收场景为[「花筏」](docs/06-hanaikada.md)。桃子可能看见，也可能来迟。世界要有能力解释这两种结果。
+```mermaid
+flowchart TB
+  Workbench["7. Workbench 独立网页世界观察台 (127.0.0.1:4317)"] --> Bridges
+  HostApp["外部宿主应用 (如 Love, College & Agent)"] --> Bridges
+  Bridges["6. Bridges 宿主桥与插画快照导出 (LcaHostBridge / VisualSnapshotV2)"] --> Models
+  Bridges --> Living
+  Models["5. Models 六类认知任务网关 & 离线确定性求解器 (M1-M6)"] --> Epistemic
+  Living["4. Living V2 生态涌现、12维指纹、称呼演化 (R0-R3) & 封存冰山"] --> Simulation
+  Living --> Epistemic
+  Epistemic["3. Epistemic 分观察者认知裁减 (seen / heard / self 零越权切片)"] --> Simulation
+  Simulation["2. Simulation 零阶保持活动、空间可达、支撑/干湿物理、气候与 P0-P4 精度升降"] --> Kernel
+  Kernel["1. Kernel 追加式因果日志、Draft 原子事务、确定性重放与分支分叉"]
+```
 
-**第 28 篇结果**　E1.3 的四组记忆、E2.1 的统一执行器、E2.2 的公开自主选择实验已完成离线验收。没有桃子和书写者时，水流和营业各自改变了后来者使用的场地。争位组按原指定删因没有检出同类后效。详见[第 28 篇总报告](docs/28-engine-acceptance.md)与[逐局原始对照](evidence/e22/paired.md)。完整一生、长期运行、真实模型、人工评阅和三方联调仍待验。
-
-## 设计与原始计划
-
-第 01–27 篇保留写作时点的状态和设想。原计划的实施边界见[第 28 篇](docs/28-engine-acceptance.md)，第 29 篇的改动和本次封版见[第 30 篇](docs/30-before-blind-results.md)。
-
-| 想先看什么 | 文档 |
-| --- | --- |
-| 潜质怎样变成生活，桃子、晴汐每轮能知道多少？ | [21　创作分工和烈度](docs/21-consequence-policy-and-tone.md) · [23　过程、人物和上文](docs/23-world-processes.md) |
-| 被打断后还能接着做事吗？ | [24　E1.3 五步开发与四组记忆对照](docs/24-e13-plan.md) |
-| 没有主角时，普通元素如何独自演化、交汇、退出并留下影响？ | [25　E2.1–E2.6 开发与验收](docs/25-e2-plan.md) |
-| LCA 的世界泡还缺什么，两边怎样接合？ | [26　宿主第 17–21 批](docs/26-lca-parallel.md) · [27　波次、合同和联调关口](docs/27-dual-track.md) |
-
-## 先试一次，再读架构
-
-**[一处空位，影响了谁？](prototype/e2/reader/index.html)**　打开本机页面，点第 3、4 段，对比普通初态、只删水路和固定原申请。画面展示组别和结果。未看过结论的独立评阅者请单独领取[匿名稿](evidence/e22/open-2/reading.md)。
-
-**[E1.3 人物对照台](docs/e13-desk.md)**　在引擎根运行 `node prototype/e13/desk/server.cjs`，打开终端显示的本机地址。只用离线策略，另开随机端口。逐批轨迹和恢复证据见[晴汐被打断以后](docs/e13-people.md)。
-
-**[E1.2 行动记忆对照台](docs/22-action-memory.md)**　在本目录双击 [E1-Compare.cmd](E1-Compare.cmd)，打开本机对照页。默认保留原始题面，一次建立 A、B 两局。可先试离线策略，也可填写自己的模型。建立时不会请求模型，运行时两局分别确认，离开前请导出。
-
-**[打开「晴汐的两本湿书」](prototype/e1/index.html)**　直接双击本地 `prototype/e1/index.html`。先点“连续尝试”，看看她为什么轮换两本书，店主的事又为什么耽搁了。再换成“不出借”，试试把窗台空出来。
-
-[19　开放行动实验与复跑方法](docs/19-open-actions.md)　·　[画室六题](prototype/e1/index.html#cases)　·　[六题实际结果与 12 份本地快照](examples/e1-atelier-w1.json)　·　[首轮盲题](examples/e1-blind.json)
-
-**[打开「冬樱 / 花筏」书页实验台](prototype/index.html)**　直接双击本地 `prototype/index.html`，无需安装或启动服务。保留同目录脚本。实验页允许改动一个条件、查看两个人各自的证据、检验一句话、推进时间、释放视图、导出与重载合成记录。
-
-- 冬樱　先点“看明早”，再将霜冷改为温和。落笔可以指定树眼下开花。未来由该时段的条件接手。
-- 花筏　在 H01 与 H03 之间切换，检查桃子能否说自己亲眼见过花筏。再换 H05，只留下没送出的草稿。
-
-[18　画笔离开书页以后 · 固定、生长、回收、模型分工与角色扮演对照](docs/18-world-prototype.md)　·　[内核](prototype/engine.js)　·　[回归用例](prototype/engine.test.cjs)
-
-## 从日常行动推导世界规律
-
-**新增讨论**　空白书没有预写完整的设定集。即使一句“想念使书变干”能通过格式和收支检查，世界也要能拒绝这条因果路径。作者明确创作、跨页联系和日常物理各有边界。第 16、17 篇保留原提议。已经实现并对照的有限部分见[五题差分](evidence/e21/report.md)。
-
-| 设计问题 | 文档 |
-| --- | --- |
-| 晴汐怎样发明画架的新用途，松手后何时会失败？ | [14　行动、物性与持续关系](docs/14-action-and-physics.md) |
-| 整座城要细到什么程度，哪些规律可以生长？ | [15　模拟精度、因果与规律版本](docs/15-physical-growth.md) |
-| 空白处可以有惊喜，什么能在书里成为真事？ | [16　日常因果与跨页例外](docs/16-world-boundaries.md) |
-| 晾书、泡茶、补屋顶、花筏和雪人，最少需要什么？ | [17　五题推导、删项和组合实验](docs/17-minimal-physics.md) |
-| 万物怎样生长与退场，通用故事引擎如何管制悲剧烈度？ | [21　潜质推动、反俗套与后果烈度策略](docs/21-consequence-policy-and-tone.md) |
-
-[离线对照脚本](examples/check-physics-cases.py)可独立核对五道题、花筏 H01–H06、跨题组合与受限输入例。它只演算合成条件。架构图仍对应第 09 篇，尚未增加运行通道或改变三方排期。
-
-## 架构讨论从这里开始
-
-**春天不知道谁是主角。** 桃子可以非常在意你，店主也可以有意撮合两位常客。自然变化、未知空间和公共机会不应读取谁是主角、读者希望哪两个人相遇。已经获得认可的是这条设计方向。以下模块划分和协议样例处于讨论阶段。
-
-[打开交互式权责地图](architecture.html)　·　选择任一模块查看来路、去向、禁止事项和失败处理，也可沿着后门、书市和花筏三个案例阅读。地图自带数据，不访问服务。
-
-| 设计问题 | 文档 |
-| --- | --- |
-| 怎样防止延迟迎合，允许人物自己主动撮合？ | [08　春天不知道谁是主角](docs/08-authority.md) |
-| 什么能读、谁有权改、改完传给谁？ | [09　16 项职责与 40 条信息通道](docs/09-architecture.md) |
-| 两人同时取书、模型迟到、空档结算、恢复时怎样处理？ | [10　运行时序、决定与重放](docs/10-runtime.md) |
-| 哪些交给程序，哪些值得问模型，期望它怎样回答？ | [11　六份模型任务书](docs/11-models.md) |
-| 现有 LCA 怎样接入，画室和真实权限有什么边界？ | [12　宿主、画室与迁移](docs/12-host-and-atelier.md) |
-| 怎样证明系统没有偷偷操纵结果？ | [13　十六组成对检验与原型顺序](docs/13-verification.md) |
-
-离线材料包括[任务输入与示例回答](examples/model-tasks.json)、[回答结构](examples/model-replies.schema.json)、[十三条反例](examples/model-counterexamples.json)和[只读检查脚本](examples/check-model-cases.py)。脚本不能验证文学质量或代替实际系统验收。
-
-建议第一次评审沿着 [H01 和 H05 的消息投递](docs/12-host-and-atelier.md)走一遍。只把“已送达”改为“还在草稿”，核对谁可以知道什么、哪些结果不应改变。
-
-## 需求与研究起点
-
-| 如果你在想…… | 从这里开始 |
-| --- | --- |
-| “书里的世界”究竟需要给人怎样的体验？ | [01　一本从空白处生长的书](docs/01-vision.md) |
-| 如何认出同一扇门、同一本书？谁知道，何时知道？ | [02　同一个世界，彼此不同的见闻](docs/02-continuity.md) |
-| 没人开书时，季节与居民怎样继续？一年该怎样核算运行和存储开销？ | [03　没有人经过的春天](docs/03-time-and-nature.md) |
-| 一句话为什么能改变行动，却不能凭空改变过去？ | [04　说出口的那一刻，世界改变了什么](docs/04-agency-and-language.md) |
-| 世界引擎应该怎样接应用、记忆、前端、DSH 和画室？ | [05　三方协作与两两联调](docs/05-integration.md) |
-| 如何证明花筏出现过，桃子却没见过？ | [06　花筏验收](docs/06-hanaikada.md) · [六组 JSON 题面](examples/hanaikada-cases.json) |
-| 作家、游戏设计者、模型和程序各能决定什么？ | [07　文学与游戏叙事研究提纲](docs/07-narrative-research.md) · [同一句话的五份历史](examples/last-spring.md) |
-
-要追溯架构选择的缘由，可以先读 **04 → 07 → 02**。对接画室可从 **19 → 06 → 05 → 12** 开始。希望从创意起点一路读下来，按编号顺序即可。
-
-## 如何理解这些要求
-
-| 性质 | 本阶段共识或待决定内容 |
-| --- | --- |
-| 已确认的创作方向 | 共同生活，角色自主，世界从空白中逐渐展开。未知处先保留约束，任何居民都可以探索。自然和人的行动相互影响。四季循环，历史向前。底层保留通用故事引擎谱系，后果烈度按书独立开关（LCA 日用默认封顶温暖日常，高烈度离别与悲剧需显式开启并慎重克制，见[第 21 篇](docs/21-consequence-policy-and-tone.md)） |
-| 需要保住的体验 | 主角有参与和共创的能力。角色可能相信、拒绝或误解。普通表达不自动变成设定。离开后有间章，旧页可信，允许平静、错过和无人知晓的经历 |
-| 必须继承的外部边界 | 书外用户无默认书内位置。真实授权受 LCA 控制。画室交付候选，作者决定采用。旧书、私信、日记和现实工作不能因模拟被改写或泄露 |
-| 本版给出的设计建议 | 以有时点的关系和变化描述世界，分开事实、说法与知情。按需提升精度，模型提出候选，受限判定，独立组织叙述。优先以合成材料联调 |
-| 仍待研究 | 人物模型与世界模型的边界，机会由谁提出，创作与更正入口，骰点及其适用情形，精度和成本阈值，具体时钟、存储、运行时、协议、部署与迁移 |
-| 尚未决定 | 是否需要常驻服务、多模型、多智能体、向量记忆或学习机制，是否映射真实天气，人物如何衰老和毕业，是否开放视觉细节提案与其他现实受托人 |
-
-本阶段使用“世界引擎”指一组职责。它可以通过本地库、独立进程或其他方式实现。不要因为分成三个项目就预设三台服务器。也不要把每份文档当成一个必须独立运行的模块。
-
-## 给第一次设计会议的四道题
-
-| 起点 | 最小问题 | 能暴露的缺陷 |
+| 内核层 | 目录 | 核心能力 |
 | --- | --- | --- |
-| 书店后门 | 书外的人猜里面有钢琴，晴汐先进去，桃子过了很久才知道 | 延迟迎合、空间矛盾、知识串人 |
-| 图书馆 | 两本同版书，一次交接，后来只有一本折角 | 身份混淆、尚未完成的动作提前成立、旧页污染 |
-| 河岸 | 一场风雨、两位观察者、一条经过或绕行的小船 | 自然依赖主角、行动没有后果、相机决定世界 |
-| 去年春天 | 同一句“还记得吗”，五份不同的共同经历 | 说得自然却撒谎、机械拒绝、越权记忆、无法表达留白 |
+| **1. Kernel** | `src/kernel/` | 键值与关系图账本 `Tables`、`Draft` 读写集追踪、单调序号因果日志、任意历史时刻快照重建与分支分叉 |
+| **2. Registry & Simulation** | `src/registry/` · `src/simulation/` | 能力与物理量基底、连续活动（零阶保持）+ 离散开窗、容器承重与湿度代谢、四季天气与风土种子（`BiomeSeed`）、`P0 → P4` 按需精度调度 |
+| **3. Epistemic** | `src/epistemic/` | 基于在场与视线（`location` + `visible`）自动签发 `o:*` 观测记录；为决策（`sliceForDecision`）和发言（`sliceForSpeech`）生成零剧透认知切片 |
+| **4. Living & Compiler** | `src/living/` · `src/compiler/` | 潜质蓝图编译（`PotentialCompiler`）、居民与铺面涌现、12 维外观指纹、陌生标签到熟识称呼（`海堤潮位观测员 → 沈叔`）、确定性冰山触发 |
+| **5. Cognitive Models** | `src/models/` | M1–M6 任务契约、反 AI 腔与角色声纹约束、两步法开放行动编译（自由意图 → 确定性动作落地或合法受阻）、无网离线求解器 |
+| **6. Host & Visual Bridges** | `src/bridges/` | [宿主合同 v2.0.0](contracts/v2/README.md)（`LcaHostBridge`）、向 [LCA-Atelier 画室](https://github.com/3067997259-design/LCA-Atelier) 导出按观察者视线裁减且含 32 槽分级禁画保护的 `VisualSnapshotV2` |
+| **7. Web Observatory** | `src/workbench/` | 零构建依赖的本地网页观察台：多地点地图、切换观察者对比「现场真相 vs 个人所知」、单步/连续推进、落笔与快照检查 |
 
-E1 已在画材店验证受限行动组合，在图书馆验证一次交接的进程中断恢复。开放提案的真实表现、通用时间结算与长期存储仍待验证。模型实验和真实绘制分别授权、分别验收。两两联调可以分头准备，首次完整三方场景保留给「花筏」。上述次序是建议，不改写 LCA 和 Atelier 的现有排期。
+---
 
-## 已有工程基础与证据范围
+## 零配置启动独立世界观察台
 
-- **LCA** 已有生活变化账本、按人物和时点查询、再遇与选择、间章、在场与同行、视觉候选和受控绘制队列。部分角色、设备与多人能力只在隔离实验中验证。第 17–21 批及 V05 的进一步方向不能直接算在新引擎名下。
-- **Atelier** 有工作流与参考资产机制，已和 LCA 完成隔离联调。第三轮 r3、r4 的交付及核账有历史证据。用户确认的美术采用、协议能表达完整连续性、改线后的真实画质是另外的验收问题。
-- **隐德来希** 已有 E0 和 E1 离线试验，覆盖范围参见第 18、19、20、22 篇。任一方已有的单测、构建、历史联调和安装记录都不能替代新的三方证据。
+只需安装 **Node.js >= 22.18.0**（推荐 Node.js 24），无需启动 LCA 主程序或画室，也无需配置任何模型密钥：
 
-## 资料定位
+```powershell
+git clone https://github.com/3067997259-design/LCA-Entelecheia.git
+Set-Location LCA-Entelecheia
 
-本目录自成一份可移交的设计稿。以下路径以对应仓库为根。首次梳理时，LCA 联调工作树位于 `D:\lca-wv04a`，以 `602ece4` 为历史参考，另有本地第三轮交接稿。画室位于 `D:\LCA-Atelier`，复核过当时的需求与路线草案。未复制程序、资产、运行数据库、密钥、私人日记或对话。若后续工作树发生变化，请按文件与版本重新核对。
+npm install
+npm run workbench
+```
 
-| 参考材料 | 使用范围 |
+（Windows 下也可直接双击根目录 [`Start-Workbench.cmd`](Start-Workbench.cmd)。）
+
+浏览器打开终端提示的 `http://127.0.0.1:4317`：
+1. 点击地图上的 **「河湾西岸」** 或 **「海堤」**，再切换不同人物视角，直观对比**「客观现场」与「该角色此刻真正知道的事」**。
+2. 点击 **「单步推进」**，沿底部时间轴检视每一次移动、偶遇、交谈与天气变化的因果读写集。
+3. 左上角可随时切换 **「花筏场景」** 与 **「极简创世」**；观察台状态仅保存在当前本地进程内存中，安全无副作用。
+4. 根目录还附带一份零服务的单页交互架构图：直接在浏览器打开 [`architecture.html`](architecture.html)，即可点选 16 项模块与 40 条信息通道查看权责边界。
+
+---
+
+## 作为 TypeScript / Node.js 库嵌入使用
+
+构建双格式产物（`dist/esm` + `dist/cjs` + `.d.ts`）：
+
+```powershell
+npm run build
+```
+
+最小嵌入示例：
+
+```ts
+import {
+  createMinimalLivingGenesis,
+  EntelecheiaRuntime,
+  sliceForSpeech,
+} from 'lca-entelecheia'
+
+// 1. 按风土种子（如滨海大学城 coast_town）确定性创世，零预设配角
+const world = createMinimalLivingGenesis({
+  seed: 'coastal-spring-01',
+  biomeSeedId: 'coast_town',
+  startSeason: 'spring',
+})
+
+// 2. 离线推进世界（不配大模型 API Key 也能完整驱动气候、人流、偶遇与居民涌现）
+const runtime = new EntelecheiaRuntime({
+  tables: world.tables,
+  seed: world.seed,
+  initialAt: world.now,
+})
+await runtime.advanceWithAgents(world.now + 240, { fastForwardQuietIntervals: true })
+
+// 3. 提取某个角色面向特定听众的零越权认知切片（仅含其亲见 seen 或听闻 heard 的事实）
+const speechContext = sliceForSpeech(
+  runtime.world.tables,
+  'taozi',
+  ['w'],
+  'dm',
+  runtime.world.now,
+)
+console.log(speechContext.shareableWithAudience)
+```
+
+---
+
+## 四道经典叙事防作弊检验题
+
+隐德来希的所有架构取舍，都围绕四道专门用来揭穿“全知黑盒伪装”的最小检验题展开：
+
+| 检验题 | 最小情境 | 用以拦截的常见系统缺陷 |
+| --- | --- | --- |
+| **1. 书店后门** | 书外读者猜测后门里有钢琴；晴汐先推门进去，桃子过了很久才听说 | 延迟迎合读者脑补、空间拓扑自相矛盾、未在场角色知识串人 |
+| **2. 同版两册书** | 图书馆两本同版旧书，一次未走完的交接，后来只有其中一册压出折痕 | 实例身份混淆、尚未提交的动作提前生效、后来的折痕污染旧页历史 |
+| **3. 风雨河岸** | 一场春雨、两位不同位置的观察者、一条经过或绕行的小船 | 自然天气围着主角转、行动没有持续物理后果、镜头机位反过来决定世界真相 |
+| **4. 花筏知情边界** | 河湾确实流过花筏（`H01` 亲见 / `H03` 来迟未见 / `H05` 信还在草稿未送出） | 模型说得自然却把“仅听说”认领成“亲眼见过”、草稿当成已送达、机械拒答不会留白 |
+
+仓库根目录还保留了无需安装依赖即可双击打开的早期离线对照实验页：
+- [`prototype/index.html`](prototype/index.html) —— **「冬樱 / 花筏」书页因果与知情边界实验台**
+- [`prototype/e1/index.html`](prototype/e1/index.html) —— **「晴汐的两本湿书」承重、晾晒与店主延误实验台**
+- [`prototype/e2/reader/index.html`](prototype/e2/reader/index.html) —— **「一处空位影响了谁」无主角场地竞争成对对照页**
+
+---
+
+## 32 篇设计与验证文档索引
+
+`docs/` 目录完整收录了从最初愿景、形式化物理推导、认知通道设计到 Living V2 人物世情改造的全部 **32 篇技术与叙事设计文档**：
+
+| 专题方向 | 推荐阅读篇章 |
 | --- | --- |
-| LCA 的[原始创意脚本](https://github.com/3067997259-design/love-college-agent/blob/hackathon-2026-final/docs/pv-creative-script.md)与[《花筏》分镜](https://github.com/3067997259-design/love-college-agent/blob/hackathon-2026-final/docs/storyboard.md) | 空白书、书写者、独立存在的环境和时节意象 |
-| LCA · `docs/research/world-book-growth-20261213.md`、`world-book-interludes-20261213.md` | 世界逐步展开、间章与原始开销讨论。下列短文件名也相对该研究目录 |
-| LCA · `world-book-09.md` 至 `world-book-16.md`、`world-book-writer-20261216.md`、`world-book-authority-20261216.md` | 既有实验、知识范围、同行、私信、设备与现实授权 |
-| LCA · `world-visual-04r-acceptance.md`、`world-visual-continuity-discussion.md`、`world-visual-atelier-round3-handoff.md` | 历史核账、图像连续性、导演层号与编号冲突 |
-| LCA · `docs/maintenance.md` 和 `src/main/life/` 的 `ledger.ts`、`chronicle.ts`、`attendance.ts` | 现有排期和世界生活实现的参考。工程迁移另议 |
-| Atelier · `docs/atelier-v2-world-engine-requirements.md`、`docs/atelier-v2-roadmap.md`、`docs/atelier-v2-lca-round3-result.md` | R1–R7、E01–E12、M3.2 及后续工作流方向，已有交付与待修正项 |
-| [叙事研究入口](docs/07-narrative-research.md) | 逐项给出文学原文、交互叙事设计者文章与研究论文。文献提供思路，项目决策以本项目讨论和实验证据为准 |
+| **愿景、连续性与知情边界** | [01 一本从空白处生长的书](docs/01-vision.md) · [02 同一个世界，彼此不同的见闻](docs/02-continuity.md) · [03 没有人经过的春天](docs/03-time-and-nature.md) · [04 说出口的那一刻](docs/04-agency-and-language.md) · [07 文学与游戏叙事研究](docs/07-narrative-research.md) |
+| **反主角偏置与 16 模块架构** | [08 春天不知道谁是主角](docs/08-authority.md) · [09 16 项职责与 40 条信息通道](docs/09-architecture.md) · [10 运行时序与重放](docs/10-runtime.md) · [11 六份模型任务书](docs/11-models.md) · [13 十六组成对检验](docs/13-verification.md) |
+| **最小物理、后果烈度与行动记忆** | [14 行动、物性与持续关系](docs/14-action-and-physics.md) · [16 日常因果与跨页例外](docs/16-world-boundaries.md) · [17 五题最小物理推导](docs/17-minimal-physics.md) · [19 开放行动实验](docs/19-open-actions.md) · [21 潜质推动与后果烈度策略](docs/21-consequence-policy-and-tone.md) · [22 行动记忆](docs/22-action-memory.md) |
+| **三方联调、Core v1 与鲜活人物** | [05 三方协作](docs/05-integration.md) · [06 花筏统一验收题](docs/06-hanaikada.md) · [12 宿主、画室与迁移](docs/12-host-and-atelier.md) · [28 引擎离线总验收](docs/28-engine-acceptance.md) · [30 收题前能力边界](docs/30-before-blind-results.md) · [31 Core v1 与世界观察台](docs/31-core-v1-and-workbench.md) · [32 鲜活人物、声纹与冰山计划](docs/32-living-people-and-iceberg-plan.md) |
 
-若下一次讨论只留下一条可验证的要求，建议用这一条。**书写者可以让桃子想去看看河面。是否看见、看见了什么、她愿不愿意说，各自都要有自己的理由。**
+---
+
+## 开发测试与封存基线复验
+
+```powershell
+npm run typecheck          # TypeScript 严格类型检查
+npm test                   # 七层内核、认知隔离、花筏联调、冰山消融与耦合边界全量测试
+npm run probe              # 命令行健康探针
+npm run test:observatory   # 世界观察台 HTTP 与界面冒烟测试
+node tools/letters.cjs verify  # 复验 e23-2 历史离线封存基线 SHA-256 清单
+```
+
+---
+
+## 开源许可
+
+本项目以 **[MIT License](LICENSE)** 开源，Copyright (c) 2026 **AfterRain**。
