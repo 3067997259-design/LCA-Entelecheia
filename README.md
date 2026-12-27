@@ -66,7 +66,7 @@ flowchart TB
 只需安装 **Node.js >= 22.18.0**（推荐 Node.js 24），无需启动 LCA 主程序或画室，也无需配置任何模型密钥：
 
 ```powershell
-git clone https://github.com/3067997259-design/LCA-Entelecheia.git
+git clone --branch main https://github.com/3067997259-design/LCA-Entelecheia.git
 Set-Location LCA-Entelecheia
 
 npm install
