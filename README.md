@@ -165,9 +165,20 @@ console.log(speechContext.shareableWithAudience)
 npm run typecheck          # TypeScript 严格类型检查
 npm test                   # 七层内核、认知隔离、花筏联调、冰山消融与耦合边界全量测试
 npm run probe              # 命令行健康探针
-npm run test:observatory   # 世界观察台 HTTP 与界面冒烟测试
 node tools/letters.cjs verify  # 复验 e23-2 历史离线封存基线 SHA-256 清单
 ```
+
+浏览器界面冒烟是可选检查。启动观察台和运行 `npm test` 不需要 Playwright；`npm test` 已包含观察台的 Node HTTP 测试。
+
+在独立检出的仓库根目录中，如需跑浏览器冒烟，可临时安装测试工具（不写入 `package.json` 或 lockfile）：
+
+```bash
+npm install --no-save --package-lock=false playwright
+npx playwright install chromium
+npm run test:observatory
+```
+
+如已有兼容的 Chromium 系浏览器，可以跳过浏览器下载，并在执行测试前将 `CHROME_PATH` 设为浏览器可执行文件的完整路径。
 
 ---
 
